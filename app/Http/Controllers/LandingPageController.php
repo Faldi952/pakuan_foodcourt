@@ -217,7 +217,7 @@ class LandingPageController extends Controller
             'menu_names' => 'required|array|min:1',
             'menu_names.*' => 'required|string|max:255',
             'menu_photos' => 'nullable|array',
-            'menu_photos.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'menu_photos.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
             'file_proposal' => 'nullable|file|mimes:pdf,doc,docx|max:10240',
         ]);
 
