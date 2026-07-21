@@ -1,0 +1,326 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\TenantMasuk;
+use App\Models\JenisTenant;
+use App\Models\Proposal;
+use App\Models\MenuTenant;
+use App\Models\MenuRekomendasi;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
+
+use App\Models\MitraBrand;
+
+class LandingPageController extends Controller
+{
+    // 1. Halaman HOME (Landing)
+    public function index()
+    {
+        // Cache 5 menit — data home jarang berubah
+        $featuredTenants = Cache::remember('landing.featured_tenants', 300, function () {
+            return TenantMasuk::whereDoesntHave('tenantKeluar')
+                ->orderBy('priority', 'desc')
+                ->latest()
+                ->take(3)
+                ->get();
+        });
+
+        // Ambil mitra brands yang aktif
+        $mitras = Cache::remember('landing.mitra_brands', 600, function () {
+            return MitraBrand::where('status_aktif', true)
+                ->orderBy('urutan')
+                ->get();
+        });
+
+        return view('landing.home', compact('featuredTenants', 'mitras'));
+    }
+
+    // 2. Halaman Daftar Semua Tenant (cache 3 menit)
+    public function daftarTenant()
+    {
+        $tenants = Cache::remember('landing.daftar_tenant', 180, function () {
+            return TenantMasuk::whereDoesntHave('tenantKeluar')
+                ->with('menus')
+                ->orderBy('priority', 'desc')
+                ->latest()
+                ->get();
+        });
+
+        return view('landing.tenants', compact('tenants'));
+    }
+
+    // 3. Halaman Detail Tenant & Menu (cache per-tenant, 5 menit)
+    public function show($id)
+    {
+        $tenant = Cache::remember("landing.tenant.{$id}", 300, function () use ($id) {
+            return TenantMasuk::whereDoesntHave('tenantKeluar')
+                ->with('menus')
+                ->findOrFail($id);
+        });
+
+        return view('landing.show', compact('tenant'));
+    }
+
+    // 4. Halaman Info Sewa (Cek Slot) — FIX N+1 QUERY
+    public function infoSewa()
+    {
+        $occupancyData = Cache::remember('landing.info_sewa', 120, function () {
+            // ✅ SATU query untuk semua jenis tenant
+            $jenisTenants = JenisTenant::all();
+
+            // ✅ SATU query untuk semua tenant aktif, index by kode_tenant
+            $allActiveTenants = TenantMasuk::whereDoesntHave('tenantKeluar')
+                ->get()
+                ->keyBy('kode_tenant');
+
+            $result = [];
+            foreach ($jenisTenants as $jenis) {
+                $slots = [];
+
+                for ($i = 1; $i <= $jenis->jumlah_tenant; $i++) {
+                    $kodeSlot = $jenis->kode_tenant . ' ' . str_pad($i, 2, '0', STR_PAD_LEFT);
+
+                    // Lookup dari memory, bukan dari database
+                    $activeTenant = $allActiveTenants->get($kodeSlot);
+
+                    $status = 'Kosong';
+                    $data   = null;
+
+                    if ($activeTenant) {
+                        $status = 'Terisi';
+                        $data   = [
+                            'id'          => $activeTenant->id,
+                            'nama_tenant' => $activeTenant->nama_tenant,
+                            'foto'        => $activeTenant->foto_tenant_path,
+                            'pemilik'     => $activeTenant->nama_pemilik,
+                            'is_open'     => (bool) $activeTenant->getRawOriginal('is_open'), // raw value, tanpa mutator jam 18
+                        ];
+                    }
+
+                    $slots[] = [
+                        'kode_slot' => $kodeSlot,
+                        'status'    => $status,
+                        'tenant'    => $data,
+                    ];
+                }
+
+                $result[] = [
+                    'nama_area' => $jenis->jenis_tenant,
+                    'harga'     => $jenis->harga_sewa,
+                    'slots'     => $slots,
+                ];
+            }
+
+            return $result;
+        });
+
+
+        // Fetch Menu names for reference (Active and Recommended) - SEPARATED
+        $activeMenus = Cache::remember('landing.active_menus_list', 300, function () {
+            return MenuTenant::whereHas('tenant', function($q) {
+                $q->whereDoesntHave('tenantKeluar');
+            })->pluck('nama_menu')->unique()->sort()->values();
+        });
+
+        $recommendedMenus = Cache::remember('landing.recommended_menus_list', 300, function () {
+            return MenuRekomendasi::pluck('nama_menu')->unique()->sort()->values();
+        });
+
+        return view('landing.sewa', compact('occupancyData', 'activeMenus', 'recommendedMenus'));
+    }
+
+    // 5. Halaman Proposal (cache 2 menit, bust saat ada filter)
+    public function infoProposal(Request $request)
+    {
+        // Jenis usaha list di-cache
+        $jenisUsahaList = Cache::remember('landing.jenis_usaha_list', 600, function () {
+            return Proposal::whereNotNull('jenis_usaha')
+                ->distinct()
+                ->pluck('jenis_usaha');
+        });
+
+        // Proposals dengan filter — gunakan cache key dinamis
+        $filterJenis = $request->get('jenis', 'all');
+        $cacheKey    = "landing.proposals.filter.{$filterJenis}";
+
+        $proposals = Cache::remember($cacheKey, 120, function () use ($filterJenis) {
+            $query = Proposal::where(function ($q) {
+                $q->where('di_seleksi', true)
+                  ->orWhereIn('status', ['disetujui', 'ditolak', 'diproses']);
+            });
+
+            if ($filterJenis && $filterJenis !== 'all') {
+                $query->where('jenis_usaha', $filterJenis);
+            }
+
+            return $query->orderBy('created_at', 'asc')->get();
+        });
+
+        return view('landing.proposal', compact('proposals', 'jenisUsahaList'));
+    }
+
+    public function saran()
+    {
+        return view('landing.saran');
+    }
+
+    public function infoEvent()
+    {
+        $events = \App\Models\JadwalEvent::orderBy('tanggal_event', 'asc')->get();
+        return view('landing.event', compact('events'));
+    }
+
+    public function downloadActiveMenu()
+    {
+        $menus = MenuTenant::whereHas('tenant', function($q) {
+                $q->whereDoesntHave('tenantKeluar');
+            })
+            ->with('tenant')
+            ->get()
+            ->groupBy('tenant.nama_tenant');
+
+        $date = Carbon::now('Asia/Jakarta')->translatedFormat('d F Y H:i');
+        $title = 'Katalog Menu Aktif - Pakuan Food Court';
+
+        $pdf = Pdf::loadView('pdf.menu-aktif', compact('menus', 'date', 'title'));
+        return $pdf->download('Katalog_Menu_Aktif_Pakuan.pdf');
+    }
+
+    public function downloadRecommendedMenu()
+    {
+        $menus = MenuRekomendasi::all();
+        $date = Carbon::now('Asia/Jakarta')->translatedFormat('d F Y H:i');
+        $title = 'Katalog Menu Rekomendasi - Pakuan Food Court';
+
+        $pdf = Pdf::loadView('pdf.menu-rekomendasi', compact('menus', 'date', 'title'));
+        return $pdf->download('Katalog_Menu_Rekomendasi_Pakuan.pdf');
+    }
+
+    public function showProposalForm()
+    {
+        $jenisTenants = JenisTenant::all();
+        return view('landing.formulir_proposal', compact('jenisTenants'));
+    }
+
+    public function storeProposal(Request $request)
+    {
+        $request->validate([
+            'nama_pengaju' => 'required|string|max:255',
+            'email_pengaju' => 'required|email|max:255',
+            'no_telepon' => 'required|string|max:15',
+            'jenis_usaha' => 'required|string|max:255',
+            'judul_proposal' => 'required|string|max:255',
+            'deskripsi_usaha' => 'required|string',
+            'menu_names' => 'required|array|min:1',
+            'menu_names.*' => 'required|string|max:255',
+            'menu_photos' => 'nullable|array',
+            'menu_photos.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'file_proposal' => 'nullable|file|mimes:pdf,doc,docx|max:10240',
+        ]);
+
+        $menuNames = $request->input('menu_names', []);
+        $menuPhotos = $request->file('menu_photos', []);
+        $photoPaths = [];
+
+        // Resolve direct public folder storage (supports Hostinger split folder setup automatically)
+        $hostingerPublicHtml = base_path('../public_html');
+        $isHostinger = is_dir($hostingerPublicHtml);
+        $publicStorageBase = $isHostinger ? $hostingerPublicHtml . '/storage' : public_path('storage');
+
+        foreach ($menuNames as $index => $name) {
+            $fotoMenuPath = null;
+            if (isset($menuPhotos[$index]) && $menuPhotos[$index]->isValid()) {
+                $file = $menuPhotos[$index];
+                $extension = strtolower($file->getClientOriginalExtension());
+                $tempPath = $file->getRealPath();
+
+                // Native GD compression to JPEG with 60% quality
+                switch ($extension) {
+                    case 'jpeg':
+                    case 'jpg':
+                        $image = @imagecreatefromjpeg($tempPath);
+                        break;
+                    case 'png':
+                        $image = @imagecreatefrompng($tempPath);
+                        break;
+                    case 'webp':
+                        $image = @imagecreatefromwebp($tempPath);
+                        break;
+                    default:
+                        $image = false;
+                }
+
+                if ($image) {
+                    $filename = 'menu_' . uniqid() . '.jpg';
+                    $directory = $publicStorageBase . '/proposal-photos';
+                    if (!file_exists($directory)) {
+                        @mkdir($directory, 0755, true);
+                    }
+                    $destination = $directory . '/' . $filename;
+
+                    // Handle transparency (e.g. for PNG) by creating a white background canvas
+                    $width = imagesx($image);
+                    $height = imagesy($image);
+                    $bg = imagecreatetruecolor($width, $height);
+                    $white = imagecolorallocate($bg, 255, 255, 255);
+                    imagefill($bg, 0, 0, $white);
+                    imagecopy($bg, $image, 0, 0, 0, 0, $width, $height);
+
+                    // Compress as JPEG at 60 quality
+                    imagejpeg($bg, $destination, 60);
+
+                    imagedestroy($image);
+                    imagedestroy($bg);
+
+                    $fotoMenuPath = 'proposal-photos/' . $filename;
+                } else {
+                    // Fallback direct copy to public directory
+                    $filename = 'menu_' . uniqid() . '.' . $extension;
+                    $directory = $publicStorageBase . '/proposal-photos';
+                    if (!file_exists($directory)) {
+                        @mkdir($directory, 0755, true);
+                    }
+                    $file->move($directory, $filename);
+                    $fotoMenuPath = 'proposal-photos/' . $filename;
+                }
+            }
+            $photoPaths[] = $fotoMenuPath;
+        }
+
+        $fileProposalPath = null;
+        if ($request->hasFile('file_proposal')) {
+            $file = $request->file('file_proposal');
+            $extension = strtolower($file->getClientOriginalExtension());
+            $filename = 'doc_' . uniqid() . '.' . $extension;
+            
+            $directory = $publicStorageBase . '/proposal-files';
+            if (!file_exists($directory)) {
+                @mkdir($directory, 0755, true);
+            }
+            $file->move($directory, $filename);
+            $fileProposalPath = 'proposal-files/' . $filename;
+        }
+
+        Proposal::create([
+            'judul_proposal' => $request->judul_proposal,
+            'nama_pengaju' => $request->nama_pengaju,
+            'email_pengaju' => $request->email_pengaju,
+            'no_telepon' => $request->no_telepon,
+            'deskripsi_usaha' => $request->deskripsi_usaha,
+            'jenis_usaha' => $request->jenis_usaha,
+            'modal_usaha' => null,
+            'lokasi_diinginkan' => null,
+            'tanggal_pengajuan' => now(),
+            'status' => 'diajukan',
+            'is_landing' => true,
+            'nama_menu' => json_encode($menuNames),
+            'foto_menu_path' => json_encode($photoPaths),
+            'file_proposal_path' => $fileProposalPath,
+        ]);
+
+        return redirect()->back()->with('success', 'Proposal Anda berhasil disimpan dan dikirim ke Admin Pakuan Food Court.');
+    }
+}

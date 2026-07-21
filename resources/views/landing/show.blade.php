@@ -1,0 +1,854 @@
+@extends('landing.layout')
+@section('title', $tenant->nama_tenant . ' - Menu')
+
+@section('content')
+
+    {{-- 1. LIBRARY LIGHTBOX --}}
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox-plus-jquery.min.js"></script>
+
+    @php
+        $rawPhone = $tenant->no_whatsapp ?? '';
+        $phone = $rawPhone;
+        if (substr($rawPhone, 0, 1) == '0') {
+            $phone = '62' . substr($rawPhone, 1);
+        }
+        $isOpen = $tenant->is_open ?? false;
+    @endphp
+
+    <div class="tenant-detail-page-3d">
+        <div class="container">
+
+            <!-- Breadcrumb Modern -->
+            <nav aria-label="breadcrumb" class="breadcrumb-3d reveal">
+                <ol class="breadcrumb-list-3d">
+                    <li class="breadcrumb-item-3d">
+                        <a href="{{ route('daftar.tenant') }}">
+                            <i class="bi bi-house-door me-1"></i> Tenant
+                        </a>
+                    </li>
+                    <li class="breadcrumb-sep-3d"><i class="bi bi-chevron-right"></i></li>
+                    <li class="breadcrumb-item-3d active">{{ $tenant->nama_tenant }}</li>
+                </ol>
+            </nav>
+
+            <!-- Tenant Header Card 3D -->
+            <div class="tenant-header-card-3d {{ !$isOpen ? 'closed-mode-header-3d' : '' }} reveal-3d">
+                <div class="card-bg-3d"></div>
+                <div class="row g-4 align-items-center position-relative">
+
+                    <!-- Tenant Logo -->
+                    <div class="col-md-3 text-center">
+                        <div class="tenant-logo-3d">
+                            <div class="logo-wrapper-3d">
+                                @if ($tenant->foto_tenant_path)
+                                    <a href="{{ asset('storage/' . $tenant->foto_tenant_path) }}"
+                                        data-lightbox="tenant-gallery" data-title="{{ $tenant->nama_tenant }}">
+                                        <img src="{{ asset('storage/' . $tenant->foto_tenant_path) }}"
+                                            alt="{{ $tenant->nama_tenant }} Logo">
+                                    </a>
+                                @else
+                                    <div class="logo-placeholder-3d">
+                                        <i class="bi bi-shop"></i>
+                                    </div>
+                                @endif
+                            </div>
+                            <div class="{{ $isOpen ? 'logo-ring-3d' : 'logo-ring-closed-3d' }}"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tenant Info -->
+                    <div class="col-md-9">
+                        <div class="d-flex align-items-center gap-3 mb-2 flex-wrap">
+                            <h1 class="tenant-title-detail-3d mb-0">{{ $tenant->nama_tenant }}</h1>
+                            <span class="status-pill-3d {{ $isOpen ? 'pill-open-3d' : 'pill-closed-3d' }}">
+                                <i class="bi {{ $isOpen ? 'bi-shop' : 'bi-lock-fill' }}"></i>
+                                {{ $isOpen ? 'BUKA' : 'TUTUP' }}
+                            </span>
+                        </div>
+
+                        <div class="tenant-badges-3d mt-3">
+                            <span class="info-badge-3d badge-indigo">
+                                <i class="bi bi-tag-fill"></i>
+                                <span>{{ $tenant->kode_tenant }}</span>
+                            </span>
+                            <span class="info-badge-3d badge-emerald">
+                                <i class="bi bi-person-fill"></i>
+                                <span>{{ $tenant->nama_pemilik }}</span>
+                            </span>
+                            <span class="info-badge-3d badge-amber">
+                                <i class="bi bi-star-fill"></i>
+                                <span>4.8 Rating</span>
+                            </span>
+                        </div>
+
+                        <p class="tenant-description-3d">
+                            @if ($isOpen)
+                                Menyajikan berbagai menu andalan dengan bahan-bahan segar. Pesan sekarang!
+                            @else
+                                <span class="text-rose fw-bold">Saat ini toko sedang tutup.</span> Silakan cek kembali nanti
+                                atau hubungi pemilik untuk info jam buka.
+                            @endif
+                        </p>
+
+                        <div class="d-flex gap-2 flex-wrap">
+                            <a href="{{ route('daftar.tenant') }}" class="btn-back-3d">
+                                <i class="bi bi-arrow-left"></i>
+                                <span>Kembali</span>
+                            </a>
+                            <a href="https://wa.me/{{ $phone }}?text=Halo,%20apakah%20toko%20sudah%20buka?"
+                                target="_blank" class="btn-contact-3d">
+                                <i class="bi bi-whatsapp"></i>
+                                <span>Hubungi Penjual</span>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Menu Section -->
+            <div class="menu-section-3d">
+                <div class="section-header-3d reveal">
+                    <div class="section-title-group-3d">
+                        <div class="section-icon-3d {{ !$isOpen ? 'grayscale' : '' }}">
+                            <i class="bi bi-card-list"></i>
+                        </div>
+                        <h2 class="section-title-text-3d">Daftar Menu</h2>
+                    </div>
+                    <div class="section-line-3d"></div>
+                </div>
+
+                <div class="row g-4">
+                    @forelse($tenant->menus as $menu)
+                        @php
+                            $pesan =
+                                'Halo ' . $tenant->nama_tenant . ', saya ingin pesan menu: *' . $menu->nama_menu . '*';
+                            $linkWa = 'https://wa.me/' . $phone . '?text=' . rawurlencode($pesan);
+                        @endphp
+
+                        <div class="col-lg-6 reveal" style="transition-delay: {{ $loop->index * 0.08 }}s;">
+                            <div class="menu-card-3d">
+                                <div class="menu-card-inner-3d {{ !$isOpen ? 'menu-disabled-3d' : '' }}">
+
+                                    <!-- Menu Image -->
+                                    <div class="menu-image-3d">
+                                        @if ($menu->foto_menu_path)
+                                            <a href="{{ asset('storage/' . $menu->foto_menu_path) }}"
+                                                data-lightbox="menu-gallery" data-title="{{ $menu->nama_menu }}">
+                                                <img src="{{ asset('storage/' . $menu->foto_menu_path) }}"
+                                                    alt="{{ $menu->nama_menu }}">
+                                                <div class="menu-img-overlay-3d">
+                                                    <i class="bi bi-zoom-in text-white fs-1"></i>
+                                                </div>
+                                            </a>
+                                        @else
+                                            <div class="menu-img-placeholder-3d">
+                                                <i class="bi bi-cup-straw"></i>
+                                            </div>
+                                        @endif
+                                    </div>
+
+                                    <!-- Menu Content -->
+                                    <div class="menu-content-3d">
+                                        <div class="menu-info-3d">
+                                            <div class="d-flex justify-content-between align-items-start">
+                                                <h5 class="menu-name-3d">{{ $menu->nama_menu }}</h5>
+                                                <span class="menu-type-badge-3d">
+                                                    {{ $menu->jenis_menu ?? 'Makanan' }}
+                                                </span>
+                                            </div>
+                                            <p class="menu-desc-3d">
+                                                {{ Str::limit($menu->deskripsi ?? 'Menu lezat yang wajib dicoba!', 60) }}
+                                            </p>
+                                        </div>
+
+                                        <!-- Footer: Harga & Tombol WA -->
+                                        <div class="menu-footer-3d">
+                                            <span class="menu-price-3d {{ !$isOpen ? 'text-muted' : '' }}">
+                                                Rp {{ number_format($menu->harga_menu ?? ($menu->harga ?? 0), 0, ',', '.') }}
+                                            </span>
+
+                                            @if ($isOpen)
+                                                <a href="{{ $linkWa }}" target="_blank" class="btn-order-3d">
+                                                    <i class="bi bi-whatsapp"></i>
+                                                    <span>Pesan</span>
+                                                </a>
+                                            @else
+                                                <button disabled class="btn-closed-3d">
+                                                    <i class="bi bi-lock-fill"></i>
+                                                    <span>Tutup</span>
+                                                </button>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="col-12">
+                            <div class="empty-menu-3d">
+                                <div class="empty-menu-icon-3d">
+                                    <i class="bi bi-exclamation-octagon"></i>
+                                </div>
+                                <h4 class="empty-menu-title-3d">Belum Ada Menu</h4>
+                                <p class="empty-menu-text-3d">Tenant ini belum menginput daftar menu.</p>
+                            </div>
+                        </div>
+                    @endforelse
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+@endsection
+
+<style>
+    .tenant-detail-page-3d {
+        padding: 2rem 0 5rem;
+        background: radial-gradient(ellipse at 30% 20%, rgba(99, 102, 241, 0.05) 0%, transparent 50%),
+            var(--bg-dark);
+        min-height: calc(100vh - 80px);
+    }
+
+    /* Breadcrumb */
+    .breadcrumb-3d {
+        margin-bottom: 2rem;
+    }
+
+    .breadcrumb-list-3d {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        list-style: none;
+        background: rgba(30, 41, 59, 0.6);
+        padding: 0.875rem 1.5rem;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        margin: 0;
+        backdrop-filter: blur(10px);
+    }
+
+    .breadcrumb-item-3d {
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .breadcrumb-item-3d a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .breadcrumb-item-3d a:hover {
+        color: var(--primary-light);
+    }
+
+    .breadcrumb-item-3d.active {
+        color: var(--text-primary);
+        font-weight: 600;
+    }
+
+    .breadcrumb-sep-3d {
+        color: var(--text-secondary);
+        font-size: 0.7rem;
+        opacity: 0.5;
+    }
+
+    /* Header Card 3D */
+    .tenant-header-card-3d {
+        background: linear-gradient(145deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%);
+        border: 1px solid var(--border-light);
+        border-radius: 24px;
+        padding: 2.5rem;
+        margin-bottom: 3rem;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(20px);
+    }
+
+    .tenant-header-card-3d::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(var(--primary-rgb), 0.5), transparent);
+    }
+
+    .card-bg-3d {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 50%;
+        height: 100%;
+        background: radial-gradient(ellipse at 100% 50%, rgba(var(--primary-rgb), 0.05) 0%, transparent 70%);
+        border-radius: 0 24px 24px 0;
+    }
+
+    /* Logo */
+    .tenant-logo-3d {
+        position: relative;
+        display: inline-block;
+    }
+
+    .logo-wrapper-3d {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        overflow: hidden;
+        background: rgba(30, 41, 59, 0.8);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        padding: 6px;
+        position: relative;
+        z-index: 2;
+        transition: all 0.4s ease;
+        border: 2px solid var(--border-light);
+    }
+
+    .tenant-header-card-3d:hover .logo-wrapper-3d {
+        transform: scale(1.05);
+        box-shadow: 0 12px 40px rgba(var(--primary-rgb), 0.25);
+    }
+
+    .logo-wrapper-3d img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .logo-placeholder-3d {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: var(--text-secondary);
+        background: rgba(30, 41, 59, 0.5);
+    }
+
+    .logo-ring-3d {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 170px;
+        height: 170px;
+        border: 2px dashed rgba(var(--primary-rgb), 0.3);
+        border-radius: 50%;
+        z-index: 1;
+        animation: rotate3d 20s linear infinite;
+    }
+
+    .logo-ring-closed-3d {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 170px;
+        height: 170px;
+        border: 3px solid rgba(239, 68, 68, 0.3);
+        border-radius: 50%;
+        z-index: 1;
+        opacity: 0.5;
+    }
+
+    @keyframes rotate3d {
+        from {
+            transform: translate(-50%, -50%) rotate(0deg);
+        }
+
+        to {
+            transform: translate(-50%, -50%) rotate(360deg);
+        }
+    }
+
+    .closed-mode-header-3d .logo-wrapper-3d img {
+        filter: grayscale(100%);
+        opacity: 0.7;
+    }
+
+    /* Status Pill */
+    .status-pill-3d {
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-weight: 800;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .pill-open-3d {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(5, 150, 105, 0.2) 100%);
+        color: #34d399;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        box-shadow: 0 0 15px rgba(16, 185, 129, 0.1);
+        animation: pulse-3d-green 2s infinite;
+    }
+
+    .pill-closed-3d {
+        background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(220, 38, 38, 0.2) 100%);
+        color: #f87171;
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        box-shadow: 0 0 15px rgba(239, 68, 68, 0.1);
+    }
+
+    @keyframes pulse-3d-green {
+        0% {
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+        }
+
+        70% {
+            box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+        }
+
+        100% {
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+        }
+    }
+
+    .text-rose {
+        color: #f87171 !important;
+    }
+
+    /* Title & Badges */
+    .tenant-title-detail-3d {
+        font-size: clamp(1.5rem, 4vw, 2.2rem);
+        font-weight: 800;
+        color: var(--text-primary);
+        letter-spacing: -0.02em;
+    }
+
+    .tenant-badges-3d {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .info-badge-3d {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+
+    .info-badge-3d:hover {
+        transform: translateY(-2px);
+    }
+
+    .badge-indigo {
+        background: rgba(var(--primary-rgb), 0.1);
+        color: var(--primary-light);
+        border: 1px solid rgba(var(--primary-rgb), 0.15);
+    }
+
+    .badge-emerald {
+        background: rgba(16, 185, 129, 0.1);
+        color: #34d399;
+        border: 1px solid rgba(16, 185, 129, 0.15);
+    }
+
+    .badge-amber {
+        background: rgba(245, 158, 11, 0.1);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.15);
+    }
+
+    .tenant-description-3d {
+        font-size: 1rem;
+        line-height: 1.8;
+        color: var(--text-secondary);
+        margin-bottom: 2rem;
+        max-width: 650px;
+    }
+
+    /* Buttons */
+    .btn-back-3d {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.8rem 1.5rem;
+        background: rgba(30, 41, 59, 0.6);
+        border: 1px solid var(--border-light);
+        border-radius: 14px;
+        color: var(--text-secondary);
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+
+    .btn-back-3d:hover {
+        border-color: rgba(var(--primary-rgb), 0.3);
+        color: var(--primary-light);
+        transform: translateX(-4px);
+    }
+
+    .btn-contact-3d {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.8rem 1.5rem;
+        background: rgba(37, 211, 102, 0.1);
+        border: 1px solid rgba(37, 211, 102, 0.3);
+        border-radius: 14px;
+        color: #34d399;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+
+    .btn-contact-3d:hover {
+        background: linear-gradient(135deg, #25D366, #128C7E);
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+    }
+
+    /* Menu Section */
+    .menu-section-3d {
+        margin-top: 1rem;
+    }
+
+    .section-header-3d {
+        margin-bottom: 2rem;
+    }
+
+    .section-title-group-3d {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .section-icon-3d {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.4rem;
+        box-shadow: 0 4px 15px rgba(var(--primary-rgb), 0.3);
+    }
+
+    .section-icon-3d.grayscale {
+        filter: grayscale(100%);
+        opacity: 0.5;
+    }
+
+    .section-title-text-3d {
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin: 0;
+        letter-spacing: -0.02em;
+    }
+
+    .section-line-3d {
+        height: 4px;
+        max-width: 150px;
+        border-radius: 10px;
+        background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 50%, transparent 100%);
+        box-shadow: 0 0 15px rgba(var(--primary-rgb), 0.3);
+    }
+
+    /* Menu Card */
+    .menu-card-3d {
+        height: 100%;
+    }
+
+    .menu-card-inner-3d {
+        background: linear-gradient(145deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        height: 100%;
+        display: flex;
+        backdrop-filter: blur(10px);
+    }
+
+    .menu-card-inner-3d:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        border-color: rgba(var(--primary-rgb), 0.3);
+    }
+
+    .menu-disabled-3d {
+        opacity: 0.7;
+    }
+
+    .menu-disabled-3d .menu-image-3d img {
+        filter: grayscale(100%);
+        opacity: 0.6;
+    }
+
+    .menu-image-3d {
+        width: 35%;
+        min-width: 160px;
+        position: relative;
+        overflow: hidden;
+        background: rgba(30, 41, 59, 0.5);
+    }
+
+    .menu-image-3d img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+    .menu-card-inner-3d:hover .menu-image-3d img {
+        transform: scale(1.15);
+    }
+
+    .menu-img-overlay-3d {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(2px);
+        opacity: 0;
+        transition: opacity 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 5;
+    }
+
+    .menu-card-inner-3d:hover .menu-img-overlay-3d {
+        opacity: 1;
+    }
+
+    .menu-img-placeholder-3d {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: var(--text-secondary);
+    }
+
+    .menu-content-3d {
+        flex: 1;
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .menu-info-3d {
+        margin-bottom: 1rem;
+    }
+
+    .menu-name-3d {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 0.2rem;
+    }
+
+    .menu-type-badge-3d {
+        font-size: 0.7rem;
+        padding: 4px 10px;
+        background: rgba(var(--primary-rgb), 0.1);
+        color: var(--primary-light);
+        border-radius: 8px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .menu-desc-3d {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+        margin: 0.5rem 0 0;
+    }
+
+    .menu-footer-3d {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+    }
+
+    .menu-price-3d {
+        color: var(--primary-light);
+        font-size: 1.2rem;
+        font-weight: 800;
+    }
+
+    .btn-order-3d {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: linear-gradient(135deg, #25D366, #128C7E);
+        color: white !important;
+        padding: 8px 18px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-decoration: none;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-order-3d:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        color: white;
+    }
+
+    .btn-closed-3d {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(148, 163, 184, 0.2);
+        color: var(--text-secondary);
+        padding: 8px 18px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        border: 1px solid var(--border);
+        cursor: not-allowed;
+    }
+
+    /* Empty State */
+    .empty-menu-3d {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: rgba(30, 41, 59, 0.5);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+    }
+
+    .empty-menu-icon-3d {
+        width: 80px;
+        height: 80px;
+        background: rgba(30, 41, 59, 0.8);
+        border: 1px solid var(--border-light);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+    }
+
+    .empty-menu-icon-3d i {
+        font-size: 2rem;
+        color: var(--text-secondary);
+    }
+
+    .empty-menu-title-3d {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 0.75rem;
+    }
+
+    .empty-menu-text-3d {
+        font-size: 1rem;
+        color: var(--text-secondary);
+        margin: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 991.98px) {
+        .tenant-header-card-3d {
+            padding: 2rem;
+        }
+
+        .card-bg-3d {
+            width: 100%;
+            opacity: 0.3;
+        }
+
+        .tenant-title-detail-3d {
+            font-size: 1.5rem;
+        }
+
+        .menu-image-3d {
+            width: 40%;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        .tenant-detail-page-3d {
+            padding: 1.5rem 0 4rem;
+        }
+
+        .tenant-header-card-3d {
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .logo-wrapper-3d {
+            width: 110px;
+            height: 110px;
+        }
+
+        .logo-ring-3d,
+        .logo-ring-closed-3d {
+            width: 130px;
+            height: 130px;
+        }
+
+        .tenant-badges-3d {
+            gap: 0.5rem;
+        }
+
+        .section-title-group-3d {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .menu-card-inner-3d {
+            flex-direction: column;
+        }
+
+        .menu-image-3d {
+            width: 100%;
+            min-height: 200px;
+        }
+
+        .menu-content-3d {
+            padding: 1.25rem;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+
+        .btn-back-3d,
+        .btn-contact-3d {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .tenant-badges-3d {
+            justify-content: center;
+        }
+    }
+
+    /* lightbox dark mode override */
+    .lb-data .lb-caption {
+        color: var(--text-primary) !important;
+    }
+</style>
