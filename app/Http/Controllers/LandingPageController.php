@@ -225,10 +225,18 @@ class LandingPageController extends Controller
         $menuPhotos = $request->file('menu_photos', []);
         $photoPaths = [];
 
-        // Resolve direct public folder storage (supports Hostinger split folder setup automatically)
+        // Resolve storage directories (supports both standard Laravel storage and Hostinger split public_html setup)
         $hostingerPublicHtml = base_path('../public_html');
         $isHostinger = is_dir($hostingerPublicHtml);
-        $publicStorageBase = $isHostinger ? $hostingerPublicHtml . '/storage' : public_path('storage');
+        
+        $directoriesToSave = [
+            storage_path('app/public'),
+        ];
+        if ($isHostinger) {
+            $directoriesToSave[] = $hostingerPublicHtml . '/storage';
+        }
+        $directoriesToSave[] = public_path('storage');
+        $directoriesToSave = array_unique($directoriesToSave);
 
         foreach ($menuNames as $index => $name) {
             $fotoMenuPath = null;
@@ -253,38 +261,37 @@ class LandingPageController extends Controller
                         $image = false;
                 }
 
+                $filename = 'menu_' . uniqid() . ($image ? '.jpg' : '.' . $extension);
+                $fotoMenuPath = 'proposal-photos/' . $filename;
+
+                foreach ($directoriesToSave as $baseDir) {
+                    $targetDir = $baseDir . '/proposal-photos';
+                    if (!file_exists($targetDir)) {
+                        @mkdir($targetDir, 0755, true);
+                        @chmod($targetDir, 0755);
+                    }
+                    $destination = $targetDir . '/' . $filename;
+
+                    if ($image) {
+                        $width = imagesx($image);
+                        $height = imagesy($image);
+                        $bg = imagecreatetruecolor($width, $height);
+                        $white = imagecolorallocate($bg, 255, 255, 255);
+                        imagefill($bg, 0, 0, $white);
+                        imagecopy($bg, $image, 0, 0, 0, 0, $width, $height);
+
+                        imagejpeg($bg, $destination, 60);
+                        imagedestroy($bg);
+                    } else {
+                        @copy($tempPath, $destination);
+                    }
+
+                    // Crucial: Set 0644 read permissions so LiteSpeed web server can serve the file (fixes 403 Forbidden)
+                    @chmod($destination, 0644);
+                }
+
                 if ($image) {
-                    $filename = 'menu_' . uniqid() . '.jpg';
-                    $directory = $publicStorageBase . '/proposal-photos';
-                    if (!file_exists($directory)) {
-                        @mkdir($directory, 0755, true);
-                    }
-                    $destination = $directory . '/' . $filename;
-
-                    // Handle transparency (e.g. for PNG) by creating a white background canvas
-                    $width = imagesx($image);
-                    $height = imagesy($image);
-                    $bg = imagecreatetruecolor($width, $height);
-                    $white = imagecolorallocate($bg, 255, 255, 255);
-                    imagefill($bg, 0, 0, $white);
-                    imagecopy($bg, $image, 0, 0, 0, 0, $width, $height);
-
-                    // Compress as JPEG at 60 quality
-                    imagejpeg($bg, $destination, 60);
-
                     imagedestroy($image);
-                    imagedestroy($bg);
-
-                    $fotoMenuPath = 'proposal-photos/' . $filename;
-                } else {
-                    // Fallback direct copy to public directory
-                    $filename = 'menu_' . uniqid() . '.' . $extension;
-                    $directory = $publicStorageBase . '/proposal-photos';
-                    if (!file_exists($directory)) {
-                        @mkdir($directory, 0755, true);
-                    }
-                    $file->move($directory, $filename);
-                    $fotoMenuPath = 'proposal-photos/' . $filename;
                 }
             }
             $photoPaths[] = $fotoMenuPath;
@@ -295,13 +302,18 @@ class LandingPageController extends Controller
             $file = $request->file('file_proposal');
             $extension = strtolower($file->getClientOriginalExtension());
             $filename = 'doc_' . uniqid() . '.' . $extension;
-            
-            $directory = $publicStorageBase . '/proposal-files';
-            if (!file_exists($directory)) {
-                @mkdir($directory, 0755, true);
-            }
-            $file->move($directory, $filename);
             $fileProposalPath = 'proposal-files/' . $filename;
+
+            foreach ($directoriesToSave as $baseDir) {
+                $targetDir = $baseDir . '/proposal-files';
+                if (!file_exists($targetDir)) {
+                    @mkdir($targetDir, 0755, true);
+                    @chmod($targetDir, 0755);
+                }
+                $destination = $targetDir . '/' . $filename;
+                @copy($file->getRealPath(), $destination);
+                @chmod($destination, 0644);
+            }
         }
 
         Proposal::create([
