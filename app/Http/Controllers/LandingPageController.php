@@ -273,14 +273,26 @@ class LandingPageController extends Controller
                     $destination = $targetDir . '/' . $filename;
 
                     if ($image) {
-                        $width = imagesx($image);
-                        $height = imagesy($image);
-                        $bg = imagecreatetruecolor($width, $height);
+                        $maxWidth = 1200;
+                        $maxHeight = 1200;
+                        $origWidth = imagesx($image);
+                        $origHeight = imagesy($image);
+
+                        $newWidth = $origWidth;
+                        $newHeight = $origHeight;
+
+                        if ($origWidth > $maxWidth || $origHeight > $maxHeight) {
+                            $ratio = min($maxWidth / $origWidth, $maxHeight / $origHeight);
+                            $newWidth = (int) round($origWidth * $ratio);
+                            $newHeight = (int) round($origHeight * $ratio);
+                        }
+
+                        $bg = imagecreatetruecolor($newWidth, $newHeight);
                         $white = imagecolorallocate($bg, 255, 255, 255);
                         imagefill($bg, 0, 0, $white);
-                        imagecopy($bg, $image, 0, 0, 0, 0, $width, $height);
 
-                        imagejpeg($bg, $destination, 60);
+                        imagecopyresampled($bg, $image, 0, 0, 0, 0, $newWidth, $newHeight, $origWidth, $origHeight);
+                        imagejpeg($bg, $destination, 75);
                         imagedestroy($bg);
                     } else {
                         @copy($tempPath, $destination);
