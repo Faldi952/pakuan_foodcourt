@@ -79,7 +79,7 @@
                         <div class="bg-gray-900/50 p-4 rounded-xl border border-gray-800 flex flex-col justify-between">
                             <div>
                                 <div class="relative w-full h-44 bg-gray-950 rounded-lg overflow-hidden mb-3 border border-gray-800 flex items-center justify-center">
-                                    @if($photoPath && file_exists(public_path('storage/' . $photoPath)))
+                                    @if(!empty($photoPath))
                                         <img src="{{ asset('storage/' . $photoPath) }}" alt="{{ $namaMenu }}" class="w-full h-full object-cover">
                                         <a href="{{ asset('storage/' . $photoPath) }}" target="_blank" class="absolute bottom-2 right-2 bg-black/80 hover:bg-black text-white p-1.5 rounded-lg text-xs flex items-center gap-1 backdrop-blur-sm">
                                             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
@@ -148,7 +148,7 @@
         <!-- Dokumen Penambah / File Proposal -->
         <div class="card-3d p-6">
             <h2 class="text-sm font-black uppercase tracking-widest text-indigo-400 mb-4 border-b border-gray-800 pb-3">Dokumen Penambah (Proposal)</h2>
-            @if($proposal->file_proposal_path && file_exists(public_path('storage/' . $proposal->file_proposal_path)))
+            @if(!empty($proposal->file_proposal_path))
                 <div class="bg-gray-900/50 p-4 rounded-xl border border-gray-800 text-center">
                     <svg class="w-12 h-12 text-indigo-400 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                     <span class="text-xs text-gray-300 font-bold block mb-3">{{ basename($proposal->file_proposal_path) }}</span>

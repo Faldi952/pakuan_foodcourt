@@ -127,7 +127,7 @@
                         @endphp
                         <div class="border border-slate-300 rounded-xl p-3 bg-slate-50 flex gap-3 items-center">
                             <div class="w-20 h-20 bg-slate-200 rounded-lg overflow-hidden flex-shrink-0 border border-slate-300 flex items-center justify-center">
-                                @if($photoPath && file_exists(public_path('storage/' . $photoPath)))
+                                @if(!empty($photoPath))
                                     <img src="{{ asset('storage/' . $photoPath) }}" alt="{{ $namaMenu }}" class="w-full h-full object-cover">
                                 @else
                                     <span class="text-[9px] text-slate-400 font-bold text-center px-1">Tanpa Foto</span>
@@ -157,7 +157,7 @@
             <div class="grid grid-cols-2 gap-4 text-xs">
                 <div class="border border-slate-200 p-3.5 rounded-lg">
                     <span class="text-slate-400 font-bold uppercase block text-[10px] mb-1">Dokumen Proposal (File PDF/Doc)</span>
-                    @if($proposal->file_proposal_path && file_exists(public_path('storage/' . $proposal->file_proposal_path)))
+                    @if(!empty($proposal->file_proposal_path))
                         <span class="font-bold text-emerald-600 flex items-center gap-1">
                             ✓ Terlampir: {{ basename($proposal->file_proposal_path) }}
                         </span>

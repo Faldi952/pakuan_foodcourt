@@ -108,7 +108,7 @@
                 <div class="glass-card p-4 border border-main rounded-2xl flex flex-col justify-between hover:border-accent/50 transition">
                     <div>
                         <div class="relative w-full h-40 bg-gray-900/50 rounded-xl overflow-hidden mb-3 border border-gray-700/40 flex items-center justify-center">
-                            @if($photoPath && file_exists(public_path('storage/' . $photoPath)))
+                            @if(!empty($photoPath))
                                 <img src="{{ asset('storage/' . $photoPath) }}" alt="{{ $namaMenu }}" class="w-full h-full object-cover hover:scale-105 transition duration-300">
                                 <a href="{{ asset('storage/' . $photoPath) }}" target="_blank" class="absolute bottom-2 right-2 bg-black/70 hover:bg-black text-white p-1.5 rounded-lg text-xs flex items-center gap-1 backdrop-blur-md">
                                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
