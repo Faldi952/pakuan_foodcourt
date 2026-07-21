@@ -23,6 +23,11 @@ class SeleksiProposalController extends Controller
         return view('admin.seleksi-proposal.show', compact('proposal'));
     }
 
+    public function print(Proposal $proposal)
+    {
+        return view('admin.proposal.print', compact('proposal'));
+    }
+
     public function update(Request $request, Proposal $proposal)
     {
         $userRole = Auth::user()->role;

@@ -55,6 +55,16 @@ class ProposalController extends Controller
         return redirect()->route('admin.proposal.index')->with('success', 'Proposal berhasil ditambahkan.');
     }
 
+    public function show(Proposal $proposal)
+    {
+        return view('admin.proposal.show', compact('proposal'));
+    }
+
+    public function print(Proposal $proposal)
+    {
+        return view('admin.proposal.print', compact('proposal'));
+    }
+
     public function edit(Proposal $proposal)
     {
         return view('admin.proposal.edit', compact('proposal'));

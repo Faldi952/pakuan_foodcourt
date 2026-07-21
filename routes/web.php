@@ -328,6 +328,14 @@ Route::put('/admin/proposal/{proposal}', [ProposalController::class, 'update'])
     ->middleware('auth', 'admin.or.mo.or.gm')
     ->name('admin.proposal.update');
 
+Route::get('/admin/proposal/{proposal}', [ProposalController::class, 'show'])
+    ->middleware('auth', 'admin.or.mo.or.gm')
+    ->name('admin.proposal.show');
+
+Route::get('/admin/proposal/{proposal}/print', [ProposalController::class, 'print'])
+    ->middleware('auth', 'admin.or.mo.or.gm')
+    ->name('admin.proposal.print');
+
 Route::delete('/admin/proposal/{proposal}', [ProposalController::class, 'destroy'])
     ->middleware('auth', 'admin.or.mo.or.gm')
     ->name('admin.proposal.destroy');
@@ -351,6 +359,10 @@ Route::get('/admin/seleksi-proposal/{proposal}', [SeleksiProposalController::cla
 Route::put('/admin/seleksi-proposal/{proposal}', [SeleksiProposalController::class, 'update'])
     ->middleware('auth', 'admin.or.mo.or.gm.or.spv')
     ->name('admin.seleksi-proposal.update');
+
+Route::get('/admin/seleksi-proposal/{proposal}/print', [SeleksiProposalController::class, 'print'])
+    ->middleware('auth', 'admin.or.mo.or.gm.or.spv')
+    ->name('admin.seleksi-proposal.print');
 
 Route::get('/admin/monitoring-proposal', [MonitoringProposalController::class, 'index'])
     ->middleware('auth', 'admin.or.mo.or.gm.or.spv')

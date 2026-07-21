@@ -6,7 +6,11 @@
     <!-- Page Sub-Header -->
     <div class="glass-card p-5 flex justify-between items-center mb-6">
         <h1 class="text-xl font-bold uppercase tracking-tight">Detail & Penilaian Seleksi</h1>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-3">
+            <a href="{{ route('admin.seleksi-proposal.print', $proposal) }}" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 shadow-lg">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                Cetak Proposal
+            </a>
             <span class="badge badge-purple px-4 py-2">{{ strtoupper($proposal->status) }}</span>
         </div>
     </div>

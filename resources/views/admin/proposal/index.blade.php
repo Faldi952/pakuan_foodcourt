@@ -56,7 +56,9 @@
                 <span style="font-size:0.82rem;color:#cccde8">{{ \Carbon\Carbon::parse($item->tanggal_pengajuan)->translatedFormat('d M Y') }}</span>
             </div>
         </div>
-        <div style="display:flex;gap:8px">
+        <div style="display:flex;gap:6px">
+            <a href="{{ route('admin.proposal.show', $item) }}" class="btn-primary" style="flex:1;justify-content:center;font-size:0.78rem;padding:9px;background:#6366f1">Lihat</a>
+            <a href="{{ route('admin.proposal.print', $item) }}" target="_blank" class="btn-secondary" style="flex:1;justify-content:center;font-size:0.78rem;padding:9px;background:#10b981;color:#fff">Cetak</a>
             <a href="{{ route('admin.proposal.edit', $item) }}" class="btn-secondary" style="flex:1;justify-content:center;font-size:0.78rem;padding:9px">Edit</a>
             <form action="{{ route('admin.proposal.destroy', $item) }}" method="POST" style="flex:1" onsubmit="return confirm('Hapus data proposal ini?')">
                 @csrf @method('DELETE')
@@ -100,6 +102,12 @@
                     <td style="font-size:0.82rem">{{ \Carbon\Carbon::parse($item->tanggal_pengajuan)->translatedFormat('d M Y') }}</td>
                     <td style="text-align:center">
                         <div style="display:flex;justify-content:center;gap:6px">
+                            <a href="{{ route('admin.proposal.show', $item) }}" class="icon-btn" style="background:rgba(99,102,241,0.15);color:#818cf8;border:1px solid rgba(99,102,241,0.3)" title="Lihat Detail">
+                                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                            </a>
+                            <a href="{{ route('admin.proposal.print', $item) }}" target="_blank" class="icon-btn" style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3)" title="Cetak Proposal">
+                                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                            </a>
                             <a href="{{ route('admin.proposal.edit', $item) }}" class="icon-btn icon-btn-amber" title="Edit">
                                 <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                             </a>
