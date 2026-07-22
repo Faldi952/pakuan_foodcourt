@@ -15,49 +15,49 @@
 
     <style>
         :root {
-            --primary: #6366f1;
-            --primary-dark: #4f46e5;
-            --primary-light: #818cf8;
-            --primary-rgb: 99, 102, 241;
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --primary-light: #6366f1;
+            --primary-rgb: 79, 70, 229;
             --secondary: #0f172a;
-            --accent: #f59e0b;
-            --accent-rgb: 245, 158, 11;
-            --bg-dark: #0a0e1a;
-            --bg-dark-rgb: 10, 14, 26;
-            --bg-dark-2: #111827;
-            --bg-surface: #1e293b;
-            --bg-surface-rgb: 30, 41, 59;
-            --bg-glass: rgba(255, 255, 255, 0.05);
-            --text-primary: #f1f5f9;
-            --text-secondary: #94a3b8;
-            --border: rgba(255, 255, 255, 0.08);
-            --border-light: rgba(255, 255, 255, 0.12);
-            --glow-primary: 0 0 30px rgba(99, 102, 241, 0.3);
-            --glow-accent: 0 0 30px rgba(245, 158, 11, 0.3);
-            --shadow-3d: 0 20px 60px rgba(0, 0, 0, 0.5);
-            --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --accent: #06b6d4;
+            --accent-rgb: 6, 182, 212;
+            --bg-dark: #ffffff;
+            --bg-dark-rgb: 255, 255, 255;
+            --bg-dark-2: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-surface-rgb: 255, 255, 255;
+            --bg-glass: rgba(255, 255, 255, 0.85);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border: rgba(15, 23, 42, 0.07);
+            --border-light: rgba(15, 23, 42, 0.12);
+            --glow-primary: 0 10px 30px rgba(79, 70, 229, 0.15);
+            --glow-accent: 0 10px 30px rgba(6, 182, 212, 0.15);
+            --shadow-3d: 0 25px 60px rgba(15, 23, 42, 0.08);
+            --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.05);
         }
 
         html[data-theme='light'] {
-            --primary: #6366f1;
-            --primary-dark: #4f46e5;
-            --primary-light: #818cf8;
-            --primary-rgb: 99, 102, 241;
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --primary-light: #6366f1;
+            --primary-rgb: 79, 70, 229;
             --secondary: #e2e8f0;
-            --accent: #f59e0b;
-            --accent-rgb: 245, 158, 11;
-            --bg-dark: #f8fafc;
-            --bg-dark-rgb: 248, 250, 252;
-            --bg-dark-2: #f1f5f9;
+            --accent: #06b6d4;
+            --accent-rgb: 6, 182, 212;
+            --bg-dark: #ffffff;
+            --bg-dark-rgb: 255, 255, 255;
+            --bg-dark-2: #f8fafc;
             --bg-surface: #ffffff;
             --bg-surface-rgb: 255, 255, 255;
-            --bg-glass: rgba(0, 0, 0, 0.05);
+            --bg-glass: rgba(255, 255, 255, 0.9);
             --text-primary: #0f172a;
             --text-secondary: #475569;
-            --border: rgba(0, 0, 0, 0.08);
-            --border-light: rgba(0, 0, 0, 0.12);
-            --shadow-3d: 0 20px 60px rgba(0, 0, 0, 0.1);
-            --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --border: rgba(15, 23, 42, 0.08);
+            --border-light: rgba(15, 23, 42, 0.12);
+            --shadow-3d: 0 20px 60px rgba(0, 0, 0, 0.06);
+            --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.04);
         }
 
         html[data-theme='dim'] {
@@ -80,6 +80,98 @@
             --border-light: rgba(255, 255, 255, 0.12);
             --shadow-3d: 0 20px 60px rgba(0, 0, 0, 0.3);
             --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ========== LEVITATION & 3D GEOMETRIC ANIMATIONS ========== */
+        @keyframes floatLevitate {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-16px) rotate(1.2deg);
+            }
+        }
+
+        @keyframes shadowScale {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.22;
+            }
+            50% {
+                transform: scale(0.82);
+                opacity: 0.1;
+            }
+        }
+
+        @keyframes geoFloat {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-12px) rotate(180deg);
+            }
+        }
+
+        .levitate-product-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .levitate-product-img {
+            animation: floatLevitate 5s ease-in-out infinite;
+            filter: drop-shadow(0 25px 35px rgba(15, 23, 42, 0.12));
+            transition: all 0.5s ease;
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+        }
+
+        .levitate-shadow {
+            width: 65%;
+            height: 20px;
+            background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.35) 0%, transparent 70%);
+            border-radius: 50%;
+            margin-top: 18px;
+            animation: shadowScale 5s ease-in-out infinite;
+        }
+
+        /* 3D Geometric Accents */
+        .geo-accent {
+            position: absolute;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .geo-cube-accent {
+            width: 44px;
+            height: 44px;
+            border: 1.5px solid rgba(79, 70, 229, 0.3);
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(79, 70, 229, 0.08));
+            backdrop-filter: blur(8px);
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.12);
+            animation: geoFloat 8s ease-in-out infinite;
+        }
+
+        .geo-sphere-accent {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #ffffff, rgba(6, 182, 212, 0.4));
+            box-shadow: 0 8px 20px rgba(6, 182, 212, 0.2);
+            animation: floatLevitate 6s ease-in-out infinite 1s;
+        }
+
+        .geo-ring-accent {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 2px dashed rgba(79, 70, 229, 0.35);
+            animation: geoFloat 12s linear infinite reverse;
         }
 
         /* Navbar dynamic for themes */
@@ -818,8 +910,8 @@
         // THEME LOGIC
         const themeToggler = document.getElementById('theme-toggler');
         const themeIcon = themeToggler.querySelector('i');
-        const themes = ['dark', 'dim', 'light'];
-        let currentTheme = localStorage.getItem('theme') || 'dark';
+        const themes = ['light', 'dark', 'dim'];
+        let currentTheme = localStorage.getItem('theme') || 'light';
 
         function applyTheme(theme) {
             document.documentElement.setAttribute('data-theme', theme);

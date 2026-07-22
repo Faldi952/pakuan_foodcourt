@@ -3,9 +3,15 @@
 
 @section('content')
 
-    {{-- 1. HERO SECTION 3D --}}
-    <section class="hero-section">
+    {{-- 1. HERO SECTION 3D LEVITATION --}}
+    <section class="hero-section position-relative overflow-hidden">
         <div class="hero-grid-bg"></div>
+        
+        {{-- Subtle 3D Geometric Accents Floating Backdrop --}}
+        <div class="geo-accent geo-cube-accent" style="top: 12%; left: 6%;"></div>
+        <div class="geo-accent geo-sphere-accent" style="top: 28%; right: 10%;"></div>
+        <div class="geo-accent geo-ring-accent" style="bottom: 15%; left: 12%;"></div>
+
         <div class="container position-relative" style="z-index: 2;">
             <div class="row align-items-center g-4 g-lg-5">
 
@@ -14,52 +20,55 @@
                     <div class="hero-content">
                         <div class="hero-badge reveal">
                             <span class="badge-dot"></span>
-                            <span>#PusatKulinerPakuan</span>
+                            <span>#AntigravityKuliner #MinimalistRender</span>
                         </div>
 
                         <h1 class="hero-title reveal">
-                            Nikmati Ribuan Rasa <br>
-                            <span class="gradient-text-hero">Dalam Satu Atap</span>
+                            Sensasi Levitasi Rasa <br>
+                            <span class="gradient-text-hero">Pakuan Food Court</span>
                         </h1>
 
                         <p class="hero-subtitle reveal">
-                            Pusat jajanan seru, tempat nongkrong asik, dan pilihan makanan terlengkap dengan suasana modern.
+                            Pengalaman kuliner modern berkonsep antigravity dengan sajian terbaik, desain minimalist clean render, dan aksen geometri 3D yang presisi.
                         </p>
 
                         <div class="hero-actions justify-content-center justify-content-lg-start reveal">
                             <a href="{{ route('daftar.tenant') }}" class="btn-hero-3d">
-                                <span>Jelajahi Kuliner</span>
+                                <span>Jelajahi Kuliner Levitasi</span>
                                 <i class="bi bi-arrow-right"></i>
                             </a>
-                            <a href="#advertising" class="btn-outline-3d">
-                                <i class="bi bi-shop-window me-2"></i> Branding
+                            <a href="#levitate-showcase" class="btn-outline-3d">
+                                <i class="bi bi-box-seam me-2"></i> Showcase Produk
                             </a>
                         </div>
                     </div>
                 </div>
 
-                {{-- Video Content --}}
+                {{-- Levitating Hero Visual --}}
                 <div class="col-lg-6 order-lg-2 order-1">
                     <div class="hero-media-wrapper reveal-3d">
-                        <div class="media-card-3d tilt-card">
+                        <div class="levitate-product-container tilt-card">
                             <div class="media-glow"></div>
-                            <div class="video-container">
-                                <video id="promoVideo" autoplay loop muted playsinline>
-                                    <source src="{{ asset('images/fcourt.mp4') }}" type="video/mp4">
-                                    Browser Anda tidak mendukung tag video.
-                                </video>
+                            
+                            {{-- Sleek Levitating Product Render against Pure White Background --}}
+                            <img src="{{ asset('images/antigravity_hero.png') }}" 
+                                 alt="Sleek Levitating Product Render" 
+                                 class="levitate-product-img img-fluid">
 
-                                <button id="btnSound" onclick="toggleSound()" class="media-control-3d">
-                                    <i id="soundIcon" class="bi bi-volume-mute-fill"></i>
-                                    <span id="soundText">Suara</span>
-                                </button>
+                            {{-- Floating Soft Ground Shadow --}}
+                            <div class="levitate-shadow"></div>
+
+                            {{-- Floating 3D Geometric Badges --}}
+                            <div class="floating-3d float-1" title="Pure White Background">
+                                <i class="bi bi-box-seam"></i>
+                            </div>
+                            <div class="floating-3d float-2" title="Zero Gravity Physics">
+                                <i class="bi bi-feather"></i>
+                            </div>
+                            <div class="floating-3d float-3" title="Clean 3D Render">
+                                <i class="bi bi-stars"></i>
                             </div>
                         </div>
-
-                        {{-- 3D Floating Elements --}}
-                        <div class="floating-3d float-1"><i class="bi bi-cup-hot-fill"></i></div>
-                        <div class="floating-3d float-2"><i class="bi bi-wifi"></i></div>
-                        <div class="floating-3d float-3"><i class="bi bi-stars"></i></div>
                     </div>
                 </div>
 
@@ -71,13 +80,60 @@
         <div class="hero-orb orb-3"></div>
     </section>
 
-    {{-- 2. PARTNERS LOGO MARQUEE --}}
+    {{-- 2. LEVITATING PRODUCT SHOWCASE SECTION --}}
+    <section id="levitate-showcase" class="levitate-showcase-section py-5">
+        <div class="container py-4">
+            <div class="text-center mb-5 reveal">
+                <span class="section-badge"><i class="bi bi-layers-half me-1"></i> ANTIGRAVITY SHOWCASE</span>
+                <h2 class="section-title-3d">Koleksi Produk Levitasi Minimalis</h2>
+                <div class="title-line-3d mx-auto mb-3"></div>
+                <p class="text-secondary max-w-600 mx-auto">Render produk sleek berkonsep antigravity dengan aksen geometri 3D dalam latar belakang pure white yang bersih.</p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                {{-- Product Dish Card --}}
+                <div class="col-lg-5 col-md-6 reveal-3d">
+                    <div class="levitate-card-3d tilt-card">
+                        <div class="levitate-card-badge">Zero Gravity Dish</div>
+                        <div class="levitate-img-box">
+                            <img src="{{ asset('images/antigravity_dish.png') }}" alt="Levitating Gourmet Dish" class="levitate-product-img">
+                            <div class="levitate-shadow"></div>
+                            <div class="geo-accent geo-cube-accent" style="top: 15px; right: 20px; transform: scale(0.65);"></div>
+                        </div>
+                        <div class="levitate-card-body p-4 text-center">
+                            <h4 class="fw-bold mb-2 text-primary-dark">Artisan Culinary Bowl</h4>
+                            <p class="text-secondary small mb-3">Sajian kuliner pilihan dengan cita rasa lezat dan estetika penyajian melayang berkonsep minimalist clean render.</p>
+                            <a href="{{ route('daftar.tenant') }}" class="btn-sm-levitate">Jelajahi Menu <i class="bi bi-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Product Drink Card --}}
+                <div class="col-lg-5 col-md-6 reveal-3d" style="transition-delay: 0.15s;">
+                    <div class="levitate-card-3d tilt-card">
+                        <div class="levitate-card-badge">Antigravity Brew</div>
+                        <div class="levitate-img-box">
+                            <img src="{{ asset('images/antigravity_drink.png') }}" alt="Levitating Artisan Drink" class="levitate-product-img" style="animation-delay: 1.5s;">
+                            <div class="levitate-shadow" style="animation-delay: 1.5s;"></div>
+                            <div class="geo-accent geo-sphere-accent" style="bottom: 25px; left: 20px; transform: scale(0.75);"></div>
+                        </div>
+                        <div class="levitate-card-body p-4 text-center">
+                            <h4 class="fw-bold mb-2 text-primary-dark">Signature Levitating Coffee</h4>
+                            <p class="text-secondary small mb-3">Racikan kopi premium dan minuman segar visual modern yang disajikan dengan konsep antigravity minimalist.</p>
+                            <a href="{{ route('daftar.tenant') }}" class="btn-sm-levitate">Jelajahi Menu <i class="bi bi-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 3. PARTNERS LOGO MARQUEE --}}
     @if($mitras->count() > 0)
     <section class="partners-section">
         <div class="container">
             <div class="partners-wrapper reveal">
                 <div class="partners-track">
-                    {{-- Loop dua kali untuk efek infinite scroll --}}
                     @foreach($mitras as $mitra)
                     <div class="partner-item" title="{{ $mitra->nama_brand }}">
                         <img src="{{ asset('storage/' . $mitra->logo_path) }}" alt="{{ $mitra->nama_brand }}">
@@ -94,7 +150,7 @@
     </section>
     @endif
 
-    {{-- 3. ADVERTISING / CTA SECTION 3D --}}
+    {{-- 4. ADVERTISING / CTA SECTION 3D --}}
     <section id="advertising" class="cta-section">
         <div class="container">
             <div class="cta-box-3d reveal-3d">
@@ -102,16 +158,15 @@
                 <div class="row align-items-center text-center text-lg-start">
                     <div class="col-lg-8 mb-4 mb-lg-0">
                         <span class="cta-badge">
-                            <i class="bi bi-megaphone-fill me-1"></i> SPACE IKLAN TERSEDIA
+                            <i class="bi bi-megaphone-fill me-1"></i> SPACE IKLAN & BRANDING TERSEDIA
                         </span>
-                        <h2 class="text-white fw-bold mb-2 fs-3 fs-lg-2">Ingin Brand Anda Dilihat Ribuan Orang?</h2>
-                        <p class="text-white-50 mb-0 small-on-mobile">Bergabunglah menjadi fartner kami atau pasang branding
-                         di area Food Court.</p>
+                        <h2 class="text-white fw-bold mb-2 fs-3 fs-lg-2">Ingin Brand Anda Dilihat Ribuan Pengunjung?</h2>
+                        <p class="text-white-50 mb-0 small-on-mobile">Bergabunglah menjadi mitra brand kami di Pakuan Food Court berkonsep modern & sleek layout.</p>
                     </div>
                     <div class="col-lg-4 text-lg-end">
                         <a href="https://wa.me/6281398082771?text=Halo%20Admin,%20Saya%20berminat%20pasang%20iklan/buka%20tenant"
                             target="_blank" class="btn-cta-3d">
-                            <i class="bi bi-whatsapp"></i> Hubungi Kami
+                            <i class="bi bi-whatsapp"></i> Hubungi Admin
                         </a>
                     </div>
                 </div>
@@ -210,16 +265,87 @@
 {{-- --- CSS 3D MODERN & RESPONSIVE --- --}}
 <style>
     :root {
-        --hero-gradient-1: #6366f1;
-        --hero-gradient-2: #818cf8;
+        --hero-gradient-1: #4f46e5;
+        --hero-gradient-2: #06b6d4;
+    }
+
+    /* ========== LEVITATE SHOWCASE CARDS ========== */
+    .levitate-showcase-section {
+        background: linear-gradient(180deg, var(--bg-dark) 0%, #f8fafc 100%);
+        position: relative;
+    }
+
+    .levitate-card-3d {
+        background: #ffffff;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        border-radius: 24px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 15px 45px rgba(15, 23, 42, 0.06);
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .levitate-card-3d:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 25px 60px rgba(79, 70, 229, 0.12), 0 0 30px rgba(6, 182, 212, 0.1);
+        border-color: rgba(79, 70, 229, 0.25);
+    }
+
+    .levitate-card-badge {
+        position: absolute;
+        top: 18px;
+        left: 18px;
+        background: rgba(79, 70, 229, 0.08);
+        border: 1px solid rgba(79, 70, 229, 0.2);
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 0.75rem;
+        padding: 5px 14px;
+        border-radius: 50px;
+        z-index: 5;
+        backdrop-filter: blur(10px);
+    }
+
+    .levitate-img-box {
+        background: radial-gradient(circle at 50% 40%, #ffffff 40%, #f1f5f9 100%);
+        padding: 40px 20px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 280px;
+        position: relative;
+    }
+
+    .btn-sm-levitate {
+        display: inline-flex;
+        align-items: center;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(79, 70, 229, 0.2);
+    }
+
+    .btn-sm-levitate:hover {
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(79, 70, 229, 0.35);
     }
 
     /* ========== HERO 3D ========== */
     .hero-section {
-        padding: 60px 0 120px;
+        padding: 60px 0 100px;
         position: relative;
-        background: radial-gradient(ellipse at 20% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
-            radial-gradient(ellipse at 80% 80%, rgba(245, 158, 11, 0.05) 0%, transparent 50%),
+        background: radial-gradient(ellipse at 30% 40%, rgba(79, 70, 229, 0.05) 0%, transparent 60%),
+            radial-gradient(ellipse at 80% 80%, rgba(6, 182, 212, 0.05) 0%, transparent 60%),
             var(--bg-dark);
         overflow: hidden;
         min-height: 80vh;
