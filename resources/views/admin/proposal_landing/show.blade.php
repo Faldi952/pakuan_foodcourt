@@ -182,7 +182,7 @@
                 <div style="margin-bottom: 20px;">
                     <label for="status" style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 8px;">Status Keputusan</label>
                     <select name="status" id="status" class="input-3d" style="width:100%" required>
-                        <option value="diajukan" {{ $proposal->status == 'diajukan' ? 'selected' : '' }}>Diajukan (Belum Diproses)</option>
+                        <option value="diajukan" {{ $proposal->status == 'diajukan' ? 'selected' : '' }}>Belum Diproses</option>
                         <option value="diproses" {{ $proposal->status == 'diproses' ? 'selected' : '' }}>Diproses (Sedang Ditinjau)</option>
                         <option value="disetujui" {{ $proposal->status == 'disetujui' ? 'selected' : '' }}>Disetujui (ACC)</option>
                         <option value="ditolak" {{ $proposal->status == 'ditolak' ? 'selected' : '' }}>Ditolak</option>

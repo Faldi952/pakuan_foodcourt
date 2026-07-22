@@ -56,7 +56,7 @@
                                 <span class="filter-icon"><i class="bi bi-check-circle-fill"></i></span>
                                 <select name="status_akhir" class="filter-select-3d" onchange="this.form.submit()">
                                     <option value="all">Semua Status</option>
-                                    <option value="diajukan" {{ request('status_akhir') == 'diajukan' ? 'selected' : '' }}>DIAJUKAN</option>
+                                    <option value="diajukan" {{ request('status_akhir') == 'diajukan' ? 'selected' : '' }}>BELUM DIPROSES</option>
                                     <option value="diproses" {{ request('status_akhir') == 'diproses' ? 'selected' : '' }}>DALAM SELEKSI</option>
                                     <option value="disetujui" {{ request('status_akhir') == 'disetujui' ? 'selected' : '' }}>DISETUJUI</option>
                                     <option value="ditolak" {{ request('status_akhir') == 'ditolak' ? 'selected' : '' }}>DITOLAK</option>
@@ -132,7 +132,7 @@
                                                 $finalStatus = 'DALAM SELEKSI';
                                                 $badgeClass = 'status-process';
                                             } else {
-                                                $finalStatus = 'DIAJUKAN';
+                                                $finalStatus = 'BELUM DIPROSES';
                                                 $badgeClass = 'status-submitted';
                                             }
                                         }
@@ -211,7 +211,7 @@
                                 $finalStatus = 'DALAM SELEKSI';
                                 $badgeClass = 'status-process';
                             } else {
-                                $finalStatus = 'DIAJUKAN';
+                                $finalStatus = 'BELUM DIPROSES';
                                 $badgeClass = 'status-submitted';
                             }
                         }

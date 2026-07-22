@@ -123,7 +123,7 @@
                         $badgeMap = ['diajukan'=>'badge-warning','diproses'=>'badge-info','disetujui'=>'badge-success','ditolak'=>'badge-danger'];
                         $bClass = $badgeMap[$proposal->status] ?? 'badge-purple';
                     @endphp
-                    <span class="badge {{ $bClass }} text-sm px-4 py-1.5 rounded-lg uppercase font-bold">{{ $proposal->status }}</span>
+                    <span class="badge {{ $bClass }} text-sm px-4 py-1.5 rounded-lg uppercase font-bold">{{ $proposal->status === 'diajukan' ? 'belum diproses' : $proposal->status }}</span>
                 </div>
 
                 <div>

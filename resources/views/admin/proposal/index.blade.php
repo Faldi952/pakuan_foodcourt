@@ -39,7 +39,7 @@
                 $badgeMap = ['diajukan'=>'badge-warning','diproses'=>'badge-info','disetujui'=>'badge-success','ditolak'=>'badge-danger'];
                 $bClass = $badgeMap[$item->status] ?? 'badge-purple';
             @endphp
-            <span class="badge {{ $bClass }}" style="border-radius:0 20px 0 14px">{{ $item->status }}</span>
+            <span class="badge {{ $bClass }}" style="border-radius:0 20px 0 14px">{{ $item->status === 'diajukan' ? 'belum diproses' : $item->status }}</span>
         </div>
         <div style="padding-right:80px;margin-bottom:14px">
             <h3 style="font-size:1rem;font-weight:800;color:#fff;text-transform:uppercase;line-height:1.3;margin-bottom:4px">{{ $item->judul_proposal }}</h3>
@@ -97,7 +97,7 @@
                     <td style="font-style:italic;font-size:0.82rem">{{ $item->jenis_usaha }}</td>
                     <td style="text-align:center">
                         @php $bClass = $badgeMap[$item->status] ?? 'badge-purple'; @endphp
-                        <span class="badge {{ $bClass }}">{{ $item->status }}</span>
+                        <span class="badge {{ $bClass }}">{{ $item->status === 'diajukan' ? 'belum diproses' : $item->status }}</span>
                     </td>
                     <td style="font-size:0.82rem">{{ \Carbon\Carbon::parse($item->tanggal_pengajuan)->translatedFormat('d M Y') }}</td>
                     <td style="text-align:center">

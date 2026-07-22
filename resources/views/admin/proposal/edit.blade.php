@@ -69,7 +69,7 @@
             <div>
                 <label style="display:block;font-size:0.85rem;font-weight:700;color:var(--text-primary);margin-bottom:8px">Status</label>
                 <select name="status" required class="input-3d" style="font-weight:600">
-                    <option value="diajukan" {{ old('status', $proposal->status) == 'diajukan' ? 'selected' : '' }}>Diajukan</option>
+                    <option value="diajukan" {{ old('status', $proposal->status) == 'diajukan' ? 'selected' : '' }}>Belum Diproses</option>
                     <option value="diproses" {{ old('status', $proposal->status) == 'diproses' ? 'selected' : '' }}>Diproses</option>
                     <option value="disetujui" {{ old('status', $proposal->status) == 'disetujui' ? 'selected' : '' }}>Disetujui</option>
                     <option value="ditolak" {{ old('status', $proposal->status) == 'ditolak' ? 'selected' : '' }}>Ditolak</option>

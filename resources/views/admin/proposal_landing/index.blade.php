@@ -38,7 +38,7 @@
     <div style="background:var(--dark-card);border:1px solid var(--dark-border);border-radius:20px;padding:20px;position:relative;overflow:hidden;transition:all 0.3s ease"
          onmouseover="this.style.borderColor='rgba(108,71,255,0.35)'" onmouseout="this.style.borderColor='var(--dark-border)'">
         <div style="position:absolute;top:0;right:0">
-            <span class="badge {{ $bClass }}" style="border-radius:0 20px 0 14px">{{ $item->status }}</span>
+            <span class="badge {{ $bClass }}" style="border-radius:0 20px 0 14px">{{ $item->status === 'diajukan' ? 'belum diproses' : $item->status }}</span>
         </div>
         <div style="padding-right:80px;margin-bottom:14px">
             <h3 style="font-size:1rem;font-weight:800;color:#fff;text-transform:uppercase;line-height:1.3;margin-bottom:4px">{{ $item->judul_proposal }}</h3>
@@ -111,7 +111,7 @@
                     </td>
                     <td style="text-align:center">
                         @php $bClass = $badgeMap[$item->status] ?? 'badge-purple'; @endphp
-                        <span class="badge {{ $bClass }}">{{ $item->status }}</span>
+                        <span class="badge {{ $bClass }}">{{ $item->status === 'diajukan' ? 'belum diproses' : $item->status }}</span>
                     </td>
                     <td style="font-size:0.82rem">{{ \Carbon\Carbon::parse($item->tanggal_pengajuan)->translatedFormat('d M Y') }}</td>
                     <td style="text-align:center">
