@@ -10,7 +10,7 @@
                 <span class="saran-badge">
                     <i class="bi bi-chat-dots-fill me-2"></i>Feedback Center
                 </span>
-                <h1 class="saran-title">Suara Anda, Prioritas Kami</h1>
+                <h1 class="saran-title-script">Suara Anda, Prioritas Kami</h1>
                 <p class="saran-subtitle">Bantu kami meningkatkan kualitas layanan Pakuan Food Court.</p>
             </div>
 
@@ -140,16 +140,19 @@
             backdrop-filter: blur(10px);
         }
 
-        .saran-title {
-            font-size: clamp(2rem, 4vw, 2.8rem);
-            font-weight: 900;
-            color: var(--text-primary);
-            letter-spacing: -0.03em;
-            margin-bottom: 12px;
+        .saran-title-script {
+            font-family: 'Dancing Script', 'Caveat', cursive;
+            font-weight: 700;
+            font-size: clamp(3rem, 6.5vw, 4.5rem);
+            line-height: 1.15;
+            margin-bottom: 14px;
+            color: #ffffff !important;
+            letter-spacing: 0.01em;
+            text-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
         }
 
         .saran-subtitle {
-            color: var(--text-secondary);
+            color: #475569;
             font-size: 1.1rem;
             max-width: 600px;
             margin: 0 auto;
@@ -157,13 +160,13 @@
 
         /* Form Card 3D */
         .form-card-3d {
-            background: linear-gradient(145deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%);
+            background: #ffffff;
             padding: 2.5rem;
             border-radius: 24px;
-            border: 1px solid var(--border-light);
+            border: 1px solid rgba(124, 58, 237, 0.14);
+            box-shadow: 0 16px 40px rgba(124, 58, 237, 0.08);
             position: relative;
             overflow: hidden;
-            backdrop-filter: blur(20px);
         }
 
         .form-card-3d::before {

@@ -46,8 +46,8 @@
                 <span class="sewa-badge">
                     <i class="bi bi-map me-2"></i>Denah Slot Real-Time
                 </span>
-                <h1 class="sewa-title">
-                    Denah Ketersediaan <span class="text-gradient">Slot Tenant</span>
+                <h1 class="sewa-title-script">
+                    Denah Ketersediaan Slot Tenant
                 </h1>
                 <p class="sewa-subtitle">
                     Cek status ketersediaan kios dan stand secara real-time. Klik statistik di bawah untuk langsung menuju
@@ -631,37 +631,37 @@
 @endsection
 
 <style>
-    /* ========== SEWA HEADER 3D ========== */
+    /* ========== HEADER 3D WITH VIBRANT GRADIENT & WHITE SCRIPT FONT ========== */
     .sewa-header-3d {
-        padding: 4rem 0 7rem;
-        background: radial-gradient(ellipse at 50% 30%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
-            var(--bg-dark);
+        padding: 4.5rem 0 5rem;
+        background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 45%, #10b981 100%);
         position: relative;
         overflow: hidden;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
     }
 
     .header-grid-bg {
         position: absolute;
         inset: 0;
         background-image:
-            linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
-        background-size: 60px 60px;
-        mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
-        -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+            linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+        background-size: 50px 50px;
+        mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+        -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
     }
 
     .header-orb {
         position: absolute;
         border-radius: 50%;
-        filter: blur(100px);
+        filter: blur(80px);
         pointer-events: none;
     }
 
     .orb-s1 {
         width: 400px;
         height: 400px;
-        background: rgba(var(--primary-rgb), 0.1);
+        background: rgba(255, 255, 255, 0.15);
         top: -200px;
         right: -100px;
     }
@@ -669,7 +669,7 @@
     .orb-s2 {
         width: 300px;
         height: 300px;
-        background: rgba(var(--accent-rgb), 0.06);
+        background: rgba(245, 158, 11, 0.2);
         bottom: -150px;
         left: -100px;
     }
@@ -677,28 +677,32 @@
     .sewa-badge {
         display: inline-flex;
         align-items: center;
-        background: rgba(var(--primary-rgb), 0.1);
-        border: 1px solid rgba(var(--primary-rgb), 0.2);
-        color: var(--primary-light);
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        color: #ffffff;
         padding: 8px 20px;
         border-radius: 50px;
         font-size: 0.85rem;
         font-weight: 700;
         margin-bottom: 16px;
+        backdrop-filter: blur(10px);
     }
 
-    .sewa-title {
-        font-size: clamp(2rem, 5vw, 3rem);
-        font-weight: 900;
-        line-height: 1.2;
-        margin-bottom: 16px;
-        letter-spacing: -0.03em;
-        color: var(--text-primary);
+    .sewa-title-script {
+        font-family: 'Dancing Script', 'Caveat', cursive;
+        font-weight: 700;
+        font-size: clamp(3.2rem, 7vw, 4.8rem);
+        line-height: 1.15;
+        margin-bottom: 14px;
+        color: #ffffff !important;
+        letter-spacing: 0.01em;
+        text-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
     }
 
     .sewa-subtitle {
         font-size: 1.1rem;
-        color: var(--text-secondary);
+        color: rgba(255, 255, 255, 0.95);
+        font-weight: 500;
         max-width: 700px;
         margin: 0 auto;
     }
@@ -712,11 +716,11 @@
     }
 
     .stat-card-3d {
-        background: linear-gradient(145deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%);
-        border: 1px solid var(--border-light);
-        border-radius: 20px;
+        background: #ffffff;
+        border: 1px solid rgba(124, 58, 237, 0.14);
+        border-radius: 24px;
         padding: 1.5rem;
-        backdrop-filter: blur(20px);
+        box-shadow: 0 16px 40px rgba(124, 58, 237, 0.08);
         height: 100%;
     }
 

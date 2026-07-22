@@ -11,8 +11,8 @@
                 <span class="sewa-badge">
                     <i class="bi bi-calendar-event me-2"></i>Jadwal Kegiatan
                 </span>
-                <h1 class="sewa-title">
-                    Info & Jadwal <span class="text-gradient">Event</span>
+                <h1 class="sewa-title-script">
+                    Info & Jadwal Event
                 </h1>
                 <p class="sewa-subtitle">
                     Temukan berbagai kegiatan seru di Pakuan Food Court. Anda juga dapat mengajukan event organisasi atau komunitas Anda di sini.

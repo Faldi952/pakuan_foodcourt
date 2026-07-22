@@ -10,7 +10,7 @@
                 <span class="proposal-badge">
                     <i class="bi bi-file-earmark-check-fill me-2"></i>Proposal Tracker
                 </span>
-                <h1 class="proposal-main-title">Status Pengajuan <span class="text-gradient">Proposal</span></h1>
+                <h1 class="proposal-title-script">Status Pengajuan Proposal</h1>
                 <p class="proposal-main-subtitle">Lacak status proposal Anda secara real-time.</p>
             </div>
 
@@ -249,16 +249,19 @@
             margin-bottom: 16px;
         }
 
-        .proposal-main-title {
-            font-size: clamp(2rem, 4vw, 2.8rem);
-            font-weight: 900;
-            color: var(--text-primary);
-            letter-spacing: -0.03em;
-            margin-bottom: 12px;
+        .proposal-title-script {
+            font-family: 'Dancing Script', 'Caveat', cursive;
+            font-weight: 700;
+            font-size: clamp(3rem, 6.5vw, 4.5rem);
+            line-height: 1.15;
+            margin-bottom: 14px;
+            color: #ffffff !important;
+            letter-spacing: 0.01em;
+            text-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
         }
 
         .proposal-main-subtitle {
-            color: var(--text-secondary);
+            color: #475569;
             font-size: 1.1rem;
         }
 
