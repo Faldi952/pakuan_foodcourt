@@ -842,12 +842,6 @@
             </a>
 
             <div class="d-flex align-items-center gap-1 ms-auto order-lg-last">
-                <a class="nav-link px-2" href="#" id="network-indicator" title="Mengecek koneksi...">
-                    <i class="bi bi-wifi me-md-1"></i><span id="network-text" class="d-none d-md-inline">Mengecek...</span>
-                </a>
-                <a class="nav-link px-2" href="#" id="theme-toggler" title="Ubah Tema">
-                    <i class="bi bi-moon-stars-fill"></i>
-                </a>
                 <button class="navbar-toggler ms-1" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                     aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -907,36 +901,6 @@
         const navbar = document.querySelector('.navbar');
         let lastScroll = 0;
 
-        // THEME LOGIC
-        const themeToggler = document.getElementById('theme-toggler');
-        const themeIcon = themeToggler.querySelector('i');
-        const themes = ['light', 'dark', 'dim'];
-        let currentTheme = localStorage.getItem('theme') || 'light';
-
-        function applyTheme(theme) {
-            document.documentElement.setAttribute('data-theme', theme);
-            localStorage.setItem('theme', theme);
-            if (theme === 'light') {
-                themeIcon.className = 'bi bi-sun-fill text-warning';
-                themeToggler.setAttribute('title', 'Beralih ke Tema Gelap');
-            } else if (theme === 'dim') {
-                themeIcon.className = 'bi bi-moon-fill text-info';
-                themeToggler.setAttribute('title', 'Beralih ke Tema Terang');
-            } else {
-                themeIcon.className = 'bi bi-moon-stars-fill text-primary';
-                themeToggler.setAttribute('title', 'Beralih ke Tema Lembut');
-            }
-        }
-
-        applyTheme(currentTheme);
-
-        themeToggler.addEventListener('click', (e) => {
-            e.preventDefault();
-            let currentIndex = themes.indexOf(currentTheme);
-            currentTheme = themes[(currentIndex + 1) % themes.length];
-            applyTheme(currentTheme);
-        });
-
         window.addEventListener('scroll', () => {
             const currentScroll = window.pageYOffset;
             if (currentScroll > 50) {
@@ -995,62 +959,6 @@
             revealOnScroll();
             document.body.style.opacity = '1';
         });
-
-        // Network Signal Indicator Logic
-        function updateNetworkSignal() {
-            const networkIcon = document.querySelector('#network-indicator i');
-            const networkLink = document.getElementById('network-indicator');
-            const networkText = document.getElementById('network-text');
-            
-            if (!networkIcon || !networkLink || !networkText) return;
-
-            if (!navigator.onLine) {
-                networkIcon.className = 'bi bi-wifi-off me-md-1 text-danger';
-                networkLink.setAttribute('title', 'Tidak ada koneksi internet');
-                networkText.textContent = 'Offline';
-                networkText.className = 'd-none d-md-inline text-danger';
-                return;
-            }
-
-            if (navigator.connection) {
-                const downlink = navigator.connection.downlink;
-                if (downlink >= 3) {
-                    // Kuat
-                    networkIcon.className = 'bi bi-wifi me-md-1 text-success';
-                    networkLink.setAttribute('title', 'Sinyal Kuat (' + downlink + ' Mbps)');
-                    networkText.textContent = 'Kuat';
-                    networkText.className = 'd-none d-md-inline text-success';
-                } else if (downlink >= 1) {
-                    // Sedang
-                    networkIcon.className = 'bi bi-wifi me-md-1 text-warning';
-                    networkLink.setAttribute('title', 'Sinyal Sedang (' + downlink + ' Mbps)');
-                    networkText.textContent = 'Sedang';
-                    networkText.className = 'd-none d-md-inline text-warning';
-                } else {
-                    // Lemah
-                    networkIcon.className = 'bi bi-wifi me-md-1 text-danger';
-                    networkLink.setAttribute('title', 'Sinyal Lemah (' + downlink + ' Mbps)');
-                    networkText.textContent = 'Lemah';
-                    networkText.className = 'd-none d-md-inline text-danger';
-                }
-            } else {
-                // Fallback jika navigator.connection tidak didukung
-                networkIcon.className = 'bi bi-wifi me-md-1 text-success';
-                networkLink.setAttribute('title', 'Koneksi Internet Stabil');
-                networkText.textContent = 'Stabil';
-                networkText.className = 'd-none d-md-inline text-success';
-            }
-        }
-
-        window.addEventListener('online', updateNetworkSignal);
-        window.addEventListener('offline', updateNetworkSignal);
-        
-        if (navigator.connection) {
-            navigator.connection.addEventListener('change', updateNetworkSignal);
-        }
-        
-        // Initial check
-        updateNetworkSignal();
 
         // 3D Tilt Effect for cards
         function initTiltEffect() {
