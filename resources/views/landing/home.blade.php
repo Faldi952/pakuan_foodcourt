@@ -80,49 +80,162 @@
         <div class="hero-orb orb-3"></div>
     </section>
 
-    {{-- 2. LEVITATING PRODUCT SHOWCASE SECTION --}}
-    <section id="levitate-showcase" class="levitate-showcase-section py-5">
+    {{-- 2. FORMULIR PENGAJUAN PROPOSAL SECTION --}}
+    <section id="form-proposal" class="proposal-section py-5">
         <div class="container py-4">
             <div class="text-center mb-5 reveal">
-                <span class="section-badge"><i class="bi bi-layers-half me-1"></i> ANTIGRAVITY SHOWCASE</span>
-                <h2 class="section-title-3d">Koleksi Produk Levitasi Minimalis</h2>
+                <span class="section-badge"><i class="bi bi-file-earmark-text-fill me-1"></i> REGISTRASI KEMITRAAN</span>
+                <h2 class="section-title-3d">Formulir Pengajuan Proposal</h2>
                 <div class="title-line-3d mx-auto mb-3"></div>
-                <p class="text-secondary max-w-600 mx-auto">Render produk sleek berkonsep antigravity dengan aksen geometri 3D dalam latar belakang pure white yang bersih.</p>
+                <p class="text-secondary max-w-600 mx-auto">Bergabunglah menjadi mitra tenant Pakuan Food Court. Lengkapi formulir di bawah ini dengan informasi akurat.</p>
             </div>
 
-            <div class="row g-4 justify-content-center">
-                {{-- Product Dish Card --}}
-                <div class="col-lg-5 col-md-6 reveal-3d">
-                    <div class="levitate-card-3d tilt-card">
-                        <div class="levitate-card-badge">Zero Gravity Dish</div>
-                        <div class="levitate-img-box">
-                            <img src="{{ asset('images/antigravity_dish.png') }}" alt="Levitating Gourmet Dish" class="levitate-product-img">
-                            <div class="levitate-shadow"></div>
-                            <div class="geo-accent geo-cube-accent" style="top: 15px; right: 20px; transform: scale(0.65);"></div>
-                        </div>
-                        <div class="levitate-card-body p-4 text-center">
-                            <h4 class="fw-bold mb-2 text-primary-dark">Artisan Culinary Bowl</h4>
-                            <p class="text-secondary small mb-3">Sajian kuliner pilihan dengan cita rasa lezat dan estetika penyajian melayang berkonsep minimalist clean render.</p>
-                            <a href="{{ route('daftar.tenant') }}" class="btn-sm-levitate">Jelajahi Menu <i class="bi bi-arrow-right ms-1"></i></a>
-                        </div>
-                    </div>
-                </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10 col-xl-9 reveal-3d">
 
-                {{-- Product Drink Card --}}
-                <div class="col-lg-5 col-md-6 reveal-3d" style="transition-delay: 0.15s;">
-                    <div class="levitate-card-3d tilt-card">
-                        <div class="levitate-card-badge">Antigravity Brew</div>
-                        <div class="levitate-img-box">
-                            <img src="{{ asset('images/antigravity_drink.png') }}" alt="Levitating Artisan Drink" class="levitate-product-img" style="animation-delay: 1.5s;">
-                            <div class="levitate-shadow" style="animation-delay: 1.5s;"></div>
-                            <div class="geo-accent geo-sphere-accent" style="bottom: 25px; left: 20px; transform: scale(0.75);"></div>
+                    @if(session('success'))
+                        <div class="alert alert-success border-0 shadow-sm p-4 rounded-4 mb-4" style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid #10b981 !important;">
+                            <div class="d-flex align-items-center gap-3">
+                                <i class="bi bi-check-circle-fill fs-3" style="color: #10b981;"></i>
+                                <div>
+                                    <h5 class="fw-bold mb-1" style="color: #059669;">Pengajuan Proposal Berhasil!</h5>
+                                    <p class="mb-0 text-secondary small">{{ session('success') }}</p>
+                                </div>
+                            </div>
                         </div>
-                        <div class="levitate-card-body p-4 text-center">
-                            <h4 class="fw-bold mb-2 text-primary-dark">Signature Levitating Coffee</h4>
-                            <p class="text-secondary small mb-3">Racikan kopi premium dan minuman segar visual modern yang disajikan dengan konsep antigravity minimalist.</p>
-                            <a href="{{ route('daftar.tenant') }}" class="btn-sm-levitate">Jelajahi Menu <i class="bi bi-arrow-right ms-1"></i></a>
+                    @endif
+
+                    @if($errors->any())
+                        <div class="alert alert-danger border-0 shadow-sm p-4 rounded-4 mb-4" style="background: rgba(239, 68, 68, 0.1); border-left: 4px solid #ef4444 !important;">
+                            <div class="d-flex align-items-start gap-3">
+                                <i class="bi bi-exclamation-triangle-fill fs-4 text-danger mt-1"></i>
+                                <div>
+                                    <h5 class="fw-bold mb-1 text-danger">Terdapat Kesalahan Pengisian:</h5>
+                                    <ul class="mb-0 text-secondary small ps-3">
+                                        @foreach($errors->all() as $error)
+                                            <li>{{ $error }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            </div>
                         </div>
+                    @endif
+
+                    <div class="proposal-card-modern">
+                        <form action="{{ route('landing.store-proposal') }}" method="POST" enctype="multipart/form-data">
+                            @csrf
+                            
+                            {{-- Section 1: Data Pengaju --}}
+                            <div class="mb-4">
+                                <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
+                                    <span class="badge rounded-circle p-2" style="background: rgba(124, 58, 237, 0.1); color: #7c3aed;">
+                                        <i class="bi bi-person-badge-fill"></i>
+                                    </span>
+                                    <h5 class="fw-bold mb-0 text-primary-dark fs-6">1. DATA DIRI PENGAJU</h5>
+                                </div>
+
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="nama_pengaju" class="form-label-modern">Nama Lengkap Pengaju <span class="text-danger">*</span></label>
+                                        <input type="text" name="nama_pengaju" id="nama_pengaju" class="form-control-modern" 
+                                            placeholder="Contoh: Budi Santoso" value="{{ old('nama_pengaju') }}" required>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="email_pengaju" class="form-label-modern">Alamat Email Aktif <span class="text-danger">*</span></label>
+                                        <input type="email" name="email_pengaju" id="email_pengaju" class="form-control-modern" 
+                                            placeholder="nama@email.com" value="{{ old('email_pengaju') }}" required>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <label for="no_telepon" class="form-label-modern">Nomor WhatsApp / HP <span class="text-danger">*</span></label>
+                                        <input type="tel" name="no_telepon" id="no_telepon" class="form-control-modern" 
+                                            placeholder="081234567890" value="{{ old('no_telepon') }}" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {{-- Section 2: Detail Usaha --}}
+                            <div class="mb-4">
+                                <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
+                                    <span class="badge rounded-circle p-2" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                                        <i class="bi bi-shop"></i>
+                                    </span>
+                                    <h5 class="fw-bold mb-0 text-primary-dark fs-6">2. INFORMASI USAHA & TENANT</h5>
+                                </div>
+
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="jenis_usaha" class="form-label-modern">Kategori / Jenis Usaha <span class="text-danger">*</span></label>
+                                        <select name="jenis_usaha" id="jenis_usaha" class="form-select-modern" required>
+                                            <option value="" disabled {{ old('jenis_usaha') ? '' : 'selected' }}>-- Pilih Jenis Usaha --</option>
+                                            <option value="Makanan Utama" {{ old('jenis_usaha') == 'Makanan Utama' ? 'selected' : '' }}>Makanan Utama (Main Course)</option>
+                                            <option value="Minuman & Kopi" {{ old('jenis_usaha') == 'Minuman & Kopi' ? 'selected' : '' }}>Minuman & Kopi (Beverage)</option>
+                                            <option value="Snack & Dessert" {{ old('jenis_usaha') == 'Snack & Dessert' ? 'selected' : '' }}>Snack, Camilan & Dessert</option>
+                                            <option value="Jasa & Retail" {{ old('jenis_usaha') == 'Jasa & Retail' ? 'selected' : '' }}>Jasa & Retail</option>
+                                            <option value="Lainnya" {{ old('jenis_usaha') == 'Lainnya' ? 'selected' : '' }}>Lainnya</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="judul_proposal" class="form-label-modern">Judul Proposal / Brand Usaha <span class="text-danger">*</span></label>
+                                        <input type="text" name="judul_proposal" id="judul_proposal" class="form-control-modern" 
+                                            placeholder="Contoh: Kemitraan Kopi Nusantara" value="{{ old('judul_proposal') }}" required>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <label for="deskripsi_usaha" class="form-label-modern">Deskripsi Singkat Usaha <span class="text-danger">*</span></label>
+                                        <textarea name="deskripsi_usaha" id="deskripsi_usaha" rows="3" class="form-control-modern" 
+                                            placeholder="Jelaskan konsep usaha, keunggulan menu, dan target pasar Anda secara ringkas..." required>{{ old('deskripsi_usaha') }}</textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {{-- Section 3: Menu & Lampiran --}}
+                            <div class="mb-4">
+                                <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
+                                    <span class="badge rounded-circle p-2" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                                        <i class="bi bi-file-earmark-arrow-up-fill"></i>
+                                    </span>
+                                    <h5 class="fw-bold mb-0 text-primary-dark fs-6">3. DAFTAR MENU & DOKUMEN PROPOSAL</h5>
+                                </div>
+
+                                {{-- Dynamic Menu Inputs --}}
+                                <div class="mb-3">
+                                    <label class="form-label-modern">Daftar Menu Unggulan <span class="text-danger">*</span></label>
+                                    <div id="menuContainer">
+                                        <div class="row g-2 mb-2 menu-item-row">
+                                            <div class="col-md-7">
+                                                <input type="text" name="menu_names[]" class="form-control-modern" placeholder="Nama Menu (misal: Nasi Goreng Spesial)" required>
+                                            </div>
+                                            <div class="col-md-5">
+                                                <input type="file" name="menu_photos[]" class="form-control-modern" accept="image/*">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-3 mt-1" onclick="addMenuRow()">
+                                        <i class="bi bi-plus-circle me-1"></i> Tambah Menu Lainnya
+                                    </button>
+                                </div>
+
+                                {{-- Proposal File Upload --}}
+                                <div class="mb-3">
+                                    <label for="file_proposal" class="form-label-modern">Upload File Dokumen Proposal (PDF/DOC) <span class="text-muted fw-normal">(Opsional, Maks 10MB)</span></label>
+                                    <input type="file" name="file_proposal" id="file_proposal" class="form-control-modern" accept=".pdf,.doc,.docx">
+                                </div>
+                            </div>
+
+                            {{-- Submit Button --}}
+                            <div class="text-center pt-3">
+                                <button type="submit" class="btn-proposal-submit">
+                                    <span>Kirim Proposal Kemitraan</span>
+                                    <i class="bi bi-send-fill"></i>
+                                </button>
+                            </div>
+
+                        </form>
                     </div>
+
                 </div>
             </div>
         </div>
@@ -269,76 +382,91 @@
         --hero-gradient-2: #10b981;
     }
 
-    /* ========== LEVITATE SHOWCASE CARDS ========== */
-    .levitate-showcase-section {
+    /* ========== PROPOSAL FORM STYLES ========== */
+    .proposal-section {
         background: linear-gradient(180deg, var(--bg-dark) 0%, #f8fafc 100%);
         position: relative;
     }
 
-    .levitate-card-3d {
+    .proposal-card-modern {
         background: #ffffff;
-        border: 1px solid rgba(124, 58, 237, 0.12);
+        border: 1px solid rgba(124, 58, 237, 0.14);
         border-radius: 28px;
+        padding: 40px;
+        box-shadow: 0 20px 50px rgba(124, 58, 237, 0.08);
         position: relative;
         overflow: hidden;
-        box-shadow: 0 18px 45px rgba(124, 58, 237, 0.08);
-        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        height: 100%;
-        display: flex;
-        flex-direction: column;
     }
 
-    .levitate-card-3d:hover {
-        transform: translateY(-8px) scale(1.02);
-        box-shadow: 0 25px 60px rgba(124, 58, 237, 0.16), 0 0 35px rgba(16, 185, 129, 0.14);
-        border-color: rgba(124, 58, 237, 0.3);
-    }
-
-    .levitate-card-badge {
+    .proposal-card-modern::before {
+        content: '';
         position: absolute;
-        top: 18px;
-        left: 18px;
-        background: rgba(124, 58, 237, 0.08);
-        border: 1px solid rgba(124, 58, 237, 0.2);
-        color: var(--primary-dark);
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, #7c3aed 0%, #10b981 50%, #f59e0b 100%);
+    }
+
+    .form-control-modern, .form-select-modern {
+        background: #f8fafc;
+        border: 1.5px solid rgba(124, 58, 237, 0.14);
+        border-radius: 14px;
+        padding: 12px 18px;
+        font-size: 0.95rem;
+        color: #0f172a;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+    .form-control-modern:focus, .form-select-modern:focus {
+        background: #ffffff;
+        border-color: #7c3aed;
+        box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+        outline: none;
+    }
+
+    .form-label-modern {
+        font-size: 0.82rem;
         font-weight: 700;
-        font-size: 0.75rem;
-        padding: 5px 14px;
-        border-radius: 50px;
-        z-index: 5;
-        backdrop-filter: blur(10px);
+        color: #475569;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+        display: block;
     }
 
-    .levitate-img-box {
-        background: radial-gradient(circle at 50% 40%, #ffffff 35%, #f5f3ff 100%);
-        padding: 40px 20px 20px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        min-height: 280px;
-        position: relative;
-        border-bottom: 1px solid rgba(124, 58, 237, 0.06);
-    }
-
-    .btn-sm-levitate {
+    .btn-proposal-submit {
+        background: linear-gradient(135deg, #7c3aed 0%, #10b981 100%);
+        color: white;
+        padding: 14px 36px;
+        border-radius: 16px;
+        font-weight: 700;
+        font-size: 1rem;
+        border: none;
+        box-shadow: 0 10px 30px rgba(124, 58, 237, 0.25);
+        transition: all 0.35s ease;
         display: inline-flex;
         align-items: center;
-        background: linear-gradient(135deg, var(--primary) 0%, var(--accent-green) 100%);
-        color: white;
-        padding: 9px 22px;
-        border-radius: 14px;
-        font-weight: 600;
-        font-size: 0.85rem;
-        text-decoration: none;
-        transition: all 0.3s ease;
-        box-shadow: 0 6px 20px rgba(124, 58, 237, 0.22);
+        gap: 10px;
+        cursor: pointer;
     }
 
-    .btn-sm-levitate:hover {
+    .btn-proposal-submit:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 16px 40px rgba(124, 58, 237, 0.38);
         color: white;
-        transform: translateY(-2px);
-        box-shadow: 0 10px 28px rgba(124, 58, 237, 0.38);
+    }
+
+    @media (max-width: 768px) {
+        .proposal-card-modern {
+            padding: 24px 18px;
+            border-radius: 20px;
+        }
+        .btn-proposal-submit {
+            width: 100%;
+            justify-content: center;
+        }
     }
 
     /* ========== HERO 3D ========== */
@@ -1251,4 +1379,24 @@
         setInterval(updateClock, 1000);
         updateClock();
     });
+
+    function addMenuRow() {
+        const container = document.getElementById('menuContainer');
+        const newRow = document.createElement('div');
+        newRow.className = 'row g-2 mb-2 menu-item-row';
+        newRow.innerHTML = `
+            <div class="col-md-7">
+                <input type="text" name="menu_names[]" class="form-control-modern" placeholder="Nama Menu Lainnya" required>
+            </div>
+            <div class="col-md-4">
+                <input type="file" name="menu_photos[]" class="form-control-modern" accept="image/*">
+            </div>
+            <div class="col-md-1 d-flex align-items-center">
+                <button type="button" class="btn btn-sm btn-outline-danger w-100 h-100 rounded-3" onclick="this.closest('.menu-item-row').remove()">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        `;
+        container.appendChild(newRow);
+    }
 </script>

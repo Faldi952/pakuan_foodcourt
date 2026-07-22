@@ -800,6 +800,9 @@ Route::controller(LandingPageController::class)->group(function () {
 
     Route::get('/saran', 'saran')->name('saran.index');
     
+    Route::get('/formulir-proposal', 'showProposalForm')->name('proposal.form');
+    Route::post('/store-proposal', 'storeProposal')->name('landing.store-proposal');
+    
     // Download Menu
     Route::get('/download-menu-aktif', 'downloadActiveMenu')->name('download.menu.aktif');
     Route::get('/download-menu-rekomendasi', 'downloadRecommendedMenu')->name('download.menu.rekomendasi');
