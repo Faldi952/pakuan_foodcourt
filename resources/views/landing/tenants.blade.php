@@ -33,6 +33,26 @@
                             </button>
                         </div>
                     </div>
+
+                    {{-- Quick Category Filter Pills --}}
+                    <div class="category-filter-pills d-flex justify-content-center flex-wrap gap-2 mt-4 reveal" style="transition-delay: 0.3s;">
+                        <button type="button" class="btn-filter-pill active" onclick="setFilterCategory('all', this)">
+                            <i class="bi bi-grid-fill me-1"></i> Semua Tenant
+                        </button>
+                        <button type="button" class="btn-filter-pill" onclick="setFilterCategory('minuman', this)">
+                            <i class="bi bi-cup-straw me-1"></i> Minuman
+                        </button>
+                        <button type="button" class="btn-filter-pill" onclick="setFilterCategory('makanan berat', this)">
+                            <i class="bi bi-egg-fried me-1"></i> Makanan Berat
+                        </button>
+                        <button type="button" class="btn-filter-pill" onclick="setFilterCategory('makanan ringan', this)">
+                            <i class="bi bi-cookie me-1"></i> Makanan Ringan
+                        </button>
+                        <button type="button" class="btn-filter-pill" onclick="setFilterCategory('buka', this)">
+                            <i class="bi bi-shop me-1"></i> Sedang Buka
+                        </button>
+                    </div>
+
                 </div>
             </div>
         </div>
@@ -47,6 +67,7 @@
                 @forelse($tenants as $tenant)
                     @php
                         $menuList = $tenant->menus->pluck('nama_menu')->implode(', ');
+                        $firstCategory = $tenant->menus->first()->kategori ?? 'Kuliner';
                         $rawPhone = $tenant->no_whatsapp ?? '';
                         $phone = $rawPhone;
                         if (substr($rawPhone, 0, 1) == '0') {
@@ -57,7 +78,7 @@
 
                     <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 tenant-item reveal"
                         data-name="{{ strtolower($tenant->nama_tenant) }}" data-menus="{{ strtolower($menuList) }}"
-                        data-phone="{{ $phone }}">
+                        data-phone="{{ $phone }}" data-category="{{ strtolower($firstCategory) }}" data-status="{{ $isOpen ? 'buka' : 'tutup' }}">
 
                         <a href="{{ route('tenant.show', $tenant->id) }}" class="tenant-card-link-3d">
                             <div class="tenant-card-3d tilt-card {{ !$isOpen ? 'closed-mode-3d' : '' }}">
@@ -152,59 +173,64 @@
         </div>
     </div>
 
-    {{-- SCRIPT PENCARIAN --}}
+    {{-- SCRIPT PENCARIAN & FILTER KATEGORI --}}
     <script>
+        let selectedCategoryFilter = 'all';
+
+        function setFilterCategory(cat, btn) {
+            selectedCategoryFilter = cat;
+            document.querySelectorAll('.btn-filter-pill').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            window.runTenantFilter();
+        }
+
         document.addEventListener('DOMContentLoaded', function() {
             const searchInput = document.getElementById('searchInput');
             const tenantItems = document.querySelectorAll('.tenant-item');
             const noResults = document.getElementById('noResults');
             const searchKeywordSpan = document.getElementById('searchKeyword');
 
-            function filterTenants() {
+            window.runTenantFilter = function() {
                 const query = searchInput.value.toLowerCase().trim();
                 let visibleCount = 0;
 
                 tenantItems.forEach(function(item) {
-                    const tenantName = item.getAttribute('data-name');
-                    const menuList = item.getAttribute('data-menus');
-                    const phone = item.getAttribute('data-phone');
+                    const tenantName = item.getAttribute('data-name') || '';
+                    const menuList = item.getAttribute('data-menus') || '';
+                    const category = item.getAttribute('data-category') || '';
+                    const status = item.getAttribute('data-status') || '';
+                    const phone = item.getAttribute('data-phone') || '';
                     const matchDisplay = item.querySelector('.menu-match-display');
                     const matchContent = item.querySelector('.matched-items');
                     const waLink = item.querySelector('.wa-dynamic-link');
+
                     const isNameMatch = tenantName.includes(query);
                     const isMenuMatch = menuList.includes(query);
-                    let waBaseUrl = `https://wa.me/${phone}`;
-                    let waMessage = "Halo, saya ingin melihat menu";
+                    const isQueryMatch = (query === "") || isNameMatch || isMenuMatch;
 
-                    if (query === "") {
-                        item.style.display = '';
-                        matchDisplay.style.display = 'none';
-                        if (waLink) waLink.href = `${waBaseUrl}?text=${encodeURIComponent(waMessage)}`;
-                        visibleCount++;
-                    } else if (isNameMatch || isMenuMatch) {
+                    let isCategoryMatch = false;
+                    if (selectedCategoryFilter === 'all') {
+                        isCategoryMatch = true;
+                    } else if (selectedCategoryFilter === 'buka') {
+                        isCategoryMatch = (status === 'buka');
+                    } else {
+                        isCategoryMatch = category.includes(selectedCategoryFilter) || menuList.includes(selectedCategoryFilter);
+                    }
+
+                    if (isQueryMatch && isCategoryMatch) {
                         item.style.display = '';
                         visibleCount++;
 
-                        if (isMenuMatch) {
+                        if (query !== "" && isMenuMatch) {
                             const menusArray = menuList.split(', ');
                             const matchedMenu = menusArray.find(m => m.includes(query));
-                            if (matchedMenu) {
+                            if (matchedMenu && matchDisplay && matchContent) {
                                 const formattedMenu = matchedMenu.replace(/\b\w/g, l => l.toUpperCase());
                                 matchContent.textContent = formattedMenu;
                                 matchDisplay.style.display = 'block';
-                                waMessage = `Saya pesan menu ini (${formattedMenu})`;
-                                if (waLink) {
-                                    waLink.href = `${waBaseUrl}?text=${encodeURIComponent(waMessage)}`;
-                                    waLink.classList.add('pulse-active');
-                                }
                             }
-                        } else {
+                        } else if (matchDisplay) {
                             matchDisplay.style.display = 'none';
-                            waMessage = `Halo, saya ingin memesan di ${tenantName}`;
-                            if (waLink) {
-                                waLink.href = `${waBaseUrl}?text=${encodeURIComponent(waMessage)}`;
-                                waLink.classList.remove('pulse-active');
-                            }
                         }
                     } else {
                         item.style.display = 'none';
@@ -213,13 +239,13 @@
 
                 if (visibleCount === 0 && tenantItems.length > 0) {
                     noResults.style.display = 'block';
-                    searchKeywordSpan.textContent = query;
+                    searchKeywordSpan.textContent = query || selectedCategoryFilter;
                 } else {
                     noResults.style.display = 'none';
                 }
-            }
+            };
 
-            searchInput.addEventListener('keyup', filterTenants);
+            searchInput.addEventListener('keyup', window.runTenantFilter);
         });
     </script>
 @endsection
@@ -446,10 +472,36 @@
         box-shadow: 0 8px 25px rgba(var(--primary-rgb), 0.4);
     }
 
+    /* Filter Pills */
+    .btn-filter-pill {
+        background: #ffffff;
+        border: 1.5px solid rgba(124, 58, 237, 0.18);
+        color: #475569;
+        font-weight: 600;
+        font-size: 0.875rem;
+        padding: 8px 20px;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 14px rgba(124, 58, 237, 0.06);
+        cursor: pointer;
+    }
+    .btn-filter-pill:hover {
+        background: rgba(124, 58, 237, 0.08);
+        color: #7c3aed;
+        transform: translateY(-2px);
+    }
+    .btn-filter-pill.active {
+        background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+        color: #ffffff;
+        border-color: #7c3aed;
+        font-weight: 700;
+        box-shadow: 0 6px 20px rgba(124, 58, 237, 0.28);
+    }
+
     /* ========== TENANT SECTION 3D ========== */
     .tenant-section-3d {
         padding: 4rem 0 5rem;
-        background: var(--bg-dark-2);
+        background: #f8fafc;
     }
 
     .tenant-card-link-3d {
@@ -459,16 +511,16 @@
     }
 
     .tenant-card-3d {
-        background: linear-gradient(145deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
-        border: 1px solid var(--border);
-        border-radius: 20px;
+        background: #ffffff;
+        border: 1px solid rgba(124, 58, 237, 0.14);
+        border-radius: 24px;
         overflow: hidden;
-        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         height: 100%;
         display: flex;
         flex-direction: column;
         transform-style: preserve-3d;
-        backdrop-filter: blur(10px);
+        box-shadow: 0 16px 40px rgba(124, 58, 237, 0.08);
     }
 
     .tenant-card-3d::before {
@@ -477,13 +529,14 @@
         top: 0;
         left: 0;
         width: 100%;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(var(--primary-rgb), 0.3), transparent);
+        height: 4px;
+        background: linear-gradient(90deg, #7c3aed 0%, #10b981 50%, #f59e0b 100%);
     }
 
     .tenant-card-3d:hover {
-        border-color: rgba(var(--primary-rgb), 0.3);
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4), 0 0 30px rgba(var(--primary-rgb), 0.08);
+        transform: translateY(-8px) scale(1.02);
+        border-color: #7c3aed;
+        box-shadow: 0 24px 60px rgba(124, 58, 237, 0.22);
     }
 
     .tenant-image-3d {

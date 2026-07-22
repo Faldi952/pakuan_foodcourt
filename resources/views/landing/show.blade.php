@@ -518,6 +518,34 @@
         box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
     }
 
+    /* Tenant Detail Page 3D */
+    .tenant-detail-page-3d {
+        padding: 3rem 0 5rem;
+        background: #f8fafc;
+    }
+
+    /* Header Card 3D */
+    .tenant-header-card-3d {
+        background: #ffffff;
+        border: 1px solid rgba(124, 58, 237, 0.14);
+        border-radius: 28px;
+        padding: 2.5rem;
+        margin-bottom: 3rem;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(124, 58, 237, 0.08);
+    }
+
+    .tenant-header-card-3d::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, #7c3aed 0%, #10b981 50%, #f59e0b 100%);
+    }
+
     /* Menu Section */
     .menu-section-3d {
         margin-top: 1rem;
@@ -537,14 +565,14 @@
     .section-icon-3d {
         width: 50px;
         height: 50px;
-        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-        border-radius: 14px;
+        background: linear-gradient(135deg, #7c3aed 0%, #10b981 100%);
+        border-radius: 16px;
         display: flex;
         align-items: center;
         justify-content: center;
         color: white;
         font-size: 1.4rem;
-        box-shadow: 0 4px 15px rgba(var(--primary-rgb), 0.3);
+        box-shadow: 0 8px 25px rgba(124, 58, 237, 0.28);
     }
 
     .section-icon-3d.grayscale {
@@ -555,7 +583,7 @@
     .section-title-text-3d {
         font-size: 1.75rem;
         font-weight: 800;
-        color: var(--text-primary);
+        color: #0f172a;
         margin: 0;
         letter-spacing: -0.02em;
     }
@@ -564,8 +592,8 @@
         height: 4px;
         max-width: 150px;
         border-radius: 10px;
-        background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 50%, transparent 100%);
-        box-shadow: 0 0 15px rgba(var(--primary-rgb), 0.3);
+        background: linear-gradient(90deg, #7c3aed 0%, #10b981 50%, #f59e0b 100%);
+        box-shadow: 0 0 15px rgba(124, 58, 237, 0.25);
     }
 
     /* Menu Card */
@@ -574,20 +602,20 @@
     }
 
     .menu-card-inner-3d {
-        background: linear-gradient(145deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
-        border: 1px solid var(--border);
-        border-radius: 20px;
+        background: #ffffff;
+        border: 1px solid rgba(124, 58, 237, 0.14);
+        border-radius: 24px;
         overflow: hidden;
         transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         height: 100%;
         display: flex;
-        backdrop-filter: blur(10px);
+        box-shadow: 0 14px 35px rgba(124, 58, 237, 0.07);
     }
 
     .menu-card-inner-3d:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-        border-color: rgba(var(--primary-rgb), 0.3);
+        transform: translateY(-6px) scale(1.01);
+        box-shadow: 0 20px 50px rgba(124, 58, 237, 0.18);
+        border-color: #7c3aed;
     }
 
     .menu-disabled-3d {
