@@ -791,6 +791,15 @@
             transform: perspective(800px) rotateX(0deg) translateY(0);
         }
 
+        /* Disable Reveal Animations on Mobile to prevent rendering flickering */
+        @media (max-width: 767.98px) {
+            .reveal, .reveal-3d {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+        }
+
         /* ========== FLOATING PARTICLES ========== */
         .particle {
             position: fixed;
