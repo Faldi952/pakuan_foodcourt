@@ -10,7 +10,9 @@
                 <span class="proposal-badge">
                     <i class="bi bi-file-earmark-check-fill me-2"></i>Proposal Tracker
                 </span>
-                <h1 class="proposal-title-script">Status Pengajuan Proposal</h1>
+                <h1 class="proposal-title-script" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(3rem, 7vw, 4.8rem); color: var(--text-primary) !important; text-shadow: none;">
+                    Proposal <span style="font-family: 'Dancing Script', cursive; font-weight: normal; color: var(--primary); text-transform: none; font-size: clamp(3.2rem, 7.5vw, 5.2rem);">Tracker</span>
+                </h1>
                 <p class="proposal-main-subtitle">Lacak status proposal Anda secara real-time.</p>
             </div>
 

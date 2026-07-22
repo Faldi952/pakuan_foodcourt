@@ -13,8 +13,8 @@
                         <span class="tenant-badge-3d">
                             <i class="bi bi-shop me-2"></i>Tenant Terpilih
                         </span>
-                        <h1 class="tenant-title-script">
-                            Temukan Tenant Favorit Anda
+                        <h1 class="tenant-title-script" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(3rem, 7vw, 4.8rem);">
+                            Temukan <span style="font-family: 'Playball', cursive; font-weight: normal; color: #6bfe9c; text-transform: none; font-size: clamp(3.2rem, 7.5vw, 5.2rem);">Tenant & Menu</span>
                         </h1>
                         <p class="tenant-subtitle-3d">
                             Telusuri dan temukan hidangan favorit Anda. Setiap tenant menawarkan keunikan rasa yang siap

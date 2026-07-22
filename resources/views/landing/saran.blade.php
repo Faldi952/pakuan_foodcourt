@@ -10,7 +10,9 @@
                 <span class="saran-badge">
                     <i class="bi bi-chat-dots-fill me-2"></i>Feedback Center
                 </span>
-                <h1 class="saran-title-script">Suara Anda, Prioritas Kami</h1>
+                <h1 class="saran-title-script" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(3rem, 7vw, 4.8rem); color: var(--text-primary) !important; text-shadow: none;">
+                    Suara Anda, <span style="font-family: 'Alex Brush', cursive; font-weight: normal; color: var(--primary); text-transform: none; font-size: clamp(4rem, 9vw, 5.8rem); line-height: 1;">Prioritas Kami</span>
+                </h1>
                 <p class="saran-subtitle">Bantu kami meningkatkan kualitas layanan Pakuan Food Court.</p>
             </div>
 
@@ -162,7 +164,7 @@
         .form-card-3d {
             background: #ffffff;
             padding: 2.5rem;
-            border-radius: 24px;
+            border-radius: 32px;
             border: 1px solid rgba(81, 22, 208, 0.14);
             box-shadow: 0 16px 40px rgba(81, 22, 208, 0.08);
             position: relative;
@@ -261,22 +263,22 @@
         .btn-submit-3d {
             width: 100%;
             padding: 16px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            background: var(--primary);
             border: none;
-            border-radius: 9999px;
+            border-radius: 24px;
             color: white;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 1.1rem;
             cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 8px 30px rgba(var(--primary-rgb), 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 12px 24px -8px rgba(81, 22, 208, 0.3);
             position: relative;
             overflow: hidden;
         }
 
         .btn-submit-3d:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 16px 40px rgba(var(--primary-rgb), 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -8px rgba(81, 22, 208, 0.4);
         }
 
         .btn-shine {
@@ -307,7 +309,7 @@
         .contact-card-3d {
             background: linear-gradient(145deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
             padding: 1.25rem;
-            border-radius: 18px;
+            border-radius: 32px;
             display: flex;
             align-items: center;
             gap: 1rem;

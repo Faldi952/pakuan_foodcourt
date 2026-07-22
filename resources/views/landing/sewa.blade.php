@@ -46,8 +46,8 @@
                 <span class="sewa-badge">
                     <i class="bi bi-map me-2"></i>Denah Slot Real-Time
                 </span>
-                <h1 class="sewa-title-script">
-                    Denah Ketersediaan Slot Tenant
+                <h1 class="sewa-title-script" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(3rem, 7vw, 4.8rem);">
+                    Info <span style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; color: #ffe084; text-transform: none;">Sewa</span>
                 </h1>
                 <p class="sewa-subtitle">
                     Cek status ketersediaan kios dan stand secara real-time. Klik statistik di bawah untuk langsung menuju

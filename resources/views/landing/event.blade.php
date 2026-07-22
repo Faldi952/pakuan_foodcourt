@@ -11,8 +11,8 @@
                 <span class="sewa-badge">
                     <i class="bi bi-calendar-event me-2"></i>Jadwal Kegiatan
                 </span>
-                <h1 class="sewa-title-script">
-                    Info & Jadwal Event
+                <h1 class="sewa-title-script" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(3rem, 7vw, 4.8rem); color: var(--text-primary) !important; text-shadow: none;">
+                    Info & Jadwal <span style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; color: var(--primary); text-transform: none;">Event</span>
                 </h1>
                 <p class="sewa-subtitle">
                     Temukan berbagai kegiatan seru di Pakuan Food Court. Anda juga dapat mengajukan event organisasi atau komunitas Anda di sini.
@@ -237,6 +237,17 @@
             margin-bottom: 16px;
             letter-spacing: -0.03em;
             color: #fff;
+        }
+
+        .sewa-title-script {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: clamp(3rem, 7vw, 4.8rem);
+            line-height: 1.15;
+            margin-bottom: 14px;
+            color: var(--text-primary) !important;
+            letter-spacing: -0.01em;
+            text-shadow: none;
         }
 
         .sewa-subtitle {
