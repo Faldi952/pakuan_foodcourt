@@ -37,7 +37,11 @@ class LandingPageController extends Controller
 
         // Ambil jenis tenant untuk dropdown proposal
         $jenisTenants = Cache::remember('landing.jenis_tenants', 600, function () {
-            return JenisTenant::all();
+            try {
+                return JenisTenant::all();
+            } catch (\Exception $e) {
+                return collect([]);
+            }
         });
 
         return view('landing.home', compact('featuredTenants', 'mitras', 'jenisTenants'));

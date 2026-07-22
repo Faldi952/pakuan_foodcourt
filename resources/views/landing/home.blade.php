@@ -167,27 +167,28 @@
                                 <div class="row g-3">
                                     {{-- Searchable Category Dropdown --}}
                                     <div class="col-md-6 position-relative">
-                                        <label for="jenis_usaha" class="form-label-modern">Kategori / Jenis Usaha <span class="text-danger">*</span></label>
-                                        <div class="input-group">
-                                            <span class="input-group-text bg-light border-end-0 rounded-start-4 text-muted">
-                                                <i class="bi bi-search"></i>
-                                            </span>
-                                            <input type="text" name="jenis_usaha" id="jenis_usaha" class="form-control-modern border-start-0 rounded-end-4" 
-                                                placeholder="Ketik untuk mencari kategori..." list="jenisTenantsList" 
-                                                value="{{ old('jenis_usaha') }}" autocomplete="off" required>
+                                        <label for="jenis_usaha_select" class="form-label-modern">Kategori / Jenis Usaha <span class="text-danger">*</span></label>
+                                        <div class="search-select-box">
+                                            <input type="text" id="categoryFilterInput" class="form-control-modern mb-1 text-sm" 
+                                                placeholder="🔍 Ketik untuk memfilter pilihan..." autocomplete="off" onkeyup="filterCategories()">
+                                            <select name="jenis_usaha" id="jenis_usaha_select" class="form-select-modern" required>
+                                                <option value="" disabled {{ old('jenis_usaha') ? '' : 'selected' }}>-- Pilih / Cari Jenis Usaha --</option>
+                                                @if(isset($jenisTenants) && count($jenisTenants) > 0)
+                                                    @foreach($jenisTenants as $jt)
+                                                        <option value="{{ $jt->jenis_tenant }}" {{ old('jenis_usaha') == $jt->jenis_tenant ? 'selected' : '' }}>
+                                                            {{ $jt->jenis_tenant }} @if(!empty($jt->kode_tenant))({{ $jt->kode_tenant }})@endif
+                                                        </option>
+                                                    @endforeach
+                                                @endif
+                                                <option value="Makanan Utama (Main Course)" {{ old('jenis_usaha') == 'Makanan Utama (Main Course)' ? 'selected' : '' }}>Makanan Utama (Main Course)</option>
+                                                <option value="Minuman & Kopi (Beverage)" {{ old('jenis_usaha') == 'Minuman & Kopi (Beverage)' ? 'selected' : '' }}>Minuman & Kopi (Beverage)</option>
+                                                <option value="Snack, Camilan & Dessert" {{ old('jenis_usaha') == 'Snack, Camilan & Dessert' ? 'selected' : '' }}>Snack, Camilan & Dessert</option>
+                                                <option value="Resto & Franchise" {{ old('jenis_usaha') == 'Resto & Franchise' ? 'selected' : '' }}>Resto & Franchise</option>
+                                                <option value="Jasa & Retail" {{ old('jenis_usaha') == 'Jasa & Retail' ? 'selected' : '' }}>Jasa & Retail</option>
+                                                <option value="Kios / Booth Kuliner" {{ old('jenis_usaha') == 'Kios / Booth Kuliner' ? 'selected' : '' }}>Kios / Booth Kuliner</option>
+                                                <option value="Lainnya" {{ old('jenis_usaha') == 'Lainnya' ? 'selected' : '' }}>Lainnya</option>
+                                            </select>
                                         </div>
-                                        <datalist id="jenisTenantsList">
-                                            @if(isset($jenisTenants) && count($jenisTenants) > 0)
-                                                @foreach($jenisTenants as $jt)
-                                                    <option value="{{ $jt->jenis_tenant }}">{{ $jt->jenis_tenant }} (Kode: {{ $jt->kode_tenant }})</option>
-                                                @endforeach
-                                            @else
-                                                <option value="Makanan Utama">
-                                                <option value="Minuman & Kopi">
-                                                <option value="Snack & Dessert">
-                                                <option value="Jasa & Retail">
-                                            @endif
-                                        </datalist>
                                     </div>
 
                                     <div class="col-md-6">
@@ -1412,5 +1413,21 @@
             </div>
         `;
         container.appendChild(newRow);
+    }
+
+    function filterCategories() {
+        const filter = document.getElementById('categoryFilterInput').value.toLowerCase();
+        const select = document.getElementById('jenis_usaha_select');
+        const options = select.getElementsByTagName('option');
+
+        for (let i = 0; i < options.length; i++) {
+            if (i === 0) continue; // skip header option
+            const txtValue = options[i].textContent || options[i].innerText;
+            if (txtValue.toLowerCase().indexOf(filter) > -1) {
+                options[i].style.display = "";
+            } else {
+                options[i].style.display = "none";
+            }
+        }
     }
 </script>
