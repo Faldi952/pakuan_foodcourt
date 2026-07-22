@@ -20,53 +20,63 @@
                     <div class="hero-content">
                         <div class="hero-badge reveal">
                             <span class="badge-dot"></span>
-                            <span>#AntigravityKuliner #MinimalistRender</span>
+                            <span>#PakuanFoodCourt #PusatKulinerModern</span>
                         </div>
 
                         <h1 class="hero-title reveal">
-                            Sensasi Levitasi Rasa <br>
-                            <span class="gradient-text-hero">Pakuan Food Court</span>
+                            <span class="hero-script-brand">
+                                <span class="brand-pakuan">Pakuan</span>
+                                <span class="brand-food">Food</span>
+                                <span class="brand-court">Court</span>
+                            </span>
                         </h1>
 
                         <p class="hero-subtitle reveal">
-                            Pengalaman kuliner modern berkonsep antigravity dengan sajian terbaik, desain minimalist clean render, dan aksen geometri 3D yang presisi.
+                            Pusat jajanan dan kuliner favorit dengan sajian rasa lezat, suasana nyaman & pilihan tenant terlengkap untuk Anda dan keluarga.
                         </p>
 
                         <div class="hero-actions justify-content-center justify-content-lg-start reveal">
                             <a href="{{ route('daftar.tenant') }}" class="btn-hero-3d">
-                                <span>Jelajahi Kuliner Levitasi</span>
+                                <span>Jelajahi Tenant & Menu</span>
                                 <i class="bi bi-arrow-right"></i>
                             </a>
-                            <a href="#levitate-showcase" class="btn-outline-3d">
-                                <i class="bi bi-box-seam me-2"></i> Showcase Produk
-                            </a>
+                            <button type="button" class="btn-outline-3d" data-bs-toggle="modal" data-bs-target="#modalFormulirProposal">
+                                <i class="bi bi-pencil-square me-2"></i> Ajukan Proposal
+                            </button>
                         </div>
                     </div>
                 </div>
 
-                {{-- Levitating Hero Visual --}}
+                {{-- Hero Video Visual --}}
                 <div class="col-lg-6 order-lg-2 order-1">
                     <div class="hero-media-wrapper reveal-3d">
-                        <div class="levitate-product-container tilt-card">
+                        <div class="media-card-3d tilt-card shadow-2xl">
                             <div class="media-glow"></div>
                             
-                            {{-- Sleek Levitating Product Render against Pure White Background --}}
-                            <img src="{{ asset('images/antigravity_hero.png') }}" 
-                                 alt="Sleek Levitating Product Render" 
-                                 class="levitate-product-img img-fluid">
+                            <div class="video-container shadow-lg" style="border-radius: 20px; overflow: hidden; aspect-ratio: 16/9;">
+                                <video id="promoVideo" autoplay loop muted playsinline class="w-100 h-100 object-cover" poster="{{ asset('images/FC 1.jpg') }}">
+                                    <source src="{{ asset('images/fcourt.mp4') }}" type="video/mp4">
+                                    Browser Anda tidak mendukung HTML5 video.
+                                </video>
 
-                            {{-- Floating Soft Ground Shadow --}}
-                            <div class="levitate-shadow"></div>
+                                {{-- Video Mute/Unmute Control Button --}}
+                                <div class="media-control-3d">
+                                    <button class="sound-toggle-3d" onclick="toggleSound()" id="btnSound" title="Aktifkan / Mute Suara Video">
+                                        <i class="bi bi-volume-mute-fill" id="soundIcon"></i>
+                                        <span id="soundText">Suara</span>
+                                    </button>
+                                </div>
+                            </div>
 
-                            {{-- Floating 3D Geometric Badges --}}
-                            <div class="floating-3d float-1" title="Pure White Background">
-                                <i class="bi bi-box-seam"></i>
+                            {{-- Floating 3D Badges --}}
+                            <div class="floating-3d float-1" title="Pakuan Food Court Video">
+                                <i class="bi bi-play-btn-fill text-danger"></i>
                             </div>
-                            <div class="floating-3d float-2" title="Zero Gravity Physics">
-                                <i class="bi bi-feather"></i>
+                            <div class="floating-3d float-2" title="Kuliner Pilihan">
+                                <i class="bi bi-award-fill text-warning"></i>
                             </div>
-                            <div class="floating-3d float-3" title="Clean 3D Render">
-                                <i class="bi bi-stars"></i>
+                            <div class="floating-3d float-3" title="Suasana Nyaman">
+                                <i class="bi bi-shop text-success"></i>
                             </div>
                         </div>
                     </div>
@@ -651,6 +661,17 @@
         color: var(--text-primary);
         margin-bottom: 20px;
         letter-spacing: -0.03em;
+    }
+
+    .hero-script-brand {
+        font-family: 'Dancing Script', 'Caveat', cursive;
+        font-weight: 700;
+        font-size: clamp(3rem, 7.5vw, 5.2rem);
+        line-height: 1.15;
+        display: inline-flex;
+        gap: 0.45rem;
+        align-items: center;
+        margin-bottom: 6px;
     }
 
     .gradient-text-hero {
