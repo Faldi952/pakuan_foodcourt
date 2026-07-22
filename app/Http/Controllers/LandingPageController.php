@@ -47,15 +47,12 @@ class LandingPageController extends Controller
         return view('landing.home', compact('featuredTenants', 'mitras', 'jenisTenants'));
     }
 
-    // 2. Halaman Daftar Semua Tenant (cache 10 menit + query column selection)
+    // 2. Halaman Daftar Semua Tenant (cache 10 menit)
     public function daftarTenant()
     {
         $tenants = Cache::remember('landing.daftar_tenant', 600, function () {
             return TenantMasuk::whereDoesntHave('tenantKeluar')
-                ->select(['id', 'nama_tenant', 'kode_tenant', 'foto_tenant_path', 'no_whatsapp', 'is_open', 'priority', 'created_at'])
-                ->with(['menus' => function($q) {
-                    $q->select(['id', 'tenant_masuk_id', 'nama_menu', 'kategori']);
-                }])
+                ->with('menus')
                 ->orderBy('priority', 'desc')
                 ->latest()
                 ->get();
