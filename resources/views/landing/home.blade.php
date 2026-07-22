@@ -91,7 +91,7 @@
             </div>
 
             <div class="row justify-content-center">
-                <div class="col-lg-10 col-xl-9 reveal-3d">
+                <div class="col-lg-8 col-xl-7 reveal-3d">
 
                     @if(session('success'))
                         <div class="alert alert-success border-0 shadow-sm p-4 rounded-4 mb-4" style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid #10b981 !important;">
@@ -121,7 +121,7 @@
                         </div>
                     @endif
 
-                    <div class="proposal-card-modern">
+                    <div class="proposal-card-centered">
                         <form action="{{ route('landing.store-proposal') }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             
@@ -165,20 +165,33 @@
                                 </div>
 
                                 <div class="row g-3">
-                                    <div class="col-md-6">
+                                    {{-- Searchable Category Dropdown --}}
+                                    <div class="col-md-6 position-relative">
                                         <label for="jenis_usaha" class="form-label-modern">Kategori / Jenis Usaha <span class="text-danger">*</span></label>
-                                        <select name="jenis_usaha" id="jenis_usaha" class="form-select-modern" required>
-                                            <option value="" disabled {{ old('jenis_usaha') ? '' : 'selected' }}>-- Pilih Jenis Usaha --</option>
-                                            <option value="Makanan Utama" {{ old('jenis_usaha') == 'Makanan Utama' ? 'selected' : '' }}>Makanan Utama (Main Course)</option>
-                                            <option value="Minuman & Kopi" {{ old('jenis_usaha') == 'Minuman & Kopi' ? 'selected' : '' }}>Minuman & Kopi (Beverage)</option>
-                                            <option value="Snack & Dessert" {{ old('jenis_usaha') == 'Snack & Dessert' ? 'selected' : '' }}>Snack, Camilan & Dessert</option>
-                                            <option value="Jasa & Retail" {{ old('jenis_usaha') == 'Jasa & Retail' ? 'selected' : '' }}>Jasa & Retail</option>
-                                            <option value="Lainnya" {{ old('jenis_usaha') == 'Lainnya' ? 'selected' : '' }}>Lainnya</option>
-                                        </select>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light border-end-0 rounded-start-4 text-muted">
+                                                <i class="bi bi-search"></i>
+                                            </span>
+                                            <input type="text" name="jenis_usaha" id="jenis_usaha" class="form-control-modern border-start-0 rounded-end-4" 
+                                                placeholder="Ketik untuk mencari kategori..." list="jenisTenantsList" 
+                                                value="{{ old('jenis_usaha') }}" autocomplete="off" required>
+                                        </div>
+                                        <datalist id="jenisTenantsList">
+                                            @if(isset($jenisTenants) && count($jenisTenants) > 0)
+                                                @foreach($jenisTenants as $jt)
+                                                    <option value="{{ $jt->jenis_tenant }}">{{ $jt->jenis_tenant }} (Kode: {{ $jt->kode_tenant }})</option>
+                                                @endforeach
+                                            @else
+                                                <option value="Makanan Utama">
+                                                <option value="Minuman & Kopi">
+                                                <option value="Snack & Dessert">
+                                                <option value="Jasa & Retail">
+                                            @endif
+                                        </datalist>
                                     </div>
 
                                     <div class="col-md-6">
-                                        <label for="judul_proposal" class="form-label-modern">Judul Proposal / Brand Usaha <span class="text-danger">*</span></label>
+                                        <label for="judul_proposal" class="form-label-modern">Judul Proposal / Brand <span class="text-danger">*</span></label>
                                         <input type="text" name="judul_proposal" id="judul_proposal" class="form-control-modern" 
                                             placeholder="Contoh: Kemitraan Kopi Nusantara" value="{{ old('judul_proposal') }}" required>
                                     </div>
@@ -388,23 +401,24 @@
         position: relative;
     }
 
-    .proposal-card-modern {
+    .proposal-card-centered {
         background: #ffffff;
         border: 1px solid rgba(124, 58, 237, 0.14);
         border-radius: 28px;
-        padding: 40px;
+        padding: 42px 36px;
         box-shadow: 0 20px 50px rgba(124, 58, 237, 0.08);
         position: relative;
         overflow: hidden;
+        margin: 0 auto;
     }
 
-    .proposal-card-modern::before {
+    .proposal-card-centered::before {
         content: '';
         position: absolute;
         top: 0;
         left: 0;
         width: 100%;
-        height: 3px;
+        height: 4px;
         background: linear-gradient(90deg, #7c3aed 0%, #10b981 50%, #f59e0b 100%);
     }
 

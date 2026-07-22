@@ -35,7 +35,12 @@ class LandingPageController extends Controller
                 ->get();
         });
 
-        return view('landing.home', compact('featuredTenants', 'mitras'));
+        // Ambil jenis tenant untuk dropdown proposal
+        $jenisTenants = Cache::remember('landing.jenis_tenants', 600, function () {
+            return JenisTenant::all();
+        });
+
+        return view('landing.home', compact('featuredTenants', 'mitras', 'jenisTenants'));
     }
 
     // 2. Halaman Daftar Semua Tenant (cache 3 menit)
