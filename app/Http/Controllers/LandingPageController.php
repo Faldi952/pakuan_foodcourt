@@ -161,11 +161,21 @@ class LandingPageController extends Controller
         $filterJenis = $request->get('jenis', 'all');
         $filterLokasi = $request->get('lokasi', 'all');
         $filterStatus = $request->get('status_akhir', 'all');
+        $search = $request->get('search', '');
+        $page = $request->get('page', 1);
         
-        $cacheKey = "landing.proposals.filter.{$filterJenis}.{$filterLokasi}.{$filterStatus}";
+        $cacheKey = "landing.proposals.filter.{$filterJenis}.{$filterLokasi}.{$filterStatus}.page.{$page}.search." . md5($search);
 
-        $proposals = Cache::remember($cacheKey, 120, function () use ($filterJenis, $filterLokasi, $filterStatus) {
+        $proposals = Cache::remember($cacheKey, 120, function () use ($filterJenis, $filterLokasi, $filterStatus, $search) {
             $query = Proposal::query(); // Tampilkan semua proposal
+
+            // Filter Search
+            if ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('judul_proposal', 'like', "%{$search}%")
+                      ->orWhere('nama_pengaju', 'like', "%{$search}%");
+                });
+            }
 
             if ($filterJenis && $filterJenis !== 'all') {
                 $query->where('jenis_usaha', $filterJenis);
@@ -196,7 +206,7 @@ class LandingPageController extends Controller
                 }
             }
 
-            return $query->orderBy('created_at', 'asc')->get();
+            return $query->orderBy('created_at', 'asc')->paginate(10);
         });
 
         return view('landing.proposal', compact('proposals', 'jenisUsahaList', 'lokasiList'));

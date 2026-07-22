@@ -16,10 +16,19 @@
                 <p class="proposal-main-subtitle">Lacak status proposal Anda secara real-time.</p>
             </div>
 
-            {{-- BAGIAN FILTER (JENIS, LOKASI, STATUS) --}}
+            {{-- BAGIAN FILTER (JENIS, LOKASI, STATUS, SEARCH) --}}
             <div class="row justify-content-center mb-5">
                 <div class="col-lg-10 reveal">
                     <form action="" method="GET" class="row g-3 justify-content-center">
+                        {{-- Search Bar --}}
+                        <div class="col-md-12">
+                            <div class="filter-wrapper-3d" style="padding: 4px 6px;">
+                                <span class="filter-icon"><i class="bi bi-search"></i></span>
+                                <input type="text" name="search" class="filter-select-3d" style="border: none; background: transparent; font-weight: 500;" placeholder="Cari berdasarkan judul proposal atau nama pengaju..." value="{{ request('search') }}">
+                                <button type="submit" class="search-btn-3d">Cari</button>
+                            </div>
+                        </div>
+
                         {{-- Filter Jenis Usaha --}}
                         <div class="col-md-4">
                             <div class="filter-wrapper-3d">
@@ -252,6 +261,13 @@
                 @endforelse
             </div>
 
+            {{-- PAGINATION LINKS --}}
+            @if($proposals->hasPages())
+                <div class="pagination-wrapper-3d reveal">
+                    {{ $proposals->appends(request()->except('page'))->links('pagination::bootstrap-5') }}
+                </div>
+            @endif
+
             {{-- BAGIAN PANDUAN --}}
             <div class="row justify-content-center mt-5">
                 <div class="col-lg-8 reveal-3d">
@@ -341,6 +357,63 @@
             outline: none;
             cursor: pointer;
             font-size: 0.95rem;
+        }
+
+        .search-btn-3d {
+            background: var(--primary);
+            color: #ffffff !important;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 4px;
+            transition: all 0.3s ease;
+        }
+        .search-btn-3d:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.25);
+        }
+
+        /* Pagination Styling */
+        .pagination-wrapper-3d {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        .pagination-wrapper-3d .pagination {
+            gap: 6px;
+            margin-bottom: 0;
+        }
+        .pagination-wrapper-3d .page-item .page-link {
+            background: rgba(var(--bg-surface-rgb), 0.6);
+            border: 1px solid var(--border-light);
+            color: var(--text-primary);
+            border-radius: 12px;
+            padding: 10px 18px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .pagination-wrapper-3d .page-item.active .page-link {
+            background: var(--primary) !important;
+            border-color: var(--primary) !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.25);
+        }
+        .pagination-wrapper-3d .page-item:not(.active) .page-link:hover {
+            background: rgba(var(--primary-rgb), 0.1);
+            color: var(--primary-light);
+            border-color: rgba(var(--primary-rgb), 0.3);
+            transform: translateY(-2px);
+        }
+        .pagination-wrapper-3d .page-item.disabled .page-link {
+            background: rgba(255,255,255,0.02);
+            color: rgba(var(--text-primary-rgb), 0.3);
+            border-color: var(--border-light);
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
         .filter-select-3d option {
