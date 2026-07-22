@@ -419,6 +419,20 @@
             }
         }
 
+        @media (max-width: 576px) {
+            .brand-text-script {
+                font-size: 1.45rem !important;
+            }
+            .modern-hamburger-btn {
+                padding: 7px 10px !important;
+                border-radius: 12px !important;
+            }
+            .hamburger-box {
+                width: 20px;
+                height: 16px;
+            }
+        }
+
         /* ========== UTILITIES ========== */
         .text-gradient {
             background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);

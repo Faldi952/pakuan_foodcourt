@@ -607,6 +607,24 @@
         }
     }
 
+    @media (max-width: 576px) {
+        .proposal-banner-card {
+            padding: 28px 18px !important;
+            border-radius: 22px !important;
+        }
+        .btn-buat-proposal-trigger {
+            width: 100%;
+            justify-content: center;
+            padding: 14px 20px;
+            font-size: 0.95rem;
+        }
+        .hero-script-brand {
+            font-size: clamp(2.3rem, 8.5vw, 3.5rem);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+    }
+
     /* ========== HERO 3D ========== */
     .hero-section {
         padding: 60px 0 100px;
