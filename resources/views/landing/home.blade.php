@@ -23,16 +23,12 @@
                             <span>#PakuanFoodCourt #PusatKulinerModern</span>
                         </div>
 
-                        <h1 class="hero-title reveal">
-                            <span class="hero-script-brand">
-                                <span class="brand-pakuan">Pakuan</span>
-                                <span class="brand-food">Food</span>
-                                <span class="brand-court">Court</span>
-                            </span>
+                        <h1 class="hero-title reveal" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(2.4rem, 6vw, 3.8rem);">
+                            Pakuan <span class="font-accent-display inline-block ml-2" style="font-family: 'Playball', cursive; font-size: clamp(3rem, 7.5vw, 4.6rem); font-weight: normal; color: var(--primary);">Food Court</span>
                         </h1>
 
                         <p class="hero-subtitle reveal">
-                            Pusat jajanan dan kuliner favorit dengan sajian rasa lezat, suasana nyaman & pilihan tenant terlengkap untuk Anda dan keluarga.
+                            Pusat jajanan dan kuliner favorit dengan sajian rasa lezat, suasana <span class="font-accent-display text-secondary inline-block mx-1" style="font-family: 'Playball', cursive; font-size: 1.8rem; font-weight: normal;">nyaman</span> & pilihan tenant terlengkap untuk Anda dan keluarga.
                         </p>
 
                         <div class="hero-actions justify-content-center justify-content-lg-start reveal">
@@ -53,7 +49,7 @@
                         <div class="media-card-3d tilt-card shadow-2xl">
                             <div class="media-glow"></div>
                             
-                            <div class="video-container shadow-lg" style="border-radius: 20px; overflow: hidden; aspect-ratio: 16/9;">
+                            <div class="video-container shadow-lg">
                                 <video id="promoVideo" autoplay loop muted playsinline class="w-100 h-100 object-cover" poster="{{ asset('images/FC 1.jpg') }}">
                                     <source src="{{ asset('images/fcourt.mp4') }}" type="video/mp4">
                                     Browser Anda tidak mendukung HTML5 video.
@@ -65,6 +61,19 @@
                                         <i class="bi bi-volume-mute-fill" id="soundIcon"></i>
                                         <span id="soundText">Suara</span>
                                     </button>
+                                </div>
+
+                                {{-- Virtual Tour Overlay Card --}}
+                                <div class="position-absolute bottom-0 start-0 m-3" style="z-index: 10;">
+                                    <div class="d-flex align-items-center gap-3 p-3 text-white border" style="background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border-radius: 20px; border-color: rgba(255, 255, 255, 0.15) !important;">
+                                        <div class="rounded-circle d-flex align-items-center justify-content-center shadow-lg" style="width: 42px; height: 42px; background: var(--secondary); box-shadow: 0 8px 20px rgba(0, 109, 55, 0.4) !important;">
+                                            <i class="bi bi-play-fill text-white fs-4" style="margin-left: 2px;"></i>
+                                        </div>
+                                        <div class="text-start">
+                                            <p class="fw-bold mb-0" style="font-size: 0.9rem; line-height: 1.2;">Virtual Tour</p>
+                                            <p class="mb-0 opacity-75" style="font-size: 0.72rem; line-height: 1.2;">Lihat suasana tenant kami</p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
@@ -716,17 +725,17 @@
     }
 
     .btn-hero-3d {
-        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        background: var(--primary);
         color: white;
-        padding: 14px 28px;
-        border-radius: 14px;
+        padding: 16px 32px;
+        border-radius: 16px;
         font-weight: 700;
         text-decoration: none;
         display: flex;
         align-items: center;
         gap: 10px;
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        box-shadow: 0 8px 30px rgba(var(--primary-rgb), 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        box-shadow: 0 12px 24px -8px rgba(81, 22, 208, 0.3);
         font-size: 0.95rem;
         position: relative;
         overflow: hidden;
@@ -748,29 +757,26 @@
     }
 
     .btn-hero-3d:hover {
-        transform: translateY(-4px) scale(1.03);
-        box-shadow: 0 16px 40px rgba(var(--primary-rgb), 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        transform: translateY(-4px);
+        box-shadow: 0 20px 30px -8px rgba(81, 22, 208, 0.4);
         color: white;
     }
 
     .btn-outline-3d {
-        padding: 14px 28px;
-        border: 1px solid var(--border-light);
-        background: rgba(255, 255, 255, 0.03);
-        color: var(--text-primary);
-        border-radius: 14px;
+        padding: 16px 32px;
+        border: 2px solid var(--secondary);
+        background: #ffffff;
+        color: var(--secondary) !important;
+        border-radius: 16px;
         text-decoration: none;
-        font-weight: 600;
-        transition: all 0.4s ease;
+        font-weight: 700;
+        transition: all 0.3s ease;
         font-size: 0.95rem;
-        backdrop-filter: blur(10px);
     }
 
     .btn-outline-3d:hover {
-        background: rgba(var(--primary-rgb), 0.1);
-        border-color: rgba(var(--primary-rgb), 0.3);
-        color: var(--primary-light);
-        transform: translateY(-3px);
+        background: rgba(0, 109, 55, 0.08);
+        transform: translateY(-4px);
     }
 
     /* Media Card 3D & Hardware-Accelerated Video Rendering */
@@ -781,13 +787,15 @@
     }
 
     .media-card-3d {
-        background: #ffffff;
-        padding: 6px;
-        border-radius: 24px;
-        border: 1px solid rgba(81, 22, 208, 0.15);
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 16px;
+        border-radius: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.6);
         position: relative;
         overflow: hidden;
-        box-shadow: 0 20px 45px rgba(81, 22, 208, 0.12);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
         transform: translateZ(0);
         will-change: transform;
         backface-visibility: hidden;
@@ -798,14 +806,14 @@
         position: absolute;
         inset: -2px;
         background: linear-gradient(135deg, rgba(81, 22, 208, 0.15) 0%, transparent 50%, rgba(0, 109, 55, 0.15) 100%);
-        border-radius: 24px;
+        border-radius: 40px;
         z-index: -1;
         pointer-events: none;
     }
 
     .video-container {
         position: relative;
-        border-radius: 20px;
+        border-radius: 32px;
         overflow: hidden;
         aspect-ratio: 16/9;
         background: #0f172a;
