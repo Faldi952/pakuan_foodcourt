@@ -123,21 +123,21 @@
                             </div>
                         </div>
                         <div class="gallery-info-3d">
-                            <h5>Tenant KECIL</h5>
+                            <h5 class="fw-bold text-dark-bold">Tenant KECIL</h5>
                             <p class="mb-3 text-muted small">Dikhususkan untuk minuman atau snack ringan.</p>
                             
                             <!-- Spesifikasi -->
-                            <div class="tenant-specs text-start mb-3" style="font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 10px; display: flex; flex-direction: column; gap: 4px;">
-                                <div class="spec-item text-white-50"><i class="bi bi-check2-circle text-success me-1"></i> Tersedia meja tenant</div>
-                                <div class="spec-item text-white-50"><i class="bi bi-check2-circle text-success me-1"></i> Wastafel pencuci piring</div>
-                                <div class="spec-item text-white-50" style="color: #60a5fa !important;"><i class="bi bi-plus-circle-fill text-primary-light me-1" style="color: #60a5fa !important;"></i> Include: Air, listrik, wifi, sampah</div>
+                            <div class="tenant-specs text-start mb-3" style="font-size: 0.85rem; border-top: 1px solid rgba(124,58,237,0.1); padding-top: 10px; display: flex; flex-direction: column; gap: 4px;">
+                                <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Tersedia meja tenant</div>
+                                <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Wastafel pencuci piring</div>
+                                <div class="spec-item fw-bold" style="color: #7c3aed !important;"><i class="bi bi-plus-circle-fill me-1" style="color: #7c3aed !important;"></i> Include: Air, listrik, wifi, sampah</div>
                             </div>
 
-                            <div class="mt-2 pt-2" style="border-top: 1px solid rgba(255, 255, 255, 0.08);">
-                                <span class="d-block text-muted small uppercase tracking-wider mb-1" style="font-size: 0.7rem; font-weight: 700;">Harga Sewa</span>
-                                <span class="fw-bold" style="font-size: 1.25rem; color: #34d399; font-family: 'Space Grotesk', sans-serif;">
+                            <div class="mt-2 pt-2" style="border-top: 1px solid rgba(124, 58, 237, 0.1);">
+                                <span class="d-block text-muted small uppercase tracking-wider mb-1" style="font-size: 0.75rem; font-weight: 700;">Harga Sewa</span>
+                                <span class="fw-bold" style="font-size: 1.25rem; color: #059669; font-family: 'Space Grotesk', sans-serif;">
                                     @if($hargaKecil)
-                                        Rp {{ number_format($hargaKecil, 0, ',', '.') }}<span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;"> / bln</span>
+                                        Rp {{ number_format($hargaKecil, 0, ',', '.') }}<span style="font-size: 0.75rem; color: #475569; font-weight: normal;"> / bln</span>
                                     @else
                                         -
                                     @endif
@@ -151,28 +151,28 @@
                     <div class="gallery-card-3d hover-pointer tilt-card" onclick="openGallery('sedang')">
                         <div class="gallery-img-3d">
                             <img src="{{ asset('images/ts/ts7.jpg') }}" alt="Tenant Sedang">
-                            <div class="gallery-size-badge" style="background: var(--primary);">Sedang (2.5x2.5m)</div>
+                            <div class="gallery-size-badge" style="background: #7c3aed;">Sedang (2.5x2.5m)</div>
                             <div class="gallery-overlay-3d">
                                 <i class="bi bi-images"></i> Lihat Galeri
                             </div>
                         </div>
                         <div class="gallery-info-3d">
-                            <h5>Tenant Sedang / Booth</h5>
+                            <h5 class="fw-bold text-dark-bold">Tenant Sedang / Booth</h5>
                             <p class="mb-3 text-muted small">Dikhususkan untuk makanan berat.</p>
                             
                             <!-- Spesifikasi -->
-                            <div class="tenant-specs text-start mb-3" style="font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 10px; display: flex; flex-direction: column; gap: 4px;">
-                                <div class="spec-item text-white-50"><i class="bi bi-check2-circle text-success me-1"></i> Tersedia meja tenant</div>
-                                <div class="spec-item text-white-50"><i class="bi bi-check2-circle text-success me-1"></i> Wastafel pencuci piring</div>
-                                <div class="spec-item text-white-50"><i class="bi bi-check2-circle text-success me-1"></i> Meja kompor</div>
-                                <div class="spec-item text-white-50" style="color: #60a5fa !important;"><i class="bi bi-plus-circle-fill text-primary-light me-1" style="color: #60a5fa !important;"></i> Include: Air, listrik, wifi, sampah</div>
+                            <div class="tenant-specs text-start mb-3" style="font-size: 0.85rem; border-top: 1px solid rgba(124,58,237,0.1); padding-top: 10px; display: flex; flex-direction: column; gap: 4px;">
+                                <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Tersedia meja tenant</div>
+                                <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Wastafel pencuci piring</div>
+                                <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Meja kompor</div>
+                                <div class="spec-item fw-bold" style="color: #7c3aed !important;"><i class="bi bi-plus-circle-fill me-1" style="color: #7c3aed !important;"></i> Include: Air, listrik, wifi, sampah</div>
                             </div>
 
-                            <div class="mt-2 pt-2" style="border-top: 1px solid rgba(255, 255, 255, 0.08);">
-                                <span class="d-block text-muted small uppercase tracking-wider mb-1" style="font-size: 0.7rem; font-weight: 700;">Harga Sewa</span>
-                                <span class="fw-bold" style="font-size: 1.25rem; color: #34d399; font-family: 'Space Grotesk', sans-serif;">
+                            <div class="mt-2 pt-2" style="border-top: 1px solid rgba(124, 58, 237, 0.1);">
+                                <span class="d-block text-muted small uppercase tracking-wider mb-1" style="font-size: 0.75rem; font-weight: 700;">Harga Sewa</span>
+                                <span class="fw-bold" style="font-size: 1.25rem; color: #059669; font-family: 'Space Grotesk', sans-serif;">
                                     @if($hargaSedang)
-                                        Rp {{ number_format($hargaSedang, 0, ',', '.') }}<span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;"> / bln</span>
+                                        Rp {{ number_format($hargaSedang, 0, ',', '.') }}<span style="font-size: 0.75rem; color: #475569; font-weight: normal;"> / bln</span>
                                     @else
                                         -
                                     @endif
@@ -186,28 +186,28 @@
                     <div class="gallery-card-3d hover-pointer tilt-card" onclick="openGallery('besar')">
                         <div class="gallery-img-3d">
                             <img src="{{ asset('images/tb/tb9.jpg') }}" alt="Tenant Besar">
-                            <div class="gallery-size-badge" style="background: var(--accent);">Besar (3x3m)</div>
+                            <div class="gallery-size-badge" style="background: #f59e0b;">Besar (3x3m)</div>
                             <div class="gallery-overlay-3d">
                                 <i class="bi bi-images"></i> Lihat Galeri
                             </div>
                         </div>
                         <div class="gallery-info-3d">
-                            <h5>Tenant Besar / Booth</h5>
+                            <h5 class="fw-bold text-dark-bold">Tenant Besar / Booth</h5>
                             <p class="mb-3 text-muted small">Space luas untuk operasional penuh.</p>
                             
                             <!-- Spesifikasi -->
-                            <div class="tenant-specs text-start mb-3" style="font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 10px; display: flex; flex-direction: column; gap: 4px;">
-                                <div class="spec-item text-white-50"><i class="bi bi-check2-circle text-success me-1"></i> Tersedia meja tenant</div>
-                                <div class="spec-item text-white-50"><i class="bi bi-check2-circle text-success me-1"></i> Wastafel pencuci piring</div>
-                                <div class="spec-item text-white-50"><i class="bi bi-check2-circle text-success me-1"></i> Meja kompor</div>
-                                <div class="spec-item text-white-50" style="color: #60a5fa !important;"><i class="bi bi-plus-circle-fill text-primary-light me-1" style="color: #60a5fa !important;"></i> Include: Air, listrik, wifi, sampah</div>
+                            <div class="tenant-specs text-start mb-3" style="font-size: 0.85rem; border-top: 1px solid rgba(124,58,237,0.1); padding-top: 10px; display: flex; flex-direction: column; gap: 4px;">
+                                <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Tersedia meja tenant</div>
+                                <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Wastafel pencuci piring</div>
+                                <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Meja kompor</div>
+                                <div class="spec-item fw-bold" style="color: #7c3aed !important;"><i class="bi bi-plus-circle-fill me-1" style="color: #7c3aed !important;"></i> Include: Air, listrik, wifi, sampah</div>
                             </div>
 
-                            <div class="mt-2 pt-2" style="border-top: 1px solid rgba(255, 255, 255, 0.08);">
-                                <span class="d-block text-muted small uppercase tracking-wider mb-1" style="font-size: 0.7rem; font-weight: 700;">Harga Sewa</span>
-                                <span class="fw-bold" style="font-size: 1.25rem; color: #34d399; font-family: 'Space Grotesk', sans-serif;">
+                            <div class="mt-2 pt-2" style="border-top: 1px solid rgba(124, 58, 237, 0.1);">
+                                <span class="d-block text-muted small uppercase tracking-wider mb-1" style="font-size: 0.75rem; font-weight: 700;">Harga Sewa</span>
+                                <span class="fw-bold" style="font-size: 1.25rem; color: #059669; font-family: 'Space Grotesk', sans-serif;">
                                     @if($hargaBesar)
-                                        Rp {{ number_format($hargaBesar, 0, ',', '.') }}<span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;"> / bln</span>
+                                        Rp {{ number_format($hargaBesar, 0, ',', '.') }}<span style="font-size: 0.75rem; color: #475569; font-weight: normal;"> / bln</span>
                                     @else
                                         -
                                     @endif
@@ -994,9 +994,10 @@
     }
 
     .gallery-card-3d {
-        background: linear-gradient(145deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
-        border: 1px solid var(--border);
-        border-radius: 20px;
+        background: #ffffff;
+        border: 1px solid rgba(124, 58, 237, 0.14);
+        border-radius: 24px;
+        box-shadow: 0 16px 40px rgba(124, 58, 237, 0.08);
         overflow: hidden;
         transition: all 0.4s ease;
         height: 100%;
