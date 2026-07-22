@@ -265,8 +265,8 @@
 {{-- --- CSS 3D MODERN & RESPONSIVE --- --}}
 <style>
     :root {
-        --hero-gradient-1: #4f46e5;
-        --hero-gradient-2: #06b6d4;
+        --hero-gradient-1: #7c3aed;
+        --hero-gradient-2: #10b981;
     }
 
     /* ========== LEVITATE SHOWCASE CARDS ========== */
@@ -277,11 +277,11 @@
 
     .levitate-card-3d {
         background: #ffffff;
-        border: 1px solid rgba(15, 23, 42, 0.08);
-        border-radius: 24px;
+        border: 1px solid rgba(124, 58, 237, 0.12);
+        border-radius: 28px;
         position: relative;
         overflow: hidden;
-        box-shadow: 0 15px 45px rgba(15, 23, 42, 0.06);
+        box-shadow: 0 18px 45px rgba(124, 58, 237, 0.08);
         transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         height: 100%;
         display: flex;
@@ -290,17 +290,17 @@
 
     .levitate-card-3d:hover {
         transform: translateY(-8px) scale(1.02);
-        box-shadow: 0 25px 60px rgba(79, 70, 229, 0.12), 0 0 30px rgba(6, 182, 212, 0.1);
-        border-color: rgba(79, 70, 229, 0.25);
+        box-shadow: 0 25px 60px rgba(124, 58, 237, 0.16), 0 0 35px rgba(16, 185, 129, 0.14);
+        border-color: rgba(124, 58, 237, 0.3);
     }
 
     .levitate-card-badge {
         position: absolute;
         top: 18px;
         left: 18px;
-        background: rgba(79, 70, 229, 0.08);
-        border: 1px solid rgba(79, 70, 229, 0.2);
-        color: var(--primary);
+        background: rgba(124, 58, 237, 0.08);
+        border: 1px solid rgba(124, 58, 237, 0.2);
+        color: var(--primary-dark);
         font-weight: 700;
         font-size: 0.75rem;
         padding: 5px 14px;
@@ -310,7 +310,7 @@
     }
 
     .levitate-img-box {
-        background: radial-gradient(circle at 50% 40%, #ffffff 40%, #f1f5f9 100%);
+        background: radial-gradient(circle at 50% 40%, #ffffff 35%, #f5f3ff 100%);
         padding: 40px 20px 20px;
         display: flex;
         flex-direction: column;
@@ -318,26 +318,27 @@
         justify-content: center;
         min-height: 280px;
         position: relative;
+        border-bottom: 1px solid rgba(124, 58, 237, 0.06);
     }
 
     .btn-sm-levitate {
         display: inline-flex;
         align-items: center;
-        background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+        background: linear-gradient(135deg, var(--primary) 0%, var(--accent-green) 100%);
         color: white;
-        padding: 8px 20px;
-        border-radius: 12px;
+        padding: 9px 22px;
+        border-radius: 14px;
         font-weight: 600;
         font-size: 0.85rem;
         text-decoration: none;
         transition: all 0.3s ease;
-        box-shadow: 0 4px 15px rgba(79, 70, 229, 0.2);
+        box-shadow: 0 6px 20px rgba(124, 58, 237, 0.22);
     }
 
     .btn-sm-levitate:hover {
         color: white;
         transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(79, 70, 229, 0.35);
+        box-shadow: 0 10px 28px rgba(124, 58, 237, 0.38);
     }
 
     /* ========== HERO 3D ========== */
