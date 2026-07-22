@@ -144,31 +144,62 @@ class LandingPageController extends Controller
     // 5. Halaman Proposal (cache 2 menit, bust saat ada filter)
     public function infoProposal(Request $request)
     {
-        // Jenis usaha list di-cache
+        // Get dropdown lists
         $jenisUsahaList = Cache::remember('landing.jenis_usaha_list', 600, function () {
             return Proposal::whereNotNull('jenis_usaha')
                 ->distinct()
                 ->pluck('jenis_usaha');
         });
 
+        $lokasiList = Cache::remember('landing.lokasi_list', 600, function () {
+            return Proposal::whereNotNull('lokasi_diinginkan')
+                ->distinct()
+                ->pluck('lokasi_diinginkan');
+        });
+
         // Proposals dengan filter — gunakan cache key dinamis
         $filterJenis = $request->get('jenis', 'all');
-        $cacheKey    = "landing.proposals.filter.{$filterJenis}";
+        $filterLokasi = $request->get('lokasi', 'all');
+        $filterStatus = $request->get('status_akhir', 'all');
+        
+        $cacheKey = "landing.proposals.filter.{$filterJenis}.{$filterLokasi}.{$filterStatus}";
 
-        $proposals = Cache::remember($cacheKey, 120, function () use ($filterJenis) {
-            $query = Proposal::where(function ($q) {
-                $q->where('di_seleksi', true)
-                  ->orWhereIn('status', ['disetujui', 'ditolak', 'diproses']);
-            });
+        $proposals = Cache::remember($cacheKey, 120, function () use ($filterJenis, $filterLokasi, $filterStatus) {
+            $query = Proposal::query(); // Tampilkan semua proposal
 
             if ($filterJenis && $filterJenis !== 'all') {
                 $query->where('jenis_usaha', $filterJenis);
             }
 
+            if ($filterLokasi && $filterLokasi !== 'all') {
+                $query->where('lokasi_diinginkan', $filterLokasi);
+            }
+
+            if ($filterStatus && $filterStatus !== 'all') {
+                if ($filterStatus === 'disetujui') {
+                    $query->whereIn('status', ['disetujui', 'approved']);
+                } elseif ($filterStatus === 'ditolak') {
+                    $query->where(function($q) {
+                        $q->whereIn('status', ['ditolak', 'rejected'])
+                          ->orWhere('status_spv', 'rejected')
+                          ->orWhere('status_mo', 'rejected')
+                          ->orWhere('status_gm', 'rejected');
+                    });
+                } elseif ($filterStatus === 'diproses') {
+                    $query->where(function($q) {
+                        $q->where('status', 'diproses')
+                          ->orWhere('di_seleksi', true);
+                    })->whereNotIn('status', ['disetujui', 'approved', 'ditolak', 'rejected']);
+                } elseif ($filterStatus === 'diajukan') {
+                    $query->where('status', 'pending')
+                          ->where('di_seleksi', false);
+                }
+            }
+
             return $query->orderBy('created_at', 'asc')->get();
         });
 
-        return view('landing.proposal', compact('proposals', 'jenisUsahaList'));
+        return view('landing.proposal', compact('proposals', 'jenisUsahaList', 'lokasiList'));
     }
 
     public function saran()

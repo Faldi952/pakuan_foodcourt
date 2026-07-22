@@ -16,28 +16,59 @@
                 <p class="proposal-main-subtitle">Lacak status proposal Anda secara real-time.</p>
             </div>
 
-            {{-- BAGIAN FILTER (JENIS USAHA) --}}
-            <div class="row justify-content-center mb-4">
-                <div class="col-lg-6 col-md-8 reveal">
-                    <form action="" method="GET">
-                        <div class="filter-wrapper-3d">
-                            <span class="filter-icon"><i class="bi bi-funnel-fill"></i></span>
-                            <select name="jenis" class="filter-select-3d" onchange="this.form.submit()">
-                                <option value="">Semua Jenis Usaha</option>
-                                @foreach ($jenisUsahaList as $jenis)
-                                    <option value="{{ $jenis }}" {{ request('jenis') == $jenis ? 'selected' : '' }}>
-                                        {{ $jenis }}
-                                    </option>
-                                @endforeach
-                            </select>
-                            <button type="submit" class="filter-btn-3d">Filter</button>
+            {{-- BAGIAN FILTER (JENIS, LOKASI, STATUS) --}}
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-10 reveal">
+                    <form action="" method="GET" class="row g-3 justify-content-center">
+                        {{-- Filter Jenis Usaha --}}
+                        <div class="col-md-4">
+                            <div class="filter-wrapper-3d">
+                                <span class="filter-icon"><i class="bi bi-funnel-fill"></i></span>
+                                <select name="jenis" class="filter-select-3d" onchange="this.form.submit()">
+                                    <option value="all">Semua Jenis Usaha</option>
+                                    @foreach ($jenisUsahaList as $jenis)
+                                        <option value="{{ $jenis }}" {{ request('jenis') == $jenis ? 'selected' : '' }}>
+                                            {{ $jenis }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
                         </div>
-                        <div class="text-center mt-2 d-none d-md-block">
-                            <small class="text-muted fst-italic">
-                                *Menampilkan urutan dari proposal yang masuk lebih awal.
-                            </small>
+
+                        {{-- Filter Lokasi Diinginkan --}}
+                        <div class="col-md-4">
+                            <div class="filter-wrapper-3d">
+                                <span class="filter-icon"><i class="bi bi-geo-alt-fill"></i></span>
+                                <select name="lokasi" class="filter-select-3d" onchange="this.form.submit()">
+                                    <option value="all">Semua Lokasi / Slot</option>
+                                    @foreach ($lokasiList as $lokasi)
+                                        <option value="{{ $lokasi }}" {{ request('lokasi') == $lokasi ? 'selected' : '' }}>
+                                            {{ $lokasi }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+
+                        {{-- Filter Status Akhir --}}
+                        <div class="col-md-4">
+                            <div class="filter-wrapper-3d">
+                                <span class="filter-icon"><i class="bi bi-check-circle-fill"></i></span>
+                                <select name="status_akhir" class="filter-select-3d" onchange="this.form.submit()">
+                                    <option value="all">Semua Status</option>
+                                    <option value="diajukan" {{ request('status_akhir') == 'diajukan' ? 'selected' : '' }}>DIAJUKAN</option>
+                                    <option value="diproses" {{ request('status_akhir') == 'diproses' ? 'selected' : '' }}>DALAM SELEKSI</option>
+                                    <option value="disetujui" {{ request('status_akhir') == 'disetujui' ? 'selected' : '' }}>DISETUJUI</option>
+                                    <option value="ditolak" {{ request('status_akhir') == 'ditolak' ? 'selected' : '' }}>DITOLAK</option>
+                                </select>
+                            </div>
                         </div>
                     </form>
+                    <div class="text-center mt-3 d-none d-md-block">
+                        <small class="text-muted fst-italic">
+                            *Menampilkan urutan dari proposal yang masuk lebih awal.
+                        </small>
+                    </div>
                 </div>
             </div>
 
@@ -71,9 +102,10 @@
                             <thead>
                                 <tr>
                                     <th style="width: 20%">Tanggal</th>
-                                    <th style="width: 30%">Judul Proposal</th>
-                                    <th style="width: 25%">Jenis Usaha</th>
-                                    <th style="width: 25%" class="text-center">Status Akhir</th>
+                                    <th style="width: 25%">Judul Proposal</th>
+                                    <th style="width: 20%">Jenis Usaha</th>
+                                    <th style="width: 20%">Lokasi Kios</th>
+                                    <th style="width: 15%" class="text-center">Status Akhir</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -127,6 +159,11 @@
                                                 <i class="bi bi-shop me-1" style="color: #000000 !important;"></i> {{ $proposal->jenis_usaha }}
                                             </span>
                                         </td>
+                                        <td>
+                                            <span class="jenis-badge-3d" style="color: #000000 !important; border-color: rgba(0, 0, 0, 0.12); background: rgba(0, 0, 0, 0.04);">
+                                                <i class="bi bi-geo-alt-fill me-1" style="color: #000000 !important;"></i> {{ $proposal->lokasi_diinginkan ?? '-' }}
+                                            </span>
+                                        </td>
                                         <td class="text-center">
                                             <span class="status-badge-3d {{ $badgeClass }}">
                                                 {{ $finalStatus }}
@@ -135,7 +172,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="4" class="text-center py-5 text-muted">
+                                        <td colspan="5" class="text-center py-5 text-muted">
                                             <i class="bi bi-inbox mb-2 d-block" style="font-size: 2rem;"></i>
                                             Belum ada data proposal.
                                         </td>
@@ -196,10 +233,15 @@
                             <i class="bi bi-person me-1"></i> {{ $proposal->nama_pengaju }}
                         </p>
 
-                        <div class="d-flex align-items-center">
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
                             <span class="jenis-badge-3d small" style="color: #000000 !important; border-color: rgba(0, 0, 0, 0.12); background: rgba(0, 0, 0, 0.04);">
                                 <i class="bi bi-shop me-1" style="color: #000000 !important;"></i> {{ $proposal->jenis_usaha }}
                             </span>
+                            @if($proposal->lokasi_diinginkan)
+                                <span class="jenis-badge-3d small" style="color: #000000 !important; border-color: rgba(0, 0, 0, 0.12); background: rgba(0, 0, 0, 0.04);">
+                                    <i class="bi bi-geo-alt-fill me-1" style="color: #000000 !important;"></i> {{ $proposal->lokasi_diinginkan }}
+                                </span>
+                            @endif
                         </div>
                     </div>
                 @empty
