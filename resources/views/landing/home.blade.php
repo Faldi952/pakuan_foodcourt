@@ -80,19 +80,20 @@
         <div class="hero-orb orb-3"></div>
     </section>
 
-    {{-- 2. FORMULIR PENGAJUAN PROPOSAL SECTION --}}
+    {{-- 2. PENGAJUAN PROPOSAL SHOWCASE BANNER & MODAL FORM --}}
     <section id="form-proposal" class="proposal-section py-5">
         <div class="container py-4">
-            <div class="text-center mb-5 reveal">
-                <span class="section-badge"><i class="bi bi-file-earmark-text-fill me-1"></i> REGISTRASI KEMITRAAN</span>
-                <h2 class="section-title-3d">Formulir Pengajuan Proposal</h2>
+            <div class="text-center mb-4 reveal">
+                <span class="section-badge"><i class="bi bi-file-earmark-text-fill me-1"></i> REGISTRASI KEMITRAAN TENANT</span>
+                <h2 class="section-title-3d">Kemitraan Pakuan Food Court</h2>
                 <div class="title-line-3d mx-auto mb-3"></div>
-                <p class="text-secondary max-w-600 mx-auto">Bergabunglah menjadi mitra tenant Pakuan Food Court. Lengkapi formulir di bawah ini dengan informasi akurat.</p>
+                <p class="text-secondary max-w-600 mx-auto">Ingin membuka usaha kuliner atau bisnis retail di Pakuan Food Court? Ajukan proposal usaha Anda secara mudah, cepat & praktis.</p>
             </div>
 
             <div class="row justify-content-center">
                 <div class="col-lg-8 col-xl-7 reveal-3d">
-
+                    
+                    {{-- Alert Messages --}}
                     @if(session('success'))
                         <div class="alert alert-success border-0 shadow-sm p-4 rounded-4 mb-4" style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid #10b981 !important;">
                             <div class="d-flex align-items-center gap-3">
@@ -121,163 +122,216 @@
                         </div>
                     @endif
 
-                    <div class="proposal-card-centered">
-                        <form action="{{ route('landing.store-proposal') }}" method="POST" enctype="multipart/form-data">
-                            @csrf
-                            
-                            {{-- Section 1: Data Pengaju --}}
-                            <div class="mb-4">
-                                <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
-                                    <span class="badge rounded-circle p-2" style="background: rgba(124, 58, 237, 0.1); color: #7c3aed;">
-                                        <i class="bi bi-person-badge-fill"></i>
-                                    </span>
-                                    <h5 class="fw-bold mb-0 text-primary-dark fs-6">1. DATA DIRI PENGAJU</h5>
-                                </div>
+                    {{-- Beautiful Call-to-Action Card --}}
+                    <div class="proposal-banner-card text-center p-5 rounded-4 shadow-lg border">
+                        <div class="proposal-banner-icon mx-auto mb-3">
+                            <i class="bi bi-journal-plus"></i>
+                        </div>
+                        <h3 class="fw-extrabold text-primary-dark mb-2">Ingin Menjadi Tenant Kami?</h3>
+                        <p class="text-secondary mb-4 mx-auto" style="max-width: 480px; font-size: 0.95rem;">
+                            Klik tombol di bawah ini untuk mengisi formulir pendaftaran proposal online dan kirimkan konsep usaha Anda kepada tim kami.
+                        </p>
 
-                                <div class="row g-3">
-                                    <div class="col-md-6">
-                                        <label for="nama_pengaju" class="form-label-modern">Nama Lengkap Pengaju <span class="text-danger">*</span></label>
-                                        <input type="text" name="nama_pengaju" id="nama_pengaju" class="form-control-modern" 
-                                            placeholder="Contoh: Budi Santoso" value="{{ old('nama_pengaju') }}" required>
-                                    </div>
+                        <button type="button" class="btn-buat-proposal-trigger" data-bs-toggle="modal" data-bs-target="#modalFormulirProposal">
+                            <i class="bi bi-pencil-square fs-5 me-2"></i> Buat Proposal / Isi Formulir
+                        </button>
 
-                                    <div class="col-md-6">
-                                        <label for="email_pengaju" class="form-label-modern">Alamat Email Aktif <span class="text-danger">*</span></label>
-                                        <input type="email" name="email_pengaju" id="email_pengaju" class="form-control-modern" 
-                                            placeholder="nama@email.com" value="{{ old('email_pengaju') }}" required>
-                                    </div>
-
-                                    <div class="col-md-12">
-                                        <label for="no_telepon" class="form-label-modern">Nomor WhatsApp / HP <span class="text-danger">*</span></label>
-                                        <input type="tel" name="no_telepon" id="no_telepon" class="form-control-modern" 
-                                            placeholder="081234567890" value="{{ old('no_telepon') }}" required>
-                                    </div>
-                                </div>
+                        <div class="d-flex justify-content-center flex-wrap gap-4 mt-4 pt-2 text-muted small">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-lightning-charge-fill text-warning"></i>
+                                <span>Proses Pengajuan 24 Jam</span>
                             </div>
-
-                            {{-- Section 2: Detail Usaha & Lokasi --}}
-                            <div class="mb-4">
-                                <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
-                                    <span class="badge rounded-circle p-2" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
-                                        <i class="bi bi-shop"></i>
-                                    </span>
-                                    <h5 class="fw-bold mb-0 text-primary-dark fs-6">2. KATEGORI PROPOSAL & LOKASI DIINGINKAN</h5>
-                                </div>
-
-                                <div class="row g-3">
-                                    {{-- Kategori Proposal Dropdown --}}
-                                    <div class="col-md-6 position-relative">
-                                        <label for="jenis_usaha_select" class="form-label-modern">Kategori Proposal <span class="text-danger">*</span></label>
-                                        <div class="search-select-box">
-                                            <input type="text" id="categoryFilterInput" class="form-control-modern mb-1 text-sm" 
-                                                placeholder="🔍 Filter kategori proposal..." autocomplete="off" onkeyup="filterCategories()">
-                                            <select name="jenis_usaha" id="jenis_usaha_select" class="form-select-modern" required>
-                                                <option value="" disabled {{ old('jenis_usaha') ? '' : 'selected' }}>-- Pilih Kategori Proposal --</option>
-                                                <option value="Minuman" {{ old('jenis_usaha') == 'Minuman' ? 'selected' : '' }}>Minuman</option>
-                                                <option value="Makanan Ringan" {{ old('jenis_usaha') == 'Makanan Ringan' ? 'selected' : '' }}>Makanan Ringan</option>
-                                                <option value="Makanan Berat" {{ old('jenis_usaha') == 'Makanan Berat' ? 'selected' : '' }}>Makanan Berat</option>
-                                                <option value="Campur (Makanan & Minuman)" {{ old('jenis_usaha') == 'Campur (Makanan & Minuman)' ? 'selected' : '' }}>Campur (Makanan & Minuman)</option>
-                                                <option value="Lainnya / Jasa" {{ old('jenis_usaha') == 'Lainnya / Jasa' ? 'selected' : '' }}>Lainnya / Jasa</option>
-                                            </select>
-                                        </div>
-                                    </div>
-
-                                    {{-- Lokasi Diinginkan Dropdown (Filtered by Jenis Tenant in DB) --}}
-                                    <div class="col-md-6 position-relative">
-                                        <label for="lokasi_diinginkan_select" class="form-label-modern">Lokasi Diinginkan / Jenis Tenant <span class="text-danger">*</span></label>
-                                        <div class="search-select-box">
-                                            <input type="text" id="lokasiFilterInput" class="form-control-modern mb-1 text-sm" 
-                                                placeholder="🔍 Filter lokasi / jenis tenant..." autocomplete="off" onkeyup="filterLokasi()">
-                                            <select name="lokasi_diinginkan" id="lokasi_diinginkan_select" class="form-select-modern" required>
-                                                <option value="" disabled {{ old('lokasi_diinginkan') ? '' : 'selected' }}>-- Pilih Lokasi / Jenis Tenant --</option>
-                                                @if(isset($jenisTenants) && count($jenisTenants) > 0)
-                                                    @foreach($jenisTenants as $jt)
-                                                        <option value="{{ $jt->jenis_tenant }}" {{ old('lokasi_diinginkan') == $jt->jenis_tenant ? 'selected' : '' }}>
-                                                            {{ $jt->jenis_tenant }} @if(!empty($jt->harga_sewa))(Rp {{ number_format($jt->harga_sewa, 0, ',', '.') }}/bln)@endif
-                                                        </option>
-                                                    @endforeach
-                                                @endif
-                                                <option value="Tenant Besar" {{ old('lokasi_diinginkan') == 'Tenant Besar' ? 'selected' : '' }}>Tenant Besar</option>
-                                                <option value="Tenant Sedang" {{ old('lokasi_diinginkan') == 'Tenant Sedang' ? 'selected' : '' }}>Tenant Sedang</option>
-                                                <option value="Tenant Kecil / Stand" {{ old('lokasi_diinginkan') == 'Tenant Kecil / Stand' ? 'selected' : '' }}>Tenant Kecil / Stand</option>
-                                                <option value="Booth Minuman / Bar Corner" {{ old('lokasi_diinginkan') == 'Booth Minuman / Bar Corner' ? 'selected' : '' }}>Booth Minuman / Bar Corner</option>
-                                                <option value="Lapak Kontainer / Outdoor" {{ old('lokasi_diinginkan') == 'Lapak Kontainer / Outdoor' ? 'selected' : '' }}>Lapak Kontainer / Outdoor</option>
-                                                <option value="Area Event & Promosi" {{ old('lokasi_diinginkan') == 'Area Event & Promosi' ? 'selected' : '' }}>Area Event & Promosi</option>
-                                                <option value="Lokasi Fleksibel / Rekomendasi Admin" {{ old('lokasi_diinginkan') == 'Lokasi Fleksibel / Rekomendasi Admin' ? 'selected' : '' }}>Lokasi Fleksibel / Rekomendasi Admin</option>
-                                            </select>
-                                        </div>
-                                    </div>
-
-                                    {{-- Judul Proposal & Estimasi Modal --}}
-                                    <div class="col-md-6">
-                                        <label for="judul_proposal" class="form-label-modern">Judul Proposal / Brand Usaha <span class="text-danger">*</span></label>
-                                        <input type="text" name="judul_proposal" id="judul_proposal" class="form-control-modern" 
-                                            placeholder="Contoh: Kemitraan Kopi Nusantara" value="{{ old('judul_proposal') }}" required>
-                                    </div>
-
-                                    <div class="col-md-6">
-                                        <label for="modal_usaha" class="form-label-modern">Estimasi Modal Usaha (Rp) <span class="text-muted fw-normal">(Opsional)</span></label>
-                                        <input type="number" name="modal_usaha" id="modal_usaha" class="form-control-modern" 
-                                            placeholder="Misal: 15000000" value="{{ old('modal_usaha') }}" min="0">
-                                    </div>
-
-                                    <div class="col-md-12">
-                                        <label for="deskripsi_usaha" class="form-label-modern">Deskripsi Singkat Usaha <span class="text-danger">*</span></label>
-                                        <textarea name="deskripsi_usaha" id="deskripsi_usaha" rows="3" class="form-control-modern" 
-                                            placeholder="Jelaskan konsep usaha, keunggulan menu, dan target pasar Anda secara ringkas..." required>{{ old('deskripsi_usaha') }}</textarea>
-                                    </div>
-                                </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-shield-check text-success"></i>
+                                <span>Verifikasi Admin Online</span>
                             </div>
-
-                            {{-- Section 3: Menu & Lampiran --}}
-                            <div class="mb-4">
-                                <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
-                                    <span class="badge rounded-circle p-2" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
-                                        <i class="bi bi-file-earmark-arrow-up-fill"></i>
-                                    </span>
-                                    <h5 class="fw-bold mb-0 text-primary-dark fs-6">3. DAFTAR MENU & DOKUMEN PROPOSAL</h5>
-                                </div>
-
-                                {{-- Dynamic Menu Inputs --}}
-                                <div class="mb-3">
-                                    <label class="form-label-modern">Daftar Menu Unggulan <span class="text-danger">*</span></label>
-                                    <div id="menuContainer">
-                                        <div class="row g-2 mb-2 menu-item-row">
-                                            <div class="col-md-7">
-                                                <input type="text" name="menu_names[]" class="form-control-modern" placeholder="Nama Menu (misal: Nasi Goreng Spesial)" required>
-                                            </div>
-                                            <div class="col-md-5">
-                                                <input type="file" name="menu_photos[]" class="form-control-modern" accept="image/*">
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-3 mt-1" onclick="addMenuRow()">
-                                        <i class="bi bi-plus-circle me-1"></i> Tambah Menu Lainnya
-                                    </button>
-                                </div>
-
-                                {{-- Proposal File Upload --}}
-                                <div class="mb-3">
-                                    <label for="file_proposal" class="form-label-modern">Upload File Dokumen Proposal (PDF/DOC) <span class="text-muted fw-normal">(Opsional, Maks 10MB)</span></label>
-                                    <input type="file" name="file_proposal" id="file_proposal" class="form-control-modern" accept=".pdf,.doc,.docx">
-                                </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-shop text-primary"></i>
+                                <span>Pilihan Kios Sesuai DB</span>
                             </div>
-
-                            {{-- Submit Button --}}
-                            <div class="text-center pt-3">
-                                <button type="submit" class="btn-proposal-submit">
-                                    <span>Kirim Proposal Kemitraan</span>
-                                    <i class="bi bi-send-fill"></i>
-                                </button>
-                            </div>
-
-                        </form>
+                        </div>
                     </div>
 
                 </div>
             </div>
         </div>
     </section>
+
+    {{-- MODAL FORMULIR PENGAJUAN PROPOSAL --}}
+    <div class="modal fade" id="modalFormulirProposal" tabindex="-1" aria-labelledby="modalFormulirProposalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 rounded-4 shadow-2xl overflow-hidden">
+                
+                {{-- Modal Header --}}
+                <div class="modal-header px-4 py-3 border-bottom position-relative" style="background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);">
+                    <div class="d-flex align-items-center gap-3 text-white">
+                        <div class="modal-header-icon bg-white bg-opacity-20 rounded-circle p-2 d-flex align-items-center justify-center">
+                            <i class="bi bi-file-earmark-text-fill fs-4 text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="modal-title fw-bold text-white fs-5 mb-0" id="modalFormulirProposalLabel">Formulir Pengajuan Proposal</h4>
+                            <p class="text-white-50 mb-0 small">Isi data permohonan kemitraan Anda di bawah ini secara akurat.</p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                {{-- Modal Body --}}
+                <div class="modal-body p-4 bg-white">
+                    <form action="{{ route('landing.store-proposal') }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        
+                        {{-- Section 1: Data Pengaju --}}
+                        <div class="mb-4">
+                            <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
+                                <span class="badge rounded-circle p-2" style="background: rgba(124, 58, 237, 0.1); color: #7c3aed;">
+                                    <i class="bi bi-person-badge-fill"></i>
+                                </span>
+                                <h5 class="fw-bold mb-0 text-primary-dark fs-6">1. DATA DIRI PENGAJU</h5>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="nama_pengaju" class="form-label-modern">Nama Lengkap Pengaju <span class="text-danger">*</span></label>
+                                    <input type="text" name="nama_pengaju" id="nama_pengaju" class="form-control-modern" 
+                                        placeholder="Contoh: Budi Santoso" value="{{ old('nama_pengaju') }}" required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="email_pengaju" class="form-label-modern">Alamat Email Aktif <span class="text-danger">*</span></label>
+                                    <input type="email" name="email_pengaju" id="email_pengaju" class="form-control-modern" 
+                                        placeholder="nama@email.com" value="{{ old('email_pengaju') }}" required>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <label for="no_telepon" class="form-label-modern">Nomor WhatsApp / HP <span class="text-danger">*</span></label>
+                                    <input type="tel" name="no_telepon" id="no_telepon" class="form-control-modern" 
+                                        placeholder="081234567890" value="{{ old('no_telepon') }}" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Section 2: Detail Usaha & Lokasi --}}
+                        <div class="mb-4">
+                            <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
+                                <span class="badge rounded-circle p-2" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                                    <i class="bi bi-shop"></i>
+                                </span>
+                                <h5 class="fw-bold mb-0 text-primary-dark fs-6">2. KATEGORI PROPOSAL & LOKASI DIINGINKAN</h5>
+                            </div>
+
+                            <div class="row g-3">
+                                {{-- Kategori Proposal Dropdown --}}
+                                <div class="col-md-6 position-relative">
+                                    <label for="jenis_usaha_select" class="form-label-modern">Kategori Proposal <span class="text-danger">*</span></label>
+                                    <div class="search-select-box">
+                                        <input type="text" id="categoryFilterInput" class="form-control-modern mb-1 text-sm" 
+                                            placeholder="🔍 Filter kategori proposal..." autocomplete="off" onkeyup="filterCategories()">
+                                        <select name="jenis_usaha" id="jenis_usaha_select" class="form-select-modern" required>
+                                            <option value="" disabled {{ old('jenis_usaha') ? '' : 'selected' }}>-- Pilih Kategori Proposal --</option>
+                                            <option value="Minuman" {{ old('jenis_usaha') == 'Minuman' ? 'selected' : '' }}>Minuman</option>
+                                            <option value="Makanan Ringan" {{ old('jenis_usaha') == 'Makanan Ringan' ? 'selected' : '' }}>Makanan Ringan</option>
+                                            <option value="Makanan Berat" {{ old('jenis_usaha') == 'Makanan Berat' ? 'selected' : '' }}>Makanan Berat</option>
+                                            <option value="Campur (Makanan & Minuman)" {{ old('jenis_usaha') == 'Campur (Makanan & Minuman)' ? 'selected' : '' }}>Campur (Makanan & Minuman)</option>
+                                            <option value="Lainnya / Jasa" {{ old('jenis_usaha') == 'Lainnya / Jasa' ? 'selected' : '' }}>Lainnya / Jasa</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                {{-- Lokasi Diinginkan Dropdown (Filtered by Jenis Tenant in DB) --}}
+                                <div class="col-md-6 position-relative">
+                                    <label for="lokasi_diinginkan_select" class="form-label-modern">Lokasi Diinginkan / Jenis Tenant <span class="text-danger">*</span></label>
+                                    <div class="search-select-box">
+                                        <input type="text" id="lokasiFilterInput" class="form-control-modern mb-1 text-sm" 
+                                            placeholder="🔍 Filter lokasi / jenis tenant..." autocomplete="off" onkeyup="filterLokasi()">
+                                        <select name="lokasi_diinginkan" id="lokasi_diinginkan_select" class="form-select-modern" required>
+                                            <option value="" disabled {{ old('lokasi_diinginkan') ? '' : 'selected' }}>-- Pilih Lokasi / Jenis Tenant --</option>
+                                            @if(isset($jenisTenants) && count($jenisTenants) > 0)
+                                                @foreach($jenisTenants as $jt)
+                                                    <option value="{{ $jt->jenis_tenant }}" {{ old('lokasi_diinginkan') == $jt->jenis_tenant ? 'selected' : '' }}>
+                                                        {{ $jt->jenis_tenant }} @if(!empty($jt->harga_sewa))(Rp {{ number_format($jt->harga_sewa, 0, ',', '.') }}/bln)@endif
+                                                    </option>
+                                                @endforeach
+                                            @endif
+                                            <option value="Tenant Besar" {{ old('lokasi_diinginkan') == 'Tenant Besar' ? 'selected' : '' }}>Tenant Besar</option>
+                                            <option value="Tenant Sedang" {{ old('lokasi_diinginkan') == 'Tenant Sedang' ? 'selected' : '' }}>Tenant Sedang</option>
+                                            <option value="Tenant Kecil / Stand" {{ old('lokasi_diinginkan') == 'Tenant Kecil / Stand' ? 'selected' : '' }}>Tenant Kecil / Stand</option>
+                                            <option value="Booth Minuman / Bar Corner" {{ old('lokasi_diinginkan') == 'Booth Minuman / Bar Corner' ? 'selected' : '' }}>Booth Minuman / Bar Corner</option>
+                                            <option value="Lapak Kontainer / Outdoor" {{ old('lokasi_diinginkan') == 'Lapak Kontainer / Outdoor' ? 'selected' : '' }}>Lapak Kontainer / Outdoor</option>
+                                            <option value="Area Event & Promosi" {{ old('lokasi_diinginkan') == 'Area Event & Promosi' ? 'selected' : '' }}>Area Event & Promosi</option>
+                                            <option value="Lokasi Fleksibel / Rekomendasi Admin" {{ old('lokasi_diinginkan') == 'Lokasi Fleksibel / Rekomendasi Admin' ? 'selected' : '' }}>Lokasi Fleksibel / Rekomendasi Admin</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                {{-- Judul Proposal & Estimasi Modal --}}
+                                <div class="col-md-6">
+                                    <label for="judul_proposal" class="form-label-modern">Judul Proposal / Brand Usaha <span class="text-danger">*</span></label>
+                                    <input type="text" name="judul_proposal" id="judul_proposal" class="form-control-modern" 
+                                        placeholder="Contoh: Kemitraan Kopi Nusantara" value="{{ old('judul_proposal') }}" required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="modal_usaha" class="form-label-modern">Estimasi Modal Usaha (Rp) <span class="text-muted fw-normal">(Opsional)</span></label>
+                                    <input type="number" name="modal_usaha" id="modal_usaha" class="form-control-modern" 
+                                        placeholder="Misal: 15000000" value="{{ old('modal_usaha') }}" min="0">
+                                </div>
+
+                                <div class="col-md-12">
+                                    <label for="deskripsi_usaha" class="form-label-modern">Deskripsi Singkat Usaha <span class="text-danger">*</span></label>
+                                    <textarea name="deskripsi_usaha" id="deskripsi_usaha" rows="3" class="form-control-modern" 
+                                        placeholder="Jelaskan konsep usaha, keunggulan menu, dan target pasar Anda secara ringkas..." required>{{ old('deskripsi_usaha') }}</textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Section 3: Menu & Lampiran --}}
+                        <div class="mb-4">
+                            <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
+                                <span class="badge rounded-circle p-2" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                                    <i class="bi bi-file-earmark-arrow-up-fill"></i>
+                                </span>
+                                <h5 class="fw-bold mb-0 text-primary-dark fs-6">3. DAFTAR MENU & DOKUMEN PROPOSAL</h5>
+                            </div>
+
+                            {{-- Dynamic Menu Inputs --}}
+                            <div class="mb-3">
+                                <label class="form-label-modern">Daftar Menu Unggulan <span class="text-danger">*</span></label>
+                                <div id="menuContainer">
+                                    <div class="row g-2 mb-2 menu-item-row">
+                                        <div class="col-md-7">
+                                            <input type="text" name="menu_names[]" class="form-control-modern" placeholder="Nama Menu (misal: Nasi Goreng Spesial)" required>
+                                        </div>
+                                        <div class="col-md-5">
+                                            <input type="file" name="menu_photos[]" class="form-control-modern" accept="image/*">
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-sm btn-outline-secondary rounded-3 mt-1" onclick="addMenuRow()">
+                                    <i class="bi bi-plus-circle me-1"></i> Tambah Menu Lainnya
+                                </button>
+                            </div>
+
+                            {{-- Proposal File Upload --}}
+                            <div class="mb-3">
+                                <label for="file_proposal" class="form-label-modern">Upload File Dokumen Proposal (PDF/DOC) <span class="text-muted fw-normal">(Opsional, Maks 10MB)</span></label>
+                                <input type="file" name="file_proposal" id="file_proposal" class="form-control-modern" accept=".pdf,.doc,.docx">
+                            </div>
+                        </div>
+
+                        {{-- Submit Button --}}
+                        <div class="text-center pt-3 border-top">
+                            <button type="submit" class="btn-proposal-submit">
+                                <span>Kirim Proposal Kemitraan</span>
+                                <i class="bi bi-send-fill"></i>
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 
     {{-- 3. PARTNERS LOGO MARQUEE --}}
     @if($mitras->count() > 0)
@@ -426,18 +480,19 @@
         position: relative;
     }
 
-    .proposal-card-centered {
+    /* ========== PROPOSAL BANNER CARD & TRIGGER BUTTON ========== */
+    .proposal-banner-card {
         background: #ffffff;
-        border: 1px solid rgba(124, 58, 237, 0.14);
+        border: 1px solid rgba(124, 58, 237, 0.16);
         border-radius: 28px;
-        padding: 42px 36px;
         box-shadow: 0 20px 50px rgba(124, 58, 237, 0.08);
         position: relative;
         overflow: hidden;
         margin: 0 auto;
+        transition: all 0.35s ease;
     }
 
-    .proposal-card-centered::before {
+    .proposal-banner-card::before {
         content: '';
         position: absolute;
         top: 0;
@@ -445,6 +500,40 @@
         width: 100%;
         height: 4px;
         background: linear-gradient(90deg, #7c3aed 0%, #10b981 50%, #f59e0b 100%);
+    }
+
+    .proposal-banner-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 22px;
+        background: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+        color: #7c3aed;
+        font-size: 2.2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-buat-proposal-trigger {
+        background: linear-gradient(135deg, #7c3aed 0%, #10b981 100%);
+        color: #ffffff;
+        padding: 16px 40px;
+        border-radius: 18px;
+        font-weight: 700;
+        font-size: 1.05rem;
+        border: none;
+        box-shadow: 0 12px 35px rgba(124, 58, 237, 0.28);
+        transition: all 0.35s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+    }
+
+    .btn-buat-proposal-trigger:hover {
+        transform: translateY(-4px) scale(1.03);
+        box-shadow: 0 18px 45px rgba(124, 58, 237, 0.42);
+        color: #ffffff;
     }
 
     .form-control-modern, .form-select-modern {
@@ -1470,4 +1559,14 @@
             }
         }
     }
+
+    @if($errors->any())
+    document.addEventListener('DOMContentLoaded', function() {
+        var proposalModalElement = document.getElementById('modalFormulirProposal');
+        if (proposalModalElement) {
+            var proposalModal = new bootstrap.Modal(proposalModalElement);
+            proposalModal.show();
+        }
+    });
+    @endif
 </script>
