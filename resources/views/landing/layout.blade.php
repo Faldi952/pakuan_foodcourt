@@ -10,7 +10,7 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@700&family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@700&family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
         rel="stylesheet">
 
     <style>
@@ -310,82 +310,113 @@
             font-weight: 700;
         }
 
+        /* Modern Typography & Nav Links */
         .nav-link {
-            font-weight: 600;
-            font-size: 0.925rem;
-            color: #000000 !important;
-            padding: 0.625rem 1rem !important;
-            border-radius: 12px;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #0f172a !important;
+            letter-spacing: 0.01em;
+            padding: 0.65rem 1.1rem !important;
+            border-radius: 14px;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             overflow: hidden;
+            display: inline-flex;
+            align-items: center;
         }
 
         .nav-link i {
-            font-size: 1rem;
+            font-size: 1.05rem;
+            color: #7c3aed;
             transition: all 0.3s ease;
-        }
-
-        .nav-link::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.15) 0%, rgba(var(--primary-rgb), 0.05) 100%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            border-radius: 12px;
         }
 
         .nav-link:hover {
-            color: var(--primary-light) !important;
+            color: #7c3aed !important;
+            background: rgba(124, 58, 237, 0.08);
             transform: translateY(-2px);
         }
 
-        .nav-link:hover::before {
-            opacity: 1;
-        }
-
         .nav-link:hover i {
-            transform: scale(1.15);
-            color: var(--primary-light);
+            transform: scale(1.2) rotate(-5deg);
+            color: #7c3aed;
         }
 
         .nav-link.active {
-            color: white !important;
-            background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.25) 0%, rgba(var(--primary-rgb), 0.12) 100%);
-            font-weight: 600;
-            box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.15);
+            color: #ffffff !important;
+            background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+            font-weight: 800;
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.28);
         }
 
-        .nav-link.active::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 50%;
-            height: 3px;
-            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
-            border-radius: 10px 10px 0 0;
-            box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.5);
+        .nav-link.active i {
+            color: #ffffff !important;
         }
 
-        .navbar-toggler {
-            border: 1px solid var(--border-light);
-            padding: 0.5rem;
-            border-radius: 10px;
-            transition: all 0.3s ease;
+        /* Modern Animated Hamburger Button */
+        .modern-hamburger-btn {
+            border: 1.5px solid rgba(124, 58, 237, 0.25) !important;
+            background: #ffffff !important;
+            padding: 9px 12px !important;
+            border-radius: 14px !important;
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.12) !important;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            outline: none !important;
         }
 
-        .navbar-toggler-icon {
-            filter: invert(1);
+        .modern-hamburger-btn:hover, .modern-hamburger-btn:focus {
+            transform: scale(1.05);
+            border-color: #7c3aed !important;
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.22) !important;
         }
 
-        .navbar-toggler:focus {
-            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.25);
+        .hamburger-box {
+            width: 22px;
+            height: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .hamburger-line {
+            width: 100%;
+            height: 2.5px;
+            background: linear-gradient(90deg, #7c3aed 0%, #10b981 100%);
+            border-radius: 4px;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: center;
+        }
+
+        .modern-hamburger-btn:not(.collapsed) .line-1 {
+            transform: translateY(7.5px) rotate(45deg);
+        }
+
+        .modern-hamburger-btn:not(.collapsed) .line-2 {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        .modern-hamburger-btn:not(.collapsed) .line-3 {
+            transform: translateY(-7.5px) rotate(-45deg);
+        }
+
+        @media (max-width: 991.98px) {
+            .navbar-collapse {
+                background: #ffffff;
+                border: 1px solid rgba(124, 58, 237, 0.15);
+                border-radius: 24px;
+                padding: 16px;
+                margin-top: 14px;
+                box-shadow: 0 20px 50px rgba(124, 58, 237, 0.15);
+            }
+            .navbar-nav .nav-link {
+                padding: 12px 18px !important;
+                border-radius: 14px;
+                margin-bottom: 4px;
+            }
         }
 
         /* ========== UTILITIES ========== */
@@ -926,9 +957,13 @@
             </a>
 
             <div class="d-flex align-items-center gap-1 ms-auto order-lg-last">
-                <button class="navbar-toggler ms-1" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                    aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
+                <button class="navbar-toggler modern-hamburger-btn collapsed ms-1" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <div class="hamburger-box">
+                        <span class="hamburger-line line-1"></span>
+                        <span class="hamburger-line line-2"></span>
+                        <span class="hamburger-line line-3"></span>
+                    </div>
                 </button>
             </div>
 
