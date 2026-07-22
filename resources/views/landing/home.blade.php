@@ -155,46 +155,68 @@
                                 </div>
                             </div>
 
-                            {{-- Section 2: Detail Usaha --}}
+                            {{-- Section 2: Detail Usaha & Lokasi --}}
                             <div class="mb-4">
                                 <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
                                     <span class="badge rounded-circle p-2" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
                                         <i class="bi bi-shop"></i>
                                     </span>
-                                    <h5 class="fw-bold mb-0 text-primary-dark fs-6">2. INFORMASI USAHA & TENANT</h5>
+                                    <h5 class="fw-bold mb-0 text-primary-dark fs-6">2. KATEGORI PROPOSAL & LOKASI DIINGINKAN</h5>
                                 </div>
 
                                 <div class="row g-3">
-                                    {{-- Searchable Category Dropdown --}}
+                                    {{-- Kategori Proposal Dropdown --}}
                                     <div class="col-md-6 position-relative">
-                                        <label for="jenis_usaha_select" class="form-label-modern">Kategori / Jenis Usaha <span class="text-danger">*</span></label>
+                                        <label for="jenis_usaha_select" class="form-label-modern">Kategori Proposal <span class="text-danger">*</span></label>
                                         <div class="search-select-box">
                                             <input type="text" id="categoryFilterInput" class="form-control-modern mb-1 text-sm" 
-                                                placeholder="🔍 Ketik untuk memfilter pilihan..." autocomplete="off" onkeyup="filterCategories()">
+                                                placeholder="🔍 Filter kategori proposal..." autocomplete="off" onkeyup="filterCategories()">
                                             <select name="jenis_usaha" id="jenis_usaha_select" class="form-select-modern" required>
-                                                <option value="" disabled {{ old('jenis_usaha') ? '' : 'selected' }}>-- Pilih / Cari Jenis Usaha --</option>
+                                                <option value="" disabled {{ old('jenis_usaha') ? '' : 'selected' }}>-- Pilih Kategori Proposal --</option>
                                                 @if(isset($jenisTenants) && count($jenisTenants) > 0)
                                                     @foreach($jenisTenants as $jt)
                                                         <option value="{{ $jt->jenis_tenant }}" {{ old('jenis_usaha') == $jt->jenis_tenant ? 'selected' : '' }}>
-                                                            {{ $jt->jenis_tenant }} @if(!empty($jt->kode_tenant))({{ $jt->kode_tenant }})@endif
+                                                            Kemitraan {{ $jt->jenis_tenant }} @if(!empty($jt->kode_tenant))({{ $jt->kode_tenant }})@endif
                                                         </option>
                                                     @endforeach
                                                 @endif
-                                                <option value="Makanan Utama (Main Course)" {{ old('jenis_usaha') == 'Makanan Utama (Main Course)' ? 'selected' : '' }}>Makanan Utama (Main Course)</option>
-                                                <option value="Minuman & Kopi (Beverage)" {{ old('jenis_usaha') == 'Minuman & Kopi (Beverage)' ? 'selected' : '' }}>Minuman & Kopi (Beverage)</option>
-                                                <option value="Snack, Camilan & Dessert" {{ old('jenis_usaha') == 'Snack, Camilan & Dessert' ? 'selected' : '' }}>Snack, Camilan & Dessert</option>
-                                                <option value="Resto & Franchise" {{ old('jenis_usaha') == 'Resto & Franchise' ? 'selected' : '' }}>Resto & Franchise</option>
-                                                <option value="Jasa & Retail" {{ old('jenis_usaha') == 'Jasa & Retail' ? 'selected' : '' }}>Jasa & Retail</option>
-                                                <option value="Kios / Booth Kuliner" {{ old('jenis_usaha') == 'Kios / Booth Kuliner' ? 'selected' : '' }}>Kios / Booth Kuliner</option>
-                                                <option value="Lainnya" {{ old('jenis_usaha') == 'Lainnya' ? 'selected' : '' }}>Lainnya</option>
+                                                <option value="Kemitraan Food & Beverage (F&B)" {{ old('jenis_usaha') == 'Kemitraan Food & Beverage (F&B)' ? 'selected' : '' }}>Kemitraan Food & Beverage (F&B)</option>
+                                                <option value="Proposal Sewa Kios / Booth Utama" {{ old('jenis_usaha') == 'Proposal Sewa Kios / Booth Utama' ? 'selected' : '' }}>Proposal Sewa Kios / Booth Utama</option>
+                                                <option value="Proposal Cafe & Coffee Shop" {{ old('jenis_usaha') == 'Proposal Cafe & Coffee Shop' ? 'selected' : '' }}>Proposal Cafe & Coffee Shop</option>
+                                                <option value="Proposal Snack, Dessert & Bakery" {{ old('jenis_usaha') == 'Proposal Snack, Dessert & Bakery' ? 'selected' : '' }}>Proposal Snack, Dessert & Bakery</option>
+                                                <option value="Proposal Retail & Merchandising" {{ old('jenis_usaha') == 'Proposal Retail & Merchandising' ? 'selected' : '' }}>Proposal Retail & Merchandising</option>
+                                                <option value="Proposal Event & Pop-Up Stand" {{ old('jenis_usaha') == 'Proposal Event & Pop-Up Stand' ? 'selected' : '' }}>Proposal Event & Pop-Up Stand</option>
+                                                <option value="Kemitraan Usaha Lainnya" {{ old('jenis_usaha') == 'Kemitraan Usaha Lainnya' ? 'selected' : '' }}>Kemitraan Usaha Lainnya</option>
                                             </select>
                                         </div>
                                     </div>
 
+                                    {{-- Lokasi Diinginkan Dropdown / Input --}}
+                                    <div class="col-md-6 position-relative">
+                                        <label for="lokasi_diinginkan" class="form-label-modern">Lokasi Diinginkan <span class="text-danger">*</span></label>
+                                        <select name="lokasi_diinginkan" id="lokasi_diinginkan" class="form-select-modern" required>
+                                            <option value="" disabled {{ old('lokasi_diinginkan') ? '' : 'selected' }}>-- Pilih Lokasi Diinginkan --</option>
+                                            <option value="Area Utama Food Court (Lantai 1)" {{ old('lokasi_diinginkan') == 'Area Utama Food Court (Lantai 1)' ? 'selected' : '' }}>Area Utama Food Court (Lantai 1)</option>
+                                            <option value="Area Garden / Outdoor Park" {{ old('lokasi_diinginkan') == 'Area Garden / Outdoor Park' ? 'selected' : '' }}>Area Garden / Outdoor Park</option>
+                                            <option value="Booth Express Corner Depan" {{ old('lokasi_diinginkan') == 'Booth Express Corner Depan' ? 'selected' : '' }}>Booth Express Corner Depan</option>
+                                            <option value="Area Food Court Tengah" {{ old('lokasi_diinginkan') == 'Area Food Court Tengah' ? 'selected' : '' }}>Area Food Court Tengah</option>
+                                            <option value="Kios Stand Minuman Samping" {{ old('lokasi_diinginkan') == 'Kios Stand Minuman Samping' ? 'selected' : '' }}>Kios Stand Minuman Samping</option>
+                                            <option value="Area Panggung Event & Promosi" {{ old('lokasi_diinginkan') == 'Area Panggung Event & Promosi' ? 'selected' : '' }}>Area Panggung Event & Promosi</option>
+                                            <option value="Lokasi Fleksibel / Rekomendasi Admin" {{ old('lokasi_diinginkan') == 'Lokasi Fleksibel / Rekomendasi Admin' ? 'selected' : '' }}>Lokasi Fleksibel / Rekomendasi Admin</option>
+                                        </select>
+                                    </div>
+
+                                    {{-- Judul Proposal & Estimasi Modal --}}
                                     <div class="col-md-6">
-                                        <label for="judul_proposal" class="form-label-modern">Judul Proposal / Brand <span class="text-danger">*</span></label>
+                                        <label for="judul_proposal" class="form-label-modern">Judul Proposal / Brand Usaha <span class="text-danger">*</span></label>
                                         <input type="text" name="judul_proposal" id="judul_proposal" class="form-control-modern" 
                                             placeholder="Contoh: Kemitraan Kopi Nusantara" value="{{ old('judul_proposal') }}" required>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="modal_usaha" class="form-label-modern">Estimasi Modal Usaha (Rp) <span class="text-muted fw-normal">(Opsional)</span></label>
+                                        <input type="number" name="modal_usaha" id="modal_usaha" class="form-control-modern" 
+                                            placeholder="Misal: 15000000" value="{{ old('modal_usaha') }}" min="0">
                                     </div>
 
                                     <div class="col-md-12">
