@@ -10,7 +10,7 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@700&family=Inter:wght@300;400;500;600;700;800;900&display=swap"
         rel="stylesheet">
 
     <style>
@@ -285,21 +285,35 @@
             transform: rotate(0deg) scale(1.1);
         }
 
-        .brand-text {
-            font-weight: 800;
+        .brand-text-script {
+            font-family: 'Dancing Script', 'Caveat', cursive;
+            font-size: 1.85rem;
+            font-weight: 700;
+            display: inline-flex;
+            gap: 0.3rem;
+            align-items: center;
+            line-height: 1;
         }
 
-        .brand-text .highlight {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        .brand-pakuan {
+            color: #7c3aed !important;
+            font-weight: 700;
+        }
+
+        .brand-food {
+            color: #10b981 !important;
+            font-weight: 700;
+        }
+
+        .brand-court {
+            color: #f59e0b !important;
+            font-weight: 700;
         }
 
         .nav-link {
-            font-weight: 500;
+            font-weight: 600;
             font-size: 0.925rem;
-            color: var(--text-secondary) !important;
+            color: #000000 !important;
             padding: 0.625rem 1rem !important;
             border-radius: 12px;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -904,8 +918,10 @@
                 <div class="brand-icon">
                     <i class="bi bi-shop-window"></i>
                 </div>
-                <span class="brand-text">
-                    <span class="highlight">Pakuan</span> FoodCourt
+                <span class="brand-text-script">
+                    <span class="brand-pakuan">Pakuan</span>
+                    <span class="brand-food">Food</span>
+                    <span class="brand-court">Court</span>
                 </span>
             </a>
 
