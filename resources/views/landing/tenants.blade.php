@@ -13,8 +13,8 @@
                         <span class="tenant-badge-3d">
                             <i class="bi bi-shop me-2"></i>Tenant Terpilih
                         </span>
-                        <h1 class="tenant-title-3d">
-                            Temukan Tenant <span class="text-gradient">Favorit Anda</span>
+                        <h1 class="tenant-title-script">
+                            Temukan Tenant Favorit Anda
                         </h1>
                         <p class="tenant-subtitle-3d">
                             Telusuri dan temukan hidangan favorit Anda. Setiap tenant menawarkan keunikan rasa yang siap
@@ -330,11 +330,10 @@
         background: rgba(148, 163, 184, 0.4);
     }
 
-    /* ========== HEADER 3D ========== */
+    /* ========== HEADER 3D WITH RICH ORNAMENTS ========== */
     .tenant-header-3d {
-        padding: 4rem 0 3.5rem;
-        background: radial-gradient(ellipse at 50% 30%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
-            var(--bg-dark);
+        padding: 4.5rem 0 3.5rem;
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 45%, #f5f3ff 100%);
         position: relative;
         overflow: hidden;
     }
@@ -343,42 +342,42 @@
         position: absolute;
         inset: 0;
         background-image:
-            linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
-        background-size: 60px 60px;
-        mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
-        -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+            linear-gradient(rgba(124, 58, 237, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(124, 58, 237, 0.05) 1px, transparent 1px);
+        background-size: 50px 50px;
+        mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+        -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
     }
 
     .t-header-orb {
         position: absolute;
         border-radius: 50%;
-        filter: blur(100px);
+        filter: blur(80px);
         pointer-events: none;
     }
 
     .t-orb-1 {
-        width: 350px;
-        height: 350px;
-        background: rgba(var(--primary-rgb), 0.08);
-        top: -150px;
-        right: -80px;
+        width: 380px;
+        height: 380px;
+        background: rgba(124, 58, 237, 0.12);
+        top: -120px;
+        right: -60px;
     }
 
     .t-orb-2 {
-        width: 250px;
-        height: 250px;
-        background: rgba(var(--accent-rgb), 0.06);
-        bottom: -100px;
-        left: -50px;
+        width: 300px;
+        height: 300px;
+        background: rgba(16, 185, 129, 0.1);
+        bottom: -80px;
+        left: -40px;
     }
 
     .tenant-badge-3d {
         display: inline-flex;
         align-items: center;
-        background: rgba(var(--primary-rgb), 0.1);
-        border: 1px solid rgba(var(--primary-rgb), 0.2);
-        color: var(--primary-light);
+        background: rgba(124, 58, 237, 0.1);
+        border: 1px solid rgba(124, 58, 237, 0.2);
+        color: #7c3aed;
         font-weight: 700;
         font-size: 0.85rem;
         padding: 8px 20px;
@@ -386,19 +385,21 @@
         margin-bottom: 16px;
     }
 
-    .tenant-title-3d {
-        font-size: clamp(2rem, 5vw, 3rem);
-        font-weight: 900;
-        line-height: 1.2;
-        margin-bottom: 16px;
-        letter-spacing: -0.03em;
-        color: var(--text-primary);
+    .tenant-title-script {
+        font-family: 'Dancing Script', 'Caveat', cursive;
+        font-weight: 700;
+        font-size: clamp(3rem, 6.5vw, 4.5rem);
+        line-height: 1.15;
+        margin-bottom: 14px;
+        color: #000000 !important;
+        letter-spacing: 0.01em;
+        text-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
     }
 
     .tenant-subtitle-3d {
         font-size: 1.1rem;
-        color: var(--text-secondary);
-        margin-bottom: 2.5rem;
+        color: #475569;
+        margin-bottom: 2.2rem;
         line-height: 1.7;
     }
 
@@ -498,10 +499,23 @@
         box-shadow: 0 6px 20px rgba(124, 58, 237, 0.28);
     }
 
-    /* ========== TENANT SECTION 3D ========== */
+    /* ========== TENANT SECTION 3D WITH RICH BACKGROUND PATTERN ========== */
     .tenant-section-3d {
         padding: 4rem 0 5rem;
-        background: #f8fafc;
+        background: linear-gradient(180deg, #f1f5f9 0%, #f8fafc 40%, #faf5ff 100%);
+        position: relative;
+    }
+
+    .tenant-section-3d::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: 
+            radial-gradient(rgba(124, 58, 237, 0.08) 1.5px, transparent 1.5px),
+            radial-gradient(rgba(16, 185, 129, 0.07) 1.5px, transparent 1.5px);
+        background-size: 36px 36px;
+        background-position: 0 0, 18px 18px;
+        pointer-events: none;
     }
 
     .tenant-card-link-3d {
