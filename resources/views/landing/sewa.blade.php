@@ -254,7 +254,7 @@
                                 </div>
                             </li>
                         </ul>
-                        <a href="{{ route('landing.formulir-proposal') }}" class="btn-rules-3d">
+                        <a href="{{ route('home') }}#form-proposal" class="btn-rules-3d">
                             <i class="bi bi-file-earmark-text me-2"></i>Kirim Proposal Sekarang
                         </a>
                     </div>
