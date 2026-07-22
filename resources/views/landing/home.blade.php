@@ -755,44 +755,54 @@
         transform: translateY(-3px);
     }
 
-    /* Media Card 3D */
+    /* Media Card 3D & Hardware-Accelerated Video Rendering */
     .hero-media-wrapper {
         position: relative;
         z-index: 2;
-        perspective: 1000px;
+        contain: layout style;
     }
 
     .media-card-3d {
-        background: rgba(30, 41, 59, 0.6);
-        padding: 8px;
+        background: #ffffff;
+        padding: 6px;
         border-radius: 24px;
-        border: 1px solid var(--border-light);
+        border: 1px solid rgba(124, 58, 237, 0.15);
         position: relative;
         overflow: hidden;
-        transform-style: preserve-3d;
+        box-shadow: 0 20px 45px rgba(124, 58, 237, 0.12);
+        transform: translateZ(0);
+        will-change: transform;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
     }
 
     .media-glow {
         position: absolute;
         inset: -2px;
-        background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.3) 0%, transparent 50%, rgba(var(--accent-rgb), 0.2) 100%);
+        background: linear-gradient(135deg, rgba(124, 58, 237, 0.15) 0%, transparent 50%, rgba(16, 185, 129, 0.15) 100%);
         border-radius: 24px;
         z-index: -1;
-        filter: blur(15px);
+        pointer-events: none;
     }
 
     .video-container {
         position: relative;
-        border-radius: 18px;
+        border-radius: 20px;
         overflow: hidden;
-        aspect-ratio: 16/10;
-        background: #000;
+        aspect-ratio: 16/9;
+        background: #0f172a;
+        transform: translateZ(0);
+        will-change: transform;
+        contain: strict;
     }
 
     .video-container video {
         width: 100%;
         height: 100%;
         object-fit: cover;
+        transform: translateZ(0);
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
     }
 
     .media-control-3d {
