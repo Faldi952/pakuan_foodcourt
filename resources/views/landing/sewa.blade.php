@@ -83,7 +83,7 @@
                 <div class="col-md-8 reveal-3d" style="transition-delay: 0.15s;">
                     <div class="stat-card-3d detail-card-3d">
                         <h5 class="mb-3 fw-bold text-dark-bold"><i class="bi bi-geo-alt-fill me-2"
-                                style="color: #7c3aed;"></i>Pilih Area:</h5>
+                                style="color: #5116d0;"></i>Pilih Area:</h5>
                         <div class="row g-3">
                             @foreach ($areaStats as $stat)
                                 <div class="col-sm-6">
@@ -127,13 +127,13 @@
                             <p class="mb-3 text-muted small">Dikhususkan untuk minuman atau snack ringan.</p>
                             
                             <!-- Spesifikasi -->
-                            <div class="tenant-specs text-start mb-3" style="font-size: 0.85rem; border-top: 1px solid rgba(124,58,237,0.1); padding-top: 10px; display: flex; flex-direction: column; gap: 4px;">
+                            <div class="tenant-specs text-start mb-3" style="font-size: 0.85rem; border-top: 1px solid rgba(81,22,208,0.1); padding-top: 10px; display: flex; flex-direction: column; gap: 4px;">
                                 <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Tersedia meja tenant</div>
                                 <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Wastafel pencuci piring</div>
-                                <div class="spec-item fw-bold" style="color: #7c3aed !important;"><i class="bi bi-plus-circle-fill me-1" style="color: #7c3aed !important;"></i> Include: Air, listrik, wifi, sampah</div>
+                                <div class="spec-item fw-bold" style="color: #5116d0 !important;"><i class="bi bi-plus-circle-fill me-1" style="color: #5116d0 !important;"></i> Include: Air, listrik, wifi, sampah</div>
                             </div>
 
-                            <div class="mt-2 pt-2" style="border-top: 1px solid rgba(124, 58, 237, 0.1);">
+                            <div class="mt-2 pt-2" style="border-top: 1px solid rgba(81, 22, 208, 0.1);">
                                 <span class="d-block text-muted small uppercase tracking-wider mb-1" style="font-size: 0.75rem; font-weight: 700;">Harga Sewa</span>
                                 <span class="fw-bold" style="font-size: 1.25rem; color: #059669; font-family: 'Space Grotesk', sans-serif;">
                                     @if($hargaKecil)
@@ -151,7 +151,7 @@
                     <div class="gallery-card-3d hover-pointer tilt-card" onclick="openGallery('sedang')">
                         <div class="gallery-img-3d">
                             <img src="{{ asset('images/ts/ts7.jpg') }}" alt="Tenant Sedang">
-                            <div class="gallery-size-badge" style="background: #7c3aed;">Sedang (2.5x2.5m)</div>
+                            <div class="gallery-size-badge" style="background: #5116d0;">Sedang (2.5x2.5m)</div>
                             <div class="gallery-overlay-3d">
                                 <i class="bi bi-images"></i> Lihat Galeri
                             </div>
@@ -161,14 +161,14 @@
                             <p class="mb-3 text-muted small">Dikhususkan untuk makanan berat.</p>
                             
                             <!-- Spesifikasi -->
-                            <div class="tenant-specs text-start mb-3" style="font-size: 0.85rem; border-top: 1px solid rgba(124,58,237,0.1); padding-top: 10px; display: flex; flex-direction: column; gap: 4px;">
+                            <div class="tenant-specs text-start mb-3" style="font-size: 0.85rem; border-top: 1px solid rgba(81,22,208,0.1); padding-top: 10px; display: flex; flex-direction: column; gap: 4px;">
                                 <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Tersedia meja tenant</div>
                                 <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Wastafel pencuci piring</div>
                                 <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Meja kompor</div>
-                                <div class="spec-item fw-bold" style="color: #7c3aed !important;"><i class="bi bi-plus-circle-fill me-1" style="color: #7c3aed !important;"></i> Include: Air, listrik, wifi, sampah</div>
+                                <div class="spec-item fw-bold" style="color: #5116d0 !important;"><i class="bi bi-plus-circle-fill me-1" style="color: #5116d0 !important;"></i> Include: Air, listrik, wifi, sampah</div>
                             </div>
 
-                            <div class="mt-2 pt-2" style="border-top: 1px solid rgba(124, 58, 237, 0.1);">
+                            <div class="mt-2 pt-2" style="border-top: 1px solid rgba(81, 22, 208, 0.1);">
                                 <span class="d-block text-muted small uppercase tracking-wider mb-1" style="font-size: 0.75rem; font-weight: 700;">Harga Sewa</span>
                                 <span class="fw-bold" style="font-size: 1.25rem; color: #059669; font-family: 'Space Grotesk', sans-serif;">
                                     @if($hargaSedang)
@@ -196,14 +196,14 @@
                             <p class="mb-3 text-muted small">Space luas untuk operasional penuh.</p>
                             
                             <!-- Spesifikasi -->
-                            <div class="tenant-specs text-start mb-3" style="font-size: 0.85rem; border-top: 1px solid rgba(124,58,237,0.1); padding-top: 10px; display: flex; flex-direction: column; gap: 4px;">
+                            <div class="tenant-specs text-start mb-3" style="font-size: 0.85rem; border-top: 1px solid rgba(81,22,208,0.1); padding-top: 10px; display: flex; flex-direction: column; gap: 4px;">
                                 <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Tersedia meja tenant</div>
                                 <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Wastafel pencuci piring</div>
                                 <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Meja kompor</div>
-                                <div class="spec-item fw-bold" style="color: #7c3aed !important;"><i class="bi bi-plus-circle-fill me-1" style="color: #7c3aed !important;"></i> Include: Air, listrik, wifi, sampah</div>
+                                <div class="spec-item fw-bold" style="color: #5116d0 !important;"><i class="bi bi-plus-circle-fill me-1" style="color: #5116d0 !important;"></i> Include: Air, listrik, wifi, sampah</div>
                             </div>
 
-                            <div class="mt-2 pt-2" style="border-top: 1px solid rgba(124, 58, 237, 0.1);">
+                            <div class="mt-2 pt-2" style="border-top: 1px solid rgba(81, 22, 208, 0.1);">
                                 <span class="d-block text-muted small uppercase tracking-wider mb-1" style="font-size: 0.75rem; font-weight: 700;">Harga Sewa</span>
                                 <span class="fw-bold" style="font-size: 1.25rem; color: #059669; font-family: 'Space Grotesk', sans-serif;">
                                     @if($hargaBesar)
@@ -634,7 +634,7 @@
     /* ========== HEADER 3D WITH VIBRANT GRADIENT & WHITE SCRIPT FONT ========== */
     .sewa-header-3d {
         padding: 4.5rem 0 5rem;
-        background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 45%, #10b981 100%);
+        background: linear-gradient(135deg, #5116d0 0%, #4e0ccc 45%, #006d37 100%);
         position: relative;
         overflow: hidden;
         border-bottom: 1px solid rgba(255, 255, 255, 0.2);
@@ -717,10 +717,10 @@
 
     .stat-card-3d {
         background: #ffffff;
-        border: 1px solid rgba(124, 58, 237, 0.14);
+        border: 1px solid rgba(81, 22, 208, 0.14);
         border-radius: 24px;
         padding: 1.5rem;
-        box-shadow: 0 16px 40px rgba(124, 58, 237, 0.08);
+        box-shadow: 0 16px 40px rgba(81, 22, 208, 0.08);
         height: 100%;
     }
 
@@ -852,16 +852,16 @@
     }
 
     .rules-card-3d {
-        background: linear-gradient(145deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.7) 100%);
-        border: 1px solid var(--border);
+        background: #ffffff;
+        border: 1px solid rgba(81, 22, 208, 0.14);
         border-radius: 24px;
         padding: 2rem;
-        backdrop-filter: blur(10px);
+        box-shadow: 0 16px 40px rgba(81, 22, 208, 0.08);
     }
 
     .rules-title-3d {
         font-weight: 800;
-        color: var(--text-primary);
+        color: #000000 !important;
         margin-bottom: 2rem;
         font-size: 1.5rem;
     }
@@ -880,7 +880,7 @@
 
     .rule-icon {
         font-size: 1.5rem;
-        color: var(--primary-light);
+        color: #5116d0;
         flex-shrink: 0;
         margin-top: 2px;
     }
@@ -888,12 +888,13 @@
     .rules-list-3d li strong {
         display: block;
         font-size: 1rem;
-        color: var(--text-primary);
+        color: #000000 !important;
+        font-weight: 800;
         margin-bottom: 4px;
     }
 
     .rules-list-3d li p {
-        color: var(--text-secondary);
+        color: #475569;
         margin: 0;
         line-height: 1.6;
         font-size: 0.9rem;
@@ -995,9 +996,9 @@
 
     .gallery-card-3d {
         background: #ffffff;
-        border: 1px solid rgba(124, 58, 237, 0.14);
+        border: 1px solid rgba(81, 22, 208, 0.14);
         border-radius: 24px;
-        box-shadow: 0 16px 40px rgba(124, 58, 237, 0.08);
+        box-shadow: 0 16px 40px rgba(81, 22, 208, 0.08);
         overflow: hidden;
         transition: all 0.4s ease;
         height: 100%;
@@ -1400,17 +1401,17 @@
     }
 
     .explorer-card {
-        background: rgba(30, 41, 59, 0.4);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: #ffffff;
+        border: 1px solid rgba(81, 22, 208, 0.14);
         border-radius: 28px;
         padding: 2.5rem;
+        box-shadow: 0 16px 40px rgba(81, 22, 208, 0.08);
         position: relative;
         overflow: hidden;
         transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
         display: flex;
         flex-direction: column;
         gap: 1.5rem;
-        backdrop-filter: blur(20px);
         height: 100%;
         cursor: pointer;
     }
@@ -1465,9 +1466,9 @@
     }
 
     .explorer-active .explorer-icon {
-        background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(79, 70, 229, 0.3) 100%);
+        background: linear-gradient(135deg, rgba(81, 22, 208, 0.2) 0%, rgba(204, 189, 255, 0.3) 100%);
         color: var(--primary-light);
-        box-shadow: 0 10px 20px rgba(99, 102, 241, 0.1);
+        box-shadow: 0 10px 20px rgba(81, 22, 208, 0.1);
     }
 
     .explorer-recommended .explorer-icon {

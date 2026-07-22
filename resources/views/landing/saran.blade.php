@@ -148,7 +148,7 @@
             margin-bottom: 14px;
             color: #ffffff !important;
             letter-spacing: 0.01em;
-            text-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+            text-shadow: 0 6px 20px rgba(81, 22, 208, 0.4);
         }
 
         .saran-subtitle {
@@ -163,8 +163,8 @@
             background: #ffffff;
             padding: 2.5rem;
             border-radius: 24px;
-            border: 1px solid rgba(124, 58, 237, 0.14);
-            box-shadow: 0 16px 40px rgba(124, 58, 237, 0.08);
+            border: 1px solid rgba(81, 22, 208, 0.14);
+            box-shadow: 0 16px 40px rgba(81, 22, 208, 0.08);
             position: relative;
             overflow: hidden;
         }
@@ -214,9 +214,9 @@
 
         .form-input-3d {
             width: 100%;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--border);
-            border-radius: 14px;
+            background: #F1F3F5;
+            border: 1.5px solid transparent;
+            border-radius: 12px;
             padding: 14px 16px 14px 44px;
             color: var(--text-primary);
             font-size: 0.95rem;
@@ -225,9 +225,9 @@
         }
 
         .form-input-3d:focus {
-            border-color: rgba(var(--primary-rgb), 0.5);
-            background: rgba(255, 255, 255, 0.06);
-            box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.1);
+            background: #ffffff;
+            border-color: #5116d0;
+            box-shadow: 0 0 0 3px rgba(81, 22, 208, 0.18);
         }
 
         .form-input-3d::placeholder {
@@ -236,9 +236,9 @@
 
         .form-textarea-3d {
             width: 100%;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--border);
-            border-radius: 14px;
+            background: #F1F3F5;
+            border: 1.5px solid transparent;
+            border-radius: 12px;
             padding: 14px 16px;
             color: var(--text-primary);
             font-size: 0.95rem;
@@ -249,9 +249,9 @@
         }
 
         .form-textarea-3d:focus {
-            border-color: rgba(var(--primary-rgb), 0.5);
-            background: rgba(255, 255, 255, 0.06);
-            box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.1);
+            background: #ffffff;
+            border-color: #5116d0;
+            box-shadow: 0 0 0 3px rgba(81, 22, 208, 0.18);
         }
 
         .form-textarea-3d::placeholder {
@@ -263,13 +263,13 @@
             padding: 16px;
             background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
             border: none;
-            border-radius: 14px;
+            border-radius: 9999px;
             color: white;
             font-weight: 700;
             font-size: 1rem;
             cursor: pointer;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 8px 30px rgba(var(--primary-rgb), 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 30px rgba(var(--primary-rgb), 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
             position: relative;
             overflow: hidden;
         }

@@ -527,13 +527,13 @@
     /* Header Card 3D */
     .tenant-header-card-3d {
         background: #ffffff;
-        border: 1px solid rgba(124, 58, 237, 0.14);
+        border: 1px solid rgba(81, 22, 208, 0.14);
         border-radius: 28px;
         padding: 2.5rem;
         margin-bottom: 3rem;
         position: relative;
         overflow: hidden;
-        box-shadow: 0 20px 50px rgba(124, 58, 237, 0.08);
+        box-shadow: 0 20px 50px rgba(81, 22, 208, 0.08);
     }
 
     .tenant-header-card-3d::before {
@@ -543,7 +543,7 @@
         left: 0;
         width: 100%;
         height: 4px;
-        background: linear-gradient(90deg, #7c3aed 0%, #10b981 50%, #f59e0b 100%);
+        background: linear-gradient(90deg, #5116d0 0%, #006d37 50%, #735c00 100%);
     }
 
     /* Menu Section */
@@ -565,14 +565,14 @@
     .section-icon-3d {
         width: 50px;
         height: 50px;
-        background: linear-gradient(135deg, #7c3aed 0%, #10b981 100%);
+        background: linear-gradient(135deg, #5116d0 0%, #006d37 100%);
         border-radius: 16px;
         display: flex;
         align-items: center;
         justify-content: center;
         color: white;
         font-size: 1.4rem;
-        box-shadow: 0 8px 25px rgba(124, 58, 237, 0.28);
+        box-shadow: 0 8px 25px rgba(81, 22, 208, 0.28);
     }
 
     .section-icon-3d.grayscale {
@@ -592,8 +592,8 @@
         height: 4px;
         max-width: 150px;
         border-radius: 10px;
-        background: linear-gradient(90deg, #7c3aed 0%, #10b981 50%, #f59e0b 100%);
-        box-shadow: 0 0 15px rgba(124, 58, 237, 0.25);
+        background: linear-gradient(90deg, #5116d0 0%, #006d37 50%, #735c00 100%);
+        box-shadow: 0 0 15px rgba(81, 22, 208, 0.25);
     }
 
     /* Menu Card */
@@ -603,19 +603,19 @@
 
     .menu-card-inner-3d {
         background: #ffffff;
-        border: 1px solid rgba(124, 58, 237, 0.14);
+        border: 1px solid rgba(81, 22, 208, 0.14);
         border-radius: 24px;
         overflow: hidden;
         transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         height: 100%;
         display: flex;
-        box-shadow: 0 14px 35px rgba(124, 58, 237, 0.07);
+        box-shadow: 0 14px 35px rgba(81, 22, 208, 0.07);
     }
 
     .menu-card-inner-3d:hover {
         transform: translateY(-6px) scale(1.01);
-        box-shadow: 0 20px 50px rgba(124, 58, 237, 0.18);
-        border-color: #7c3aed;
+        box-shadow: 0 20px 50px rgba(81, 22, 208, 0.18);
+        border-color: #5116d0;
     }
 
     .menu-disabled-3d {

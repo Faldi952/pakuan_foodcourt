@@ -15,62 +15,62 @@
 
     <style>
         :root {
-            --primary: #7c3aed;
-            --primary-dark: #6d28d9;
-            --primary-light: #a78bfa;
-            --primary-rgb: 124, 58, 237;
-            --secondary: #0f172a;
-            --accent-green: #10b981;
-            --accent-green-rgb: 16, 185, 129;
-            --accent-yellow: #f59e0b;
-            --accent-yellow-rgb: 245, 158, 11;
-            --bg-dark: #ffffff;
-            --bg-dark-rgb: 255, 255, 255;
-            --bg-dark-2: #f8fafc;
+            --primary: #5116d0;
+            --primary-dark: #4e0ccc;
+            --primary-light: #ccbdff;
+            --primary-rgb: 81, 22, 208;
+            --secondary: #006d37;
+            --accent-green: #006d37;
+            --accent-green-rgb: 0, 109, 55;
+            --accent-yellow: #735c00;
+            --accent-yellow-rgb: 115, 92, 0;
+            --bg-dark: #f8f9fa;
+            --bg-dark-rgb: 248, 249, 250;
+            --bg-dark-2: #f3f4f5;
             --bg-surface: #ffffff;
             --bg-surface-rgb: 255, 255, 255;
             --bg-glass: rgba(255, 255, 255, 0.9);
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
-            --border: rgba(124, 58, 237, 0.08);
-            --border-light: rgba(124, 58, 237, 0.14);
-            --glow-primary: 0 12px 35px rgba(124, 58, 237, 0.18);
-            --glow-green: 0 12px 35px rgba(16, 185, 129, 0.18);
-            --shadow-3d: 0 25px 60px rgba(15, 23, 42, 0.06);
-            --shadow-card: 0 15px 40px rgba(124, 58, 237, 0.07);
-            --shadow-floating: 0 20px 45px rgba(124, 58, 237, 0.12);
+            --text-primary: #191c1d;
+            --text-secondary: #494455;
+            --border: rgba(81, 22, 208, 0.08);
+            --border-light: rgba(81, 22, 208, 0.14);
+            --glow-primary: 0 12px 35px rgba(81, 22, 208, 0.18);
+            --glow-green: 0 12px 35px rgba(0, 109, 55, 0.18);
+            --shadow-3d: 0 20px 60px rgba(0, 0, 0, 0.05);
+            --shadow-card: 0 10px 32px rgba(81, 22, 208, 0.06);
+            --shadow-floating: 0 20px 45px rgba(81, 22, 208, 0.12);
         }
 
         html[data-theme='light'] {
-            --primary: #7c3aed;
-            --primary-dark: #6d28d9;
-            --primary-light: #a78bfa;
-            --primary-rgb: 124, 58, 237;
-            --secondary: #e2e8f0;
-            --accent-green: #10b981;
-            --accent-yellow: #f59e0b;
-            --bg-dark: #ffffff;
-            --bg-dark-rgb: 255, 255, 255;
-            --bg-dark-2: #f8fafc;
+            --primary: #5116d0;
+            --primary-dark: #4e0ccc;
+            --primary-light: #ccbdff;
+            --primary-rgb: 81, 22, 208;
+            --secondary: #006d37;
+            --accent-green: #006d37;
+            --accent-yellow: #735c00;
+            --bg-dark: #f8f9fa;
+            --bg-dark-rgb: 248, 249, 250;
+            --bg-dark-2: #f3f4f5;
             --bg-surface: #ffffff;
             --bg-surface-rgb: 255, 255, 255;
             --bg-glass: rgba(255, 255, 255, 0.92);
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
-            --border: rgba(124, 58, 237, 0.08);
-            --border-light: rgba(124, 58, 237, 0.14);
+            --text-primary: #191c1d;
+            --text-secondary: #494455;
+            --border: rgba(81, 22, 208, 0.08);
+            --border-light: rgba(81, 22, 208, 0.14);
             --shadow-3d: 0 20px 60px rgba(0, 0, 0, 0.05);
-            --shadow-card: 0 10px 32px rgba(124, 58, 237, 0.06);
+            --shadow-card: 0 10px 32px rgba(81, 22, 208, 0.06);
         }
 
         html[data-theme='dim'] {
-            --primary: #6366f1;
-            --primary-dark: #4f46e5;
-            --primary-light: #818cf8;
-            --primary-rgb: 99, 102, 241;
+            --primary: #6d23f9;
+            --primary-dark: #5300cd;
+            --primary-light: #cfbdff;
+            --primary-rgb: 109, 35, 249;
             --secondary: #334155;
-            --accent: #f59e0b;
-            --accent-rgb: 245, 158, 11;
+            --accent: #e9c400;
+            --accent-rgb: 233, 196, 0;
             --bg-dark: #1e293b;
             --bg-dark-rgb: 30, 41, 59;
             --bg-dark-2: #334155;
@@ -214,8 +214,8 @@
         }
 
         body {
-            font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 25%, #faf5ff 50%, #f0fdf4 75%, #fffbeb 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-dark);
             background-attachment: fixed;
             color: var(--text-primary);
             line-height: 1.6;
@@ -227,6 +227,10 @@
             -moz-osx-font-smoothing: grayscale;
             overflow-x: hidden;
             position: relative;
+        }
+
+        h1, h2, h3, h4, h5, h6, .navbar-brand, .btn-hero-3d, .btn-primary-3d, .btn-outline-3d, .btn-cta-3d, .nav-link, .btn-buat-proposal-trigger, .btn-proposal-submit {
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
         }
 
         /* 4-Color Brand Glow Orbs Backdrop (Ungu, Hijau, Kuning, Putih) */
@@ -243,7 +247,7 @@
         .orb-purple {
             width: 480px;
             height: 480px;
-            background: radial-gradient(circle, rgba(124, 58, 237, 0.25) 0%, rgba(124, 58, 237, 0) 70%);
+            background: radial-gradient(circle, rgba(81, 22, 208, 0.25) 0%, rgba(81, 22, 208, 0) 70%);
             top: -100px;
             left: -80px;
         }
@@ -251,7 +255,7 @@
         .orb-green {
             width: 420px;
             height: 420px;
-            background: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0) 70%);
+            background: radial-gradient(circle, rgba(0, 109, 55, 0.22) 0%, rgba(0, 109, 55, 0) 70%);
             top: 35%;
             right: -100px;
             animation-delay: -6s;
@@ -260,7 +264,7 @@
         .orb-yellow {
             width: 400px;
             height: 400px;
-            background: radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, rgba(245, 158, 11, 0) 70%);
+            background: radial-gradient(circle, rgba(115, 92, 0, 0.22) 0%, rgba(115, 92, 0, 0) 70%);
             bottom: 10%;
             left: 10%;
             animation-delay: -12s;
@@ -355,17 +359,17 @@
         }
 
         .brand-pakuan {
-            color: #7c3aed !important;
+            color: #5116d0 !important;
             font-weight: 700;
         }
 
         .brand-food {
-            color: #10b981 !important;
+            color: #006d37 !important;
             font-weight: 700;
         }
 
         .brand-court {
-            color: #f59e0b !important;
+            color: #735c00 !important;
             font-weight: 700;
         }
 
@@ -387,26 +391,26 @@
 
         .nav-link i {
             font-size: 1.05rem;
-            color: #7c3aed;
+            color: #5116d0;
             transition: all 0.3s ease;
         }
 
         .nav-link:hover {
-            color: #7c3aed !important;
-            background: rgba(124, 58, 237, 0.08);
+            color: #5116d0 !important;
+            background: rgba(81, 22, 208, 0.08);
             transform: translateY(-2px);
         }
 
         .nav-link:hover i {
             transform: scale(1.2) rotate(-5deg);
-            color: #7c3aed;
+            color: #5116d0;
         }
 
         .nav-link.active {
             color: #ffffff !important;
-            background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+            background: linear-gradient(135deg, #5116d0 0%, #4e0ccc 100%);
             font-weight: 800;
-            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.28);
+            box-shadow: 0 8px 25px rgba(81, 22, 208, 0.28);
         }
 
         .nav-link.active i {
@@ -415,19 +419,19 @@
 
         /* Modern Animated Hamburger Button */
         .modern-hamburger-btn {
-            border: 1.5px solid rgba(124, 58, 237, 0.25) !important;
+            border: 1.5px solid rgba(81, 22, 208, 0.25) !important;
             background: #ffffff !important;
             padding: 9px 12px !important;
             border-radius: 14px !important;
-            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.12) !important;
+            box-shadow: 0 6px 20px rgba(81, 22, 208, 0.12) !important;
             transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
             outline: none !important;
         }
 
         .modern-hamburger-btn:hover, .modern-hamburger-btn:focus {
             transform: scale(1.05);
-            border-color: #7c3aed !important;
-            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.22) !important;
+            border-color: #5116d0 !important;
+            box-shadow: 0 8px 25px rgba(81, 22, 208, 0.22) !important;
         }
 
         .hamburger-box {
@@ -443,7 +447,7 @@
         .hamburger-line {
             width: 100%;
             height: 2.5px;
-            background: linear-gradient(90deg, #7c3aed 0%, #10b981 100%);
+            background: linear-gradient(90deg, #5116d0 0%, #006d37 100%);
             border-radius: 4px;
             transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
             transform-origin: center;
@@ -465,11 +469,11 @@
         @media (max-width: 991.98px) {
             .navbar-collapse {
                 background: #ffffff;
-                border: 1px solid rgba(124, 58, 237, 0.15);
+                border: 1px solid rgba(81, 22, 208, 0.15);
                 border-radius: 24px;
                 padding: 16px;
                 margin-top: 14px;
-                box-shadow: 0 20px 50px rgba(124, 58, 237, 0.15);
+                box-shadow: 0 20px 50px rgba(81, 22, 208, 0.15);
             }
             .navbar-nav .nav-link {
                 padding: 12px 18px !important;
@@ -548,13 +552,14 @@
 
         /* 3D Card Base */
         .card-3d {
-            background: linear-gradient(145deg, rgba(var(--bg-surface-rgb), 0.8) 0%, rgba(var(--bg-dark-rgb), 0.9) 100%);
+            background: linear-gradient(145deg, rgba(var(--bg-surface-rgb), 0.9) 0%, rgba(var(--bg-dark-rgb), 0.95) 100%);
             border: 1px solid var(--border-light);
-            border-radius: 20px;
+            border-radius: 24px;
             backdrop-filter: blur(20px);
             transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             overflow: hidden;
+            box-shadow: var(--shadow-card);
         }
 
         .card-3d::before {
@@ -569,13 +574,13 @@
 
         .card-3d:hover {
             transform: translateY(-8px) rotateX(2deg);
-            box-shadow: var(--shadow-3d), 0 0 40px rgba(var(--primary-rgb), 0.1);
+            box-shadow: 0 16px 36px rgba(var(--primary-rgb), 0.12);
             border-color: rgba(var(--primary-rgb), 0.3);
         }
 
         /* ========== FOOTER 3D MODERN ========== */
         footer {
-            background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 50%, #065f46 100%);
+            background: linear-gradient(135deg, #5116d0 0%, #4e0ccc 50%, #006d37 100%);
             color: #ffffff;
             margin-top: auto;
             position: relative;

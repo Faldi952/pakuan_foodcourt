@@ -333,7 +333,7 @@
     /* ========== HEADER 3D WITH VIBRANT GRADIENT & WHITE SCRIPT FONT ========== */
     .tenant-header-3d {
         padding: 4.5rem 0 3.5rem;
-        background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 45%, #10b981 100%);
+        background: linear-gradient(135deg, #5116d0 0%, #4e0ccc 45%, #006d37 100%);
         position: relative;
         overflow: hidden;
         border-bottom: 1px solid rgba(255, 255, 255, 0.2);
@@ -479,27 +479,27 @@
     /* Filter Pills */
     .btn-filter-pill {
         background: #ffffff;
-        border: 1.5px solid rgba(124, 58, 237, 0.18);
+        border: 1.5px solid rgba(81, 22, 208, 0.18);
         color: #475569;
         font-weight: 600;
         font-size: 0.875rem;
         padding: 8px 20px;
         border-radius: 50px;
         transition: all 0.3s ease;
-        box-shadow: 0 4px 14px rgba(124, 58, 237, 0.06);
+        box-shadow: 0 4px 14px rgba(81, 22, 208, 0.06);
         cursor: pointer;
     }
     .btn-filter-pill:hover {
-        background: rgba(124, 58, 237, 0.08);
-        color: #7c3aed;
+        background: rgba(81, 22, 208, 0.08);
+        color: #5116d0;
         transform: translateY(-2px);
     }
     .btn-filter-pill.active {
-        background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+        background: linear-gradient(135deg, #5116d0 0%, #4e0ccc 100%);
         color: #ffffff;
-        border-color: #7c3aed;
+        border-color: #5116d0;
         font-weight: 700;
-        box-shadow: 0 6px 20px rgba(124, 58, 237, 0.28);
+        box-shadow: 0 6px 20px rgba(81, 22, 208, 0.28);
     }
 
     /* ========== TENANT SECTION 3D WITH RICH BACKGROUND PATTERN ========== */
@@ -514,8 +514,8 @@
         position: absolute;
         inset: 0;
         background-image: 
-            radial-gradient(rgba(124, 58, 237, 0.08) 1.5px, transparent 1.5px),
-            radial-gradient(rgba(16, 185, 129, 0.07) 1.5px, transparent 1.5px);
+            radial-gradient(rgba(81, 22, 208, 0.08) 1.5px, transparent 1.5px),
+            radial-gradient(rgba(0, 109, 55, 0.07) 1.5px, transparent 1.5px);
         background-size: 36px 36px;
         background-position: 0 0, 18px 18px;
         pointer-events: none;
@@ -529,7 +529,7 @@
 
     .tenant-card-3d {
         background: #ffffff;
-        border: 1px solid rgba(124, 58, 237, 0.14);
+        border: 1px solid rgba(81, 22, 208, 0.14);
         border-radius: 24px;
         overflow: hidden;
         transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -537,7 +537,7 @@
         display: flex;
         flex-direction: column;
         transform-style: preserve-3d;
-        box-shadow: 0 16px 40px rgba(124, 58, 237, 0.08);
+        box-shadow: 0 16px 40px rgba(81, 22, 208, 0.08);
     }
 
     .tenant-card-3d::before {
@@ -547,13 +547,13 @@
         left: 0;
         width: 100%;
         height: 4px;
-        background: linear-gradient(90deg, #7c3aed 0%, #10b981 50%, #f59e0b 100%);
+        background: linear-gradient(90deg, #5116d0 0%, #006d37 50%, #735c00 100%);
     }
 
     .tenant-card-3d:hover {
         transform: translateY(-8px) scale(1.02);
-        border-color: #7c3aed;
-        box-shadow: 0 24px 60px rgba(124, 58, 237, 0.22);
+        border-color: #5116d0;
+        box-shadow: 0 24px 60px rgba(81, 22, 208, 0.22);
     }
 
     .tenant-image-3d {

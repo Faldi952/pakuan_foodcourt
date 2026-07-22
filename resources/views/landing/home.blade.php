@@ -173,7 +173,7 @@
             <div class="modal-content border-0 rounded-4 shadow-2xl overflow-hidden">
                 
                 {{-- Modal Header --}}
-                <div class="modal-header px-4 py-3 border-bottom position-relative" style="background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);">
+                <div class="modal-header px-4 py-3 border-bottom position-relative" style="background: linear-gradient(135deg, #5116d0 0%, #4e0ccc 100%);">
                     <div class="d-flex align-items-center gap-3 text-white">
                         <div class="modal-header-icon bg-white bg-opacity-20 rounded-circle p-2 d-flex align-items-center justify-center">
                             <i class="bi bi-file-earmark-text-fill fs-4 text-white"></i>
@@ -194,7 +194,7 @@
                         {{-- Section 1: Data Pengaju --}}
                         <div class="mb-4">
                             <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
-                                <span class="badge rounded-circle p-2" style="background: rgba(124, 58, 237, 0.1); color: #7c3aed;">
+                                <span class="badge rounded-circle p-2" style="background: rgba(81, 22, 208, 0.1); color: #5116d0;">
                                     <i class="bi bi-person-badge-fill"></i>
                                 </span>
                                 <h5 class="fw-bold mb-0 text-primary-dark fs-6">1. DATA DIRI PENGAJU</h5>
@@ -480,8 +480,8 @@
 {{-- --- CSS 3D MODERN & RESPONSIVE --- --}}
 <style>
     :root {
-        --hero-gradient-1: #7c3aed;
-        --hero-gradient-2: #10b981;
+        --hero-gradient-1: #5116d0;
+        --hero-gradient-2: #006d37;
     }
 
     /* ========== PROPOSAL FORM STYLES ========== */
@@ -493,9 +493,9 @@
     /* ========== PROPOSAL BANNER CARD & TRIGGER BUTTON ========== */
     .proposal-banner-card {
         background: #ffffff;
-        border: 1px solid rgba(124, 58, 237, 0.16);
-        border-radius: 28px;
-        box-shadow: 0 20px 50px rgba(124, 58, 237, 0.08);
+        border: 1px solid rgba(81, 22, 208, 0.16);
+        border-radius: 24px;
+        box-shadow: var(--shadow-card);
         position: relative;
         overflow: hidden;
         margin: 0 auto;
@@ -509,15 +509,15 @@
         left: 0;
         width: 100%;
         height: 4px;
-        background: linear-gradient(90deg, #7c3aed 0%, #10b981 50%, #f59e0b 100%);
+        background: linear-gradient(90deg, #5116d0 0%, #006d37 50%, #735c00 100%);
     }
 
     .proposal-banner-icon {
         width: 70px;
         height: 70px;
         border-radius: 22px;
-        background: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
-        color: #7c3aed;
+        background: linear-gradient(135deg, rgba(81, 22, 208, 0.1) 0%, rgba(0, 109, 55, 0.1) 100%);
+        color: #5116d0;
         font-size: 2.2rem;
         display: flex;
         align-items: center;
@@ -525,14 +525,14 @@
     }
 
     .btn-buat-proposal-trigger {
-        background: linear-gradient(135deg, #7c3aed 0%, #10b981 100%);
+        background: linear-gradient(135deg, #5116d0 0%, #006d37 100%);
         color: #ffffff;
         padding: 16px 40px;
-        border-radius: 18px;
+        border-radius: 9999px;
         font-weight: 700;
         font-size: 1.05rem;
         border: none;
-        box-shadow: 0 12px 35px rgba(124, 58, 237, 0.28);
+        box-shadow: 0 8px 25px rgba(81, 22, 208, 0.28);
         transition: all 0.35s ease;
         display: inline-flex;
         align-items: center;
@@ -542,25 +542,25 @@
 
     .btn-buat-proposal-trigger:hover {
         transform: translateY(-4px) scale(1.03);
-        box-shadow: 0 18px 45px rgba(124, 58, 237, 0.42);
+        box-shadow: 0 12px 35px rgba(81, 22, 208, 0.42);
         color: #ffffff;
     }
 
     .form-control-modern, .form-select-modern {
-        background: #f8fafc;
-        border: 1.5px solid rgba(124, 58, 237, 0.14);
-        border-radius: 14px;
+        background: #F1F3F5;
+        border: 1.5px solid transparent;
+        border-radius: 12px;
         padding: 12px 18px;
         font-size: 0.95rem;
-        color: #0f172a;
+        color: #191c1d;
         transition: all 0.3s ease;
         width: 100%;
     }
 
     .form-control-modern:focus, .form-select-modern:focus {
         background: #ffffff;
-        border-color: #7c3aed;
-        box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+        border-color: #5116d0;
+        box-shadow: 0 0 0 3px rgba(81, 22, 208, 0.18);
         outline: none;
     }
 
@@ -575,14 +575,14 @@
     }
 
     .btn-proposal-submit {
-        background: linear-gradient(135deg, #7c3aed 0%, #10b981 100%);
+        background: linear-gradient(135deg, #5116d0 0%, #006d37 100%);
         color: white;
         padding: 14px 36px;
-        border-radius: 16px;
+        border-radius: 9999px;
         font-weight: 700;
         font-size: 1rem;
         border: none;
-        box-shadow: 0 10px 30px rgba(124, 58, 237, 0.25);
+        box-shadow: 0 8px 25px rgba(81, 22, 208, 0.25);
         transition: all 0.35s ease;
         display: inline-flex;
         align-items: center;
@@ -592,7 +592,7 @@
 
     .btn-proposal-submit:hover {
         transform: translateY(-3px) scale(1.02);
-        box-shadow: 0 16px 40px rgba(124, 58, 237, 0.38);
+        box-shadow: 0 12px 35px rgba(81, 22, 208, 0.35);
         color: white;
     }
 
@@ -784,10 +784,10 @@
         background: #ffffff;
         padding: 6px;
         border-radius: 24px;
-        border: 1px solid rgba(124, 58, 237, 0.15);
+        border: 1px solid rgba(81, 22, 208, 0.15);
         position: relative;
         overflow: hidden;
-        box-shadow: 0 20px 45px rgba(124, 58, 237, 0.12);
+        box-shadow: 0 20px 45px rgba(81, 22, 208, 0.12);
         transform: translateZ(0);
         will-change: transform;
         backface-visibility: hidden;
@@ -797,7 +797,7 @@
     .media-glow {
         position: absolute;
         inset: -2px;
-        background: linear-gradient(135deg, rgba(124, 58, 237, 0.15) 0%, transparent 50%, rgba(16, 185, 129, 0.15) 100%);
+        background: linear-gradient(135deg, rgba(81, 22, 208, 0.15) 0%, transparent 50%, rgba(0, 109, 55, 0.15) 100%);
         border-radius: 24px;
         z-index: -1;
         pointer-events: none;

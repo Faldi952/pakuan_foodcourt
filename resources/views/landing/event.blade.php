@@ -87,9 +87,9 @@
                 <div class="col-12 text-center py-5 reveal">
                     <div class="glass-card d-inline-block p-5 rounded-4">
                         <i class="bi bi-calendar-x text-muted" style="font-size: 4rem;"></i>
-                        <h4 class="mt-3 text-white">Belum ada jadwal event</h4>
+                        <h4 class="mt-3 text-dark-bold">Belum ada jadwal event</h4>
                         <p class="text-muted">Jadilah yang pertama mengadakan event di Pakuan Food Court!</p>
-                        <button class="btn btn-outline-light mt-3" data-bs-toggle="modal" data-bs-target="#eventModal">Ajukan Sekarang</button>
+                        <button class="btn btn-outline-primary mt-3" data-bs-toggle="modal" data-bs-target="#eventModal">Ajukan Sekarang</button>
                     </div>
                 </div>
             @endforelse
@@ -99,20 +99,20 @@
     <!-- MODAL PENGAJUAN EVENT -->
     <div class="modal fade" id="eventModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-            <div class="modal-content modal-content-3d border-0 overflow-hidden">
-                <div class="modal-header border-0 p-4" style="background: rgba(108, 71, 255, 0.1); border-bottom: 1px solid rgba(108, 71, 255, 0.2) !important;">
+            <div class="modal-content modal-content-3d border-0 overflow-hidden" style="background: #ffffff;">
+                <div class="modal-header border-0 p-4" style="background: rgba(81, 22, 208, 0.08); border-bottom: 1px solid rgba(81, 22, 208, 0.15) !important;">
                     <div>
-                        <h4 class="modal-title fw-black text-white uppercase tracking-tighter">Form Pengajuan Event</h4>
+                        <h4 class="modal-title fw-black text-dark-bold uppercase tracking-tighter">Form Pengajuan Event</h4>
                         <p class="text-muted small mb-0">Lengkapi data di bawah untuk mendaftarkan kegiatan Anda.</p>
                     </div>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body p-4">
+                <div class="modal-body p-4 bg-white">
                     <form action="{{ route('event.store') }}" method="POST">
                         @csrf
                         <div class="row g-4">
                             <div class="col-md-6">
-                                <label class="form-label text-white-50">Asal Event</label>
+                                <label class="form-label text-dark-bold">Asal Event</label>
                                 <select class="form-select bg-dark border-secondary text-white" name="asal_event" required>
                                     <option value="">-- Pilih Asal --</option>
                                     <option value="Kampus Universitas Pakuan">Kampus Universitas Pakuan</option>
@@ -147,7 +147,7 @@
                         </div>
                         <div class="mt-4 pt-3 border-top border-secondary text-end">
                             <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Batal</button>
-                            <button type="submit" class="btn btn-primary" style="background: linear-gradient(135deg, #6c47ff, #8b6dff); border: none;">Kirim Pengajuan</button>
+                            <button type="submit" class="btn btn-primary" style="background: linear-gradient(135deg, #5116d0, #4e0ccc); border: none; border-radius: 9999px;">Kirim Pengajuan</button>
                         </div>
                     </form>
                 </div>
@@ -254,31 +254,31 @@
 
         /* ========== EVENT CARD 3D ========== */
         .event-card-3d {
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid rgba(108, 71, 255, 0.15);
-            border-radius: 16px;
+            background: #ffffff;
+            border: 1px solid rgba(81, 22, 208, 0.14);
+            border-radius: 24px;
             padding: 1.5rem;
+            box-shadow: 0 16px 40px rgba(81, 22, 208, 0.08);
             position: relative;
-            backdrop-filter: blur(10px);
             transition: all 0.3s ease;
-            overflow: hidden;
-            z-index: 1;
         }
-        
+
         .event-card-3d::before {
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0;
             height: 4px;
-            background: linear-gradient(90deg, #6c47ff, #00d8ff);
+            background: linear-gradient(90deg, #5116d0, #006d37);
             opacity: 0;
             transition: opacity 0.3s;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
         }
 
         .event-card-3d:hover {
             transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.3), 0 0 15px rgba(108, 71, 255, 0.2);
-            border-color: rgba(108, 71, 255, 0.4);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1), 0 0 15px rgba(81, 22, 208, 0.2);
+            border-color: rgba(81, 22, 208, 0.4);
         }
         
         .event-card-3d:hover::before {
@@ -289,8 +289,8 @@
             position: absolute;
             top: 1.5rem;
             right: 1.5rem;
-            background: linear-gradient(135deg, rgba(108, 71, 255, 0.1), rgba(0, 216, 255, 0.1));
-            border: 1px solid rgba(108, 71, 255, 0.3);
+            background: linear-gradient(135deg, rgba(81, 22, 208, 0.1), rgba(0, 109, 55, 0.1));
+            border: 1px solid rgba(81, 22, 208, 0.3);
             border-radius: 12px;
             width: 60px;
             height: 60px;
@@ -311,7 +311,7 @@
         .event-date-badge .month {
             font-size: 0.75rem;
             font-weight: 600;
-            color: #8b6dff;
+            color: #5116d0;
             text-transform: uppercase;
         }
 
@@ -319,11 +319,11 @@
             font-size: 0.75rem;
             text-transform: uppercase;
             letter-spacing: 1px;
-            color: #00d8ff;
+            color: #006d37;
             font-weight: 600;
             margin-bottom: 10px;
             display: inline-block;
-            background: rgba(0, 216, 255, 0.1);
+            background: rgba(0, 109, 55, 0.1);
             padding: 4px 10px;
             border-radius: 4px;
         }
@@ -351,7 +351,7 @@
         }
         
         .event-details li i {
-            color: #8b6dff;
+            color: #5116d0;
             margin-right: 8px;
             width: 16px;
             text-align: center;

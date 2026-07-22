@@ -11,12 +11,11 @@
     }
     
     .form-card-3d {
-        background: linear-gradient(145deg, rgba(var(--bg-surface-rgb), 0.6) 0%, rgba(var(--bg-dark-rgb), 0.8) 100%);
-        border: 1px solid var(--border-light);
+        background: var(--bg-surface, #ffffff);
+        border: 1px solid rgba(81, 22, 208, 0.14);
         border-radius: 24px;
         padding: 2.5rem;
-        backdrop-filter: blur(20px);
-        box-shadow: var(--shadow-3d);
+        box-shadow: 0 16px 40px rgba(81, 22, 208, 0.08);
         position: relative;
         overflow: hidden;
     }
@@ -28,12 +27,12 @@
         left: 0;
         width: 100%;
         height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(var(--primary-rgb), 0.5), transparent);
+        background: linear-gradient(90deg, transparent, rgba(81, 22, 208, 0.5), transparent);
     }
 
     .form-input-3d {
-        background: rgba(0, 0, 0, 0.2);
-        border: 1px solid var(--border-light);
+        background: #F1F3F5;
+        border: 1.5px solid transparent;
         border-radius: 12px;
         color: var(--text-primary);
         padding: 12px 16px;
@@ -43,9 +42,9 @@
     }
 
     .form-input-3d:focus {
-        border-color: var(--primary-light);
-        box-shadow: 0 0 15px rgba(var(--primary-rgb), 0.25);
-        background: rgba(0, 0, 0, 0.35);
+        background: #ffffff;
+        border-color: #5116d0;
+        box-shadow: 0 0 0 3px rgba(81, 22, 208, 0.18);
     }
 
     .form-input-3d::placeholder {

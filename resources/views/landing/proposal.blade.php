@@ -106,7 +106,7 @@
 
                                     <tr>
                                         <td>
-                                            <div class="fw-bold text-white">
+                                            <div class="fw-bold text-dark-bold">
                                                 {{ \Carbon\Carbon::parse($proposal->tanggal_pengajuan ?? $proposal->created_at)->format('d M Y') }}
                                             </div>
                                             <small class="text-muted">
@@ -257,7 +257,7 @@
             margin-bottom: 14px;
             color: #ffffff !important;
             letter-spacing: 0.01em;
-            text-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+            text-shadow: 0 6px 20px rgba(81, 22, 208, 0.4);
         }
 
         .proposal-main-subtitle {
@@ -323,12 +323,11 @@
 
         /* Table Card 3D */
         .table-card-3d {
-            background: linear-gradient(145deg, rgba(var(--bg-surface-rgb), 0.6) 0%, rgba(var(--bg-dark-rgb), 0.8) 100%);
-            border: 1px solid var(--border-light);
-            border-radius: 20px;
+            background: #ffffff;
+            border: 1px solid rgba(81, 22, 208, 0.14);
+            border-radius: 24px;
             overflow: hidden;
-            backdrop-filter: blur(10px);
-            box-shadow: var(--shadow-card);
+            box-shadow: 0 16px 40px rgba(81, 22, 208, 0.08);
         }
 
         .table-3d {
