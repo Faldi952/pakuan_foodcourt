@@ -44,7 +44,7 @@
                 <div class="col-lg-12 reveal">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
-                            <h4 class="fw-bold mb-1 text-white">Status Pengajuan</h4>
+                            <h4 class="fw-bold mb-1 text-dark-bold">Status Pengajuan</h4>
                             <p class="text-muted small mb-0">
                                 @if (request('jenis'))
                                     Kategori: <strong class="text-primary-light">{{ request('jenis') }}</strong>

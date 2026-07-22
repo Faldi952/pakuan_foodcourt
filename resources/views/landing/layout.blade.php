@@ -492,6 +492,12 @@
             }
         }
 
+        /* Utility for Black Bold Font */
+        .text-dark-bold, h1.text-dark-bold, h2.text-dark-bold, h3.text-dark-bold, h4.text-dark-bold, h5.text-dark-bold, h6.text-dark-bold {
+            color: #000000 !important;
+            font-weight: 800 !important;
+        }
+
         /* ========== UTILITIES ========== */
         .text-gradient {
             background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);

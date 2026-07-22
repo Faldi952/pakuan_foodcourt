@@ -82,14 +82,14 @@
 
                 <div class="col-md-8 reveal-3d" style="transition-delay: 0.15s;">
                     <div class="stat-card-3d detail-card-3d">
-                        <h5 class="mb-3 fw-bold text-white"><i class="bi bi-geo-alt-fill me-2"
-                                style="color: var(--primary-light);"></i>Pilih Area:</h5>
+                        <h5 class="mb-3 fw-bold text-dark-bold"><i class="bi bi-geo-alt-fill me-2"
+                                style="color: #7c3aed;"></i>Pilih Area:</h5>
                         <div class="row g-3">
                             @foreach ($areaStats as $stat)
                                 <div class="col-sm-6">
                                     <div class="area-mini-stat-3d hover-pointer {{ $stat['available'] > 0 ? 'area-avail' : 'area-full' }}"
                                         onclick="scrollToArea('area-{{ $stat['index'] }}')">
-                                        <span class="fw-bold text-white">{{ $stat['name'] }}</span>
+                                        <span class="fw-bold text-dark-bold">{{ $stat['name'] }}</span>
                                         <span
                                             class="area-count-badge {{ $stat['available'] > 0 ? 'count-avail' : 'count-full' }}">
                                             {{ $stat['available'] }} Kosong
@@ -109,7 +109,7 @@
         <div class="container">
             <div class="text-center mb-5 reveal">
                 <span class="sewa-badge"><i class="bi bi-images me-2"></i>Galeri</span>
-                <h2 class="fw-bold text-white">Kategori Tenant</h2>
+                <h2 class="fw-bold text-dark-bold">Kategori Tenant</h2>
                 <p class="text-muted">Klik pada kategori tenant untuk melihat galeri foto detail.</p>
             </div>
             <div class="row g-4">
