@@ -330,20 +330,21 @@
         background: rgba(148, 163, 184, 0.4);
     }
 
-    /* ========== HEADER 3D WITH RICH ORNAMENTS ========== */
+    /* ========== HEADER 3D WITH VIBRANT GRADIENT & WHITE SCRIPT FONT ========== */
     .tenant-header-3d {
         padding: 4.5rem 0 3.5rem;
-        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 45%, #f5f3ff 100%);
+        background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 45%, #10b981 100%);
         position: relative;
         overflow: hidden;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
     }
 
     .tenant-grid-bg {
         position: absolute;
         inset: 0;
         background-image:
-            linear-gradient(rgba(124, 58, 237, 0.05) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(124, 58, 237, 0.05) 1px, transparent 1px);
+            linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
         background-size: 50px 50px;
         mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
         -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
@@ -359,7 +360,7 @@
     .t-orb-1 {
         width: 380px;
         height: 380px;
-        background: rgba(124, 58, 237, 0.12);
+        background: rgba(255, 255, 255, 0.15);
         top: -120px;
         right: -60px;
     }
@@ -367,7 +368,7 @@
     .t-orb-2 {
         width: 300px;
         height: 300px;
-        background: rgba(16, 185, 129, 0.1);
+        background: rgba(245, 158, 11, 0.2);
         bottom: -80px;
         left: -40px;
     }
@@ -375,30 +376,32 @@
     .tenant-badge-3d {
         display: inline-flex;
         align-items: center;
-        background: rgba(124, 58, 237, 0.1);
-        border: 1px solid rgba(124, 58, 237, 0.2);
-        color: #7c3aed;
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        color: #ffffff;
         font-weight: 700;
         font-size: 0.85rem;
         padding: 8px 20px;
         border-radius: 50px;
         margin-bottom: 16px;
+        backdrop-filter: blur(10px);
     }
 
     .tenant-title-script {
         font-family: 'Dancing Script', 'Caveat', cursive;
         font-weight: 700;
-        font-size: clamp(3rem, 6.5vw, 4.5rem);
+        font-size: clamp(3.2rem, 7vw, 4.8rem);
         line-height: 1.15;
         margin-bottom: 14px;
-        color: #000000 !important;
+        color: #ffffff !important;
         letter-spacing: 0.01em;
-        text-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        text-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
     }
 
     .tenant-subtitle-3d {
         font-size: 1.1rem;
-        color: #475569;
+        color: rgba(255, 255, 255, 0.95);
+        font-weight: 500;
         margin-bottom: 2.2rem;
         line-height: 1.7;
     }

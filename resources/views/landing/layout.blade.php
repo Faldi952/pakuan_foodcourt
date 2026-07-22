@@ -569,12 +569,12 @@
 
         /* ========== FOOTER 3D MODERN ========== */
         footer {
-            background: linear-gradient(180deg, var(--bg-dark) 0%, #050810 100%);
-            color: white;
+            background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 50%, #065f46 100%);
+            color: #ffffff;
             margin-top: auto;
             position: relative;
             overflow: hidden;
-            border-top: 1px solid var(--border);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
         }
 
         footer::before {
