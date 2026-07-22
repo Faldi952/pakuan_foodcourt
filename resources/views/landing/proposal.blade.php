@@ -108,23 +108,23 @@
 
                                     <tr>
                                         <td>
-                                            <div class="fw-bold text-dark-bold">
+                                            <div class="fw-bold" style="color: #000000 !important;">
                                                 {{ \Carbon\Carbon::parse($proposal->tanggal_pengajuan ?? $proposal->created_at)->format('d M Y') }}
                                             </div>
-                                            <small class="text-muted">
+                                            <small style="color: #000000 !important; opacity: 0.7;">
                                                 {{ \Carbon\Carbon::parse($proposal->tanggal_pengajuan ?? $proposal->created_at)->diffForHumans() }}
                                             </small>
                                         </td>
                                         <td>
                                             <span class="fw-bold d-block"
-                                                style="color: var(--primary-light);">{{ $proposal->judul_proposal }}</span>
-                                            <small class="text-muted">
+                                                style="color: #000000 !important;">{{ $proposal->judul_proposal }}</span>
+                                            <small style="color: #000000 !important; opacity: 0.7;">
                                                 <i class="bi bi-person me-1"></i> {{ $proposal->nama_pengaju }}
                                             </small>
                                         </td>
                                         <td>
-                                            <span class="jenis-badge-3d">
-                                                <i class="bi bi-shop me-1"></i> {{ $proposal->jenis_usaha }}
+                                            <span class="jenis-badge-3d" style="color: #000000 !important; border-color: rgba(0, 0, 0, 0.12); background: rgba(0, 0, 0, 0.04);">
+                                                <i class="bi bi-shop me-1" style="color: #000000 !important;"></i> {{ $proposal->jenis_usaha }}
                                             </span>
                                         </td>
                                         <td class="text-center">
@@ -182,7 +182,7 @@
 
                     <div class="mobile-proposal-card reveal">
                         <div class="d-flex justify-content-between align-items-start mb-3">
-                            <div class="text-muted small">
+                            <div class="small" style="color: #000000 !important; opacity: 0.7;">
                                 <i class="bi bi-calendar3 me-1"></i>
                                 {{ \Carbon\Carbon::parse($proposal->tanggal_pengajuan ?? $proposal->created_at)->format('d M Y') }}
                             </div>
@@ -191,14 +191,14 @@
                             </span>
                         </div>
 
-                        <h5 class="fw-bold text-white mb-1">{{ $proposal->judul_proposal }}</h5>
-                        <p class="text-muted small mb-3">
+                        <h5 class="fw-bold mb-1" style="color: #000000 !important;">{{ $proposal->judul_proposal }}</h5>
+                        <p class="small mb-3" style="color: #000000 !important; opacity: 0.7;">
                             <i class="bi bi-person me-1"></i> {{ $proposal->nama_pengaju }}
                         </p>
 
                         <div class="d-flex align-items-center">
-                            <span class="jenis-badge-3d small">
-                                <i class="bi bi-shop me-1"></i> {{ $proposal->jenis_usaha }}
+                            <span class="jenis-badge-3d small" style="color: #000000 !important; border-color: rgba(0, 0, 0, 0.12); background: rgba(0, 0, 0, 0.04);">
+                                <i class="bi bi-shop me-1" style="color: #000000 !important;"></i> {{ $proposal->jenis_usaha }}
                             </span>
                         </div>
                     </div>
