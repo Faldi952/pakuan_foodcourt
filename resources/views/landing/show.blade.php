@@ -137,7 +137,7 @@
                                             <a href="{{ asset('storage/' . $menu->foto_menu_path) }}"
                                                 data-lightbox="menu-gallery" data-title="{{ $menu->nama_menu }}">
                                                 <img src="{{ asset('storage/' . $menu->foto_menu_path) }}"
-                                                    alt="{{ $menu->nama_menu }}">
+                                                    alt="{{ $menu->nama_menu }}" loading="lazy" decoding="async">
                                                 <div class="menu-img-overlay-3d">
                                                     <i class="bi bi-zoom-in text-white fs-1"></i>
                                                 </div>

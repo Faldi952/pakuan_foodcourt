@@ -86,7 +86,7 @@
                                 <div class="tenant-image-3d">
                                     @if ($tenant->foto_tenant_path)
                                         <img src="{{ asset('storage/' . $tenant->foto_tenant_path) }}"
-                                            alt="{{ $tenant->nama_tenant }}">
+                                            alt="{{ $tenant->nama_tenant }}" loading="lazy" decoding="async">
                                         <div class="image-overlay-3d"></div>
                                     @else
                                         <div class="image-placeholder-3d">
