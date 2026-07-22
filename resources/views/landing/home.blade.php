@@ -1045,17 +1045,25 @@
     }
 
     /* ========== MOBILE OVERRIDES ========== */
-    @media (max-width: 768px) {
+    /* ========== MOBILE & TABLET RESPONSIVE OVERRIDES ========== */
+    @media (max-width: 991.98px) {
         .hero-section {
-            padding-top: 40px;
+            padding: 40px 0 60px;
             min-height: auto;
         }
-
-        .hero-subtitle {
-            margin-left: auto;
-            margin-right: auto;
+        .hero-title {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
         }
+        .hero-subtitle {
+            font-size: 1rem;
+            max-width: 100%;
+        }
+        .levitate-product-container {
+            margin-bottom: 20px;
+        }
+    }
 
+    @media (max-width: 768px) {
         .floating-3d {
             display: none;
         }
@@ -1068,12 +1076,14 @@
         }
 
         .hero-actions {
-            display: block;
+            display: flex;
+            flex-direction: column;
             width: 100%;
+            gap: 10px;
         }
 
         .feature-card-3d {
-            padding: 28px;
+            padding: 24px 20px;
             text-align: center;
         }
 
@@ -1082,44 +1092,68 @@
         }
 
         .cta-box-3d {
-            padding: 32px 24px;
+            padding: 28px 20px;
             text-align: center;
         }
 
         .cta-bg-icon {
-            font-size: 8rem;
+            font-size: 7rem;
+            opacity: 0.03;
         }
 
         .small-on-mobile {
-            font-size: 0.9rem;
+            font-size: 0.875rem;
         }
 
-        .whatsapp-float-3d {
-            width: 50px;
-            height: 50px;
-            font-size: 22px;
-            bottom: 52px;
-            right: 15px;
-            border-radius: 14px;
+        .social-floats-wrapper {
+            right: 14px;
+            bottom: 50px;
+            gap: 10px;
+        }
+
+        .social-float {
+            width: 44px;
+            height: 44px;
+            font-size: 18px;
+            border-radius: 12px;
         }
 
         .tv-news-bar-3d {
-            height: 38px;
+            height: 36px;
         }
 
         .news-label-3d {
-            padding: 0 12px;
-            font-size: 11px;
-            padding-right: 22px;
+            padding: 0 10px;
+            font-size: 10px;
+            padding-right: 18px;
         }
 
         .news-marquee-content {
-            font-size: 12px;
-            line-height: 38px;
+            font-size: 11.5px;
+            line-height: 36px;
         }
 
         .news-clock-3d {
             display: none;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .hero-badge {
+            font-size: 0.8rem;
+            padding: 6px 14px;
+        }
+        .levitate-card-3d {
+            border-radius: 18px;
+        }
+        .levitate-product-img {
+            max-height: 220px;
+            object-fit: contain;
+        }
+        .levitate-shadow {
+            width: 80%;
+            height: 14px;
+            margin-top: 10px;
         }
     }
 

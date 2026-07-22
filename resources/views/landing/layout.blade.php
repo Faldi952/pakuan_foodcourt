@@ -821,6 +821,71 @@
             left: -100px;
             animation: float3D 15s ease-in-out infinite reverse;
         }
+
+        /* ========== GLOBAL RESPONSIVE MEDIA QUERIES ========== */
+        @media (max-width: 991.98px) {
+            body {
+                padding-top: 70px;
+                padding-bottom: 55px;
+            }
+            .navbar-brand {
+                font-size: 1.35rem;
+            }
+            .brand-icon {
+                width: 38px;
+                height: 38px;
+                font-size: 1.2rem;
+            }
+            .navbar-collapse {
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(20px);
+                border-radius: 18px;
+                padding: 15px;
+                margin-top: 10px;
+                box-shadow: 0 15px 35px rgba(15, 23, 42, 0.1);
+                border: 1px solid var(--border);
+            }
+            .nav-link {
+                padding: 0.75rem 1rem !important;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            body {
+                padding-top: 65px;
+                padding-bottom: 60px;
+            }
+            .container {
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+            .navbar-brand {
+                font-size: 1.15rem;
+                gap: 0.5rem;
+            }
+            .brand-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 1rem;
+                border-radius: 10px;
+            }
+            .geo-accent {
+                opacity: 0.35;
+                transform: scale(0.65);
+            }
+            .levitate-product-container {
+                padding: 10px 5px;
+            }
+            .levitate-img-box {
+                min-height: 210px;
+                padding: 25px 12px 15px;
+            }
+            .table-responsive {
+                border-radius: 12px;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
     </style>
 </head>
 
