@@ -214,8 +214,9 @@
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background-color: var(--bg-dark);
+            font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 25%, #faf5ff 50%, #f0fdf4 75%, #fffbeb 100%);
+            background-attachment: fixed;
             color: var(--text-primary);
             line-height: 1.6;
             display: flex;
@@ -225,6 +226,64 @@
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
             overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 4-Color Brand Glow Orbs Backdrop (Ungu, Hijau, Kuning, Putih) */
+        .brand-glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.55;
+            animation: orbFloat 22s ease-in-out infinite alternate;
+        }
+
+        .orb-purple {
+            width: 480px;
+            height: 480px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.25) 0%, rgba(124, 58, 237, 0) 70%);
+            top: -100px;
+            left: -80px;
+        }
+
+        .orb-green {
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0) 70%);
+            top: 35%;
+            right: -100px;
+            animation-delay: -6s;
+        }
+
+        .orb-yellow {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, rgba(245, 158, 11, 0) 70%);
+            bottom: 10%;
+            left: 10%;
+            animation-delay: -12s;
+        }
+
+        .orb-white {
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 70%);
+            top: 20%;
+            left: 40%;
+        }
+
+        @keyframes orbFloat {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(35px, -25px) scale(1.08);
+            }
+            100% {
+                transform: translate(-25px, 35px) scale(0.95);
+            }
         }
 
         /* ========== 3D PERSPECTIVE CONTAINER ========== */
@@ -953,9 +1012,11 @@
 
 <body>
 
-    <!-- Glow Orbs Background -->
-    <div class="glow-orb glow-orb-1"></div>
-    <div class="glow-orb glow-orb-2"></div>
+    <!-- 4-Color Floating Glow Orbs Backdrop (Ungu, Hijau, Kuning, Putih) -->
+    <div class="brand-glow-orb orb-purple"></div>
+    <div class="brand-glow-orb orb-green"></div>
+    <div class="brand-glow-orb orb-yellow"></div>
+    <div class="brand-glow-orb orb-white"></div>
 
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
