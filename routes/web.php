@@ -940,6 +940,19 @@ Route::middleware(['auth', 'admin.or.mo.or.gm'])->prefix('admin')->name('admin.'
 // Route Sementara untuk sinkronisasi database di hpanel via browser
 Route::get('/db-sync', function () {
     try {
+        // Hapus/rename link storage yang rusak atau folder bentrok jika ada
+        $storagePath = public_path('storage');
+        if (file_exists($storagePath)) {
+            if (is_link($storagePath) || is_file($storagePath)) {
+                @unlink($storagePath);
+            } else {
+                @rename($storagePath, $storagePath . '_old_' . time());
+            }
+        }
+        
+        // Buat ulang symbolic link
+        \Illuminate\Support\Facades\Artisan::call('storage:link');
+
         \Illuminate\Support\Facades\Artisan::call('db:seed', [
             '--class' => 'AppFeatureSeeder',
             '--force' => true
@@ -959,7 +972,7 @@ Route::get('/db-sync', function () {
                 if ($inserted) $count++;
             }
         }
-        return "Database migration, seeding, and feature assignment completed successfully! (" . $count . " associations created)";
+        return "Storage link recreated and database synced successfully! (" . $count . " associations created)";
     } catch (\Exception $e) {
         return "Error: " . $e->getMessage();
     }
