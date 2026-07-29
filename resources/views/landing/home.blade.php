@@ -401,52 +401,59 @@
 
     {{-- 5. GALERI PAKUAN FOOD COURT --}}
     @if(isset($galleries) && $galleries->count() > 0)
-    <section class="gallery-section py-5" style="background: var(--bg-dark); position: relative;">
+    <section class="gallery-section py-5" style="background: #f8fafc; position: relative; overflow: hidden;">
         <div class="container">
             <div class="text-center mb-5 reveal">
-                <span class="badge" style="background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.2); padding: 6px 16px; border-radius: 50px; color: var(--primary-light); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; display: inline-block;">Galeri Foto</span>
-                <h2 class="fw-bold text-white mb-2" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.2rem;">Galeri Pakuan Food Court</h2>
-                <p class="text-muted" style="max-width: 600px; margin: 0 auto; font-size: 0.95rem;">Dokumentasi kegiatan, kuliner lezat, fasilitas premium, dan keseruan pengunjung di area food court kami.</p>
+                <span class="badge" style="background: rgba(81, 22, 208, 0.08); border: 1px solid rgba(81, 22, 208, 0.15); padding: 6px 16px; border-radius: 50px; color: #5116d0; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; display: inline-block;">Galeri Foto</span>
+                <h2 class="mb-2" style="font-family: 'Playball', 'Dancing Script', cursive; font-size: 3.8rem; color: #000000; font-weight: normal; line-height: 1.2;">Galeri Pakuan Food Court</h2>
+                <p class="text-muted" style="max-width: 600px; margin: 0 auto; font-size: 0.95rem; color: #475569 !important;">Dokumentasi kegiatan, kuliner lezat, fasilitas premium, dan keseruan pengunjung di area food court kami.</p>
             </div>
             
-            <div class="row g-4 reveal">
-                @foreach($galleries as $gallery)
-                <div class="col-lg-4 col-md-6 col-sm-12">
-                    <div class="gallery-card shadow-lg" style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 20px; overflow: hidden; height: 100%; transition: all 0.3s ease; position: relative;" onmouseover="this.style.borderColor='rgba(129, 140, 248, 0.4)'; this.style.transform='translateY(-5px)';" onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.05)'; this.style.transform='translateY(0)';" data-bs-toggle="modal" data-bs-target="#galleryViewModal{{ $gallery->id }}">
-                        <div style="width: 100%; height: 240px; overflow: hidden; background: #121214; cursor: pointer; position: relative;">
-                            <img src="{{ asset('storage/' . $gallery->image_path) }}" alt="{{ $gallery->title }}" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.08)';" onmouseout="this.style.transform='scale(1)';">
-                            <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.85) 100%); opacity: 0.9; pointer-events: none;"></div>
-                            
-                            {{-- Info overlay --}}
-                            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; color: #fff; pointer-events: none;">
-                                @if($gallery->title)
-                                    <h4 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">{{ $gallery->title }}</h4>
-                                @endif
-                                @if($gallery->description)
-                                    <p class="text-white-50 mb-0" style="font-size: 0.8rem; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.4; text-shadow: 0 1px 2px rgba(0,0,0,0.5);">{{ $gallery->description }}</p>
-                                @endif
-                            </div>
+            <div class="row g-4 justify-content-center reveal" style="padding: 10px 0;">
+                @foreach($galleries as $idx => $gallery)
+                <div class="col-lg-4 col-md-6 col-sm-12 gallery-item-wrapper" style="padding: 15px;">
+                    @php
+                        // Alternating rotation angles for polaroid effect
+                        $rotations = [-3, 3, -1.5, 2, -2, 2.5];
+                        $rotation = $rotations[$idx % count($rotations)];
+                    @endphp
+                    <div class="gallery-card shadow-lg" style="background: #ffffff; border: 1px solid rgba(0,0,0,0.06); border-radius: 16px; padding: 12px 12px 24px; transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer; transform: rotate({{ $rotation }}deg); box-shadow: 0 10px 25px rgba(0,0,0,0.05);" onmouseover="this.style.transform='rotate(0deg) scale(1.06)'; this.style.zIndex='10'; this.style.boxShadow='0 20px 35px rgba(0,0,0,0.12)';" onmouseout="this.style.transform='rotate({{ $rotation }}deg)'; this.style.zIndex='1'; this.style.boxShadow='0 10px 25px rgba(0,0,0,0.05)';" data-bs-toggle="modal" data-bs-target="#galleryViewModal{{ $gallery->id }}">
+                        
+                        <div style="width: 100%; height: 250px; overflow: hidden; border-radius: 10px; background: #eaeaea; position: relative;">
+                            <img src="{{ asset('storage/' . $gallery->image_path) }}" alt="{{ $gallery->title }}" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;" onmouseover="this.style.transform='scale(1.1)';" onmouseout="this.style.transform='scale(1)';">
                         </div>
+                        
+                        @if($gallery->title || $gallery->description)
+                        <div style="margin-top: 15px; text-align: center; padding: 0 8px;">
+                            @if($gallery->title)
+                                <h4 style="font-size: 1.1rem; font-weight: 700; color: #1e293b; margin-bottom: 6px; font-family: 'Plus Jakarta Sans', sans-serif;">{{ $gallery->title }}</h4>
+                            @endif
+                            @if($gallery->description)
+                                <p style="font-size: 0.82rem; color: #64748b; margin-bottom: 0; line-height: 1.4;">{{ $gallery->description }}</p>
+                            @endif
+                        </div>
+                        @endif
+                        
                     </div>
                 </div>
 
                 {{-- Modal Enlarge View --}}
-                <div class="modal fade" id="galleryViewModal{{ $gallery->id }}" tabindex="-1" aria-hidden="true" style="backdrop-filter: blur(10px);">
+                <div class="modal fade" id="galleryViewModal{{ $gallery->id }}" tabindex="-1" aria-hidden="true" style="backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
                     <div class="modal-dialog modal-dialog-centered modal-lg">
-                        <div class="modal-content" style="background: rgba(18, 18, 20, 0.95); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8);">
+                        <div class="modal-content" style="background: #ffffff; border: none; border-radius: 24px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);">
                             <div class="modal-header border-0 pb-0" style="position: absolute; top: 15px; right: 15px; z-index: 10;">
-                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" style="background-color: rgba(0,0,0,0.5); padding: 10px; border-radius: 50%; opacity: 0.8;"></button>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: rgba(255,255,255,0.9); padding: 10px; border-radius: 50%; box-shadow: 0 2px 10px rgba(0,0,0,0.1); opacity: 1;"></button>
                             </div>
                             <div class="modal-body p-0">
-                                <div style="width: 100%; max-height: 70vh; background: #000; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                                <div style="width: 100%; max-height: 70vh; background: #f1f5f9; overflow: hidden; display: flex; align-items: center; justify-content: center;">
                                     <img src="{{ asset('storage/' . $gallery->image_path) }}" alt="{{ $gallery->title }}" style="max-width: 100%; max-height: 70vh; object-fit: contain;">
                                 </div>
-                                <div style="padding: 24px; background: rgba(255, 255, 255, 0.02); border-top: 1px solid rgba(255,255,255,0.05); color: #fff;">
+                                <div style="padding: 24px; background: #ffffff; border-top: 1px solid rgba(0,0,0,0.05); color: #000;">
                                     @if($gallery->title)
-                                        <h3 style="font-size: 1.4rem; font-weight: 800; color: #fff; margin-bottom: 8px;">{{ $gallery->title }}</h3>
+                                        <h3 style="font-size: 1.4rem; font-weight: 800; color: #0f172a; margin-bottom: 8px;">{{ $gallery->title }}</h3>
                                     @endif
                                     @if($gallery->description)
-                                        <p style="font-size: 0.95rem; color: #cbd5e1; line-height: 1.6; margin-bottom: 0;">{{ $gallery->description }}</p>
+                                        <p style="font-size: 0.95rem; color: #475569; line-height: 1.6; margin-bottom: 0;">{{ $gallery->description }}</p>
                                     @endif
                                 </div>
                             </div>
