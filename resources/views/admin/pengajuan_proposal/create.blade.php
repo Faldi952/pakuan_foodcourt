@@ -1,12 +1,12 @@
 @extends('layouts.admin')
 
-@section('title', 'Tambah Pengajuan Proposal')
+@section('title', 'Buat Proposal Ke Keuangan')
 
 @section('content')
 <div class="page-header">
     <div>
-        <h1>Tambah Pengajuan Proposal</h1>
-        <p>Isi form untuk membuat pengajuan proposal baru dengan tanda tangan digital.</p>
+        <h1>Buat Proposal Ke Keuangan</h1>
+        <p>Isi form untuk membuat proposal ke keuangan baru dengan tanda tangan digital.</p>
     </div>
     <a href="{{ route('admin.pengajuan-proposal.index') }}" class="btn-secondary">Kembali</a>
 </div>
@@ -34,7 +34,7 @@
         <div class="grid-responsive" style="margin-bottom: 24px;">
             <div style="border: 1px solid rgba(255,255,255,0.08); padding: 12px; border-radius: 8px; background: rgba(255,255,255,0.02);">
                 <label style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; display:block; margin-bottom: 6px;">Reviewed By (DRAFT)</label>
-                <input type="text" name="reviewed_by_draft" class="input-3d" style="margin-bottom: 8px;" placeholder="Nama Pemeriksa">
+                <input type="text" name="reviewed_by_draft" class="input-3d" style="margin-bottom: 8px;" value="Faldi S" placeholder="Nama Pemeriksa">
                 <div style="background:#fff; border-radius: 8px; padding: 4px; display:inline-block; border: 1px solid rgba(0,0,0,0.15); width:100%; box-sizing:border-box;">
                     <canvas id="canvas_draft" width="220" height="110" style="background:#fff; border-radius:6px; cursor:crosshair; display:block; width:100%; height:110px; touch-action:none;"></canvas>
                 </div>
@@ -76,15 +76,15 @@
         <div class="grid-responsive">
             <div>
                 <label style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; display:block; margin-bottom: 6px;">Drafter *</label>
-                <input type="text" name="drafter" class="input-3d" required>
+                <input type="text" name="drafter" class="input-3d" value="Faldi S" required>
             </div>
             <div>
                 <label style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; display:block; margin-bottom: 6px;">Section *</label>
-                <input type="text" name="section" class="input-3d" required>
+                <input type="text" name="section" class="input-3d" value="Spv FC & PM" required>
             </div>
             <div>
                 <label style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; display:block; margin-bottom: 6px;">Date *</label>
-                <input type="date" name="date" class="input-3d" required>
+                <input type="date" name="date" class="input-3d" value="{{ date('Y-m-d') }}" required>
             </div>
         </div>
 

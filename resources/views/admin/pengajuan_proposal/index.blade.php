@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Form Pengajuan Proposal')
+@section('title', 'Pengajuan Proposal Ke Keuangan')
 
 @section('content')
 <style>
@@ -107,12 +107,12 @@
 
 <div class="page-header">
     <div>
-        <h1>Form Pengajuan Proposal</h1>
+        <h1>Pengajuan Proposal Ke Keuangan</h1>
         <p>Kelola data pengajuan proposal internal.</p>
     </div>
     <a href="{{ route('admin.pengajuan-proposal.create') }}" class="btn-primary">
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-        Tambah Pengajuan
+        Buat Proposal
     </a>
 </div>
 

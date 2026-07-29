@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Detail Pengajuan Proposal')
+@section('title', 'Detail Proposal Ke Keuangan')
 
 @section('content')
 <style>
@@ -55,7 +55,7 @@
 
 <div class="page-header header-container">
     <div>
-        <h1>Detail Pengajuan Proposal</h1>
+        <h1>Detail Proposal Ke Keuangan</h1>
         <p>Preview format cetak proposal & Tanda Tangan Langsung.</p>
     </div>
     <div class="header-actions">

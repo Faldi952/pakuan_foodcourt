@@ -9,6 +9,11 @@ return new class extends Migration
 {
     public function up()
     {
+        if (DB::getDriverName() === 'sqlite') {
+            DB::table('invoices')->where('status', 'pending')->update(['status' => 'unpaid']);
+            return;
+        }
+
         // LANGKAH 1: Ubah jadi VARCHAR dulu (Jembatan)
         // Ini agar kolom bisa menampung 'pending' DAN 'unpaid' sementara waktu tanpa error
         DB::statement("ALTER TABLE invoices MODIFY COLUMN status VARCHAR(50)");
@@ -24,6 +29,11 @@ return new class extends Migration
 
     public function down()
     {
+        if (DB::getDriverName() === 'sqlite') {
+            DB::table('invoices')->where('status', 'unpaid')->update(['status' => 'pending']);
+            return;
+        }
+
         // Kembalikan ke VARCHAR dulu untuk keamanan rollback
         DB::statement("ALTER TABLE invoices MODIFY COLUMN status VARCHAR(50)");
 

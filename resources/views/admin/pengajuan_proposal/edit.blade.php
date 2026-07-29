@@ -1,11 +1,11 @@
 @extends('layouts.admin')
 
-@section('title', 'Edit Pengajuan Proposal')
+@section('title', 'Edit Proposal Ke Keuangan')
 
 @section('content')
 <div class="page-header">
     <div>
-        <h1>Edit Pengajuan Proposal</h1>
+        <h1>Edit Proposal Ke Keuangan</h1>
         <p>Ubah data pengajuan proposal dan perbarui tanda tangan digital jika diperlukan.</p>
     </div>
     <a href="{{ route('admin.pengajuan-proposal.index') }}" class="btn-secondary">Kembali</a>

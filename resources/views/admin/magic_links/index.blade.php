@@ -142,7 +142,7 @@
                     </optgroup>
 
                     <optgroup label="📑 Modul Admin - Administrasi & Pengaduan">
-                        <option value="{{ route('admin.pengajuan-proposal.index') }}">📝 Pengajuan Proposal (Baru)</option>
+                        <option value="{{ route('admin.pengajuan-proposal.index') }}">📝 Pengajuan Proposal Ke Keuangan</option>
                         <option value="{{ route('admin.proposal.index') }}">Proposal Masuk</option>
                         <option value="{{ route('admin.seleksi-proposal.index') }}">Seleksi & Wawancara Proposal</option>
                         <option value="{{ route('admin.berita-acara.index') }}">Berita Acara (BA)</option>

@@ -42,8 +42,8 @@ class AppFeatureSeeder extends Seeder
             ['name' => 'Fin: Monitoring Deposit', 'slug' => 'fin-mon-deposit', 'description' => 'Menu Monitoring Deposit'],
             
             // Administrasi (Proposal)
-            ['name' => 'Prop: Lihat Pengajuan Proposal', 'slug' => 'prop-pengajuan-lihat', 'description' => 'Menu Lihat Pengajuan Proposal & TTD'],
-            ['name' => 'Prop: Buat Pengajuan Proposal', 'slug' => 'prop-pengajuan-buat', 'description' => 'Menu Buat Pengajuan Proposal Baru'],
+            ['name' => 'Prop: Pengajuan Proposal Ke Keuangan', 'slug' => 'prop-pengajuan-lihat', 'description' => 'Menu Daftar Pengajuan Proposal Ke Keuangan & TTD'],
+            ['name' => 'Prop: Buat Proposal Ke Keuangan', 'slug' => 'prop-pengajuan-buat', 'description' => 'Menu Buat Proposal Ke Keuangan Baru'],
             ['name' => 'Prop: Proposal Masuk', 'slug' => 'prop-masuk', 'description' => 'Menu Proposal Masuk'],
             ['name' => 'Prop: Proposal Landing', 'slug' => 'prop-landing', 'description' => 'Menu Proposal Landing Page'],
             ['name' => 'Prop: Seleksi Proposal', 'slug' => 'prop-seleksi', 'description' => 'Menu Seleksi Proposal'],

@@ -899,10 +899,10 @@
                     <a href="{{ route('admin.monitoring-proposal.index') }}" class="nav-link submenu-item">Monitoring Proposal</a>
                     @endif
                     @if(\App\Models\AppFeature::isActive('prop-pengajuan-lihat'))
-                    <a href="{{ route('admin.pengajuan-proposal.index') }}" class="nav-link submenu-item">Lihat Pengajuan Proposal</a>
+                    <a href="{{ route('admin.pengajuan-proposal.index') }}" class="nav-link submenu-item">Pengajuan Proposal Ke Keuangan</a>
                     @endif
                     @if(\App\Models\AppFeature::isActive('prop-pengajuan-buat'))
-                    <a href="{{ route('admin.pengajuan-proposal.create') }}" class="nav-link submenu-item" style="color:#818cf8;font-weight:600">+ Buat Pengajuan Proposal</a>
+                    <a href="{{ route('admin.pengajuan-proposal.create') }}" class="nav-link submenu-item" style="color:#818cf8;font-weight:600">+ Buat Proposal Ke Keuangan</a>
                     @endif
                     @if(\App\Models\AppFeature::isActive('prop-acc-lihat'))
                     <a href="{{ route('admin.proposal-acc.index') }}" class="nav-link submenu-item">Lihat Proposal ACC</a>
