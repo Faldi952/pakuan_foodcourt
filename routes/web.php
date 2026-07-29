@@ -940,7 +940,6 @@ Route::middleware(['auth', 'admin.or.mo.or.gm'])->prefix('admin')->name('admin.'
 // Route Sementara untuk sinkronisasi database di hpanel via browser
 Route::get('/db-sync', function () {
     try {
-        \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
         \Illuminate\Support\Facades\Artisan::call('db:seed', [
             '--class' => 'AppFeatureSeeder',
             '--force' => true
