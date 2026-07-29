@@ -24,7 +24,13 @@
         <p>Manajemen pengajuan calon tenant baru</p>
     </div>
     <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-        <a href="{{ route('admin.proposal.index', ['sort_date' => $sortDate === 'desc' ? 'asc' : 'desc']) }}" class="btn-secondary" style="font-size:0.85rem; padding:8px 12px; display:inline-flex; align-items:center; gap:6px;" title="Urutkan Tanggal Pengajuan">
+        <select onchange="filterJenisUsaha(this.value)" class="input-3d" style="font-size:0.85rem; padding:8px 12px; height:auto; width:auto; margin:0; min-width:160px; background:#1e1e24; border:1px solid var(--dark-border); border-radius:10px; color:#fff;">
+            <option value="">Semua Jenis Usaha</option>
+            @foreach($jenisUsahaList as $ju)
+                <option value="{{ $ju }}" {{ request('jenis_usaha') === $ju ? 'selected' : '' }}>{{ $ju }}</option>
+            @endforeach
+        </select>
+        <a href="{{ route('admin.proposal.index', array_merge(request()->query(), ['sort_date' => $sortDate === 'desc' ? 'asc' : 'desc'])) }}" class="btn-secondary" style="font-size:0.85rem; padding:8px 12px; display:inline-flex; align-items:center; gap:6px;" title="Urutkan Tanggal Pengajuan">
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"/></svg>
             Urutkan: {{ $sortDate === 'asc' ? 'Terlama' : 'Terbaru' }}
         </a>
@@ -52,9 +58,21 @@
             <p style="font-size:0.78rem;color:var(--text-muted);font-style:italic">{{ $item->jenis_usaha }}</p>
         </div>
         <div style="background:rgba(108,71,255,0.06);border:1px solid rgba(108,71,255,0.12);border-radius:12px;padding:14px;margin-bottom:14px">
-            <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px;align-items:center;">
                 <span style="font-size:9px;color:var(--text-muted);text-transform:uppercase;font-weight:700">Pengaju</span>
-                <span style="font-size:0.82rem;font-weight:700;color:#fff;text-transform:uppercase">{{ $item->nama_pengaju }}</span>
+                <div style="text-align:right">
+                    <span style="font-size:0.82rem;font-weight:700;color:#fff;text-transform:uppercase;display:block;">{{ $item->nama_pengaju }}</span>
+                    @php
+                        $waPhone = preg_replace('/[^0-9]/', '', $item->no_telepon);
+                        if (str_starts_with($waPhone, '0')) {
+                            $waPhone = '62' . substr($waPhone, 1);
+                        }
+                    @endphp
+                    <a href="https://wa.me/{{ $waPhone }}" target="_blank" style="color:#25d366;text-decoration:none;font-size:0.75rem;display:inline-flex;align-items:center;gap:3px;margin-top:2px;">
+                        <svg style="width:11px;height:11px;" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.5-5.739-1.446L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.859-4.42 9.863-9.855.002-2.633-1.02-5.107-2.879-6.97-1.859-1.862-4.33-2.88-6.963-2.882-5.438 0-9.863 4.422-9.867 9.858-.001 1.704.453 3.371 1.314 4.832L1.75 22.244l4.897-1.286zM17.487 14.5c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-1.1-.55-1.92-.95-2.67-1.63-.6-.53-1.01-1.18-1.13-1.38-.12-.2-.01-.31.09-.41.09-.09.2-.23.3-.35.1-.12.13-.2.2-.33.07-.13.03-.25-.02-.35-.05-.1-.47-1.13-.64-1.55-.17-.41-.35-.35-.47-.35h-.4c-.13 0-.35.05-.53.25-.18.2-.68.67-.68 1.63s.7 1.9 1 2.3c.3.4 1.93 2.95 4.67 4.13 2.06.88 2.76.81 3.75.67.65-.09 1.77-.72 2.02-1.39.25-.67.25-1.25.17-1.37-.08-.12-.3-.22-.6-.37z"/></svg>
+                        {{ $item->no_telepon }}
+                    </a>
+                </div>
             </div>
             <div style="height:1px;background:var(--dark-border);margin-bottom:10px"></div>
             <div style="display:flex;justify-content:space-between">
@@ -108,7 +126,21 @@
                 <tr>
                     <td style="color:var(--text-muted)">{{ $loop->iteration }}</td>
                     <td style="font-weight:700;color:#fff;text-transform:uppercase;font-size:0.88rem">{{ $item->judul_proposal }}</td>
-                    <td style="font-weight:500">{{ $item->nama_pengaju }}</td>
+                    <td style="font-weight:500">
+                        <div>{{ $item->nama_pengaju }}</div>
+                        <div style="font-size:0.75rem;margin-top:2px;">
+                            @php
+                                $waPhone = preg_replace('/[^0-9]/', '', $item->no_telepon);
+                                if (str_starts_with($waPhone, '0')) {
+                                    $waPhone = '62' . substr($waPhone, 1);
+                                }
+                            @endphp
+                            <a href="https://wa.me/{{ $waPhone }}" target="_blank" style="color:#25d366;text-decoration:none;display:inline-flex;align-items:center;gap:3px;" title="Hubungi via WhatsApp">
+                                <svg style="width:12px;height:12px;" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.5-5.739-1.446L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.859-4.42 9.863-9.855.002-2.633-1.02-5.107-2.879-6.97-1.859-1.862-4.33-2.88-6.963-2.882-5.438 0-9.863 4.422-9.867 9.858-.001 1.704.453 3.371 1.314 4.832L1.75 22.244l4.897-1.286zM17.487 14.5c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-1.1-.55-1.92-.95-2.67-1.63-.6-.53-1.01-1.18-1.13-1.38-.12-.2-.01-.31.09-.41.09-.09.2-.23.3-.35.1-.12.13-.2.2-.33.07-.13.03-.25-.02-.35-.05-.1-.47-1.13-.64-1.55-.17-.41-.35-.35-.47-.35h-.4c-.13 0-.35.05-.53.25-.18.2-.68.67-.68 1.63s.7 1.9 1 2.3c.3.4 1.93 2.95 4.67 4.13 2.06.88 2.76.81 3.75.67.65-.09 1.77-.72 2.02-1.39.25-.67.25-1.25.17-1.37-.08-.12-.3-.22-.6-.37z"/></svg>
+                                {{ $item->no_telepon }}
+                            </a>
+                        </div>
+                    </td>
                     <td style="font-style:italic;font-size:0.82rem">{{ $item->jenis_usaha }}</td>
                     <td style="text-align:center">
                         @php $bClass = $badgeMap[$item->status] ?? 'badge-purple'; @endphp
@@ -146,6 +178,18 @@
     @media (max-width: 767px) { .md-show-block { display:none!important; } }
     .inline { display:inline; }
 </style>
+
+<script>
+    function filterJenisUsaha(val) {
+        const url = new URL(window.location.href);
+        if (val) {
+            url.searchParams.set('jenis_usaha', val);
+        } else {
+            url.searchParams.delete('jenis_usaha');
+        }
+        window.location.href = url.toString();
+    }
+</script>
 
 <div class="glow-divider" style="margin-top:32px"></div>
 <p style="text-align:center;font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.12em;font-weight:600;margin-bottom:16px">

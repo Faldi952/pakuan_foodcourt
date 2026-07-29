@@ -44,7 +44,16 @@
                 </div>
                 <div class="bg-gray-900/40 p-4 rounded-xl border border-gray-800">
                     <span class="text-[10px] uppercase font-bold text-gray-400 block mb-1">Nomor WhatsApp</span>
-                    <strong class="text-gray-100">{{ $proposal->no_telepon }}</strong>
+                    @php
+                        $waPhone = preg_replace('/[^0-9]/', '', $proposal->no_telepon);
+                        if (str_starts_with($waPhone, '0')) {
+                            $waPhone = '62' . substr($waPhone, 1);
+                        }
+                    @endphp
+                    <a href="https://wa.me/{{ $waPhone }}" target="_blank" style="color:#25d366;text-decoration:none;font-weight:750;display:inline-flex;align-items:center;gap:5px;" title="Hubungi via WhatsApp">
+                        <svg style="width:14px;height:14px;" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.5-5.739-1.446L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.859-4.42 9.863-9.855.002-2.633-1.02-5.107-2.879-6.97-1.859-1.862-4.33-2.88-6.963-2.882-5.438 0-9.863 4.422-9.867 9.858-.001 1.704.453 3.371 1.314 4.832L1.75 22.244l4.897-1.286zM17.487 14.5c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-1.1-.55-1.92-.95-2.67-1.63-.6-.53-1.01-1.18-1.13-1.38-.12-.2-.01-.31.09-.41.09-.09.2-.23.3-.35.1-.12.13-.2.2-.33.07-.13.03-.25-.02-.35-.05-.1-.47-1.13-.64-1.55-.17-.41-.35-.35-.47-.35h-.4c-.13 0-.35.05-.53.25-.18.2-.68.67-.68 1.63s.7 1.9 1 2.3c.3.4 1.93 2.95 4.67 4.13 2.06.88 2.76.81 3.75.67.65-.09 1.77-.72 2.02-1.39.25-.67.25-1.25.17-1.37-.08-.12-.3-.22-.6-.37z"/></svg>
+                        <strong>{{ $proposal->no_telepon }}</strong>
+                    </a>
                 </div>
                 <div class="bg-gray-900/40 p-4 rounded-xl border border-gray-800">
                     <span class="text-[10px] uppercase font-bold text-gray-400 block mb-1">Alamat Email</span>

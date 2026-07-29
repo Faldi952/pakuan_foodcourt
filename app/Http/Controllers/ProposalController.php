@@ -10,13 +10,26 @@ class ProposalController extends Controller
 {
     public function index(Request $request)
     {
+        $query = Proposal::query();
+        
+        if ($request->filled('jenis_usaha')) {
+            $query->where('jenis_usaha', $request->jenis_usaha);
+        }
+        
         $sortDate = $request->query('sort_date', 'desc');
         if (!in_array($sortDate, ['asc', 'desc'])) {
             $sortDate = 'desc';
         }
         
-        $proposals = Proposal::orderBy('tanggal_pengajuan', $sortDate)->get();
-        return view('admin.proposal.index', compact('proposals', 'sortDate'));
+        $proposals = $query->orderBy('tanggal_pengajuan', $sortDate)->get();
+        
+        $jenisUsahaList = Proposal::select('jenis_usaha')
+            ->distinct()
+            ->whereNotNull('jenis_usaha')
+            ->where('jenis_usaha', '!=', '')
+            ->pluck('jenis_usaha');
+            
+        return view('admin.proposal.index', compact('proposals', 'sortDate', 'jenisUsahaList'));
     }
 
     public function create()
