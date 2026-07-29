@@ -940,27 +940,53 @@ Route::middleware(['auth', 'admin.or.mo.or.gm'])->prefix('admin')->name('admin.'
 // Route Sementara untuk sinkronisasi database di hpanel via browser
 Route::get('/db-sync', function () {
     try {
-        // Hapus/rename link storage yang rusak atau folder bentrok jika ada
-        $storagePath = public_path('storage');
-        if (file_exists($storagePath)) {
-            if (is_link($storagePath) || is_file($storagePath)) {
-                @unlink($storagePath);
-            } else {
-                @rename($storagePath, $storagePath . '_old_' . time());
+        // Resolve all possible public storage paths
+        $pathsToLink = [
+            public_path('storage'),
+        ];
+        $hostingerPublicHtml = base_path('../public_html');
+        if (is_dir($hostingerPublicHtml)) {
+            $pathsToLink[] = $hostingerPublicHtml . '/storage';
+        }
+        $pathsToLink = array_unique($pathsToLink);
+        
+        $target = storage_path('app/public');
+        
+        // Hapus/rename link storage yang rusak atau folder bentrok jika ada di semua lokasi
+        foreach ($pathsToLink as $storagePath) {
+            if (file_exists($storagePath)) {
+                if (is_link($storagePath) || is_file($storagePath)) {
+                    @unlink($storagePath);
+                } else {
+                    @rename($storagePath, $storagePath . '_old_' . time());
+                }
+            }
+            
+            // Buat ulang symbolic link secara native
+            try {
+                @symlink($target, $storagePath);
+            } catch (\Throwable $e) {
+                // Fallback jika di lokal Windows
+                if (PHP_OS_FAMILY === 'Windows') {
+                    $mode = is_dir($target) ? 'J' : 'H';
+                    @exec("mklink /{$mode} \"{$storagePath}\" \"{$target}\"");
+                }
             }
         }
-        
-        // Buat ulang symbolic link secara native tanpa menggunakan exec()
-        $target = storage_path('app/public');
-        $success = false;
-        try {
-            $success = @symlink($target, $storagePath);
-        } catch (\Throwable $e) {
-            // Fallback jika di lokal Windows
-            if (PHP_OS_FAMILY === 'Windows') {
-                $mode = is_dir($target) ? 'J' : 'H';
-                @exec("mklink /{$mode} \"{$storagePath}\" \"{$target}\"");
-                $success = file_exists($storagePath);
+
+        // Perbaiki permission folder dan file secara rekursif agar web server bisa membaca (mengatasi 403)
+        if (is_dir($target)) {
+            @chmod($target, 0755);
+            $iterator = new \RecursiveIteratorIterator(
+                new \RecursiveDirectoryIterator($target, \RecursiveDirectoryIterator::SKIP_DOTS),
+                \RecursiveIteratorIterator::SELF_FIRST
+            );
+            foreach ($iterator as $item) {
+                if ($item->isDir()) {
+                    @chmod($item->getPathname(), 0755);
+                } else {
+                    @chmod($item->getPathname(), 0644);
+                }
             }
         }
 
