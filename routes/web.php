@@ -950,8 +950,19 @@ Route::get('/db-sync', function () {
             }
         }
         
-        // Buat ulang symbolic link
-        \Illuminate\Support\Facades\Artisan::call('storage:link');
+        // Buat ulang symbolic link secara native tanpa menggunakan exec()
+        $target = storage_path('app/public');
+        $success = false;
+        try {
+            $success = @symlink($target, $storagePath);
+        } catch (\Throwable $e) {
+            // Fallback jika di lokal Windows
+            if (PHP_OS_FAMILY === 'Windows') {
+                $mode = is_dir($target) ? 'J' : 'H';
+                @exec("mklink /{$mode} \"{$storagePath}\" \"{$target}\"");
+                $success = file_exists($storagePath);
+            }
+        }
 
         \Illuminate\Support\Facades\Artisan::call('db:seed', [
             '--class' => 'AppFeatureSeeder',
