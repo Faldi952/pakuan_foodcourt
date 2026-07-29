@@ -799,10 +799,10 @@ Route::controller(LandingPageController::class)->group(function () {
     Route::get('/info-event', 'infoEvent')->name('info.event');
 
     Route::get('/saran', 'saran')->name('saran.index');
-    
+
     Route::get('/formulir-proposal', 'showProposalForm')->name('landing.formulir-proposal');
     Route::post('/store-proposal', 'storeProposal')->name('landing.store-proposal');
-    
+
     // Download Menu
     Route::get('/download-menu-aktif', 'downloadActiveMenu')->name('download.menu.aktif');
     Route::get('/download-menu-rekomendasi', 'downloadRecommendedMenu')->name('download.menu.rekomendasi');
@@ -850,11 +850,11 @@ Route::post('/admin/api/meja-clear/{meja}', [SesiMejaController::class, 'clearMe
 Route::post('/admin/meja', [SesiMejaController::class, 'storeMeja'])
     ->middleware(['auth', 'admin.or.mo.or.gm'])
     ->name('admin.meja.store');
-    
+
 Route::put('/admin/meja/{id}', [SesiMejaController::class, 'updateMeja'])
     ->middleware(['auth', 'admin.or.mo.or.gm'])
     ->name('admin.meja.update');
-    
+
 Route::delete('/admin/meja/{id}', [SesiMejaController::class, 'destroyMeja'])
     ->middleware(['auth', 'admin.or.mo.or.gm'])
     ->name('admin.meja.destroy');
@@ -872,7 +872,7 @@ Route::prefix('admin')->middleware(['auth', 'feature:sys-magic-links'])->group(f
     Route::put('/magic-links/{id}', [\App\Http\Controllers\MagicLinkController::class, 'update'])->name('admin.magic-links.update');
     Route::delete('/magic-links/{id}', [\App\Http\Controllers\MagicLinkController::class, 'destroy'])->name('admin.magic-links.destroy');
 });
-    
+
 // USER MANAGEMENT & FEATURES
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\FeatureController;
@@ -949,9 +949,9 @@ Route::get('/db-sync', function () {
             $pathsToLink[] = $hostingerPublicHtml . '/storage';
         }
         $pathsToLink = array_unique($pathsToLink);
-        
+
         $target = storage_path('app/public');
-        
+
         // Hapus/rename link storage yang rusak atau folder bentrok jika ada di semua lokasi
         foreach ($pathsToLink as $storagePath) {
             if (file_exists($storagePath)) {
@@ -961,7 +961,7 @@ Route::get('/db-sync', function () {
                     @rename($storagePath, $storagePath . '_old_' . time());
                 }
             }
-            
+
             // Buat ulang symbolic link secara native
             try {
                 @symlink($target, $storagePath);
@@ -987,14 +987,14 @@ Route::get('/db-sync', function () {
                 } else {
                     @chmod($item->getPathname(), 0644);
                 }
-            }
+                                                        }
         }
 
         \Illuminate\Support\Facades\Artisan::call('db:seed', [
             '--class' => 'AppFeatureSeeder',
             '--force' => true
         ]);
-        
+
         $users = \App\Models\User::all();
         $features = \App\Models\AppFeature::all();
         $count = 0;

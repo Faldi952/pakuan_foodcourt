@@ -5,6 +5,17 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
+// Auto-create & fix permissions for storage framework directories before boot
+$storageFramePath = __DIR__.'/../storage/framework';
+$subDirs = ['/views', '/cache', '/cache/data', '/sessions', '/testing'];
+foreach ($subDirs as $subDir) {
+    $dir = $storageFramePath . $subDir;
+    if (!file_exists($dir)) {
+        @mkdir($dir, 0755, true);
+    }
+    @chmod($dir, 0755);
+}
+
 // Determine if the application is in maintenance mode...
 if (file_exists($maintenance = __DIR__.'/../storage/framework/maintenance.php')) {
     require $maintenance;
