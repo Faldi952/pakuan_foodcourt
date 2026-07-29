@@ -23,6 +23,57 @@
             grid-template-columns: 1fr;
             gap: 12px;
         }
+        #itemsTable thead {
+            display: none;
+        }
+        #itemsTable, #itemsTable tbody, #itemsTable tr, #itemsTable td {
+            display: block;
+            width: 100%;
+        }
+        #itemsTable tr {
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            box-sizing: border-box;
+        }
+        #itemsTable td {
+            border: none !important;
+            padding: 6px 0 !important;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        #itemsTable td::before {
+            content: attr(data-label);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-align: left;
+        }
+        #itemsTable td.row-number-cell {
+            font-weight: bold;
+            color: #818cf8;
+            font-size: 1rem;
+            border-bottom: 1px dashed rgba(255,255,255,0.08) !important;
+            padding-bottom: 8px !important;
+            margin-bottom: 8px;
+        }
+        #itemsTable td.action-cell {
+            align-items: flex-start;
+            padding-top: 10px !important;
+            border-top: 1px dashed rgba(255,255,255,0.08) !important;
+        }
+        .btn-submit-container {
+            text-align: center !important;
+            margin-top: 20px;
+        }
+        .btn-submit-container button {
+            width: 100% !important;
+            padding: 12px !important;
+            font-size: 1rem !important;
+        }
     }
 </style>
 
@@ -157,12 +208,12 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td class="row-number">1</td>
-                            <td><input type="text" name="items[0][nama_barang]" class="input-3d" required></td>
-                            <td><input type="number" name="items[0][jumlah]" class="input-3d" required></td>
-                            <td><input type="number" name="items[0][harga_satuan]" class="input-3d" step="0.01" required></td>
-                            <td><input type="text" name="items[0][keterangan]" class="input-3d"></td>
-                            <td><button type="button" class="icon-btn icon-btn-red" onclick="removeRow(this)"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button></td>
+                            <td class="row-number-cell" data-label="Barang Ke-"><span class="row-number">1</span></td>
+                            <td data-label="Nama Barang"><input type="text" name="items[0][nama_barang]" class="input-3d" required></td>
+                            <td data-label="Jumlah"><input type="number" name="items[0][jumlah]" class="input-3d" required></td>
+                            <td data-label="Harga Satuan"><input type="number" name="items[0][harga_satuan]" class="input-3d" step="0.01" required></td>
+                            <td data-label="Keterangan"><input type="text" name="items[0][keterangan]" class="input-3d"></td>
+                            <td class="action-cell" data-label="Aksi"><button type="button" class="icon-btn icon-btn-red" onclick="removeRow(this)"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button></td>
                         </tr>
                     </tbody>
                 </table>
@@ -183,7 +234,7 @@
             </div>
         </div>
 
-        <div style="text-align: right;">
+        <div class="btn-submit-container" style="text-align: right;">
             <button type="submit" class="btn-primary">Simpan Proposal</button>
         </div>
     </form>
@@ -324,6 +375,7 @@
         }
     }
 
+    // Perbaikan tombol hapus di slot signature
     function clearSignatureField(target) {
         document.getElementById(`signature_${target}`).value = '';
         document.getElementById(`sig_${target}_img`).src = '';
@@ -390,12 +442,12 @@
         const tbody = document.querySelector('#itemsTable tbody');
         const tr = document.createElement('tr');
         tr.innerHTML = `
-            <td class="row-number">${rowIdx + 1}</td>
-            <td><input type="text" name="items[${rowIdx}][nama_barang]" class="input-3d" required></td>
-            <td><input type="number" name="items[${rowIdx}][jumlah]" class="input-3d" required></td>
-            <td><input type="number" name="items[${rowIdx}][harga_satuan]" class="input-3d" step="0.01" required></td>
-            <td><input type="text" name="items[${rowIdx}][keterangan]" class="input-3d"></td>
-            <td><button type="button" class="icon-btn icon-btn-red" onclick="removeRow(this)"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button></td>
+            <td class="row-number-cell" data-label="Barang Ke-"><span class="row-number">${rowIdx + 1}</span></td>
+            <td data-label="Nama Barang"><input type="text" name="items[${rowIdx}][nama_barang]" class="input-3d" required></td>
+            <td data-label="Jumlah"><input type="number" name="items[${rowIdx}][jumlah]" class="input-3d" required></td>
+            <td data-label="Harga Satuan"><input type="number" name="items[${rowIdx}][harga_satuan]" class="input-3d" step="0.01" required></td>
+            <td data-label="Keterangan"><input type="text" name="items[${rowIdx}][keterangan]" class="input-3d"></td>
+            <td class="action-cell" data-label="Aksi"><button type="button" class="icon-btn icon-btn-red" onclick="removeRow(this)"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button></td>
         `;
         tbody.appendChild(tr);
         rowIdx++;
