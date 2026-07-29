@@ -728,7 +728,8 @@
                 $showMasterData = \App\Models\AppFeature::isActive('md-jenis-tenant') || 
                                  \App\Models\AppFeature::isActive('md-jenis-menu') || 
                                  \App\Models\AppFeature::isActive('md-jenis-ba') || 
-                                 \App\Models\AppFeature::isActive('md-nama-surat');
+                                 \App\Models\AppFeature::isActive('md-nama-surat') ||
+                                 \App\Models\AppFeature::isActive('md-galeri');
             @endphp
             @if($showMasterData)
             <div class="nav-section">Main Data</div>
@@ -753,6 +754,9 @@
                     @endif
                     @if(\App\Models\AppFeature::isActive('md-nama-surat'))
                     <a href="{{ route('admin.jenis-surat.index') }}" class="nav-link submenu-item">Nama Surat</a>
+                    @endif
+                    @if(\App\Models\AppFeature::isActive('md-galeri'))
+                    <a href="{{ route('admin.gallery.index') }}" class="nav-link submenu-item">Galeri Foto</a>
                     @endif
                 </div>
             </div>

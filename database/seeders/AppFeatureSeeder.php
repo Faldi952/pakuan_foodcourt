@@ -18,6 +18,7 @@ class AppFeatureSeeder extends Seeder
             ['name' => 'MD: Jenis Menu', 'slug' => 'md-jenis-menu', 'description' => 'Menu Jenis Menu'],
             ['name' => 'MD: Jenis Berita Acara', 'slug' => 'md-jenis-ba', 'description' => 'Menu Jenis Berita Acara'],
             ['name' => 'MD: Nama Surat', 'slug' => 'md-nama-surat', 'description' => 'Menu Nama Surat'],
+            ['name' => 'MD: Galeri Foto', 'slug' => 'md-galeri', 'description' => 'Menu Pengelolaan Galeri Foto Landing Page'],
             
             // Manajemen Tenant
             ['name' => 'Tenant: Masuk', 'slug' => 'tenant-masuk', 'description' => 'Menu Tenant Masuk'],

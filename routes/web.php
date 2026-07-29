@@ -623,6 +623,12 @@ Route::post('/admin/pembayaran/bulk-delete', [PembayaranController::class, 'bulk
     ->name('admin.pembayaran.bulk_delete');
 
 Route::resource('pembayaran', PembayaranController::class);
+
+// GALERI FOTO ADMIN
+Route::middleware(['auth', 'feature:md-galeri'])->group(function () {
+    Route::resource('admin/gallery', \App\Http\Controllers\Admin\GalleryController::class, ['names' => 'admin.gallery']);
+});
+
 use App\Http\Controllers\LandingPageController;
 
 // --- ROUTE ADMIN (Biarkan seperti yang Anda punya) ---

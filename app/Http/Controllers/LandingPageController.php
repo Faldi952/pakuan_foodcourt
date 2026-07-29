@@ -44,7 +44,16 @@ class LandingPageController extends Controller
             }
         });
 
-        return view('landing.home', compact('featuredTenants', 'mitras', 'jenisTenants'));
+        // Ambil galeri foto yang aktif
+        $galleries = Cache::remember('landing.galleries', 300, function () {
+            try {
+                return \App\Models\Gallery::where('is_active', true)->latest()->get();
+            } catch (\Exception $e) {
+                return collect([]);
+            }
+        });
+
+        return view('landing.home', compact('featuredTenants', 'mitras', 'jenisTenants', 'galleries'));
     }
 
     // 2. Halaman Daftar Semua Tenant (cache 10 menit)
