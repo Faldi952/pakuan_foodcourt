@@ -996,6 +996,12 @@ Route::get('/db-sync', function () {
                                                         }
         }
 
+        // Jalankan migrasi khusus tabel galleries agar tidak bentrok dengan tabel lain
+        \Illuminate\Support\Facades\Artisan::call('migrate', [
+            '--path' => 'database/migrations/2026_07_29_150714_create_galleries_table.php',
+            '--force' => true
+        ]);
+
         \Illuminate\Support\Facades\Artisan::call('db:seed', [
             '--class' => 'AppFeatureSeeder',
             '--force' => true
