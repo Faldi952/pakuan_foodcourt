@@ -8,10 +8,15 @@ use Illuminate\Support\Facades\Storage;
 
 class ProposalController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $proposals = Proposal::orderBy('created_at', 'desc')->get();
-        return view('admin.proposal.index', compact('proposals'));
+        $sortDate = $request->query('sort_date', 'desc');
+        if (!in_array($sortDate, ['asc', 'desc'])) {
+            $sortDate = 'desc';
+        }
+        
+        $proposals = Proposal::orderBy('tanggal_pengajuan', $sortDate)->get();
+        return view('admin.proposal.index', compact('proposals', 'sortDate'));
     }
 
     public function create()

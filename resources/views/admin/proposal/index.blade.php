@@ -23,10 +23,16 @@
         <h1>Daftar Proposal</h1>
         <p>Manajemen pengajuan calon tenant baru</p>
     </div>
-    <a href="{{ route('admin.proposal.create') }}" class="btn-primary">
-        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-        Tambah Proposal
-    </a>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <a href="{{ route('admin.proposal.index', ['sort_date' => $sortDate === 'desc' ? 'asc' : 'desc']) }}" class="btn-secondary" style="font-size:0.85rem; padding:8px 12px; display:inline-flex; align-items:center; gap:6px;" title="Urutkan Tanggal Pengajuan">
+            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"/></svg>
+            Urutkan: {{ $sortDate === 'asc' ? 'Terlama' : 'Terbaru' }}
+        </a>
+        <a href="{{ route('admin.proposal.create') }}" class="btn-primary">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+            Tambah Proposal
+        </a>
+    </div>
 </div>
 
 {{-- MOBILE CARDS --}}
@@ -84,7 +90,16 @@
                     <th>Pengaju</th>
                     <th>Jenis Usaha</th>
                     <th style="text-align:center">Status</th>
-                    <th>Tanggal</th>
+                    <th>
+                        <a href="{{ route('admin.proposal.index', ['sort_date' => $sortDate === 'desc' ? 'asc' : 'desc']) }}" style="color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;" title="Klik untuk mengurutkan tanggal pengajuan">
+                            Tanggal
+                            @if($sortDate === 'asc')
+                                <span style="color: #10b981;">↑</span>
+                            @else
+                                <span style="color: #6366f1;">↓</span>
+                            @endif
+                        </a>
+                    </th>
                     <th style="text-align:center">Aksi</th>
                 </tr>
             </thead>
