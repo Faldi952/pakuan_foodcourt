@@ -937,5 +937,34 @@ Route::middleware(['auth', 'admin.or.mo.or.gm'])->prefix('admin')->name('admin.'
     });
 });
 
+// Route Sementara untuk sinkronisasi database di hpanel via browser
+Route::get('/db-sync', function () {
+    try {
+        \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
+        \Illuminate\Support\Facades\Artisan::call('db:seed', [
+            '--class' => 'AppFeatureSeeder',
+            '--force' => true
+        ]);
+        
+        $users = \App\Models\User::all();
+        $features = \App\Models\AppFeature::all();
+        $count = 0;
+        foreach ($users as $user) {
+            foreach ($features as $feature) {
+                $inserted = \Illuminate\Support\Facades\DB::table('app_feature_user')->insertOrIgnore([
+                    'user_id' => $user->id,
+                    'app_feature_id' => $feature->id,
+                    'created_at' => now(),
+                    'updated_at' => now()
+                ]);
+                if ($inserted) $count++;
+            }
+        }
+        return "Database migration, seeding, and feature assignment completed successfully! (" . $count . " associations created)";
+    } catch (\Exception $e) {
+        return "Error: " . $e->getMessage();
+    }
+});
+
 
 
