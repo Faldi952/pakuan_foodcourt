@@ -399,9 +399,38 @@
         </div>
     </section>
 
-    {{-- 5. GALERI PAKUAN FOOD COURT --}}
+    {{-- 5. GALERI PAKUAN FOOD COURT (ROTATING SLIDER) --}}
     @if(isset($galleries) && $galleries->count() > 0)
     <section class="gallery-section py-5" style="background: #f8fafc; position: relative; overflow: hidden;">
+        <style>
+            .gallery-slider-container {
+                position: relative;
+                overflow: hidden;
+                width: 100%;
+            }
+            .gallery-slider-track {
+                display: flex;
+                transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+                gap: 24px;
+            }
+            .gallery-slider-item {
+                flex: 0 0 calc(33.333% - 16px);
+                min-width: 280px;
+                box-sizing: border-box;
+                padding: 10px 5px;
+            }
+            @media (max-width: 991px) {
+                .gallery-slider-item {
+                    flex: 0 0 calc(50% - 12px);
+                }
+            }
+            @media (max-width: 576px) {
+                .gallery-slider-item {
+                    flex: 0 0 100%;
+                }
+            }
+        </style>
+        
         <div class="container">
             <div class="text-center mb-5 reveal">
                 <span class="badge" style="background: rgba(81, 22, 208, 0.08); border: 1px solid rgba(81, 22, 208, 0.15); padding: 6px 16px; border-radius: 50px; color: #5116d0; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; display: inline-block;">Galeri Foto</span>
@@ -409,61 +438,129 @@
                 <p class="text-muted" style="max-width: 600px; margin: 0 auto; font-size: 0.95rem; color: #475569 !important;">Dokumentasi kegiatan, kuliner lezat, fasilitas premium, dan keseruan pengunjung di area food court kami.</p>
             </div>
             
-            <div class="row g-4 justify-content-center reveal" style="padding: 10px 0;">
-                @foreach($galleries as $idx => $gallery)
-                <div class="col-lg-4 col-md-6 col-sm-12 gallery-item-wrapper" style="padding: 15px;">
-                    @php
-                        // Alternating rotation angles for polaroid effect
-                        $rotations = [-3, 3, -1.5, 2, -2, 2.5];
-                        $rotation = $rotations[$idx % count($rotations)];
-                    @endphp
-                    <div class="gallery-card shadow-lg" style="background: #ffffff; border: 1px solid rgba(0,0,0,0.06); border-radius: 16px; padding: 12px 12px 24px; transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer; transform: rotate({{ $rotation }}deg); box-shadow: 0 10px 25px rgba(0,0,0,0.05);" onmouseover="this.style.transform='rotate(0deg) scale(1.06)'; this.style.zIndex='10'; this.style.boxShadow='0 20px 35px rgba(0,0,0,0.12)';" onmouseout="this.style.transform='rotate({{ $rotation }}deg)'; this.style.zIndex='1'; this.style.boxShadow='0 10px 25px rgba(0,0,0,0.05)';" data-bs-toggle="modal" data-bs-target="#galleryViewModal{{ $gallery->id }}">
-                        
-                        <div style="width: 100%; height: 250px; overflow: hidden; border-radius: 10px; background: #eaeaea; position: relative;">
-                            <img src="{{ asset('storage/' . $gallery->image_path) }}" alt="{{ $gallery->title }}" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;" onmouseover="this.style.transform='scale(1.1)';" onmouseout="this.style.transform='scale(1)';">
-                        </div>
-                        
-                        @if($gallery->title || $gallery->description)
-                        <div style="margin-top: 15px; text-align: center; padding: 0 8px;">
-                            @if($gallery->title)
-                                <h4 style="font-size: 1.1rem; font-weight: 700; color: #1e293b; margin-bottom: 6px; font-family: 'Plus Jakarta Sans', sans-serif;">{{ $gallery->title }}</h4>
+            <div class="gallery-slider-container reveal">
+                <div class="gallery-slider-track" id="galleryTrack">
+                    @foreach($galleries as $gallery)
+                    <div class="gallery-slider-item">
+                        <div class="gallery-card shadow-lg" style="background: #ffffff; border: 1px solid rgba(0,0,0,0.06); border-radius: 16px; padding: 12px 12px 24px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 10px 25px rgba(0,0,0,0.05); height: 100%;" onmouseover="this.style.transform='translateY(-6px)'; this.style.boxShadow='0 20px 35px rgba(0,0,0,0.1)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 25px rgba(0,0,0,0.05)';" data-bs-toggle="modal" data-bs-target="#galleryViewModal{{ $gallery->id }}">
+                            
+                            <div style="width: 100%; height: 240px; overflow: hidden; border-radius: 10px; background: #eaeaea; position: relative;">
+                                <img src="{{ asset('storage/' . $gallery->image_path) }}" alt="{{ $gallery->title }}" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;" onmouseover="this.style.transform='scale(1.08)';" onmouseout="this.style.transform='scale(1)';">
+                            </div>
+                            
+                            @if($gallery->title || $gallery->description)
+                            <div style="margin-top: 15px; text-align: center; padding: 0 8px;">
+                                @if($gallery->title)
+                                    <h4 style="font-size: 1.1rem; font-weight: 700; color: #1e293b; margin-bottom: 6px; font-family: 'Plus Jakarta Sans', sans-serif;">{{ $gallery->title }}</h4>
+                                @endif
+                                @if($gallery->description)
+                                    <p style="font-size: 0.82rem; color: #64748b; margin-bottom: 0; line-height: 1.4; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">{{ $gallery->description }}</p>
+                                @endif
+                            </div>
                             @endif
-                            @if($gallery->description)
-                                <p style="font-size: 0.82rem; color: #64748b; margin-bottom: 0; line-height: 1.4;">{{ $gallery->description }}</p>
-                            @endif
+                            
                         </div>
-                        @endif
-                        
                     </div>
+                    @endforeach
                 </div>
 
-                {{-- Modal Enlarge View --}}
-                <div class="modal fade" id="galleryViewModal{{ $gallery->id }}" tabindex="-1" aria-hidden="true" style="backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
-                    <div class="modal-dialog modal-dialog-centered modal-lg">
-                        <div class="modal-content" style="background: #ffffff; border: none; border-radius: 24px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);">
-                            <div class="modal-header border-0 pb-0" style="position: absolute; top: 15px; right: 15px; z-index: 10;">
-                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: rgba(255,255,255,0.9); padding: 10px; border-radius: 50%; box-shadow: 0 2px 10px rgba(0,0,0,0.1); opacity: 1;"></button>
-                            </div>
-                            <div class="modal-body p-0">
-                                <div style="width: 100%; max-height: 70vh; background: #f1f5f9; overflow: hidden; display: flex; align-items: center; justify-content: center;">
-                                    <img src="{{ asset('storage/' . $gallery->image_path) }}" alt="{{ $gallery->title }}" style="max-width: 100%; max-height: 70vh; object-fit: contain;">
-                                </div>
-                                <div style="padding: 24px; background: #ffffff; border-top: 1px solid rgba(0,0,0,0.05); color: #000;">
-                                    @if($gallery->title)
-                                        <h3 style="font-size: 1.4rem; font-weight: 800; color: #0f172a; margin-bottom: 8px;">{{ $gallery->title }}</h3>
-                                    @endif
-                                    @if($gallery->description)
-                                        <p style="font-size: 0.95rem; color: #475569; line-height: 1.6; margin-bottom: 0;">{{ $gallery->description }}</p>
-                                    @endif
-                                </div>
-                            </div>
+                {{-- Navigation Buttons --}}
+                <button onclick="slidePrev()" style="position: absolute; top: 50%; left: 10px; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; background: #ffffff; border: 1px solid rgba(0,0,0,0.1); box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; color: #000; font-size: 1.2rem; transition: all 0.2s;" onmouseover="this.style.background='#f1f5f9'; this.style.transform='translateY(-50%) scale(1.05)';" onmouseout="this.style.background='#ffffff'; this.style.transform='translateY(-50%) scale(1)';">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+                <button onclick="slideNext()" style="position: absolute; top: 50%; right: 10px; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; background: #ffffff; border: 1px solid rgba(0,0,0,0.1); box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; color: #000; font-size: 1.2rem; transition: all 0.2s;" onmouseover="this.style.background='#f1f5f9'; this.style.transform='translateY(-50%) scale(1.05)';" onmouseout="this.style.background='#ffffff'; this.style.transform='translateY(-50%) scale(1)';">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        {{-- Modals container --}}
+        @foreach($galleries as $gallery)
+        <div class="modal fade" id="galleryViewModal{{ $gallery->id }}" tabindex="-1" aria-hidden="true" style="backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content" style="background: #ffffff; border: none; border-radius: 24px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);">
+                    <div class="modal-header border-0 pb-0" style="position: absolute; top: 15px; right: 15px; z-index: 10;">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: rgba(255,255,255,0.9); padding: 10px; border-radius: 50%; box-shadow: 0 2px 10px rgba(0,0,0,0.1); opacity: 1;"></button>
+                    </div>
+                    <div class="modal-body p-0">
+                        <div style="width: 100%; max-height: 70vh; background: #f1f5f9; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                            <img src="{{ asset('storage/' . $gallery->image_path) }}" alt="{{ $gallery->title }}" style="max-width: 100%; max-height: 70vh; object-fit: contain;">
+                        </div>
+                        <div style="padding: 24px; background: #ffffff; border-top: 1px solid rgba(0,0,0,0.05); color: #000;">
+                            @if($gallery->title)
+                                <h3 style="font-size: 1.4rem; font-weight: 800; color: #0f172a; margin-bottom: 8px;">{{ $gallery->title }}</h3>
+                            @endif
+                            @if($gallery->description)
+                                <p style="font-size: 0.95rem; color: #475569; line-height: 1.6; margin-bottom: 0;">{{ $gallery->description }}</p>
+                            @endif
                         </div>
                     </div>
                 </div>
-                @endforeach
             </div>
         </div>
+        @endforeach
     </section>
+
+    <script>
+        let currentIndex = 0;
+        const track = document.getElementById('galleryTrack');
+        
+        function getItemsPerView() {
+            if (window.innerWidth <= 576) return 1;
+            if (window.innerWidth <= 991) return 2;
+            return 3;
+        }
+        
+        function updateSlider() {
+            const track = document.getElementById('galleryTrack');
+            const item = document.querySelector('.gallery-slider-item');
+            if (!item || !track) return;
+            
+            const itemWidth = item.offsetWidth;
+            const gap = 24; // gap width
+            const itemsPerView = getItemsPerView();
+            const maxIndex = Math.max(0, track.children.length - itemsPerView);
+            
+            if (currentIndex > maxIndex) {
+                currentIndex = 0;
+            }
+            if (currentIndex < 0) {
+                currentIndex = maxIndex;
+            }
+            
+            const offset = -currentIndex * (itemWidth + gap);
+            track.style.transform = `translateX(${offset}px)`;
+        }
+        
+        function slideNext() {
+            currentIndex++;
+            updateSlider();
+        }
+        
+        function slidePrev() {
+            currentIndex--;
+            updateSlider();
+        }
+        
+        // Auto slide rotation every 4 seconds
+        let autoSlideInterval = setInterval(slideNext, 4000);
+        
+        function resetAutoSlide() {
+            clearInterval(autoSlideInterval);
+            autoSlideInterval = setInterval(slideNext, 4000);
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            updateSlider();
+            
+            // Reset interval when user clicks arrows
+            document.querySelectorAll('.gallery-slider-container button').forEach(btn => {
+                btn.addEventListener('click', resetAutoSlide);
+            });
+        });
+        
+        window.addEventListener('resize', updateSlider);
+    </script>
     @endif
 
     {{-- ======================================================= --}}
