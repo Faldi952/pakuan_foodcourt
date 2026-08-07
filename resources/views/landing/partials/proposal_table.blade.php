@@ -1,7 +1,7 @@
 {{-- Desktop View --}}
 <div class="d-none d-md-block reveal-3d">
     <div class="table-card-3d">
-        <div class="table-responsive">
+        <div class="table-responsive" style="max-height: 380px; overflow-y: auto;">
             <table class="table-3d">
                 <thead>
                     <tr>
@@ -89,7 +89,7 @@
 </div>
 
 {{-- Mobile View --}}
-<div class="d-block d-md-none">
+<div class="d-block d-md-none" style="max-height: 380px; overflow-y: auto; padding: 2px;">
     @forelse($proposalItems as $proposal)
         @php
             $finalStatus = 'Menunggu Konfirmasi';
