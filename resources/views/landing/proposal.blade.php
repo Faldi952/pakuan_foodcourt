@@ -138,7 +138,7 @@
             {{-- ========================================================== --}}
             <div class="row justify-content-center g-4">
                 {{-- SECTION: BELUM DIPROSES --}}
-                <div class="col-12 mb-4 reveal">
+                <div class="col-12 mb-4 reveal" id="sec-belum-diproses">
                     <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
                         <span class="badge rounded-circle p-2" style="background: rgba(2, 132, 199, 0.1); color: #0284c7;">
                             <i class="bi bi-file-earmark-text"></i>
@@ -152,13 +152,13 @@
                     
                     @if($belumDiproses->hasPages())
                         <div class="pagination-wrapper-3d mt-3">
-                            {{ $belumDiproses->appends(request()->except('page_belum_diproses'))->links('pagination::bootstrap-5') }}
+                            {{ $belumDiproses->fragment('sec-belum-diproses')->appends(request()->except('page_belum_diproses'))->links('pagination::bootstrap-5') }}
                         </div>
                     @endif
                 </div>
 
                 {{-- SECTION: DALAM SELEKSI --}}
-                <div class="col-12 mb-4 reveal">
+                <div class="col-12 mb-4 reveal" id="sec-dalam-seleksi">
                     <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
                         <span class="badge rounded-circle p-2" style="background: rgba(217, 119, 6, 0.1); color: #d97706;">
                             <i class="bi bi-arrow-repeat"></i>
@@ -172,13 +172,13 @@
                     
                     @if($dalamSeleksi->hasPages())
                         <div class="pagination-wrapper-3d mt-3">
-                            {{ $dalamSeleksi->appends(request()->except('page_dalam_seleksi'))->links('pagination::bootstrap-5') }}
+                            {{ $dalamSeleksi->fragment('sec-dalam-seleksi')->appends(request()->except('page_dalam_seleksi'))->links('pagination::bootstrap-5') }}
                         </div>
                     @endif
                 </div>
 
                 {{-- SECTION: DISETUJUI --}}
-                <div class="col-12 mb-4 reveal">
+                <div class="col-12 mb-4 reveal" id="sec-disetujui">
                     <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
                         <span class="badge rounded-circle p-2" style="background: rgba(5, 150, 105, 0.1); color: #059669;">
                             <i class="bi bi-check-circle"></i>
@@ -192,13 +192,13 @@
                     
                     @if($disetujui->hasPages())
                         <div class="pagination-wrapper-3d mt-3">
-                            {{ $disetujui->appends(request()->except('page_disetujui'))->links('pagination::bootstrap-5') }}
+                            {{ $disetujui->fragment('sec-disetujui')->appends(request()->except('page_disetujui'))->links('pagination::bootstrap-5') }}
                         </div>
                     @endif
                 </div>
 
                 {{-- SECTION: DITOLAK --}}
-                <div class="col-12 mb-4 reveal">
+                <div class="col-12 mb-4 reveal" id="sec-ditolak">
                     <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
                         <span class="badge rounded-circle p-2" style="background: rgba(220, 38, 38, 0.1); color: #dc2626;">
                             <i class="bi bi-x-circle"></i>
@@ -212,7 +212,7 @@
                     
                     @if($ditolak->hasPages())
                         <div class="pagination-wrapper-3d mt-3">
-                            {{ $ditolak->appends(request()->except('page_ditolak'))->links('pagination::bootstrap-5') }}
+                            {{ $ditolak->fragment('sec-ditolak')->appends(request()->except('page_ditolak'))->links('pagination::bootstrap-5') }}
                         </div>
                     @endif
                 </div>
