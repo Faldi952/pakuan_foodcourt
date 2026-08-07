@@ -145,10 +145,16 @@
                         </span>
                         <h4 class="fw-bold mb-0 text-dark-bold fs-5">
                             Belum Diproses 
-                            <span class="badge bg-info bg-opacity-20 text-info rounded-pill px-2.5 py-1 text-xs ms-2">{{ $belumDiproses->count() }}</span>
+                            <span class="badge bg-info bg-opacity-20 text-info rounded-pill px-2.5 py-1 text-xs ms-2">{{ $belumDiproses->total() }}</span>
                         </h4>
                     </div>
                     @include('landing.partials.proposal_table', ['proposalItems' => $belumDiproses, 'emptyText' => 'Belum ada proposal dengan status belum diproses.'])
+                    
+                    @if($belumDiproses->hasPages())
+                        <div class="pagination-wrapper-3d mt-3">
+                            {{ $belumDiproses->appends(request()->except('page_belum_diproses'))->links('pagination::bootstrap-5') }}
+                        </div>
+                    @endif
                 </div>
 
                 {{-- SECTION: DALAM SELEKSI --}}
@@ -159,10 +165,16 @@
                         </span>
                         <h4 class="fw-bold mb-0 text-dark-bold fs-5">
                             Dalam Seleksi 
-                            <span class="badge bg-warning bg-opacity-20 text-warning rounded-pill px-2.5 py-1 text-xs ms-2">{{ $dalamSeleksi->count() }}</span>
+                            <span class="badge bg-warning bg-opacity-20 text-warning rounded-pill px-2.5 py-1 text-xs ms-2">{{ $dalamSeleksi->total() }}</span>
                         </h4>
                     </div>
                     @include('landing.partials.proposal_table', ['proposalItems' => $dalamSeleksi, 'emptyText' => 'Belum ada proposal yang dalam tahap seleksi.'])
+                    
+                    @if($dalamSeleksi->hasPages())
+                        <div class="pagination-wrapper-3d mt-3">
+                            {{ $dalamSeleksi->appends(request()->except('page_dalam_seleksi'))->links('pagination::bootstrap-5') }}
+                        </div>
+                    @endif
                 </div>
 
                 {{-- SECTION: DISETUJUI --}}
@@ -173,10 +185,16 @@
                         </span>
                         <h4 class="fw-bold mb-0 text-dark-bold fs-5">
                             Disetujui 
-                            <span class="badge bg-success bg-opacity-20 text-success rounded-pill px-2.5 py-1 text-xs ms-2">{{ $disetujui->count() }}</span>
+                            <span class="badge bg-success bg-opacity-20 text-success rounded-pill px-2.5 py-1 text-xs ms-2">{{ $disetujui->total() }}</span>
                         </h4>
                     </div>
                     @include('landing.partials.proposal_table', ['proposalItems' => $disetujui, 'emptyText' => 'Belum ada proposal yang disetujui.'])
+                    
+                    @if($disetujui->hasPages())
+                        <div class="pagination-wrapper-3d mt-3">
+                            {{ $disetujui->appends(request()->except('page_disetujui'))->links('pagination::bootstrap-5') }}
+                        </div>
+                    @endif
                 </div>
 
                 {{-- SECTION: DITOLAK --}}
@@ -187,10 +205,16 @@
                         </span>
                         <h4 class="fw-bold mb-0 text-dark-bold fs-5">
                             Ditolak 
-                            <span class="badge bg-danger bg-opacity-20 text-danger rounded-pill px-2.5 py-1 text-xs ms-2">{{ $ditolak->count() }}</span>
+                            <span class="badge bg-danger bg-opacity-20 text-danger rounded-pill px-2.5 py-1 text-xs ms-2">{{ $ditolak->total() }}</span>
                         </h4>
                     </div>
                     @include('landing.partials.proposal_table', ['proposalItems' => $ditolak, 'emptyText' => 'Belum ada proposal yang ditolak.'])
+                    
+                    @if($ditolak->hasPages())
+                        <div class="pagination-wrapper-3d mt-3">
+                            {{ $ditolak->appends(request()->except('page_ditolak'))->links('pagination::bootstrap-5') }}
+                        </div>
+                    @endif
                 </div>
             </div>
 

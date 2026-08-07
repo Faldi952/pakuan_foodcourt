@@ -166,16 +166,14 @@ class LandingPageController extends Controller
                 ->pluck('lokasi_diinginkan');
         });
 
-        // Proposals dengan filter — gunakan cache key dinamis
+        // Filters
         $filterJenis = $request->get('jenis', 'all');
         $filterLokasi = $request->get('lokasi', 'all');
-        $filterStatus = $request->get('status_akhir', 'all');
         $search = $request->get('search', '');
-        
-        $cacheKey = "landing.proposals.all.filter.{$filterJenis}.{$filterLokasi}.{$filterStatus}.search." . md5($search);
 
-        $proposalsData = Cache::remember($cacheKey, 120, function () use ($filterJenis, $filterLokasi, $filterStatus, $search) {
-            $query = Proposal::query(); // Tampilkan semua proposal
+        // Helper untuk membuat query dasar ter-filter
+        $baseQuery = function() use ($filterJenis, $filterLokasi, $search) {
+            $query = Proposal::query();
 
             // Filter Search
             if ($search) {
@@ -193,53 +191,51 @@ class LandingPageController extends Controller
                 $query->where('lokasi_diinginkan', $filterLokasi);
             }
 
-            if ($filterStatus && $filterStatus !== 'all') {
-                if ($filterStatus === 'disetujui') {
-                    $query->whereIn('status', ['disetujui', 'approved']);
-                } elseif ($filterStatus === 'ditolak') {
-                    $query->where(function($q) {
-                        $q->whereIn('status', ['ditolak', 'rejected'])
-                          ->orWhere('status_spv', 'rejected')
-                          ->orWhere('status_mo', 'rejected')
-                          ->orWhere('status_gm', 'rejected');
-                    });
-                } elseif ($filterStatus === 'diproses') {
-                    $query->where(function($q) {
-                        $q->where('status', 'diproses')
-                          ->orWhere('di_seleksi', true);
-                    })->whereNotIn('status', ['disetujui', 'approved', 'ditolak', 'rejected']);
-                } elseif ($filterStatus === 'diajukan') {
-                    $query->where('status', 'pending')
-                          ->where('di_seleksi', false);
-                }
-            }
+            return $query->orderBy('created_at', 'asc');
+        };
 
-            // Urutkan tanggal masuk yang duluan (asc)
-            return $query->orderBy('created_at', 'asc')->get();
-        });
+        // 1. Query & Paginate: Disetujui
+        $disetujui = $baseQuery()
+            ->whereIn('status', ['disetujui', 'approved'])
+            ->paginate(5, ['*'], 'page_disetujui');
 
-        // Grouping
-        $disetujui = $proposalsData->filter(function($p) {
-            return in_array($p->status, ['disetujui', 'approved']);
-        });
+        // 2. Query & Paginate: Ditolak
+        $ditolak = $baseQuery()
+            ->where(function($q) {
+                $q->whereIn('status', ['ditolak', 'rejected'])
+                  ->orWhere('status_spv', 'rejected')
+                  ->orWhere('status_mo', 'rejected')
+                  ->orWhere('status_gm', 'rejected');
+            })
+            ->paginate(5, ['*'], 'page_ditolak');
 
-        $ditolak = $proposalsData->filter(function($p) {
-            return in_array($p->status, ['ditolak', 'rejected']) || 
-                   $p->status_spv === 'rejected' || 
-                   $p->status_mo === 'rejected' || 
-                   $p->status_gm === 'rejected';
-        });
+        // 3. Query & Paginate: Dalam Seleksi
+        $dalamSeleksi = $baseQuery()
+            ->whereNotIn('status', ['disetujui', 'approved', 'ditolak', 'rejected'])
+            ->where(function($q) {
+                $q->where('status_spv', '!=', 'rejected')
+                  ->where('status_mo', '!=', 'rejected')
+                  ->where('status_gm', '!=', 'rejected')
+                  ->orWhereNull('status_spv');
+            })
+            ->where(function($q) {
+                $q->where('di_seleksi', true)
+                  ->orWhere('status', 'diproses');
+            })
+            ->paginate(5, ['*'], 'page_dalam_seleksi');
 
-        $dalamSeleksi = $proposalsData->filter(function($p) use ($ditolak, $disetujui) {
-            if ($disetujui->contains($p->id) || $ditolak->contains($p->id)) return false;
-            return $p->di_seleksi || $p->status === 'diproses';
-        });
-
-        $belumDiproses = $proposalsData->filter(function($p) use ($disetujui, $ditolak, $dalamSeleksi) {
-            return !$disetujui->contains($p->id) && 
-                   !$ditolak->contains($p->id) && 
-                   !$dalamSeleksi->contains($p->id);
-        });
+        // 4. Query & Paginate: Belum Diproses
+        $belumDiproses = $baseQuery()
+            ->whereNotIn('status', ['disetujui', 'approved', 'ditolak', 'rejected'])
+            ->where(function($q) {
+                $q->where('status_spv', '!=', 'rejected')
+                  ->where('status_mo', '!=', 'rejected')
+                  ->where('status_gm', '!=', 'rejected')
+                  ->orWhereNull('status_spv');
+            })
+            ->where('di_seleksi', false)
+            ->where('status', '!=', 'diproses')
+            ->paginate(5, ['*'], 'page_belum_diproses');
 
         return view('landing.proposal', compact('jenisUsahaList', 'lokasiList', 'disetujui', 'ditolak', 'dalamSeleksi', 'belumDiproses'));
     }
