@@ -6,7 +6,7 @@
     {{-- 1. HERO SECTION 3D LEVITATION --}}
     <section class="hero-section position-relative overflow-hidden">
         <div class="hero-grid-bg"></div>
-        
+
         {{-- Subtle 3D Geometric Accents Floating Backdrop --}}
         <div class="geo-accent geo-cube-accent" style="top: 12%; left: 6%;"></div>
         <div class="geo-accent geo-sphere-accent" style="top: 28%; right: 10%;"></div>
@@ -48,7 +48,7 @@
                     <div class="hero-media-wrapper reveal-3d">
                         <div class="media-card-3d tilt-card shadow-2xl">
                             <div class="media-glow"></div>
-                            
+
                             <div class="video-container shadow-lg">
                                 <video id="promoVideo" autoplay loop muted playsinline class="w-100 h-100 object-cover" poster="{{ asset('images/FC 1.jpg') }}">
                                     <source src="{{ asset('images/fcourt.mp4') }}" type="video/mp4">
@@ -111,7 +111,7 @@
 
             <div class="row justify-content-center">
                 <div class="col-lg-8 col-xl-7 reveal-3d">
-                    
+
                     {{-- Alert Messages --}}
                     @if(session('success'))
                         <div class="alert alert-success border-0 shadow-sm p-4 rounded-4 mb-4" style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid #10b981 !important;">
@@ -180,7 +180,7 @@
     <div class="modal fade" id="modalFormulirProposal" tabindex="-1" aria-labelledby="modalFormulirProposalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content border-0 rounded-4 shadow-2xl overflow-hidden">
-                
+
                 {{-- Modal Header --}}
                 <div class="modal-header px-4 py-3 border-bottom position-relative" style="background: linear-gradient(135deg, #5116d0 0%, #4e0ccc 100%);">
                     <div class="d-flex align-items-center gap-3 text-white">
@@ -199,7 +199,7 @@
                 <div class="modal-body p-4 bg-white">
                     <form action="{{ route('landing.store-proposal') }}" method="POST" enctype="multipart/form-data">
                         @csrf
-                        
+
                         {{-- Section 1: Data Pengaju --}}
                         <div class="mb-4">
                             <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
@@ -212,19 +212,19 @@
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <label for="nama_pengaju" class="form-label-modern">Nama Lengkap Pengaju <span class="text-danger">*</span></label>
-                                    <input type="text" name="nama_pengaju" id="nama_pengaju" class="form-control-modern" 
+                                    <input type="text" name="nama_pengaju" id="nama_pengaju" class="form-control-modern"
                                         placeholder="Contoh: Budi Santoso" value="{{ old('nama_pengaju') }}" required>
                                 </div>
 
                                 <div class="col-md-6">
                                     <label for="email_pengaju" class="form-label-modern">Alamat Email Aktif <span class="text-danger">*</span></label>
-                                    <input type="email" name="email_pengaju" id="email_pengaju" class="form-control-modern" 
+                                    <input type="email" name="email_pengaju" id="email_pengaju" class="form-control-modern"
                                         placeholder="nama@email.com" value="{{ old('email_pengaju') }}" required>
                                 </div>
 
                                 <div class="col-md-12">
                                     <label for="no_telepon" class="form-label-modern">Nomor WhatsApp / HP <span class="text-danger">*</span></label>
-                                    <input type="tel" name="no_telepon" id="no_telepon" class="form-control-modern" 
+                                    <input type="tel" name="no_telepon" id="no_telepon" class="form-control-modern"
                                         placeholder="081234567890" value="{{ old('no_telepon') }}" required>
                                 </div>
                             </div>
@@ -244,15 +244,13 @@
                                 <div class="col-md-6 position-relative">
                                     <label for="jenis_usaha_select" class="form-label-modern">Kategori Proposal <span class="text-danger">*</span></label>
                                     <div class="search-select-box">
-                                        <input type="text" id="categoryFilterInput" class="form-control-modern mb-1 text-sm" 
+                                        <input type="text" id="categoryFilterInput" class="form-control-modern mb-1 text-sm"
                                             placeholder="🔍 Filter kategori proposal..." autocomplete="off" onkeyup="filterCategories()">
                                         <select name="jenis_usaha" id="jenis_usaha_select" class="form-select-modern" required>
                                             <option value="" disabled {{ old('jenis_usaha') ? '' : 'selected' }}>-- Pilih Kategori Proposal --</option>
                                             <option value="Minuman" {{ old('jenis_usaha') == 'Minuman' ? 'selected' : '' }}>Minuman</option>
                                             <option value="Makanan Ringan" {{ old('jenis_usaha') == 'Makanan Ringan' ? 'selected' : '' }}>Makanan Ringan</option>
                                             <option value="Makanan Berat" {{ old('jenis_usaha') == 'Makanan Berat' ? 'selected' : '' }}>Makanan Berat</option>
-                                            <option value="Campur (Makanan & Minuman)" {{ old('jenis_usaha') == 'Campur (Makanan & Minuman)' ? 'selected' : '' }}>Campur (Makanan & Minuman)</option>
-                                            <option value="Lainnya / Jasa" {{ old('jenis_usaha') == 'Lainnya / Jasa' ? 'selected' : '' }}>Lainnya / Jasa</option>
                                         </select>
                                     </div>
                                 </div>
@@ -261,7 +259,7 @@
                                 <div class="col-md-6 position-relative">
                                     <label for="lokasi_diinginkan_select" class="form-label-modern">Lokasi Diinginkan / Jenis Tenant <span class="text-danger">*</span></label>
                                     <div class="search-select-box">
-                                        <input type="text" id="lokasiFilterInput" class="form-control-modern mb-1 text-sm" 
+                                        <input type="text" id="lokasiFilterInput" class="form-control-modern mb-1 text-sm"
                                             placeholder="🔍 Filter lokasi / jenis tenant..." autocomplete="off" onkeyup="filterLokasi()">
                                         <select name="lokasi_diinginkan" id="lokasi_diinginkan_select" class="form-select-modern" required>
                                             <option value="" disabled {{ old('lokasi_diinginkan') ? '' : 'selected' }}>-- Pilih Lokasi / Jenis Tenant --</option>
@@ -272,13 +270,6 @@
                                                     </option>
                                                 @endforeach
                                             @endif
-                                            <option value="Tenant Besar" {{ old('lokasi_diinginkan') == 'Tenant Besar' ? 'selected' : '' }}>Tenant Besar</option>
-                                            <option value="Tenant Sedang" {{ old('lokasi_diinginkan') == 'Tenant Sedang' ? 'selected' : '' }}>Tenant Sedang</option>
-                                            <option value="Tenant Kecil / Stand" {{ old('lokasi_diinginkan') == 'Tenant Kecil / Stand' ? 'selected' : '' }}>Tenant Kecil / Stand</option>
-                                            <option value="Booth Minuman / Bar Corner" {{ old('lokasi_diinginkan') == 'Booth Minuman / Bar Corner' ? 'selected' : '' }}>Booth Minuman / Bar Corner</option>
-                                            <option value="Lapak Kontainer / Outdoor" {{ old('lokasi_diinginkan') == 'Lapak Kontainer / Outdoor' ? 'selected' : '' }}>Lapak Kontainer / Outdoor</option>
-                                            <option value="Area Event & Promosi" {{ old('lokasi_diinginkan') == 'Area Event & Promosi' ? 'selected' : '' }}>Area Event & Promosi</option>
-                                            <option value="Lokasi Fleksibel / Rekomendasi Admin" {{ old('lokasi_diinginkan') == 'Lokasi Fleksibel / Rekomendasi Admin' ? 'selected' : '' }}>Lokasi Fleksibel / Rekomendasi Admin</option>
                                         </select>
                                     </div>
                                 </div>
@@ -286,19 +277,19 @@
                                 {{-- Judul Proposal & Estimasi Modal --}}
                                 <div class="col-md-6">
                                     <label for="judul_proposal" class="form-label-modern">Judul Proposal / Brand Usaha <span class="text-danger">*</span></label>
-                                    <input type="text" name="judul_proposal" id="judul_proposal" class="form-control-modern" 
+                                    <input type="text" name="judul_proposal" id="judul_proposal" class="form-control-modern"
                                         placeholder="Contoh: Kemitraan Kopi Nusantara" value="{{ old('judul_proposal') }}" required>
                                 </div>
 
                                 <div class="col-md-6">
                                     <label for="modal_usaha" class="form-label-modern">Estimasi Modal Usaha (Rp) <span class="text-muted fw-normal">(Opsional)</span></label>
-                                    <input type="number" name="modal_usaha" id="modal_usaha" class="form-control-modern" 
+                                    <input type="number" name="modal_usaha" id="modal_usaha" class="form-control-modern"
                                         placeholder="Misal: 15000000" value="{{ old('modal_usaha') }}" min="0">
                                 </div>
 
                                 <div class="col-md-12">
                                     <label for="deskripsi_usaha" class="form-label-modern">Deskripsi Singkat Usaha <span class="text-danger">*</span></label>
-                                    <textarea name="deskripsi_usaha" id="deskripsi_usaha" rows="3" class="form-control-modern" 
+                                    <textarea name="deskripsi_usaha" id="deskripsi_usaha" rows="3" class="form-control-modern"
                                         placeholder="Jelaskan konsep usaha, keunggulan menu, dan target pasar Anda secara ringkas..." required>{{ old('deskripsi_usaha') }}</textarea>
                                 </div>
                             </div>
@@ -430,24 +421,24 @@
                 }
             }
         </style>
-        
+
         <div class="container">
             <div class="text-center mb-5 reveal">
                 <span class="badge" style="background: rgba(81, 22, 208, 0.08); border: 1px solid rgba(81, 22, 208, 0.15); padding: 6px 16px; border-radius: 50px; color: #5116d0; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; display: inline-block;">Galeri Foto</span>
                 <h2 class="mb-2" style="font-family: 'Playball', 'Dancing Script', cursive; font-size: 3.8rem; color: #000000; font-weight: normal; line-height: 1.2;">Galeri Pakuan Food Court</h2>
                 <p class="text-muted" style="max-width: 600px; margin: 0 auto; font-size: 0.95rem; color: #475569 !important;">Dokumentasi kegiatan, kuliner lezat, fasilitas premium, dan keseruan pengunjung di area food court kami.</p>
             </div>
-            
+
             <div class="gallery-slider-container reveal">
                 <div class="gallery-slider-track" id="galleryTrack">
                     @foreach($galleries as $gallery)
                     <div class="gallery-slider-item">
                         <div class="gallery-card shadow-lg" style="background: #ffffff; border: 1px solid rgba(0,0,0,0.06); border-radius: 16px; padding: 12px 12px 24px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 10px 25px rgba(0,0,0,0.05); height: 100%;" onmouseover="this.style.transform='translateY(-6px)'; this.style.boxShadow='0 20px 35px rgba(0,0,0,0.1)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 25px rgba(0,0,0,0.05)';" data-bs-toggle="modal" data-bs-target="#galleryViewModal{{ $gallery->id }}">
-                            
+
                             <div style="width: 100%; height: 240px; overflow: hidden; border-radius: 10px; background: #eaeaea; position: relative;">
                                 <img src="{{ asset('storage/' . $gallery->image_path) }}" alt="{{ $gallery->title }}" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;" onmouseover="this.style.transform='scale(1.08)';" onmouseout="this.style.transform='scale(1)';">
                             </div>
-                            
+
                             @if($gallery->title || $gallery->description)
                             <div style="margin-top: 15px; text-align: center; padding: 0 8px;">
                                 @if($gallery->title)
@@ -458,7 +449,7 @@
                                 @endif
                             </div>
                             @endif
-                            
+
                         </div>
                     </div>
                     @endforeach
@@ -504,61 +495,61 @@
     <script>
         let currentIndex = 0;
         const track = document.getElementById('galleryTrack');
-        
+
         function getItemsPerView() {
             if (window.innerWidth <= 576) return 1;
             if (window.innerWidth <= 991) return 2;
             return 3;
         }
-        
+
         function updateSlider() {
             const track = document.getElementById('galleryTrack');
             const item = document.querySelector('.gallery-slider-item');
             if (!item || !track) return;
-            
+
             const itemWidth = item.offsetWidth;
             const gap = 24; // gap width
             const itemsPerView = getItemsPerView();
             const maxIndex = Math.max(0, track.children.length - itemsPerView);
-            
+
             if (currentIndex > maxIndex) {
                 currentIndex = 0;
             }
             if (currentIndex < 0) {
                 currentIndex = maxIndex;
             }
-            
+
             const offset = -currentIndex * (itemWidth + gap);
             track.style.transform = `translateX(${offset}px)`;
         }
-        
+
         function slideNext() {
             currentIndex++;
             updateSlider();
         }
-        
+
         function slidePrev() {
             currentIndex--;
             updateSlider();
         }
-        
+
         // Auto slide rotation every 4 seconds
         let autoSlideInterval = setInterval(slideNext, 4000);
-        
+
         function resetAutoSlide() {
             clearInterval(autoSlideInterval);
             autoSlideInterval = setInterval(slideNext, 4000);
         }
-        
+
         document.addEventListener('DOMContentLoaded', () => {
             updateSlider();
-            
+
             // Reset interval when user clicks arrows
             document.querySelectorAll('.gallery-slider-container button').forEach(btn => {
                 btn.addEventListener('click', resetAutoSlide);
             });
         });
-        
+
         window.addEventListener('resize', updateSlider);
     </script>
     @endif
@@ -622,7 +613,7 @@
     <div style="position: fixed; bottom: 60px; left: 50%; transform: translateX(-50%); z-index: 9999; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); padding: 12px 24px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 10px 40px rgba(0,0,0,0.5); display: flex; align-items: center; gap: 15px; width: max-content; max-width: 90vw;">
         <div style="width: 10px; height: 10px; flex-shrink: 0; background: #00ff94; border-radius: 50%; box-shadow: 0 0 12px #00ff94; animation: wa-pulse-anim 2s infinite;"></div>
         <span style="color: #f8fafc; font-weight: 600; font-size: 0.95rem; letter-spacing: 0.3px;">Meja Nomer {{ session('meja_aktif') }}</span>
-        
+
         <div style="width: 1px; height: 20px; background: rgba(255,255,255,0.2);"></div>
 
         <form action="{{ route('dummy.order') }}" method="POST" class="mb-0">
@@ -632,7 +623,7 @@
             </button>
         </form>
     </div>
-    
+
     <!-- Heartbeat Script for Presence Tracking -->
     <script>
         setInterval(function() {
