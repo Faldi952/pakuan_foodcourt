@@ -406,6 +406,6 @@ class LandingPageController extends Controller
             'file_proposal_path' => $fileProposalPath,
         ]);
 
-        return redirect()->back()->with('success', 'Proposal Anda berhasil disimpan dan dikirim ke Admin Pakuan Food Court.');
+        return redirect()->route('info.proposal')->with('success', 'Proposal Anda berhasil disimpan dan dikirim ke Admin Pakuan Food Court. Mohon tunggu informasi selanjutnya dari Pakuan Food Court.');
     }
 }

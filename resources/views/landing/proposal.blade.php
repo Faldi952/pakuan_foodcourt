@@ -16,6 +16,38 @@
                 <p class="proposal-main-subtitle">Lacak status proposal Anda secara real-time.</p>
             </div>
 
+            {{-- Alert Messages --}}
+            @if(session('success'))
+                <div class="alert alert-success border-0 shadow-sm p-4 rounded-4 mb-4 text-dark" style="background: rgba(16, 185, 129, 0.15); border-left: 5px solid #10b981 !important;">
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="bi bi-check-circle-fill text-success fs-3"></i>
+                        <div>
+                            <h5 class="fw-bold mb-1 text-success">Berhasil!</h5>
+                            <p class="mb-0 text-muted-dark" style="color: #1e293b;">{{ session('success') }}</p>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
+            {{-- Waiting List Info Box --}}
+            <div class="card border-0 shadow-sm rounded-4 mb-5 reveal" style="background: linear-gradient(135deg, rgba(81, 22, 208, 0.05) 0%, rgba(81, 22, 208, 0.02) 100%); border: 1px solid rgba(81, 22, 208, 0.1) !important;">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-start gap-3">
+                        <div class="bg-primary bg-opacity-10 p-3 rounded-3 text-primary d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; flex-shrink: 0;">
+                            <i class="bi bi-info-circle-fill fs-4" style="color: #5116d0;"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-1 text-dark">Informasi Sistem Antrean (Waiting List)</h5>
+                            <p class="text-muted mb-0" style="font-size: 0.95rem; line-height: 1.6; color: #475569 !important;">
+                                Pengajuan proposal tenant di Pakuan Food Court menggunakan <strong>Sistem Waiting List (Daftar Antrean)</strong>. Seluruh proposal yang masuk akan diseleksi secara berkala berdasarkan ketersediaan slot/kios dan kesesuaian kategori usaha. 
+                                <br>
+                                <span class="fw-semibold" style="color: #5116d0;">Mohon tunggu informasi selanjutnya dari pihak manajemen Pakuan Food Court jika proposal Anda lolos seleksi awal.</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             {{-- BAGIAN FILTER (JENIS, LOKASI, STATUS, SEARCH) --}}
             <div class="row justify-content-center mb-5">
                 <div class="col-lg-10 reveal">

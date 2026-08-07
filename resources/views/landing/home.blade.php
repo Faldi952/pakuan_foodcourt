@@ -197,6 +197,22 @@
 
                 {{-- Modal Body --}}
                 <div class="modal-body p-4 bg-white">
+                    @if($errors->any())
+                        <div class="alert alert-danger border-0 shadow-sm p-3 rounded-4 mb-4" style="background: rgba(239, 68, 68, 0.1); border-left: 4px solid #ef4444 !important;">
+                            <div class="d-flex align-items-start gap-2 text-danger">
+                                <i class="bi bi-exclamation-triangle-fill fs-5 mt-1" style="color: #ef4444;"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-1" style="color: #ef4444;">Terdapat Kesalahan Pengisian:</h6>
+                                    <ul class="mb-0 ps-3" style="font-size: 0.85rem; color: #b91c1c;">
+                                        @foreach($errors->all() as $error)
+                                            <li>{{ $error }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+
                     <form action="{{ route('landing.store-proposal') }}" method="POST" enctype="multipart/form-data">
                         @csrf
 
