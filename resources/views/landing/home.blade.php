@@ -1435,7 +1435,7 @@
         left: 0;
         width: 100%;
         height: 42px;
-        background: rgba(10, 14, 26, 0.95);
+        background: white;
         backdrop-filter: blur(20px);
         display: flex;
         align-items: center;
