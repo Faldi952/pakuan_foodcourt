@@ -171,11 +171,10 @@ class LandingPageController extends Controller
         $filterLokasi = $request->get('lokasi', 'all');
         $filterStatus = $request->get('status_akhir', 'all');
         $search = $request->get('search', '');
-        $page = $request->get('page', 1);
         
-        $cacheKey = "landing.proposals.filter.{$filterJenis}.{$filterLokasi}.{$filterStatus}.page.{$page}.search." . md5($search);
+        $cacheKey = "landing.proposals.all.filter.{$filterJenis}.{$filterLokasi}.{$filterStatus}.search." . md5($search);
 
-        $proposals = Cache::remember($cacheKey, 120, function () use ($filterJenis, $filterLokasi, $filterStatus, $search) {
+        $proposalsData = Cache::remember($cacheKey, 120, function () use ($filterJenis, $filterLokasi, $filterStatus, $search) {
             $query = Proposal::query(); // Tampilkan semua proposal
 
             // Filter Search
@@ -215,10 +214,34 @@ class LandingPageController extends Controller
                 }
             }
 
-            return $query->orderBy('created_at', 'asc')->paginate(10);
+            // Urutkan tanggal masuk yang duluan (asc)
+            return $query->orderBy('created_at', 'asc')->get();
         });
 
-        return view('landing.proposal', compact('proposals', 'jenisUsahaList', 'lokasiList'));
+        // Grouping
+        $disetujui = $proposalsData->filter(function($p) {
+            return in_array($p->status, ['disetujui', 'approved']);
+        });
+
+        $ditolak = $proposalsData->filter(function($p) {
+            return in_array($p->status, ['ditolak', 'rejected']) || 
+                   $p->status_spv === 'rejected' || 
+                   $p->status_mo === 'rejected' || 
+                   $p->status_gm === 'rejected';
+        });
+
+        $dalamSeleksi = $proposalsData->filter(function($p) use ($ditolak, $disetujui) {
+            if ($disetujui->contains($p->id) || $ditolak->contains($p->id)) return false;
+            return $p->di_seleksi || $p->status === 'diproses';
+        });
+
+        $belumDiproses = $proposalsData->filter(function($p) use ($disetujui, $ditolak, $dalamSeleksi) {
+            return !$disetujui->contains($p->id) && 
+                   !$ditolak->contains($p->id) && 
+                   !$dalamSeleksi->contains($p->id);
+        });
+
+        return view('landing.proposal', compact('jenisUsahaList', 'lokasiList', 'disetujui', 'ditolak', 'dalamSeleksi', 'belumDiproses'));
     }
 
     public function saran()

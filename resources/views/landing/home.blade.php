@@ -62,19 +62,6 @@
                                         <span id="soundText">Suara</span>
                                     </button>
                                 </div>
-
-                                {{-- Virtual Tour Overlay Card --}}
-                                <div class="position-absolute bottom-0 start-0 m-3" style="z-index: 10;">
-                                    <div class="d-flex align-items-center gap-3 p-3 text-white border" style="background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border-radius: 20px; border-color: rgba(255, 255, 255, 0.15) !important;">
-                                        <div class="rounded-circle d-flex align-items-center justify-content-center shadow-lg" style="width: 42px; height: 42px; background: var(--secondary); box-shadow: 0 8px 20px rgba(0, 109, 55, 0.4) !important;">
-                                            <i class="bi bi-play-fill text-white fs-4" style="margin-left: 2px;"></i>
-                                        </div>
-                                        <div class="text-start">
-                                            <p class="fw-bold mb-0" style="font-size: 0.9rem; line-height: 1.2;">Virtual Tour</p>
-                                            <p class="mb-0 opacity-75" style="font-size: 0.72rem; line-height: 1.2;">Lihat suasana tenant kami</p>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
 
                             {{-- Floating 3D Badges --}}
@@ -1551,6 +1538,16 @@
     @media (max-width: 768px) {
         .floating-3d {
             display: none;
+        }
+
+        .media-card-3d {
+            padding: 8px;
+            border-radius: 24px;
+        }
+
+        .video-container {
+            border-radius: 18px;
+            aspect-ratio: 4/3; /* Lebih tinggi di mobile agar video terlihat lebih besar */
         }
 
         .btn-hero-3d,

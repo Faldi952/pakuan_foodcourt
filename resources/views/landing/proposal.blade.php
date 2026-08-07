@@ -134,171 +134,57 @@
             </div>
 
             {{-- ========================================================== --}}
-            {{-- TAMPILAN 1: DESKTOP VIEW (TABEL) - LAYAR BESAR --}}
+            {{-- STATUS TABS VIEW --}}
             {{-- ========================================================== --}}
-            <div class="d-none d-md-block reveal-3d">
-                <div class="table-card-3d">
-                    <div class="table-responsive">
-                        <table class="table-3d">
-                            <thead>
-                                <tr>
-                                    <th style="width: 20%">Tanggal</th>
-                                    <th style="width: 25%">Judul Proposal</th>
-                                    <th style="width: 20%">Jenis Usaha</th>
-                                    <th style="width: 20%">Lokasi Kios</th>
-                                    <th style="width: 15%" class="text-center">Status Akhir</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse($proposals as $proposal)
-                                    @php
-                                        $finalStatus = 'Menunggu Konfirmasi';
-                                        $badgeClass = 'status-pending';
-
-                                        if (in_array($proposal->status, ['disetujui', 'approved'])) {
-                                            $finalStatus = 'DISETUJUI';
-                                            $badgeClass = 'status-approved';
-                                        } elseif (in_array($proposal->status, ['ditolak', 'rejected'])) {
-                                            $finalStatus = 'DITOLAK';
-                                            $badgeClass = 'status-rejected';
-                                        } else {
-                                            if (
-                                                $proposal->status_spv == 'rejected' ||
-                                                $proposal->status_mo == 'rejected' ||
-                                                $proposal->status_gm == 'rejected'
-                                            ) {
-                                                $finalStatus = 'DITOLAK (SELEKSI)';
-                                                $badgeClass = 'status-rejected';
-                                            } elseif ($proposal->di_seleksi || $proposal->status == 'diproses') {
-                                                $finalStatus = 'DALAM SELEKSI';
-                                                $badgeClass = 'status-process';
-                                            } else {
-                                                $finalStatus = 'BELUM DIPROSES';
-                                                $badgeClass = 'status-submitted';
-                                            }
-                                        }
-                                    @endphp
-
-                                    <tr>
-                                        <td>
-                                            <div class="fw-bold" style="color: #000000 !important;">
-                                                {{ \Carbon\Carbon::parse($proposal->tanggal_pengajuan ?? $proposal->created_at)->format('d M Y') }}
-                                            </div>
-                                            <small style="color: #000000 !important; opacity: 0.7;">
-                                                {{ \Carbon\Carbon::parse($proposal->tanggal_pengajuan ?? $proposal->created_at)->diffForHumans() }}
-                                            </small>
-                                        </td>
-                                        <td>
-                                            <span class="fw-bold d-block"
-                                                style="color: #000000 !important;">{{ $proposal->judul_proposal }}</span>
-                                            <small style="color: #000000 !important; opacity: 0.7;">
-                                                <i class="bi bi-person me-1"></i> {{ $proposal->nama_pengaju }}
-                                            </small>
-                                        </td>
-                                        <td>
-                                            <span class="jenis-badge-3d" style="color: #000000 !important; border-color: rgba(0, 0, 0, 0.12); background: rgba(0, 0, 0, 0.04);">
-                                                <i class="bi bi-shop me-1" style="color: #000000 !important;"></i> {{ $proposal->jenis_usaha }}
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <span class="jenis-badge-3d" style="color: #000000 !important; border-color: rgba(0, 0, 0, 0.12); background: rgba(0, 0, 0, 0.04);">
-                                                <i class="bi bi-geo-alt-fill me-1" style="color: #000000 !important;"></i> {{ $proposal->lokasi_diinginkan ?? '-' }}
-                                            </span>
-                                        </td>
-                                        <td class="text-center">
-                                            <span class="status-badge-3d {{ $badgeClass }}">
-                                                {{ $finalStatus }}
-                                            </span>
-                                        </td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="5" class="text-center py-5 text-muted">
-                                            <i class="bi bi-inbox mb-2 d-block" style="font-size: 2rem;"></i>
-                                            Belum ada data proposal.
-                                        </td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
+            <div class="row justify-content-center mb-4">
+                <div class="col-lg-12 reveal">
+                    <ul class="nav nav-pills justify-content-center gap-2" id="proposalStatusTabs" role="tablist" style="background: rgba(0, 0, 0, 0.03); padding: 8px; border-radius: 20px; border: 1px solid rgba(81, 22, 208, 0.1); width: max-content; margin: 0 auto; flex-wrap: wrap;">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active fw-bold px-4 py-2.5 rounded-pill d-flex align-items-center gap-2" id="belum-diproses-tab" data-bs-toggle="tab" data-bs-target="#belum-diproses-pane" type="button" role="tab" aria-controls="belum-diproses-pane" aria-selected="true" style="transition: all 0.3s;">
+                                <i class="bi bi-file-earmark-text"></i> Belum Diproses
+                                <span class="badge bg-info bg-opacity-20 text-info rounded-pill px-2.5 py-1 text-xs">{{ $belumDiproses->count() }}</span>
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-bold px-4 py-2.5 rounded-pill d-flex align-items-center gap-2" id="dalam-seleksi-tab" data-bs-toggle="tab" data-bs-target="#dalam-seleksi-pane" type="button" role="tab" aria-controls="dalam-seleksi-pane" aria-selected="false" style="transition: all 0.3s;">
+                                <i class="bi bi-arrow-repeat"></i> Dalam Seleksi
+                                <span class="badge bg-warning bg-opacity-20 text-warning rounded-pill px-2.5 py-1 text-xs">{{ $dalamSeleksi->count() }}</span>
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-bold px-4 py-2.5 rounded-pill d-flex align-items-center gap-2" id="disetujui-tab" data-bs-toggle="tab" data-bs-target="#disetujui-pane" type="button" role="tab" aria-controls="disetujui-pane" aria-selected="false" style="transition: all 0.3s;">
+                                <i class="bi bi-check-circle"></i> Disetujui
+                                <span class="badge bg-success bg-opacity-20 text-success rounded-pill px-2.5 py-1 text-xs">{{ $disetujui->count() }}</span>
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-bold px-4 py-2.5 rounded-pill d-flex align-items-center gap-2" id="ditolak-tab" data-bs-toggle="tab" data-bs-target="#ditolak-pane" type="button" role="tab" aria-controls="ditolak-pane" aria-selected="false" style="transition: all 0.3s;">
+                                <i class="bi bi-x-circle"></i> Ditolak
+                                <span class="badge bg-danger bg-opacity-20 text-danger rounded-pill px-2.5 py-1 text-xs">{{ $ditolak->count() }}</span>
+                            </button>
+                        </li>
+                    </ul>
                 </div>
             </div>
 
-            {{-- ========================================================== --}}
-            {{-- TAMPILAN 2: MOBILE VIEW (CARD LIST) - LAYAR HP --}}
-            {{-- ========================================================== --}}
-            <div class="d-block d-md-none">
-                @forelse($proposals as $proposal)
-                    @php
-                        $finalStatus = 'Menunggu Konfirmasi';
-                        $badgeClass = 'status-pending';
-
-                        if (in_array($proposal->status, ['disetujui', 'approved'])) {
-                            $finalStatus = 'DISETUJUI';
-                            $badgeClass = 'status-approved';
-                        } elseif (in_array($proposal->status, ['ditolak', 'rejected'])) {
-                            $finalStatus = 'DITOLAK';
-                            $badgeClass = 'status-rejected';
-                        } else {
-                            if (
-                                $proposal->status_spv == 'rejected' ||
-                                $proposal->status_mo == 'rejected' ||
-                                $proposal->status_gm == 'rejected'
-                            ) {
-                                $finalStatus = 'DITOLAK (SELEKSI)';
-                                $badgeClass = 'status-rejected';
-                            } elseif ($proposal->di_seleksi || $proposal->status == 'diproses') {
-                                $finalStatus = 'DALAM SELEKSI';
-                                $badgeClass = 'status-process';
-                            } else {
-                                $finalStatus = 'BELUM DIPROSES';
-                                $badgeClass = 'status-submitted';
-                            }
-                        }
-                    @endphp
-
-                    <div class="mobile-proposal-card reveal">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <div class="small" style="color: #000000 !important; opacity: 0.7;">
-                                <i class="bi bi-calendar3 me-1"></i>
-                                {{ \Carbon\Carbon::parse($proposal->tanggal_pengajuan ?? $proposal->created_at)->format('d M Y') }}
-                            </div>
-                            <span class="status-badge-3d {{ $badgeClass }}" style="font-size: 0.7rem;">
-                                {{ $finalStatus }}
-                            </span>
-                        </div>
-
-                        <h5 class="fw-bold mb-1" style="color: #000000 !important;">{{ $proposal->judul_proposal }}</h5>
-                        <p class="small mb-3" style="color: #000000 !important; opacity: 0.7;">
-                            <i class="bi bi-person me-1"></i> {{ $proposal->nama_pengaju }}
-                        </p>
-
-                        <div class="d-flex align-items-center gap-2 flex-wrap">
-                            <span class="jenis-badge-3d small" style="color: #000000 !important; border-color: rgba(0, 0, 0, 0.12); background: rgba(0, 0, 0, 0.04);">
-                                <i class="bi bi-shop me-1" style="color: #000000 !important;"></i> {{ $proposal->jenis_usaha }}
-                            </span>
-                            @if($proposal->lokasi_diinginkan)
-                                <span class="jenis-badge-3d small" style="color: #000000 !important; border-color: rgba(0, 0, 0, 0.12); background: rgba(0, 0, 0, 0.04);">
-                                    <i class="bi bi-geo-alt-fill me-1" style="color: #000000 !important;"></i> {{ $proposal->lokasi_diinginkan }}
-                                </span>
-                            @endif
-                        </div>
-                    </div>
-                @empty
-                    <div class="text-center py-5 text-muted">
-                        <i class="bi bi-search mb-2 d-block" style="font-size: 2rem;"></i>
-                        <p>Belum ada data proposal.</p>
-                    </div>
-                @endforelse
-            </div>
-
-            {{-- PAGINATION LINKS --}}
-            @if($proposals->hasPages())
-                <div class="pagination-wrapper-3d reveal">
-                    {{ $proposals->appends(request()->except('page'))->links('pagination::bootstrap-5') }}
+            <div class="tab-content mt-4" id="proposalStatusTabsContent">
+                {{-- TAB: BELUM DIPROSES --}}
+                <div class="tab-pane fade show active" id="belum-diproses-pane" role="tabpanel" aria-labelledby="belum-diproses-tab">
+                    @include('landing.partials.proposal_table', ['proposalItems' => $belumDiproses, 'emptyText' => 'Belum ada proposal dengan status belum diproses.'])
                 </div>
-            @endif
+                {{-- TAB: DALAM SELEKSI --}}
+                <div class="tab-pane fade" id="dalam-seleksi-pane" role="tabpanel" aria-labelledby="dalam-seleksi-tab">
+                    @include('landing.partials.proposal_table', ['proposalItems' => $dalamSeleksi, 'emptyText' => 'Belum ada proposal yang dalam tahap seleksi.'])
+                </div>
+                {{-- TAB: DISETUJUI --}}
+                <div class="tab-pane fade" id="disetujui-pane" role="tabpanel" aria-labelledby="disetujui-tab">
+                    @include('landing.partials.proposal_table', ['proposalItems' => $disetujui, 'emptyText' => 'Belum ada proposal yang disetujui.'])
+                </div>
+                {{-- TAB: DITOLAK --}}
+                <div class="tab-pane fade" id="ditolak-pane" role="tabpanel" aria-labelledby="ditolak-tab">
+                    @include('landing.partials.proposal_table', ['proposalItems' => $ditolak, 'emptyText' => 'Belum ada proposal yang ditolak.'])
+                </div>
+            </div>
 
             {{-- BAGIAN PANDUAN --}}
             <div class="row justify-content-center mt-5">
@@ -640,6 +526,39 @@
             color: white;
             transform: translateY(-3px);
             box-shadow: 0 12px 30px rgba(var(--primary-rgb), 0.4);
+        }
+
+        /* Status Tabs Styling */
+        #proposalStatusTabs .nav-link {
+            color: #475569 !important;
+            background: transparent;
+            border: 1px solid transparent;
+        }
+
+        #proposalStatusTabs .nav-link.active {
+            color: #ffffff !important;
+        }
+
+        #proposalStatusTabs .nav-link:not(.active):hover {
+            background: rgba(81, 22, 208, 0.05);
+            color: var(--primary) !important;
+        }
+
+        #belum-diproses-tab.active {
+            background-color: #0284c7 !important;
+            box-shadow: 0 6px 15px rgba(2, 132, 199, 0.25);
+        }
+        #dalam-seleksi-tab.active {
+            background-color: #d97706 !important;
+            box-shadow: 0 6px 15px rgba(217, 119, 6, 0.25);
+        }
+        #disetujui-tab.active {
+            background-color: #059669 !important;
+            box-shadow: 0 6px 15px rgba(5, 150, 105, 0.25);
+        }
+        #ditolak-tab.active {
+            background-color: #dc2626 !important;
+            box-shadow: 0 6px 15px rgba(220, 38, 38, 0.25);
         }
         
     /* ========== THEME SUPPORT FOR PROPOSAL SPESIFIC ========== */
