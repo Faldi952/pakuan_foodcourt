@@ -134,54 +134,62 @@
             </div>
 
             {{-- ========================================================== --}}
-            {{-- STATUS TABS VIEW --}}
+            {{-- STATUS GROUPS SECTION VIEW --}}
             {{-- ========================================================== --}}
-            <div class="row justify-content-center mb-4">
-                <div class="col-lg-12 reveal">
-                    <ul class="nav nav-pills justify-content-center gap-2" id="proposalStatusTabs" role="tablist" style="background: rgba(0, 0, 0, 0.03); padding: 8px; border-radius: 20px; border: 1px solid rgba(81, 22, 208, 0.1); width: max-content; margin: 0 auto; flex-wrap: wrap;">
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link active fw-bold px-4 py-2.5 rounded-pill d-flex align-items-center gap-2" id="belum-diproses-tab" data-bs-toggle="tab" data-bs-target="#belum-diproses-pane" type="button" role="tab" aria-controls="belum-diproses-pane" aria-selected="true" style="transition: all 0.3s;">
-                                <i class="bi bi-file-earmark-text"></i> Belum Diproses
-                                <span class="badge bg-info bg-opacity-20 text-info rounded-pill px-2.5 py-1 text-xs">{{ $belumDiproses->count() }}</span>
-                            </button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link fw-bold px-4 py-2.5 rounded-pill d-flex align-items-center gap-2" id="dalam-seleksi-tab" data-bs-toggle="tab" data-bs-target="#dalam-seleksi-pane" type="button" role="tab" aria-controls="dalam-seleksi-pane" aria-selected="false" style="transition: all 0.3s;">
-                                <i class="bi bi-arrow-repeat"></i> Dalam Seleksi
-                                <span class="badge bg-warning bg-opacity-20 text-warning rounded-pill px-2.5 py-1 text-xs">{{ $dalamSeleksi->count() }}</span>
-                            </button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link fw-bold px-4 py-2.5 rounded-pill d-flex align-items-center gap-2" id="disetujui-tab" data-bs-toggle="tab" data-bs-target="#disetujui-pane" type="button" role="tab" aria-controls="disetujui-pane" aria-selected="false" style="transition: all 0.3s;">
-                                <i class="bi bi-check-circle"></i> Disetujui
-                                <span class="badge bg-success bg-opacity-20 text-success rounded-pill px-2.5 py-1 text-xs">{{ $disetujui->count() }}</span>
-                            </button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link fw-bold px-4 py-2.5 rounded-pill d-flex align-items-center gap-2" id="ditolak-tab" data-bs-toggle="tab" data-bs-target="#ditolak-pane" type="button" role="tab" aria-controls="ditolak-pane" aria-selected="false" style="transition: all 0.3s;">
-                                <i class="bi bi-x-circle"></i> Ditolak
-                                <span class="badge bg-danger bg-opacity-20 text-danger rounded-pill px-2.5 py-1 text-xs">{{ $ditolak->count() }}</span>
-                            </button>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="tab-content mt-4" id="proposalStatusTabsContent">
-                {{-- TAB: BELUM DIPROSES --}}
-                <div class="tab-pane fade show active" id="belum-diproses-pane" role="tabpanel" aria-labelledby="belum-diproses-tab">
+            <div class="row justify-content-center g-4">
+                {{-- SECTION: BELUM DIPROSES --}}
+                <div class="col-12 mb-4 reveal">
+                    <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
+                        <span class="badge rounded-circle p-2" style="background: rgba(2, 132, 199, 0.1); color: #0284c7;">
+                            <i class="bi bi-file-earmark-text"></i>
+                        </span>
+                        <h4 class="fw-bold mb-0 text-dark-bold fs-5">
+                            Belum Diproses 
+                            <span class="badge bg-info bg-opacity-20 text-info rounded-pill px-2.5 py-1 text-xs ms-2">{{ $belumDiproses->count() }}</span>
+                        </h4>
+                    </div>
                     @include('landing.partials.proposal_table', ['proposalItems' => $belumDiproses, 'emptyText' => 'Belum ada proposal dengan status belum diproses.'])
                 </div>
-                {{-- TAB: DALAM SELEKSI --}}
-                <div class="tab-pane fade" id="dalam-seleksi-pane" role="tabpanel" aria-labelledby="dalam-seleksi-tab">
+
+                {{-- SECTION: DALAM SELEKSI --}}
+                <div class="col-12 mb-4 reveal">
+                    <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
+                        <span class="badge rounded-circle p-2" style="background: rgba(217, 119, 6, 0.1); color: #d97706;">
+                            <i class="bi bi-arrow-repeat"></i>
+                        </span>
+                        <h4 class="fw-bold mb-0 text-dark-bold fs-5">
+                            Dalam Seleksi 
+                            <span class="badge bg-warning bg-opacity-20 text-warning rounded-pill px-2.5 py-1 text-xs ms-2">{{ $dalamSeleksi->count() }}</span>
+                        </h4>
+                    </div>
                     @include('landing.partials.proposal_table', ['proposalItems' => $dalamSeleksi, 'emptyText' => 'Belum ada proposal yang dalam tahap seleksi.'])
                 </div>
-                {{-- TAB: DISETUJUI --}}
-                <div class="tab-pane fade" id="disetujui-pane" role="tabpanel" aria-labelledby="disetujui-tab">
+
+                {{-- SECTION: DISETUJUI --}}
+                <div class="col-12 mb-4 reveal">
+                    <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
+                        <span class="badge rounded-circle p-2" style="background: rgba(5, 150, 105, 0.1); color: #059669;">
+                            <i class="bi bi-check-circle"></i>
+                        </span>
+                        <h4 class="fw-bold mb-0 text-dark-bold fs-5">
+                            Disetujui 
+                            <span class="badge bg-success bg-opacity-20 text-success rounded-pill px-2.5 py-1 text-xs ms-2">{{ $disetujui->count() }}</span>
+                        </h4>
+                    </div>
                     @include('landing.partials.proposal_table', ['proposalItems' => $disetujui, 'emptyText' => 'Belum ada proposal yang disetujui.'])
                 </div>
-                {{-- TAB: DITOLAK --}}
-                <div class="tab-pane fade" id="ditolak-pane" role="tabpanel" aria-labelledby="ditolak-tab">
+
+                {{-- SECTION: DITOLAK --}}
+                <div class="col-12 mb-4 reveal">
+                    <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
+                        <span class="badge rounded-circle p-2" style="background: rgba(220, 38, 38, 0.1); color: #dc2626;">
+                            <i class="bi bi-x-circle"></i>
+                        </span>
+                        <h4 class="fw-bold mb-0 text-dark-bold fs-5">
+                            Ditolak 
+                            <span class="badge bg-danger bg-opacity-20 text-danger rounded-pill px-2.5 py-1 text-xs ms-2">{{ $ditolak->count() }}</span>
+                        </h4>
+                    </div>
                     @include('landing.partials.proposal_table', ['proposalItems' => $ditolak, 'emptyText' => 'Belum ada proposal yang ditolak.'])
                 </div>
             </div>
@@ -528,38 +536,6 @@
             box-shadow: 0 12px 30px rgba(var(--primary-rgb), 0.4);
         }
 
-        /* Status Tabs Styling */
-        #proposalStatusTabs .nav-link {
-            color: #475569 !important;
-            background: transparent;
-            border: 1px solid transparent;
-        }
-
-        #proposalStatusTabs .nav-link.active {
-            color: #ffffff !important;
-        }
-
-        #proposalStatusTabs .nav-link:not(.active):hover {
-            background: rgba(81, 22, 208, 0.05);
-            color: var(--primary) !important;
-        }
-
-        #belum-diproses-tab.active {
-            background-color: #0284c7 !important;
-            box-shadow: 0 6px 15px rgba(2, 132, 199, 0.25);
-        }
-        #dalam-seleksi-tab.active {
-            background-color: #d97706 !important;
-            box-shadow: 0 6px 15px rgba(217, 119, 6, 0.25);
-        }
-        #disetujui-tab.active {
-            background-color: #059669 !important;
-            box-shadow: 0 6px 15px rgba(5, 150, 105, 0.25);
-        }
-        #ditolak-tab.active {
-            background-color: #dc2626 !important;
-            box-shadow: 0 6px 15px rgba(220, 38, 38, 0.25);
-        }
         
     /* ========== THEME SUPPORT FOR PROPOSAL SPESIFIC ========== */
     html[data-theme='light'] .fw-bold.text-white { color: var(--text-primary) !important; }
