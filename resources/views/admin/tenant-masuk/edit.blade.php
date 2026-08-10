@@ -11,6 +11,99 @@
     </div>
 @endif
 
+<style>
+    .edit-card {
+        padding: 32px;
+    }
+    .upload-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+    .menu-item-grid {
+        display: grid;
+        grid-template-columns: 10fr 6fr 8fr 8fr 8fr auto;
+        gap: 12px;
+        background: rgba(108,71,255,0.04);
+        padding: 16px;
+        border-radius: 12px;
+        border: 1px solid rgba(108,71,255,0.15);
+        align-items: end;
+    }
+    .barang-item-grid {
+        display: grid;
+        grid-template-columns: 10fr 4fr 5fr 6fr auto;
+        gap: 12px;
+        background: rgba(0,255,148,0.04);
+        padding: 16px;
+        border-radius: 12px;
+        border: 1px solid rgba(0,255,148,0.15);
+        align-items: end;
+    }
+    
+    @media (max-width: 991px) {
+        .edit-card {
+            padding: 20px;
+        }
+        .upload-grid {
+            grid-template-columns: 1fr;
+        }
+        .menu-item-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+        .menu-item-grid > div:nth-of-type(1) {
+            grid-column: span 2;
+        }
+        .menu-item-grid > button {
+            grid-column: span 2;
+            width: 100%;
+        }
+        
+        .barang-item-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+        .barang-item-grid > div:nth-of-type(1) {
+            grid-column: span 2;
+        }
+        .barang-item-grid > button {
+            grid-column: span 2;
+            width: 100%;
+        }
+    }
+    
+    @media (max-width: 640px) {
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .edit-card {
+            padding: 16px;
+        }
+        .menu-item-grid {
+            grid-template-columns: 1fr;
+        }
+        .menu-item-grid > div, .menu-item-grid > button {
+            grid-column: span 1 !important;
+        }
+        .barang-item-grid {
+            grid-template-columns: 1fr;
+        }
+        .barang-item-grid > div, .barang-item-grid > button {
+            grid-column: span 1 !important;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .mobile-bottom-space {
+            padding-bottom: 80px !important;
+        }
+    }
+</style>
+
+<div class="mobile-bottom-space">
 <div class="page-header">
     <div>
         <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">
@@ -22,7 +115,7 @@
     </div>
 </div>
 
-<div class="card-3d" style="padding:32px">
+<div class="card-3d edit-card">
     <form method="POST" action="{{ route('admin.tenant-masuk.update', $tenantMasuk) }}" enctype="multipart/form-data">
         @csrf @method('PUT')
         
@@ -57,7 +150,7 @@
                 <input type="date" name="tanggal_sewa" value="{{ old('tanggal_sewa', date('Y-m-d', strtotime($tenantMasuk->tanggal_sewa))) }}" required class="input-3d">
             </div>
             
-            <div style="grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:12px">
+            <div class="upload-grid" style="grid-column:1/-1;gap:20px;margin-top:12px">
                 <div style="background:rgba(10,11,20,0.4);border:1px solid var(--dark-border);border-radius:16px;padding:20px">
                     <label style="display:block;font-size:0.85rem;font-weight:700;color:var(--text-primary);margin-bottom:12px">KTP (Opsional)</label>
                     @if($tenantMasuk->ktp_path)
@@ -90,7 +183,7 @@
         </div>
         <div id="menu-fields" style="margin-bottom:32px;display:flex;flex-direction:column;gap:12px">
             @forelse ($tenantMasuk->menus as $menu)
-                <div class="menu-item" style="display:grid;grid-template-columns:10fr 6fr 8fr 8fr 8fr auto;gap:12px;background:rgba(108,71,255,0.04);padding:16px;border-radius:12px;border:1px solid rgba(108,71,255,0.15);align-items:end">
+                <div class="menu-item menu-item-grid">
                     <input type="hidden" name="menu_id[]" value="{{ $menu->id }}">
                     <div>
                         <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Nama Menu</label>
@@ -133,7 +226,7 @@
         </div>
         <div id="barang-fields" style="margin-bottom:32px;display:flex;flex-direction:column;gap:12px">
              @forelse ($tenantMasuk->barangs as $barang)
-                <div class="barang-item" style="display:grid;grid-template-columns:10fr 4fr 5fr 6fr auto;gap:12px;background:rgba(0,255,148,0.04);padding:16px;border-radius:12px;border:1px solid rgba(0,255,148,0.15);align-items:end">
+                <div class="barang-item barang-item-grid">
                     <input type="hidden" name="barang_id[]" value="{{ $barang->id }}">
                     <div>
                         <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Nama Barang</label>
@@ -165,6 +258,7 @@
         </div>
     </form>
 </div>
+</div>
 
 <script>
     const jenisMenus = {!! json_encode($jenisMenus) !!};
@@ -173,7 +267,7 @@
 
     document.getElementById('add-menu').addEventListener('click', () => {
         const div = document.createElement('div');
-        div.style.cssText = "display:grid;grid-template-columns:10fr 6fr 8fr 8fr 8fr auto;gap:12px;background:rgba(108,71,255,0.04);padding:16px;border-radius:12px;border:1px solid rgba(108,71,255,0.15);align-items:end";
+        div.className = "menu-item menu-item-grid";
         div.innerHTML = `
             <div><label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Nama Menu</label><input type="text" name="nama_menu[]" class="input-3d" style="padding:8px"></div>
             <div>
@@ -193,7 +287,7 @@
 
     document.getElementById('add-barang').addEventListener('click', () => {
         const div = document.createElement('div');
-        div.style.cssText = "display:grid;grid-template-columns:10fr 4fr 5fr 6fr auto;gap:12px;background:rgba(0,255,148,0.04);padding:16px;border-radius:12px;border:1px solid rgba(0,255,148,0.15);align-items:end";
+        div.className = "barang-item barang-item-grid";
         div.innerHTML = `
             <div><label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Nama Barang</label><input type="text" name="nama_barang[]" class="input-3d" style="padding:8px"></div>
             <div><label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Jumlah</label><input type="number" name="jumlah_barang[]" class="input-3d" style="padding:8px" value="1"></div>

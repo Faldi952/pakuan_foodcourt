@@ -194,12 +194,12 @@ class LandingPageController extends Controller
             return $query->orderBy('created_at', 'asc');
         };
 
-        // 1. Query & Paginate: Disetujui
+        // 1. Query & Get: Disetujui
         $disetujui = $baseQuery()
             ->whereIn('status', ['disetujui', 'approved'])
-            ->paginate(5, ['*'], 'page_disetujui');
+            ->get();
 
-        // 2. Query & Paginate: Ditolak
+        // 2. Query & Get: Ditolak
         $ditolak = $baseQuery()
             ->where(function($q) {
                 $q->whereIn('status', ['ditolak', 'rejected'])
@@ -207,9 +207,9 @@ class LandingPageController extends Controller
                   ->orWhere('status_mo', 'rejected')
                   ->orWhere('status_gm', 'rejected');
             })
-            ->paginate(5, ['*'], 'page_ditolak');
+            ->get();
 
-        // 3. Query & Paginate: Dalam Seleksi
+        // 3. Query & Get: Dalam Seleksi
         $dalamSeleksi = $baseQuery()
             ->whereNotIn('status', ['disetujui', 'approved', 'ditolak', 'rejected'])
             ->where(function($q) {
@@ -222,9 +222,9 @@ class LandingPageController extends Controller
                 $q->where('di_seleksi', true)
                   ->orWhere('status', 'diproses');
             })
-            ->paginate(5, ['*'], 'page_dalam_seleksi');
+            ->get();
 
-        // 4. Query & Paginate: Belum Diproses
+        // 4. Query & Get: Belum Diproses
         $belumDiproses = $baseQuery()
             ->whereNotIn('status', ['disetujui', 'approved', 'ditolak', 'rejected'])
             ->where(function($q) {
@@ -235,7 +235,7 @@ class LandingPageController extends Controller
             })
             ->where('di_seleksi', false)
             ->where('status', '!=', 'diproses')
-            ->paginate(5, ['*'], 'page_belum_diproses');
+            ->get();
 
         return view('landing.proposal', compact('jenisUsahaList', 'lokasiList', 'disetujui', 'ditolak', 'dalamSeleksi', 'belumDiproses'));
     }

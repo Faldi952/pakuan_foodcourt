@@ -3,6 +3,30 @@
 @section('title', 'Detail Tenant • ' . $tenantMasuk->nama_tenant)
 
 @section('content')
+<style>
+    @media (max-width: 640px) {
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+        }
+        .header-actions {
+            width: 100%;
+            display: flex;
+        }
+        .header-actions a {
+            flex: 1;
+            justify-content: center;
+        }
+    }
+    @media (max-width: 768px) {
+        .mobile-bottom-space {
+            padding-bottom: 80px !important;
+        }
+    }
+</style>
+
+<div class="mobile-bottom-space">
 <div class="page-header">
     <div>
         <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">
@@ -14,7 +38,7 @@
         <p>Kode: <span style="color:#00d8ff;font-family:monospace;font-weight:700;font-size:0.9rem;padding:2px 6px;background:rgba(0,216,255,0.1);border-radius:4px">{{ $tenantMasuk->kode_tenant }}</span></p>
     </div>
     
-    <div style="display:flex;gap:12px">
+    <div class="header-actions" style="display:flex;gap:12px">
         <a href="{{ route('admin.tenant-masuk.print', $tenantMasuk) }}" target="_blank" class="btn-primary" style="background:linear-gradient(135deg,#db2777,#be185d);box-shadow:0 4px 16px rgba(219,39,119,0.3)">
             <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2z"/></svg>
             Print
@@ -147,5 +171,6 @@
     @else
         <p style="color:var(--text-muted);font-style:italic;font-size:0.85rem">Tidak ada barang yang terdaftar.</p>
     @endif
+</div>
 </div>
 @endsection
