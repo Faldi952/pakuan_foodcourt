@@ -42,7 +42,7 @@
                             }
                         @endphp
 
-                        <tr>
+                        <tr class="proposal-row" data-search="{{ strtolower($proposal->judul_proposal . ' ' . $proposal->nama_pengaju . ' ' . $proposal->jenis_usaha . ' ' . ($proposal->lokasi_diinginkan ?? '')) }}">
                             <td>
                                 <div class="fw-bold" style="color: #000000 !important;">
                                     {{ \Carbon\Carbon::parse($proposal->tanggal_pengajuan ?? $proposal->created_at)->format('d M Y') }}
@@ -75,13 +75,19 @@
                             </td>
                         </tr>
                     @empty
-                        <tr>
+                        <tr class="empty-row">
                             <td colspan="5" class="text-center py-5 text-muted">
                                 <i class="bi bi-inbox mb-2 d-block" style="font-size: 2rem;"></i>
                                 {{ $emptyText }}
                             </td>
                         </tr>
                     @endforelse
+                    <tr class="no-results-row" style="display: none;">
+                        <td colspan="5" class="text-center py-5 text-muted">
+                            <i class="bi bi-search mb-2 d-block" style="font-size: 2rem;"></i>
+                            Tidak ada proposal yang cocok dengan pencarian Anda.
+                        </td>
+                    </tr>
                 </tbody>
             </table>
         </div>
@@ -119,7 +125,7 @@
             }
         @endphp
 
-        <div class="mobile-proposal-card reveal">
+        <div class="mobile-proposal-card proposal-card-mobile reveal" data-search="{{ strtolower($proposal->judul_proposal . ' ' . $proposal->nama_pengaju . ' ' . $proposal->jenis_usaha . ' ' . ($proposal->lokasi_diinginkan ?? '')) }}">
             <div class="d-flex justify-content-between align-items-start mb-3">
                 <div class="small" style="color: #000000 !important; opacity: 0.7;">
                     <i class="bi bi-calendar3 me-1"></i>
@@ -152,4 +158,8 @@
             <p>{{ $emptyText }}</p>
         </div>
     @endforelse
+    <div class="no-results-mobile text-center py-5 text-muted" style="display: none;">
+        <i class="bi bi-search mb-2 d-block" style="font-size: 2rem;"></i>
+        <p>Tidak ada proposal yang cocok dengan pencarian Anda.</p>
+    </div>
 </div>

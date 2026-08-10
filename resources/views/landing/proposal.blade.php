@@ -51,13 +51,13 @@
             {{-- BAGIAN FILTER (JENIS, LOKASI, STATUS, SEARCH) --}}
             <div class="row justify-content-center mb-5">
                 <div class="col-lg-10 reveal">
-                    <form action="" method="GET" class="row g-3 justify-content-center">
+                    <form action="" method="GET" class="row g-3 justify-content-center" onsubmit="event.preventDefault(); filterProposals()">
                         {{-- Search Bar --}}
                         <div class="col-md-12">
                             <div class="filter-wrapper-3d" style="padding: 4px 6px;">
                                 <span class="filter-icon"><i class="bi bi-search"></i></span>
-                                <input type="text" name="search" class="filter-select-3d" style="border: none; background: transparent; font-weight: 500;" placeholder="Cari berdasarkan judul proposal atau nama pengaju..." value="{{ request('search') }}">
-                                <button type="submit" class="search-btn-3d">Cari</button>
+                                <input type="text" name="search" id="proposalSearch" class="filter-select-3d" style="border: none; background: transparent; font-weight: 500;" placeholder="Cari berdasarkan judul proposal atau nama pengaju..." value="{{ request('search') }}" onkeyup="filterProposals()">
+                                <button type="button" class="search-btn-3d" onclick="filterProposals()">Cari</button>
                             </div>
                         </div>
 
@@ -544,4 +544,64 @@
         background: radial-gradient(ellipse at 50% 10%, rgba(99, 102, 241, 0.05) 0%, transparent 50%), var(--bg-dark);
     }
     </style>
+    <script>
+        function filterProposals() {
+            const term = (document.getElementById('proposalSearch')?.value || '').toLowerCase().trim();
+            const sections = ['sec-belum-diproses', 'sec-dalam-seleksi', 'sec-disetujui', 'sec-ditolak'];
+            
+            sections.forEach(secId => {
+                const container = document.getElementById(secId);
+                if (!container) return;
+                
+                let visibleCount = 0;
+                
+                // Desktop rows filter
+                const rows = container.querySelectorAll('.proposal-row');
+                rows.forEach(row => {
+                    const searchText = (row.getAttribute('data-search') || '').toLowerCase();
+                    if (searchText.includes(term)) {
+                        row.style.setProperty('display', '', 'important');
+                        visibleCount++;
+                    } else {
+                        row.style.setProperty('display', 'none', 'important');
+                    }
+                });
+                
+                // Mobile cards filter
+                const cards = container.querySelectorAll('.proposal-card-mobile');
+                cards.forEach(card => {
+                    const searchText = (card.getAttribute('data-search') || '').toLowerCase();
+                    if (searchText.includes(term)) {
+                        card.style.setProperty('display', '', 'important');
+                        visibleCount++;
+                    } else {
+                        card.style.setProperty('display', 'none', 'important');
+                    }
+                });
+                
+                // Show/hide no-results message for desktop table
+                const noResultsRow = container.querySelector('.no-results-row');
+                const emptyRow = container.querySelector('.empty-row');
+                if (noResultsRow) {
+                    if (visibleCount === 0 && rows.length > 0) {
+                        noResultsRow.style.setProperty('display', '', 'important');
+                        if (emptyRow) emptyRow.style.setProperty('display', 'none', 'important');
+                    } else {
+                        noResultsRow.style.setProperty('display', 'none', 'important');
+                        if (emptyRow && term === '') emptyRow.style.setProperty('display', '', 'important');
+                    }
+                }
+                
+                // Show/hide no-results message for mobile view
+                const noResultsMobile = container.querySelector('.no-results-mobile');
+                if (noResultsMobile) {
+                    if (visibleCount === 0 && cards.length > 0) {
+                        noResultsMobile.style.setProperty('display', '', 'important');
+                    } else {
+                        noResultsMobile.style.setProperty('display', 'none', 'important');
+                    }
+                }
+            });
+        }
+    </script>
 @endsection
