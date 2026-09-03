@@ -879,6 +879,10 @@ Route::prefix('admin')->middleware(['auth', 'feature:sys-magic-links'])->group(f
     Route::delete('/magic-links/{id}', [\App\Http\Controllers\MagicLinkController::class, 'destroy'])->name('admin.magic-links.destroy');
 });
 
+Route::get('/admin/barcode-generator', [\App\Http\Controllers\BarcodeGeneratorController::class, 'index'])
+    ->middleware(['auth', 'admin.or.mo.or.gm'])
+    ->name('admin.barcode-generator.index');
+
 // USER MANAGEMENT & FEATURES
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\FeatureController;
