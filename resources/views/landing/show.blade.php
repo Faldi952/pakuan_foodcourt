@@ -127,10 +127,11 @@
                             $linkWa = 'https://wa.me/' . $phone . '?text=' . rawurlencode($pesan);
                         @endphp
 
-                        <div class="col-lg-6 reveal" style="transition-delay: {{ $loop->index * 0.08 }}s;">
+                        <div class="col-lg-6 reveal" style="transition-delay: {{ $loop->index * 0.05 }}s;">
                             <div class="menu-card-3d">
-                                <div class="menu-card-inner-3d {{ !$isOpen ? 'menu-disabled-3d' : '' }}">
-
+                                
+                                {{-- 1. DESKTOP VIEW: Card Horizontal Lengkap --}}
+                                <div class="menu-card-inner-3d d-none d-md-flex {{ !$isOpen ? 'menu-disabled-3d' : '' }}">
                                     <!-- Menu Image -->
                                     <div class="menu-image-3d">
                                         @if ($menu->foto_menu_path)
@@ -183,6 +184,73 @@
                                         </div>
                                     </div>
                                 </div>
+
+                                {{-- 2. MOBILE VIEW: Accordion / Dropdown Ringkas (Hemat Scroll) --}}
+                                <div class="menu-card-mobile-accordion d-md-none {{ !$isOpen ? 'menu-disabled-3d' : '' }}">
+                                    <div class="mobile-menu-header" onclick="toggleMobileMenu({{ $menu->id }})">
+                                        <div class="d-flex align-items-center gap-2.5 flex-grow-1" style="min-width: 0;">
+                                            <div class="mobile-menu-icon">
+                                                <i class="bi bi-cup-hot-fill"></i>
+                                            </div>
+                                            <div class="text-truncate">
+                                                <div class="mobile-menu-title text-truncate">{{ $menu->nama_menu }}</div>
+                                                <div class="mobile-menu-sub">
+                                                    <span class="badge-mobile-type">{{ $menu->jenis_menu ?? 'Menu' }}</span>
+                                                    @if($menu->kategori_menu && $menu->kategori_menu != '-')
+                                                        <span class="text-muted" style="font-size: 0.72rem;">&bull; {{ $menu->kategori_menu }}</span>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                                            <span class="mobile-menu-price">
+                                                Rp {{ number_format($menu->harga_menu ?? ($menu->harga ?? 0), 0, ',', '.') }}
+                                            </span>
+                                            <i class="bi bi-chevron-down mobile-chevron" id="chevron-{{ $menu->id }}"></i>
+                                        </div>
+                                    </div>
+
+                                    {{-- Konten Dropdown (Terbuka saat diklik) --}}
+                                    <div class="mobile-menu-collapse" id="collapse-menu-{{ $menu->id }}">
+                                        <div class="mobile-menu-body">
+                                            @if($menu->foto_menu_path)
+                                                <div class="mobile-photo-preview mb-3">
+                                                    <a href="{{ asset('storage/' . $menu->foto_menu_path) }}" data-lightbox="menu-gallery-mobile" data-title="{{ $menu->nama_menu }}">
+                                                        <img src="{{ asset('storage/' . $menu->foto_menu_path) }}" alt="{{ $menu->nama_menu }}">
+                                                        <div class="mobile-photo-tag">
+                                                            <i class="bi bi-zoom-in"></i> Klik untuk memperbesar
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            @else
+                                                <div class="mobile-no-photo-badge mb-2">
+                                                    <i class="bi bi-image text-muted"></i> <span>Foto belum tersedia untuk menu ini</span>
+                                                </div>
+                                            @endif
+
+                                            @if($menu->deskripsi)
+                                                <p class="mobile-menu-desc mb-3">{{ $menu->deskripsi }}</p>
+                                            @endif
+
+                                            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                                <div>
+                                                    <span class="text-muted small">Harga Satuan:</span>
+                                                    <div class="fw-bold" style="color: var(--primary); font-size: 1.05rem;">
+                                                        Rp {{ number_format($menu->harga_menu ?? ($menu->harga ?? 0), 0, ',', '.') }}
+                                                    </div>
+                                                </div>
+                                                @if ($isOpen)
+                                                    <a href="{{ $linkWa }}" target="_blank" class="btn btn-sm btn-success rounded-pill px-3 py-1.5 fw-bold d-flex align-items-center gap-1.5 shadow-sm" style="font-size: 0.85rem;">
+                                                        <i class="bi bi-whatsapp"></i> Pesan via WA
+                                                    </a>
+                                                @else
+                                                    <span class="badge bg-secondary px-3 py-2 rounded-pill">Toko Tutup</span>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
                             </div>
                         </div>
                     @empty
@@ -879,4 +947,165 @@
     .lb-data .lb-caption {
         color: var(--text-primary) !important;
     }
+
+    /* ========== MOBILE MENU ACCORDION / DROPDOWN ========== */
+    .menu-card-mobile-accordion {
+        background: #ffffff;
+        border: 1px solid rgba(81, 22, 208, 0.12);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(81, 22, 208, 0.05);
+        transition: all 0.3s ease;
+    }
+
+    .mobile-menu-header {
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        user-select: none;
+        background: #ffffff;
+        transition: background 0.2s ease;
+    }
+
+    .mobile-menu-header:active {
+        background: rgba(81, 22, 208, 0.04);
+    }
+
+    .mobile-menu-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, rgba(81, 22, 208, 0.1) 0%, rgba(0, 109, 55, 0.1) 100%);
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+    }
+
+    .mobile-menu-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #0f172a;
+        line-height: 1.3;
+    }
+
+    .mobile-menu-sub {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 2px;
+    }
+
+    .badge-mobile-type {
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: var(--primary);
+        background: rgba(81, 22, 208, 0.08);
+        padding: 2px 8px;
+        border-radius: 6px;
+    }
+
+    .mobile-menu-price {
+        font-weight: 800;
+        font-size: 0.92rem;
+        color: #059669;
+    }
+
+    .mobile-chevron {
+        font-size: 0.9rem;
+        color: #94a3b8;
+        transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .mobile-chevron.rotate {
+        transform: rotate(180deg);
+        color: var(--primary);
+    }
+
+    .mobile-menu-collapse {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        background: #f8fafc;
+        border-top: 1px solid transparent;
+    }
+
+    .mobile-menu-collapse.open {
+        border-top-color: rgba(81, 22, 208, 0.08);
+    }
+
+    .mobile-menu-body {
+        padding: 16px;
+    }
+
+    .mobile-photo-preview {
+        position: relative;
+        width: 100%;
+        height: 190px;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #e2e8f0;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .mobile-photo-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .mobile-photo-tag {
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        background: rgba(15, 23, 42, 0.78);
+        backdrop-filter: blur(6px);
+        color: #ffffff;
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .mobile-no-photo-badge {
+        padding: 12px;
+        background: #f1f5f9;
+        border-radius: 10px;
+        font-size: 0.8rem;
+        color: #64748b;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .mobile-menu-desc {
+        font-size: 0.84rem;
+        color: #475569;
+        line-height: 1.5;
+    }
 </style>
+
+<script>
+    function toggleMobileMenu(menuId) {
+        const collapse = document.getElementById('collapse-menu-' + menuId);
+        const chevron = document.getElementById('chevron-' + menuId);
+        if (!collapse) return;
+
+        if (collapse.classList.contains('open')) {
+            collapse.style.maxHeight = '0px';
+            collapse.classList.remove('open');
+            if (chevron) chevron.classList.remove('rotate');
+        } else {
+            collapse.classList.add('open');
+            collapse.style.maxHeight = collapse.scrollHeight + 'px';
+            if (chevron) chevron.classList.add('rotate');
+        }
+    }
+</script>
