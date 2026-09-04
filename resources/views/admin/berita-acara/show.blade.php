@@ -97,8 +97,8 @@
                  @if($photoPath)
                      <div>
                          <p style="font-size:0.75rem;font-weight:700;color:var(--text-muted);margin-bottom:8px;text-transform:uppercase">Foto Lampiran:</p>
-                         <a href="{{ Storage::url($photoPath) }}" target="_blank" style="display:block;border-radius:12px;overflow:hidden;border:1px solid var(--dark-border);max-width:200px">
-                             <img src="{{ Storage::url($photoPath) }}" style="width:100%;height:auto;display:block;transition:transform 0.3s" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                         <a href="{{ asset('storage/' . $photoPath) }}" target="_blank" style="display:block;border-radius:12px;overflow:hidden;border:1px solid var(--dark-border);max-width:200px">
+                             <img src="{{ asset('storage/' . $photoPath) }}" style="width:100%;height:auto;display:block;transition:transform 0.3s" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
                          </a>
                      </div>
                  @endif

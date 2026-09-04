@@ -156,7 +156,13 @@
                     @if($tenantMasuk->ktp_path)
                         <div style="margin-bottom:12px">
                             <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:4px">KTP Saat Ini:</p>
-                            <img src="{{ Storage::url($tenantMasuk->ktp_path) }}" style="height:80px;border-radius:8px;border:1px solid var(--dark-border)">
+                            @if(preg_match('/\.(jpg|jpeg|png)$/i', $tenantMasuk->ktp_path))
+                                <img src="{{ asset('storage/' . $tenantMasuk->ktp_path) }}" style="height:80px;border-radius:8px;border:1px solid var(--dark-border);object-fit:cover">
+                            @else
+                                <a href="{{ asset('storage/' . $tenantMasuk->ktp_path) }}" target="_blank" style="font-size:0.8rem;color:#00d8ff;text-decoration:none;display:inline-flex;align-items:center;gap:4px">
+                                    Lihat Dokumen PDF KTP
+                                </a>
+                            @endif
                         </div>
                     @endif
                     <input type="file" name="ktp" accept=".jpg,.jpeg,.png,.pdf" class="input-3d" style="padding:8px">
@@ -167,7 +173,7 @@
                     <label style="display:block;font-size:0.85rem;font-weight:700;color:var(--text-primary);margin-bottom:12px">Foto Tenant (Opsional)</label>
                     @if($tenantMasuk->foto_tenant_path)
                         <div style="margin-bottom:12px;display:flex;align-items:center;gap:12px">
-                            <img src="{{ Storage::url($tenantMasuk->foto_tenant_path) }}" style="width:60px;height:60px;border-radius:50%;border:2px solid var(--accent);object-fit:cover">
+                            <img src="{{ asset('storage/' . $tenantMasuk->foto_tenant_path) }}" style="width:60px;height:60px;border-radius:50%;border:2px solid var(--accent);object-fit:cover">
                             <span style="font-size:0.75rem;color:var(--text-muted)"><- Foto saat ini</span>
                         </div>
                     @endif
@@ -212,7 +218,7 @@
                     <div>
                         <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Foto</label>
                         <input type="file" name="foto_menu[]" class="input-3d" style="padding:5px">
-                        @if($menu->foto_menu_path) <a href="{{ Storage::url($menu->foto_menu_path) }}" target="_blank" style="display:block;margin-top:4px;font-size:10px;color:var(--accent-light)">Lihat Foto Lama</a> @endif
+                        @if($menu->foto_menu_path) <a href="{{ asset('storage/' . $menu->foto_menu_path) }}" target="_blank" style="display:block;margin-top:4px;font-size:10px;color:var(--accent-light)">Lihat Foto Lama</a> @endif
                     </div>
                     <button type="button" onclick="this.parentElement.remove()" class="icon-btn icon-btn-red" style="padding:8px;height:38px">&times;</button>
                 </div>

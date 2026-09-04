@@ -86,7 +86,133 @@
         <div class="hero-orb orb-3"></div>
     </section>
 
-    {{-- 2. PENGAJUAN PROPOSAL SHOWCASE BANNER & MODAL FORM --}}
+    {{-- 2. SECTION TENANT & MENU POPULER --}}
+    @if(isset($featuredTenants) && $featuredTenants->count() > 0)
+    <section class="featured-tenants-section py-5" style="background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); position: relative; z-index: 2;">
+        <div class="container py-3">
+            <div class="text-center mb-5 reveal">
+                <span class="badge" style="background: rgba(81, 22, 208, 0.08); border: 1px solid rgba(81, 22, 208, 0.15); padding: 6px 18px; border-radius: 50px; color: var(--primary); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; display: inline-block; margin-bottom: 12px;">
+                    <i class="bi bi-shop me-1"></i> KULINER PILIHAN
+                </span>
+                <h2 class="section-title-3d" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(2rem, 4vw, 2.8rem); color: #0f172a;">
+                    Tenant & Menu Favorit
+                </h2>
+                <div class="title-line-3d mx-auto mb-3" style="width: 80px; height: 4px; background: linear-gradient(90deg, #5116d0, #006d37); border-radius: 10px;"></div>
+                <p class="text-secondary max-w-600 mx-auto" style="font-size: 0.95rem;">
+                    Nikmati sajian kuliner lezat dari tenant terbaik di Pakuan Food Court. Klik untuk melihat daftar menu lengkap.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                @foreach($featuredTenants as $tenant)
+                    @php
+                        $firstCategory = $tenant->menus->first()->kategori ?? 'Kuliner';
+                        $rawPhone = $tenant->no_whatsapp ?? '';
+                        $phone = $rawPhone;
+                        if (substr($rawPhone, 0, 1) == '0') {
+                            $phone = '62' . substr($rawPhone, 1);
+                        }
+                        $isOpen = $tenant->is_open ?? false;
+                    @endphp
+
+                    <div class="col-xl-4 col-md-6 reveal-3d">
+                        <div class="tenant-home-card h-100 shadow-sm" style="background: #ffffff; border: 1px solid rgba(81, 22, 208, 0.12); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.35s ease;">
+                            
+                            {{-- Foto Tenant --}}
+                            <div style="position: relative; height: 210px; width: 100%; overflow: hidden; background: #e2e8f0;">
+                                @if($tenant->foto_tenant_path)
+                                    <img src="{{ asset('storage/' . $tenant->foto_tenant_path) }}" alt="{{ $tenant->nama_tenant }}" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+                                @else
+                                    <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-muted" style="background: #f1f5f9;">
+                                        <i class="bi bi-shop fs-1 text-secondary opacity-50 mb-1"></i>
+                                        <span style="font-size: 0.8rem;">Foto Belum Tersedia</span>
+                                    </div>
+                                @endif
+
+                                {{-- Status Buka / Tutup --}}
+                                <span class="badge position-absolute top-3 end-3 px-3 py-2 rounded-pill shadow-sm" style="top: 14px; right: 14px; font-size: 0.75rem; font-weight: 700; background: {{ $isOpen ? 'rgba(0, 109, 55, 0.92)' : 'rgba(239, 68, 68, 0.92)' }}; color: #ffffff; backdrop-filter: blur(8px);">
+                                    <i class="bi {{ $isOpen ? 'bi-check-circle-fill' : 'bi-lock-fill' }} me-1"></i>
+                                    {{ $isOpen ? 'BUKA' : 'TUTUP' }}
+                                </span>
+
+                                {{-- Kode Tenant Badge --}}
+                                <span class="badge position-absolute top-3 start-3 px-2.5 py-1.5 rounded-3 shadow-sm" style="top: 14px; left: 14px; font-size: 0.72rem; font-weight: 800; background: rgba(15, 23, 42, 0.85); color: #ffffff; backdrop-filter: blur(8px); letter-spacing: 0.5px;">
+                                    {{ $tenant->kode_tenant }}
+                                </span>
+                            </div>
+
+                            {{-- Tenant Body --}}
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <h3 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-bottom: 0;">
+                                        {{ $tenant->nama_tenant }}
+                                    </h3>
+                                    <span class="badge rounded-pill text-muted" style="background: #f1f5f9; font-size: 0.75rem; padding: 5px 12px;">
+                                        {{ $firstCategory }}
+                                    </span>
+                                </div>
+
+                                <p class="text-secondary small mb-3">
+                                    <i class="bi bi-person-fill me-1 text-primary"></i> Pemilik: <span class="fw-semibold text-dark">{{ $tenant->nama_pemilik }}</span>
+                                </p>
+
+                                {{-- Preview Menu Terbaru --}}
+                                @if($tenant->menus->count() > 0)
+                                    <div class="mb-3 pt-2 border-top">
+                                        <p class="small text-muted fw-bold mb-2" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">
+                                            <i class="bi bi-card-list me-1 text-success"></i> Menu Unggulan:
+                                        </p>
+                                        <div class="d-flex flex-column gap-2">
+                                            @foreach($tenant->menus->take(2) as $m)
+                                                <div class="d-flex align-items-center justify-content-between p-2 rounded-3" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+                                                    <div class="d-flex align-items-center gap-2" style="min-width: 0;">
+                                                        @if($m->foto_menu_path)
+                                                            <img src="{{ asset('storage/' . $m->foto_menu_path) }}" alt="{{ $m->nama_menu }}" style="width: 36px; height: 36px; border-radius: 8px; object-fit: cover; flex-shrink: 0;">
+                                                        @else
+                                                            <div style="width: 36px; height: 36px; border-radius: 8px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                                                <i class="bi bi-cup-hot text-secondary" style="font-size: 0.9rem;"></i>
+                                                            </div>
+                                                        @endif
+                                                        <span class="text-truncate fw-semibold" style="font-size: 0.85rem; color: #1e293b;">{{ $m->nama_menu }}</span>
+                                                    </div>
+                                                    <span class="fw-bold text-nowrap ms-2" style="font-size: 0.85rem; color: var(--primary);">
+                                                        Rp {{ number_format($m->harga_menu, 0, ',', '.') }}
+                                                    </span>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                @endif
+
+                                {{-- Action Button --}}
+                                <div class="mt-auto pt-3 d-flex gap-2">
+                                    <a href="{{ route('tenant.show', $tenant->id) }}" class="btn btn-sm w-100 fw-bold py-2 rounded-3" style="background: linear-gradient(135deg, #5116d0, #4e0ccc); color: #ffffff; font-size: 0.85rem;">
+                                        Lihat Menu Lengkap <i class="bi bi-arrow-right ms-1"></i>
+                                    </a>
+                                    @if($rawPhone)
+                                        <a href="https://wa.me/{{ $phone }}?text=Halo%20{{ urlencode($tenant->nama_tenant) }},%20saya%20ingin%20tanya%20menu" target="_blank" class="btn btn-sm btn-outline-success px-3 rounded-3 d-flex align-items-center justify-content-center" title="Hubungi Penjual via WhatsApp">
+                                            <i class="bi bi-whatsapp"></i>
+                                        </a>
+                                    @endif
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            <div class="text-center mt-5">
+                <a href="{{ route('daftar.tenant') }}" class="btn-hero-3d px-5 py-3 shadow-md" style="font-size: 1rem;">
+                    <span>Lihat Semua Tenant & Menu</span>
+                    <i class="bi bi-grid-fill ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    @endif
+
+    {{-- 3. PENGAJUAN PROPOSAL SHOWCASE BANNER & MODAL FORM --}}
     <section id="form-proposal" class="proposal-section py-5">
         <div class="container py-4">
             <div class="text-center mb-4 reveal">

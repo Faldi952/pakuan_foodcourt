@@ -22,9 +22,10 @@ class LandingPageController extends Controller
         // Cache 5 menit — data home jarang berubah
         $featuredTenants = Cache::remember('landing.featured_tenants', 300, function () {
             return TenantMasuk::whereDoesntHave('tenantKeluar')
+                ->with('menus')
                 ->orderBy('priority', 'desc')
                 ->latest()
-                ->take(3)
+                ->take(6)
                 ->get();
         });
 

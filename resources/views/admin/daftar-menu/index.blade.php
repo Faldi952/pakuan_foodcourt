@@ -54,7 +54,7 @@
             <!-- Foto Menu -->
             <div class="w-24 h-24 flex-shrink-0 bg-main rounded-2xl overflow-hidden border border-main shadow-lg">
                 @if($menu->foto_menu_path)
-                    <img src="{{ Storage::url($menu->foto_menu_path) }}" alt="Foto" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
+                    <img src="{{ asset('storage/' . $menu->foto_menu_path) }}" alt="Foto" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
                 @else
                     <div class="w-full h-full flex items-center justify-center text-muted opacity-30">
                         <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
@@ -100,7 +100,7 @@
                     <td class="w-20">
                         <div class="w-14 h-14 rounded-xl overflow-hidden glass-card p-0.5 border-none shadow-xl group">
                             @if($menu->foto_menu_path)
-                                <img src="{{ Storage::url($menu->foto_menu_path) }}" alt="Menu" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all">
+                                <img src="{{ asset('storage/' . $menu->foto_menu_path) }}" alt="Menu" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all">
                             @else
                                 <div class="w-full h-full bg-main flex items-center justify-center text-muted opacity-20 text-[8px]">NO IMAGE</div>
                             @endif

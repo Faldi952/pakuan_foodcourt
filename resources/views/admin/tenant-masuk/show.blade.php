@@ -60,6 +60,13 @@
             @if($tenantMasuk->ktp_path)
                 <div>
                     <p style="font-size:0.8rem;color:var(--text-muted);font-weight:600;margin-bottom:4px">KTP</p>
+                    @if(preg_match('/\.(jpg|jpeg|png)$/i', $tenantMasuk->ktp_path))
+                        <div style="width:140px;height:90px;border-radius:10px;overflow:hidden;border:1px solid rgba(0,216,255,0.3);margin-bottom:6px">
+                            <a href="{{ asset('storage/' . $tenantMasuk->ktp_path) }}" target="_blank">
+                                <img src="{{ asset('storage/' . $tenantMasuk->ktp_path) }}" style="width:100%;height:100%;object-fit:cover" alt="KTP {{ $tenantMasuk->nama_pemilik }}">
+                            </a>
+                        </div>
+                    @endif
                     <a href="{{ asset('storage/' . $tenantMasuk->ktp_path) }}" target="_blank" style="font-size:0.8rem;color:#00d8ff;text-decoration:none;display:inline-flex;align-items:center;gap:4px">
                         <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                         Lihat Dokumen
