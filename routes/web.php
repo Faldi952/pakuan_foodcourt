@@ -21,6 +21,16 @@ use App\Http\Controllers\FoodCourtAIController;
 use App\Http\Controllers\BeritaAcaraController;
 use App\Http\Controllers\PublicLelangController;
 use App\Http\Controllers\MenuRekomendasiController;
+use Illuminate\Support\Facades\Storage;
+
+// STORAGE DIRECT SERVE FALLBACK (Solusi jika symlink server/hPanel/cPanel terputus)
+Route::get('/storage/{path}', function ($path) {
+    $fullPath = storage_path('app/public/' . $path);
+    if (!file_exists($fullPath)) {
+        abort(404);
+    }
+    return response()->file($fullPath);
+})->where('path', '.*');
 
 // LOGIN
 Route::get('/admin/login', [AdminLoginController::class, 'showLoginForm'])->name('login');
