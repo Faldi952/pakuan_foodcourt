@@ -11,6 +11,7 @@
     </div>
 @endif
 
+<div class="mobile-bottom-space">
 <div class="page-header">
     <div>
         <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">
@@ -91,14 +92,21 @@
         </div>
     </form>
 </div>
+</div>
 
 <style>
     .menu-card-block {
-        background: rgba(108,71,255,0.04);
-        padding: 16px;
-        border-radius: 14px;
-        border: 1px solid rgba(108,71,255,0.18);
-        margin-bottom: 16px;
+        background: rgba(108,71,255,0.05);
+        padding: 20px;
+        border-radius: 16px;
+        border: 1px solid rgba(108,71,255,0.2);
+        margin-bottom: 20px;
+        position: relative;
+        transition: all 0.2s ease;
+    }
+    .menu-card-block:hover {
+        border-color: rgba(108,71,255,0.35);
+        background: rgba(108,71,255,0.07);
     }
     .menu-main-grid {
         display: grid;
@@ -107,8 +115,8 @@
         align-items: end;
     }
     .variants-container {
-        margin-top: 14px;
-        padding-top: 14px;
+        margin-top: 16px;
+        padding-top: 16px;
         border-top: 1px dashed rgba(108,71,255,0.25);
     }
     .variant-row {
@@ -117,26 +125,92 @@
         gap: 10px;
         align-items: center;
         margin-bottom: 8px;
-        background: rgba(255,255,255,0.02);
-        padding: 8px 12px;
-        border-radius: 8px;
-        border: 1px solid rgba(255,255,255,0.06);
+        background: rgba(255,255,255,0.03);
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid rgba(255,255,255,0.08);
     }
+    .barang-item-grid {
+        display: grid;
+        grid-template-columns: 10fr 4fr 5fr 6fr auto;
+        gap: 12px;
+        background: rgba(0,255,148,0.04);
+        padding: 16px;
+        border-radius: 12px;
+        border: 1px solid rgba(0,255,148,0.15);
+        align-items: end;
+    }
+
+    /* Tablet & Mobile Breakpoints */
     @media (max-width: 991px) {
         .menu-main-grid {
             grid-template-columns: 1fr 1fr;
+            gap: 12px;
         }
         .menu-main-grid > div:nth-of-type(1) { grid-column: span 2; }
-        .menu-main-grid > button { grid-column: span 2; width: 100%; }
+        .menu-main-grid > .btn-delete-menu { 
+            grid-column: span 2; 
+            width: 100%; 
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 40px;
+        }
         .variant-row {
-            grid-template-columns: 1fr 120px auto;
+            grid-template-columns: 1fr 130px auto;
+        }
+        .barang-item-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+        .barang-item-grid > div:nth-of-type(1) { grid-column: span 2; }
+        .barang-item-grid > button { grid-column: span 2; width: 100%; }
+    }
+
+    /* Khusus Smartphone (HP) */
+    @media (max-width: 576px) {
+        .card-3d {
+            padding: 18px 14px !important;
+        }
+        .menu-card-block {
+            padding: 14px 12px;
+            border-radius: 14px;
+            margin-bottom: 16px;
+        }
+        .menu-main-grid { 
+            grid-template-columns: 1fr; 
+            gap: 10px;
+        }
+        .menu-main-grid > div, .menu-main-grid > button { 
+            grid-column: span 1 !important; 
+        }
+        .variant-row {
+            grid-template-columns: 1fr 105px auto;
+            gap: 6px;
+            padding: 8px;
+        }
+        .variants-header-wrap {
+            flex-direction: column;
+            align-items: stretch !important;
+            gap: 10px;
+        }
+        .variants-header-wrap button {
+            width: 100%;
+            justify-content: center;
+        }
+        .barang-item-grid {
+            grid-template-columns: 1fr;
+            padding: 14px 12px;
+        }
+        .barang-item-grid > div, .barang-item-grid > button {
+            grid-column: span 1 !important;
         }
     }
-    @media (max-width: 576px) {
-        .menu-main-grid { grid-template-columns: 1fr; }
-        .menu-main-grid > div, .menu-main-grid > button { grid-column: span 1 !important; }
-        .variant-row {
-            grid-template-columns: 1fr;
+    
+    @media (max-width: 768px) {
+        .mobile-bottom-space {
+            padding-bottom: 85px !important;
         }
     }
 </style>
@@ -178,18 +252,20 @@
                     <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Foto (Ops.)</label>
                     <input type="file" name="foto_menu[${mIdx}]" accept="image/*" class="input-3d" style="padding:5px">
                 </div>
-                <button type="button" onclick="this.closest('.menu-card-block').remove()" class="icon-btn icon-btn-red" style="padding:8px;height:38px" title="Hapus Menu">&times;</button>
+                <button type="button" onclick="this.closest('.menu-card-block').remove()" class="icon-btn icon-btn-red btn-delete-menu" style="padding:8px;height:38px" title="Hapus Menu">
+                    <i class="bi bi-trash3-fill"></i> <span class="d-md-none" style="font-size:0.8rem;font-weight:600">Hapus Menu Ini</span>
+                </button>
             </div>
 
             <!-- Sub-section: Pilihan Varian Rasa / Porsi -->
             <div class="variants-container">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <div class="variants-header-wrap" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
                     <div style="font-size:0.8rem;font-weight:700;color:var(--accent-light)">
                         <i class="bi bi-diagram-3-fill me-1"></i> Varian Rasa / Pilihan Porsi (Opsional)
-                        <span style="font-size:0.7rem;font-weight:normal;color:var(--text-muted);margin-left:6px">(Contoh: Mie Yamin Baso, Rasa Cokelat, Keju, dll.)</span>
+                        <span style="font-size:0.7rem;font-weight:normal;color:var(--text-muted);margin-left:6px;display:block">(Contoh: Mie Yamin Baso, Rasa Cokelat, Keju, dll.)</span>
                     </div>
-                    <button type="button" onclick="addVariantRow(${mIdx})" class="btn-secondary" style="padding:4px 10px;font-size:0.72rem;background:rgba(108,71,255,0.15);border-color:rgba(108,71,255,0.3)">
-                        + Tambah Pilihan / Rasa
+                    <button type="button" onclick="addVariantRow(${mIdx})" class="btn-secondary d-flex align-items-center gap-1.5" style="padding:6px 12px;font-size:0.75rem;background:rgba(108,71,255,0.15);border-color:rgba(108,71,255,0.3);white-space:nowrap">
+                        <i class="bi bi-plus-circle-fill"></i> Tambah Pilihan / Rasa
                     </button>
                 </div>
                 <div id="variant-list-${mIdx}" style="display:flex;flex-direction:column;gap:6px">

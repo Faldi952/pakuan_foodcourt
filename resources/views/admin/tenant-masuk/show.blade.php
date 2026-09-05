@@ -18,6 +18,9 @@
             flex: 1;
             justify-content: center;
         }
+        .menu-grid-admin {
+            grid-template-columns: 1fr !important;
+        }
     }
     @media (max-width: 768px) {
         .mobile-bottom-space {
@@ -127,7 +130,7 @@
 <div class="card-3d" style="padding:24px;margin-bottom:24px">
     <h2 style="font-size:1.1rem;color:var(--text-primary);font-weight:700;margin-bottom:20px">Daftar Menu</h2>
     @if($tenantMasuk->menus->isNotEmpty())
-        <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(240px,1fr));gap:16px">
+        <div class="menu-grid-admin" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(240px,1fr));gap:16px">
             @foreach($tenantMasuk->menus as $menu)
                 <div style="background:rgba(10,11,20,0.4);border:1px solid var(--dark-border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
                     @if($menu->foto_menu_path)
