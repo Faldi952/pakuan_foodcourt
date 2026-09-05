@@ -38,7 +38,7 @@
         </p>
 
         <div class="d-flex gap-2 justify-content-center flex-wrap">
-            <a href="{{ route('landing.tenants') }}" class="btn btn-outline-light px-4 py-2" style="border-radius: 12px; font-size: 0.9rem;">
+            <a href="{{ route('daftar.tenant') }}" class="btn btn-outline-light px-4 py-2" style="border-radius: 12px; font-size: 0.9rem;">
                 <i class="bi bi-shop me-1"></i> Ke Halaman Tenant
             </a>
             <a href="{{ route('pengajuan-menu.index') }}" class="btn btn-success px-4 py-2" style="border-radius: 12px; font-size: 0.9rem; background: #10b981; border: none;">
