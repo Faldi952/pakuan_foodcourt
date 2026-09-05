@@ -26,4 +26,9 @@ class MenuTenant extends Model
     {
         return $this->belongsTo(TenantMasuk::class, 'tenant_masuk_id');
     }
+
+    public function variants()
+    {
+        return $this->hasMany(MenuVariant::class, 'menu_tenant_id');
+    }
 }

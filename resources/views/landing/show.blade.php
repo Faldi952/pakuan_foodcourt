@@ -122,8 +122,11 @@
                 <div class="row g-4">
                     @forelse($tenant->menus as $menu)
                         @php
-                            $pesan =
-                                'Halo ' . $tenant->nama_tenant . ', saya ingin pesan menu: *' . $menu->nama_menu . '*';
+                            $hasVariants = $menu->variants && $menu->variants->isNotEmpty();
+                            $minHarga = $hasVariants ? $menu->variants->min('harga') : ($menu->harga_menu ?? 0);
+                            $maxHarga = $hasVariants ? $menu->variants->max('harga') : ($menu->harga_menu ?? 0);
+
+                            $pesan = 'Halo ' . $tenant->nama_tenant . ', saya ingin pesan menu: *' . $menu->nama_menu . '*';
                             $linkWa = 'https://wa.me/' . $phone . '?text=' . rawurlencode($pesan);
                         @endphp
 
@@ -159,22 +162,47 @@
                                                     {{ $menu->jenis_menu ?? 'Makanan' }}
                                                 </span>
                                             </div>
+
+                                            @if($hasVariants)
+                                                <div class="d-flex align-items-center gap-1.5 mt-1 mb-1">
+                                                    <span class="badge rounded-pill bg-purple-subtle text-purple px-2 py-0.5" style="font-size: 0.7rem; font-weight: 700; background: rgba(108,71,255,0.12); color: #818cf8; border: 1px solid rgba(108,71,255,0.25);">
+                                                        <i class="bi bi-diagram-3-fill me-1"></i> {{ $menu->variants->count() }} Pilihan Rasa / Porsi
+                                                    </span>
+                                                </div>
+                                            @endif
+
                                             <p class="menu-desc-3d">
                                                 {{ Str::limit($menu->deskripsi ?? 'Menu lezat yang wajib dicoba!', 60) }}
                                             </p>
                                         </div>
 
-                                        <!-- Footer: Harga & Tombol WA -->
+                                        <!-- Footer: Harga & Tombol WA / Varian -->
                                         <div class="menu-footer-3d">
                                             <span class="menu-price-3d {{ !$isOpen ? 'text-muted' : '' }}">
-                                                Rp {{ number_format($menu->harga_menu ?? ($menu->harga ?? 0), 0, ',', '.') }}
+                                                @if($hasVariants)
+                                                    @if($minHarga == $maxHarga)
+                                                        Rp {{ number_format($minHarga, 0, ',', '.') }}
+                                                    @else
+                                                        <span style="font-size:0.75rem; font-weight:normal; display:block; color:var(--text-muted); line-height:1">Mulai dari</span>
+                                                        Rp {{ number_format($minHarga, 0, ',', '.') }}
+                                                    @endif
+                                                @else
+                                                    Rp {{ number_format($menu->harga_menu ?? 0, 0, ',', '.') }}
+                                                @endif
                                             </span>
 
                                             @if ($isOpen)
-                                                <a href="{{ $linkWa }}" target="_blank" class="btn-order-3d">
-                                                    <i class="bi bi-whatsapp"></i>
-                                                    <span>Pesan</span>
-                                                </a>
+                                                @if($hasVariants)
+                                                    <button type="button" class="btn-order-3d" onclick="openVariantModal({{ json_encode($menu) }})">
+                                                        <i class="bi bi-sliders"></i>
+                                                        <span>Pilih Varian</span>
+                                                    </button>
+                                                @else
+                                                    <a href="{{ $linkWa }}" target="_blank" class="btn-order-3d">
+                                                        <i class="bi bi-whatsapp"></i>
+                                                        <span>Pesan</span>
+                                                    </a>
+                                                @endif
                                             @else
                                                 <button disabled class="btn-closed-3d">
                                                     <i class="bi bi-lock-fill"></i>
@@ -196,7 +224,9 @@
                                                 <div class="mobile-menu-title text-truncate">{{ $menu->nama_menu }}</div>
                                                 <div class="mobile-menu-sub">
                                                     <span class="badge-mobile-type">{{ $menu->jenis_menu ?? 'Menu' }}</span>
-                                                    @if($menu->kategori_menu && $menu->kategori_menu != '-')
+                                                    @if($hasVariants)
+                                                        <span class="text-info" style="font-size: 0.72rem; font-weight:600">&bull; {{ $menu->variants->count() }} Pilihan</span>
+                                                    @elseif($menu->kategori_menu && $menu->kategori_menu != '-')
                                                         <span class="text-muted" style="font-size: 0.72rem;">&bull; {{ $menu->kategori_menu }}</span>
                                                     @endif
                                                 </div>
@@ -204,7 +234,15 @@
                                         </div>
                                         <div class="d-flex align-items-center gap-2 flex-shrink-0">
                                             <span class="mobile-menu-price">
-                                                Rp {{ number_format($menu->harga_menu ?? ($menu->harga ?? 0), 0, ',', '.') }}
+                                                @if($hasVariants)
+                                                    @if($minHarga == $maxHarga)
+                                                        Rp {{ number_format($minHarga, 0, ',', '.') }}
+                                                    @else
+                                                        <span style="font-size:0.68rem; font-weight:normal; color:#94a3b8">Mulai</span> Rp {{ number_format($minHarga, 0, ',', '.') }}
+                                                    @endif
+                                                @else
+                                                    Rp {{ number_format($menu->harga_menu ?? 0, 0, ',', '.') }}
+                                                @endif
                                             </span>
                                             <i class="bi bi-chevron-down mobile-chevron" id="chevron-{{ $menu->id }}"></i>
                                         </div>
@@ -232,17 +270,46 @@
                                                 <p class="mobile-menu-desc mb-3">{{ $menu->deskripsi }}</p>
                                             @endif
 
+                                            @if($hasVariants)
+                                                <div class="mb-3 p-2.5 rounded-3" style="background: rgba(108,71,255,0.06); border: 1px solid rgba(108,71,255,0.15)">
+                                                    <span class="d-block small fw-bold text-primary mb-1.5" style="font-size: 0.75rem;">
+                                                        <i class="bi bi-diagram-3-fill me-1"></i> Pilihan Rasa / Varian Tersedia:
+                                                    </span>
+                                                    <div class="d-flex flex-wrap gap-1.5">
+                                                        @foreach($menu->variants as $v)
+                                                            <span class="badge bg-white text-dark border px-2 py-1" style="font-size: 0.72rem; font-weight: 600;">
+                                                                {{ $v->nama_varian }} (Rp {{ number_format($v->harga, 0, ',', '.') }})
+                                                            </span>
+                                                        @endforeach
+                                                    </div>
+                                                </div>
+                                            @endif
+
                                             <div class="d-flex justify-content-between align-items-center pt-2 border-top">
                                                 <div>
-                                                    <span class="text-muted small">Harga Satuan:</span>
+                                                    <span class="text-muted small">{{ $hasVariants ? 'Harga:' : 'Harga Satuan:' }}</span>
                                                     <div class="fw-bold" style="color: var(--primary); font-size: 1.05rem;">
-                                                        Rp {{ number_format($menu->harga_menu ?? ($menu->harga ?? 0), 0, ',', '.') }}
+                                                        @if($hasVariants)
+                                                            @if($minHarga == $maxHarga)
+                                                                Rp {{ number_format($minHarga, 0, ',', '.') }}
+                                                            @else
+                                                                Rp {{ number_format($minHarga, 0, ',', '.') }} - {{ number_format($maxHarga, 0, ',', '.') }}
+                                                            @endif
+                                                        @else
+                                                            Rp {{ number_format($menu->harga_menu ?? 0, 0, ',', '.') }}
+                                                        @endif
                                                     </div>
                                                 </div>
                                                 @if ($isOpen)
-                                                    <a href="{{ $linkWa }}" target="_blank" class="btn btn-sm btn-success rounded-pill px-3 py-1.5 fw-bold d-flex align-items-center gap-1.5 shadow-sm" style="font-size: 0.85rem;">
-                                                        <i class="bi bi-whatsapp"></i> Pesan via WA
-                                                    </a>
+                                                    @if($hasVariants)
+                                                        <button type="button" onclick="openVariantModal({{ json_encode($menu) }})" class="btn btn-sm btn-primary rounded-pill px-3 py-1.5 fw-bold d-flex align-items-center gap-1.5 shadow-sm" style="font-size: 0.85rem; background: linear-gradient(135deg, #6c47ff, #00d8ff); border: none;">
+                                                            <i class="bi bi-sliders"></i> Pilih Varian
+                                                        </button>
+                                                    @else
+                                                        <a href="{{ $linkWa }}" target="_blank" class="btn btn-sm btn-success rounded-pill px-3 py-1.5 fw-bold d-flex align-items-center gap-1.5 shadow-sm" style="font-size: 0.85rem;">
+                                                            <i class="bi bi-whatsapp"></i> Pesan via WA
+                                                        </a>
+                                                    @endif
                                                 @else
                                                     <span class="badge bg-secondary px-3 py-2 rounded-pill">Toko Tutup</span>
                                                 @endif
@@ -1109,3 +1176,332 @@
         }
     }
 </script>
+
+{{-- MODAL PILIH VARIAN RASA / PORSI --}}
+<div id="variantModalOverlay" class="variant-modal-overlay" onclick="handleVariantModalOverlayClick(event)">
+    <div class="variant-modal-content">
+        <div class="variant-modal-header">
+            <div>
+                <span class="badge px-2.5 py-1 rounded-pill mb-1" style="font-size: 0.7rem; background: rgba(108,71,255,0.12); color: #6c47ff; font-weight: 700;">
+                    PILIH VARIAN
+                </span>
+                <h4 id="vmMenuName" style="font-weight: 800; font-size: 1.25rem; color: #0f172a; margin: 0;"></h4>
+                <p id="vmMenuDesc" class="text-muted small mb-0" style="font-size: 0.82rem; margin-top: 2px;"></p>
+            </div>
+            <button type="button" class="btn-close-modal" onclick="closeVariantModal()">&times;</button>
+        </div>
+
+        <div class="variant-modal-body">
+            {{-- Foto Menu di Modal (jika ada) --}}
+            <div id="vmImageContainer" class="mb-3 rounded-3 overflow-hidden" style="max-height: 160px; display: none;">
+                <img id="vmMenuImage" src="" alt="Menu Foto" style="width: 100%; height: 160px; object-fit: cover;">
+            </div>
+
+            <label class="fw-bold text-dark d-block mb-2" style="font-size: 0.88rem;">
+                Pilih Varian / Rasa: <span class="text-danger">*</span>
+            </label>
+            <div id="vmVariantOptions" class="variant-options-list mb-3">
+                <!-- Variant Radio Options will be inserted dynamically -->
+            </div>
+
+            {{-- Jumlah Porsi --}}
+            <div class="d-flex justify-content-between align-items-center mb-3 p-2.5 rounded-3" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+                <div>
+                    <span class="fw-bold text-dark d-block" style="font-size: 0.88rem;">Jumlah Porsi</span>
+                    <span class="text-muted small" style="font-size: 0.75rem;">Sesuaikan kuantitas pesanan</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn-qty" onclick="changeQty(-1)">-</button>
+                    <span id="vmQtyDisplay" class="fw-bold" style="font-size: 1.05rem; min-width: 24px; text-align: center;">1</span>
+                    <button type="button" class="btn-qty" onclick="changeQty(1)">+</button>
+                </div>
+            </div>
+
+            {{-- Catatan Pesanan --}}
+            <div class="mb-3">
+                <label for="vmNotes" class="fw-bold text-dark d-block mb-1" style="font-size: 0.88rem;">
+                    Catatan Khusus (Opsional):
+                </label>
+                <input type="text" id="vmNotes" class="form-control form-control-sm" placeholder="Contoh: Jangan pedas, kuah dipisah, dll." style="border-radius: 10px; padding: 9px 12px; font-size: 0.85rem; border: 1px solid #cbd5e1;">
+            </div>
+        </div>
+
+        <div class="variant-modal-footer">
+            <div>
+                <span class="text-muted small d-block" style="font-size: 0.75rem; line-height: 1;">Total Harga:</span>
+                <span id="vmTotalPrice" class="fw-bold" style="font-size: 1.25rem; color: #059669; line-height: 1.2;">Rp 0</span>
+            </div>
+            <button type="button" id="vmBtnPesan" onclick="submitVariantOrder()" class="btn-pesan-variant">
+                <i class="bi bi-whatsapp"></i> Pesan Sekarang
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+    .variant-modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(15, 23, 42, 0.65);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        z-index: 99999;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+    }
+    .variant-modal-overlay.active {
+        display: flex;
+        opacity: 1;
+    }
+    .variant-modal-content {
+        background: #ffffff;
+        border-radius: 22px;
+        width: 100%;
+        max-width: 480px;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+        border: 1px solid rgba(255,255,255,0.8);
+        display: flex;
+        flex-direction: column;
+        animation: modalScaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes modalScaleUp {
+        from { transform: scale(0.92); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+    .variant-modal-header {
+        padding: 20px 24px 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 1px solid #f1f5f9;
+    }
+    .btn-close-modal {
+        background: #f1f5f9;
+        border: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        font-size: 1.25rem;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #64748b;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .btn-close-modal:hover {
+        background: #e2e8f0;
+        color: #0f172a;
+    }
+    .variant-modal-body {
+        padding: 20px 24px;
+        overflow-y: auto;
+    }
+    .variant-options-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .variant-option-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1.5px solid #e2e8f0;
+        background: #ffffff;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .variant-option-card:hover {
+        border-color: #818cf8;
+        background: rgba(108,71,255,0.02);
+    }
+    .variant-option-card.selected {
+        border-color: #6c47ff;
+        background: rgba(108,71,255,0.06);
+        box-shadow: 0 0 0 1px #6c47ff;
+    }
+    .btn-qty {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: #334155;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.15s;
+    }
+    .btn-qty:hover {
+        background: #6c47ff;
+        color: #ffffff;
+        border-color: #6c47ff;
+    }
+    .variant-modal-footer {
+        padding: 16px 24px;
+        background: #f8fafc;
+        border-top: 1px solid #f1f5f9;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-radius: 0 0 22px 22px;
+    }
+    .btn-pesan-variant {
+        background: linear-gradient(135deg, #25D366, #128C7E);
+        color: #ffffff;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35);
+        cursor: pointer;
+        transition: all 0.25s;
+    }
+    .btn-pesan-variant:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+        filter: brightness(1.05);
+    }
+</style>
+
+<script>
+    let currentModalMenu = null;
+    let selectedVariant = null;
+    let orderQty = 1;
+    const tenantWhatsApp = "{{ $phone }}";
+    const tenantName = "{{ $tenant->nama_tenant }}";
+
+    function openVariantModal(menu) {
+        currentModalMenu = menu;
+        orderQty = 1;
+        document.getElementById('vmQtyDisplay').innerText = orderQty;
+        document.getElementById('vmNotes').value = '';
+
+        document.getElementById('vmMenuName').innerText = menu.nama_menu;
+        document.getElementById('vmMenuDesc').innerText = menu.deskripsi || 'Silakan tentukan rasa / varian yang Anda inginkan:';
+
+        // Set foto jika ada
+        const imgContainer = document.getElementById('vmImageContainer');
+        const imgElement = document.getElementById('vmMenuImage');
+        if (menu.foto_menu_path) {
+            imgElement.src = "{{ asset('storage') }}/" + menu.foto_menu_path;
+            imgContainer.style.display = 'block';
+        } else {
+            imgContainer.style.display = 'none';
+        }
+
+        // Render variants options
+        const container = document.getElementById('vmVariantOptions');
+        container.innerHTML = '';
+
+        if (menu.variants && menu.variants.length > 0) {
+            menu.variants.forEach((v, idx) => {
+                const opt = document.createElement('div');
+                opt.className = 'variant-option-card' + (idx === 0 ? ' selected' : '');
+                opt.id = `v-opt-${v.id}`;
+                opt.onclick = () => selectVariantOption(v);
+                opt.innerHTML = `
+                    <div class="d-flex align-items-center gap-2.5">
+                        <input type="radio" name="variant_choice" value="${v.id}" ${idx === 0 ? 'checked' : ''} style="accent-color: #6c47ff; width: 16px; height: 16px;">
+                        <span class="fw-bold text-dark" style="font-size: 0.92rem;">${v.nama_varian}</span>
+                    </div>
+                    <span class="fw-bold" style="color: #059669; font-size: 0.92rem;">
+                        Rp ${new Intl.NumberFormat('id-ID').format(v.harga)}
+                    </span>
+                `;
+                container.appendChild(opt);
+            });
+            selectedVariant = menu.variants[0];
+        } else {
+            selectedVariant = {
+                nama_varian: 'Standar',
+                harga: menu.harga_menu || 0
+            };
+            container.innerHTML = '<p class="text-muted small">Menu reguler tanpa varian pilihan khusus.</p>';
+        }
+
+        updateModalTotalPrice();
+
+        const overlay = document.getElementById('variantModalOverlay');
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function selectVariantOption(variant) {
+        selectedVariant = variant;
+        document.querySelectorAll('.variant-option-card').forEach(el => el.classList.remove('selected'));
+        const activeCard = document.getElementById(`v-opt-${variant.id}`);
+        if (activeCard) {
+            activeCard.classList.add('selected');
+            const radio = activeCard.querySelector('input[type="radio"]');
+            if (radio) radio.checked = true;
+        }
+        updateModalTotalPrice();
+    }
+
+    function changeQty(delta) {
+        orderQty = Math.max(1, orderQty + delta);
+        document.getElementById('vmQtyDisplay').innerText = orderQty;
+        updateModalTotalPrice();
+    }
+
+    function updateModalTotalPrice() {
+        if (!selectedVariant) return;
+        const total = (selectedVariant.harga || 0) * orderQty;
+        document.getElementById('vmTotalPrice').innerText = 'Rp ' + new Intl.NumberFormat('id-ID').format(total);
+    }
+
+    function closeVariantModal() {
+        const overlay = document.getElementById('variantModalOverlay');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    function handleVariantModalOverlayClick(e) {
+        if (e.target.id === 'variantModalOverlay') {
+            closeVariantModal();
+        }
+    }
+
+    function submitVariantOrder() {
+        if (!currentModalMenu || !selectedVariant) return;
+
+        const notes = document.getElementById('vmNotes').value.trim();
+        const unitPrice = selectedVariant.harga || 0;
+        const total = unitPrice * orderQty;
+
+        let pesan = `Halo ${tenantName}, saya ingin pesan menu:\n\n`;
+        pesan += `*${currentModalMenu.nama_menu}*\n`;
+        pesan += `- Pilihan Varian: *${selectedVariant.nama_varian}*\n`;
+        pesan += `- Jumlah: *${orderQty} porsi*\n`;
+        pesan += `- Harga Satuan: Rp ${new Intl.NumberFormat('id-ID').format(unitPrice)}\n`;
+        if (notes) {
+            pesan += `- Catatan: _${notes}_\n`;
+        }
+        pesan += `\n*Total Harga: Rp ${new Intl.NumberFormat('id-ID').format(total)}*`;
+
+        const waUrl = `https://wa.me/${tenantWhatsApp}?text=${encodeURIComponent(pesan)}`;
+        window.open(waUrl, '_blank');
+        closeVariantModal();
+    }
+</script>
+

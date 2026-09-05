@@ -137,7 +137,33 @@
                     @endif
                     <div style="padding:16px">
                         <p style="font-size:0.9rem;font-weight:700;color:#fff;margin-bottom:4px">{{ $menu->nama_menu }}</p>
-                        <p style="font-size:1rem;font-weight:800;color:var(--accent-light);margin-bottom:12px">Rp {{ number_format($menu->harga_menu, 0, ',', '.') }}</p>
+                        @if($menu->variants && $menu->variants->isNotEmpty())
+                            @php
+                                $minHarga = $menu->variants->min('harga');
+                                $maxHarga = $menu->variants->max('harga');
+                            @endphp
+                            <p style="font-size:1rem;font-weight:800;color:var(--accent-light);margin-bottom:8px">
+                                @if($minHarga == $maxHarga)
+                                    Rp {{ number_format($minHarga, 0, ',', '.') }}
+                                @else
+                                    Rp {{ number_format($minHarga, 0, ',', '.') }} - {{ number_format($maxHarga, 0, ',', '.') }}
+                                @endif
+                            </p>
+                            <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:8px;margin-bottom:10px">
+                                <span style="font-size:0.7rem;font-weight:700;color:var(--accent-light);display:block;margin-bottom:4px">
+                                    <i class="bi bi-diagram-3-fill me-1"></i> {{ $menu->variants->count() }} Pilihan Varian:
+                                </span>
+                                <div style="display:flex;flex-wrap:wrap;gap:4px">
+                                    @foreach($menu->variants as $v)
+                                        <span style="font-size:0.68rem;background:rgba(108,71,255,0.15);color:#d1c4e9;padding:2px 8px;border-radius:6px;border:1px solid rgba(108,71,255,0.25)">
+                                            {{ $v->nama_varian }}: <b>Rp {{ number_format($v->harga, 0, ',', '.') }}</b>
+                                        </span>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @else
+                            <p style="font-size:1rem;font-weight:800;color:var(--accent-light);margin-bottom:12px">Rp {{ number_format($menu->harga_menu, 0, ',', '.') }}</p>
+                        @endif
                         
                         <div style="font-size:0.75rem;color:var(--text-muted)">
                             <p style="margin-bottom:4px"><span style="font-weight:600">Jenis:</span> {{ $menu->jenis_menu }}</p>

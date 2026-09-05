@@ -76,7 +76,7 @@ class LandingPageController extends Controller
     {
         $tenant = Cache::remember("landing.tenant.{$id}", 300, function () use ($id) {
             return TenantMasuk::whereDoesntHave('tenantKeluar')
-                ->with('menus')
+                ->with('menus.variants')
                 ->findOrFail($id);
         });
 

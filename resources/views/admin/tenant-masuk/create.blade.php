@@ -92,30 +92,131 @@
     </form>
 </div>
 
+<style>
+    .menu-card-block {
+        background: rgba(108,71,255,0.04);
+        padding: 16px;
+        border-radius: 14px;
+        border: 1px solid rgba(108,71,255,0.18);
+        margin-bottom: 16px;
+    }
+    .menu-main-grid {
+        display: grid;
+        grid-template-columns: 10fr 6fr 8fr 8fr 8fr auto;
+        gap: 12px;
+        align-items: end;
+    }
+    .variants-container {
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px dashed rgba(108,71,255,0.25);
+    }
+    .variant-row {
+        display: grid;
+        grid-template-columns: 1fr 180px auto;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 8px;
+        background: rgba(255,255,255,0.02);
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(255,255,255,0.06);
+    }
+    @media (max-width: 991px) {
+        .menu-main-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+        .menu-main-grid > div:nth-of-type(1) { grid-column: span 2; }
+        .menu-main-grid > button { grid-column: span 2; width: 100%; }
+        .variant-row {
+            grid-template-columns: 1fr 120px auto;
+        }
+    }
+    @media (max-width: 576px) {
+        .menu-main-grid { grid-template-columns: 1fr; }
+        .menu-main-grid > div, .menu-main-grid > button { grid-column: span 1 !important; }
+        .variant-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
 <script>
     const jenisMenus = {!! json_encode($jenisMenus) !!};
     let jenisOptions = '<option value="">Pilih Jenis</option>';
     jenisMenus.forEach(j => { jenisOptions += `<option value="${j.jenis_menu}">${j.jenis_menu}</option>`; });
 
+    let menuCount = 0;
+
     document.getElementById('add-menu').addEventListener('click', () => {
+        const mIdx = menuCount++;
         const div = document.createElement('div');
-        div.style.cssText = "display:grid;grid-template-columns:10fr 6fr 8fr 8fr 8fr auto;gap:12px;background:rgba(108,71,255,0.04);padding:16px;border-radius:12px;border:1px solid rgba(108,71,255,0.15);margin-bottom:12px;align-items:end";
+        div.className = 'menu-card-block';
+        div.id = `menu-card-${mIdx}`;
         div.innerHTML = `
-            <div><label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Nama Menu</label><input type="text" name="nama_menu[]" class="input-3d" style="padding:8px"></div>
-            <div>
-                <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Harga</label>
-                <div style="position:relative">
-                    <span style="position:absolute;left:10px;top:9px;font-size:0.8rem;color:var(--text-muted)">Rp</span>
-                    <input type="number" name="harga_menu[]" class="input-3d" style="padding:8px 8px 8px 32px">
+            <div class="menu-main-grid">
+                <div>
+                    <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Nama Menu Utama</label>
+                    <input type="text" name="nama_menu[${mIdx}]" class="input-3d" style="padding:8px" placeholder="Misal: Mie Yamin, Roti Bakar" required>
+                </div>
+                <div>
+                    <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Harga Dasar</label>
+                    <div style="position:relative">
+                        <span style="position:absolute;left:10px;top:9px;font-size:0.8rem;color:var(--text-muted)">Rp</span>
+                        <input type="number" name="harga_menu[${mIdx}]" class="input-3d" style="padding:8px 8px 8px 32px" placeholder="0 jika pakai varian">
+                    </div>
+                </div>
+                <div>
+                    <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Jenis</label>
+                    <select name="jenis_menu[${mIdx}]" class="input-3d" style="padding:8px;font-size:0.8rem">${jenisOptions}</select>
+                </div>
+                <div>
+                    <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Kategori</label>
+                    <input type="text" name="kategori_menu[${mIdx}]" class="input-3d" style="padding:8px" placeholder="Makanan / Minuman">
+                </div>
+                <div>
+                    <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Foto (Ops.)</label>
+                    <input type="file" name="foto_menu[${mIdx}]" accept="image/*" class="input-3d" style="padding:5px">
+                </div>
+                <button type="button" onclick="this.closest('.menu-card-block').remove()" class="icon-btn icon-btn-red" style="padding:8px;height:38px" title="Hapus Menu">&times;</button>
+            </div>
+
+            <!-- Sub-section: Pilihan Varian Rasa / Porsi -->
+            <div class="variants-container">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                    <div style="font-size:0.8rem;font-weight:700;color:var(--accent-light)">
+                        <i class="bi bi-diagram-3-fill me-1"></i> Varian Rasa / Pilihan Porsi (Opsional)
+                        <span style="font-size:0.7rem;font-weight:normal;color:var(--text-muted);margin-left:6px">(Contoh: Mie Yamin Baso, Rasa Cokelat, Keju, dll.)</span>
+                    </div>
+                    <button type="button" onclick="addVariantRow(${mIdx})" class="btn-secondary" style="padding:4px 10px;font-size:0.72rem;background:rgba(108,71,255,0.15);border-color:rgba(108,71,255,0.3)">
+                        + Tambah Pilihan / Rasa
+                    </button>
+                </div>
+                <div id="variant-list-${mIdx}" style="display:flex;flex-direction:column;gap:6px">
+                    <!-- Variant items appended here -->
                 </div>
             </div>
-            <div><label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Jenis</label><select name="jenis_menu[]" class="input-3d" style="padding:8px;font-size:0.8rem">${jenisOptions}</select></div>
-            <div><label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Kategori</label><input type="text" name="kategori_menu[]" class="input-3d" style="padding:8px"></div>
-            <div><label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Foto (Ops.)</label><input type="file" name="foto_menu[]" accept="image/*" class="input-3d" style="padding:5px"></div>
-            <button type="button" onclick="this.parentElement.remove()" class="icon-btn icon-btn-red" style="padding:8px;height:38px">&times;</button>
         `;
         document.getElementById('menu-fields').appendChild(div);
     });
+
+    window.addVariantRow = function(mIdx, defaultNama = '', defaultHarga = '') {
+        const container = document.getElementById(`variant-list-${mIdx}`);
+        if (!container) return;
+        const row = document.createElement('div');
+        row.className = 'variant-row';
+        row.innerHTML = `
+            <div>
+                <input type="text" name="varian_nama[${mIdx}][]" value="${defaultNama}" class="input-3d" style="padding:6px 10px;font-size:0.8rem" placeholder="Nama Varian (misal: Cokelat, Keju, Baso, Pangsit)" required>
+            </div>
+            <div style="position:relative">
+                <span style="position:absolute;left:8px;top:6px;font-size:0.75rem;color:var(--text-muted)">Rp</span>
+                <input type="number" name="varian_harga[${mIdx}][]" value="${defaultHarga}" class="input-3d" style="padding:6px 6px 6px 30px;font-size:0.8rem" placeholder="Harga" required>
+            </div>
+            <button type="button" onclick="this.closest('.variant-row').remove()" class="icon-btn icon-btn-red" style="padding:4px 8px;height:30px;line-height:1" title="Hapus Varian">&times;</button>
+        `;
+        container.appendChild(row);
+    };
 
     document.getElementById('add-barang').addEventListener('click', () => {
         const div = document.createElement('div');

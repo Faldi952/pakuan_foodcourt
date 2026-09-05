@@ -12,7 +12,7 @@ class DaftarMenuController extends Controller
     {
         $query = MenuTenant::whereHas('tenant', function($q) {
             $q->whereDoesntHave('tenantKeluar');
-        })->with(['tenant.jenisTenant']);
+        })->with(['tenant.jenisTenant', 'variants']);
 
         // Tambahkan pencarian
         if ($request->has('search') && $request->search) {
@@ -21,6 +21,9 @@ class DaftarMenuController extends Controller
                 $q->where('nama_menu', 'like', "%$search%")
                   ->orWhere('jenis_menu', 'like', "%$search%")
                   ->orWhere('kategori_menu', 'like', "%$search%")
+                  ->orWhereHas('variants', function($qv) use ($search) {
+                      $qv->where('nama_varian', 'like', "%$search%");
+                  })
                   ->orWhereHas('tenant', function($q2) use ($search) {
                       $q2->where('nama_tenant', 'like', "%$search%")
                          ->orWhere('kode_tenant', 'like', "%$search%");

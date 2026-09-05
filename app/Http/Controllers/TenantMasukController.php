@@ -152,7 +152,7 @@ class TenantMasukController extends Controller
                     $kategori = $request->kategori_menu[$index] ?? null;
                     if(!$kategori) $kategori = '-'; // Jika null/kosong, isi dengan strip
 
-                    MenuTenant::create([
+                    $menuCreated = MenuTenant::create([
                         'tenant_masuk_id' => $tenant->id,
                         'nama_menu' => $nama,
                         'harga_menu' => $request->harga_menu[$index] ?? 0,
@@ -160,6 +160,20 @@ class TenantMasukController extends Controller
                         'kategori_menu' => $kategori, // <--- Sudah aman dari NULL
                         'foto_menu_path' => $fotoMenuPath,
                     ]);
+
+                    // Simpan Varian Menu jika ada
+                    if ($request->has('varian_nama') && isset($request->varian_nama[$index])) {
+                        foreach ($request->varian_nama[$index] as $vIdx => $vNama) {
+                            if (!empty(trim($vNama))) {
+                                \App\Models\MenuVariant::create([
+                                    'menu_tenant_id' => $menuCreated->id,
+                                    'nama_varian'    => trim($vNama),
+                                    'harga'          => $request->varian_harga[$index][$vIdx] ?? 0,
+                                    'tipe'           => 'varian',
+                                ]);
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -226,7 +240,7 @@ class TenantMasukController extends Controller
         // Ambil semua jenis menu
         $jenisMenus = \App\Models\JenisMenu::all();
 
-        $tenantMasuk->load('menus', 'barangs');
+        $tenantMasuk->load(['menus.variants', 'barangs']);
         return view('admin.tenant-masuk.edit', compact('tenantMasuk', 'allKodeTenants', 'jenisMenus'));
     }
          public function update(Request $request, TenantMasuk $tenantMasuk)
@@ -285,6 +299,14 @@ class TenantMasukController extends Controller
         // 2. Update Data Menu
         $menuIds = $request->menu_id ?? [];
 
+        // Hapus menu yang sudah dihapus oleh user di form
+        $currentMenuIdsInDb = $tenantMasuk->menus()->pluck('id')->toArray();
+        $submittedExistingIds = array_filter(array_values($menuIds));
+        $menusToDelete = array_diff($currentMenuIdsInDb, $submittedExistingIds);
+        if (!empty($menusToDelete)) {
+            MenuTenant::whereIn('id', $menusToDelete)->delete();
+        }
+
         // A. Update Menu Lama
         foreach ($menuIds as $index => $id) {
             if (isset($request->nama_menu[$index]) && $request->nama_menu[$index]) {
@@ -308,10 +330,25 @@ class TenantMasukController extends Controller
                     $menu->update([
                         'nama_menu'      => $request->nama_menu[$index],
                         'harga_menu'     => $request->harga_menu[$index] ?? 0,
-                        'jenis_menu'     => $jenis,     // Sudah aman
-                        'kategori_menu'  => $kategori,  // Sudah aman
+                        'jenis_menu'     => $jenis,
+                        'kategori_menu'  => $kategori,
                         'foto_menu_path' => $fotoMenuPath,
                     ]);
+
+                    // Sync Varian Menu
+                    $menu->variants()->delete();
+                    if ($request->has('varian_nama') && isset($request->varian_nama[$index])) {
+                        foreach ($request->varian_nama[$index] as $vIdx => $vNama) {
+                            if (!empty(trim($vNama))) {
+                                \App\Models\MenuVariant::create([
+                                    'menu_tenant_id' => $menu->id,
+                                    'nama_varian'    => trim($vNama),
+                                    'harga'          => $request->varian_harga[$index][$vIdx] ?? 0,
+                                    'tipe'           => 'varian',
+                                ]);
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -326,22 +363,33 @@ class TenantMasukController extends Controller
                         $fotoMenuPath = $request->file('foto_menu')[$index]->store('menu', 'public');
                     }
 
-                    // --- PERBAIKAN DI SINI (Default Value) ---
                     $jenis = $request->jenis_menu[$index] ?? null;
                     if(empty($jenis)) $jenis = '-';
 
                     $kategori = $request->kategori_menu[$index] ?? null;
                     if(empty($kategori)) $kategori = '-';
-                    // -----------------------------------------
 
-                    MenuTenant::create([
+                    $newMenu = MenuTenant::create([
                         'tenant_masuk_id' => $tenantMasuk->id,
                         'nama_menu'       => $nama,
                         'harga_menu'      => $request->harga_menu[$index] ?? 0,
-                        'jenis_menu'      => $jenis,      // Sudah aman
-                        'kategori_menu'   => $kategori,   // Sudah aman
+                        'jenis_menu'      => $jenis,
+                        'kategori_menu'   => $kategori,
                         'foto_menu_path'  => $fotoMenuPath,
                     ]);
+
+                    if ($request->has('varian_nama') && isset($request->varian_nama[$index])) {
+                        foreach ($request->varian_nama[$index] as $vIdx => $vNama) {
+                            if (!empty(trim($vNama))) {
+                                \App\Models\MenuVariant::create([
+                                    'menu_tenant_id' => $newMenu->id,
+                                    'nama_varian'    => trim($vNama),
+                                    'harga'          => $request->varian_harga[$index][$vIdx] ?? 0,
+                                    'tipe'           => 'varian',
+                                ]);
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -421,13 +469,13 @@ class TenantMasukController extends Controller
     }
     public function show(TenantMasuk $tenantMasuk)
     {
-        $tenantMasuk->load(['menus', 'barangs']);
+        $tenantMasuk->load(['menus.variants', 'barangs']);
         return view('admin.tenant-masuk.show', compact('tenantMasuk'));
     }
 
     public function print(TenantMasuk $tenantMasuk)
     {
-        $tenantMasuk->load(['menus', 'barangs']);
+        $tenantMasuk->load(['menus.variants', 'barangs']);
         return view('admin.tenant-masuk.print', compact('tenantMasuk'));
     }
 }

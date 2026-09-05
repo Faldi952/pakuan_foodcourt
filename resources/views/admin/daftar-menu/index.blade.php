@@ -112,6 +112,15 @@
                             <span class="text-[9px] font-bold text-muted uppercase">{{ $menu->jenis_menu ?? '-' }}</span>
                             <span class="text-[9px] font-black text-accent uppercase">{{ $menu->kategori_menu ?? '-' }}</span>
                         </div>
+                        @if($menu->variants && $menu->variants->isNotEmpty())
+                            <div class="flex flex-wrap gap-1 mt-1.5">
+                                @foreach($menu->variants as $v)
+                                    <span class="text-[8px] px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20 font-mono">
+                                        {{ $v->nama_varian }}: Rp {{ number_format($v->harga, 0, ',', '.') }}
+                                    </span>
+                                @endforeach
+                            </div>
+                        @endif
                     </td>
                     <td>
                         <div class="font-bold text-accent uppercase tracking-widest text-[11px] italic">{{ $menu->tenant->nama_tenant ?? '-' }}</div>
@@ -121,8 +130,23 @@
                         <span class="badge badge-purple">{{ $menu->tenant->jenisTenant->jenis_tenant ?? '-' }}</span>
                     </td>
                     <td class="text-right">
-                        <div class="text-sm font-black text-main">Rp {{ number_format($menu->harga_menu, 0, ',', '.') }}</div>
-                        <div class="text-[8px] font-bold text-muted uppercase tracking-widest opacity-50">Nett per unit</div>
+                        @if($menu->variants && $menu->variants->isNotEmpty())
+                            @php
+                                $minH = $menu->variants->min('harga');
+                                $maxH = $menu->variants->max('harga');
+                            @endphp
+                            <div class="text-sm font-black text-main">
+                                @if($minH == $maxH)
+                                    Rp {{ number_format($minH, 0, ',', '.') }}
+                                @else
+                                    Rp {{ number_format($minH, 0, ',', '.') }} - {{ number_format($maxH, 0, ',', '.') }}
+                                @endif
+                            </div>
+                            <div class="text-[8px] font-bold text-accent uppercase tracking-widest">{{ $menu->variants->count() }} Pilihan Varian</div>
+                        @else
+                            <div class="text-sm font-black text-main">Rp {{ number_format($menu->harga_menu, 0, ',', '.') }}</div>
+                            <div class="text-[8px] font-bold text-muted uppercase tracking-widest opacity-50">Nett per unit</div>
+                        @endif
                     </td>
                 </tr>
                 @endforeach
