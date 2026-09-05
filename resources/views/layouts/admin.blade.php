@@ -800,7 +800,10 @@
                     <a href="{{ route('admin.daftar-menu.index') }}" class="nav-link submenu-item">Daftar Menu</a>
                     @endif
                     @php
-                        $sidebarPendingCount = \App\Models\MenuSubmission::where('status', 'pending')->count();
+                        $sidebarPendingCount = 0;
+                        if (\Illuminate\Support\Facades\Schema::hasTable('menu_submissions')) {
+                            $sidebarPendingCount = \App\Models\MenuSubmission::where('status', 'pending')->count();
+                        }
                     @endphp
                     <a href="{{ route('admin.pengajuan-menu.index') }}" class="nav-link submenu-item" style="display:flex;justify-content:space-between;align-items:center">
                         <span>Pengajuan Menu</span>

@@ -1099,12 +1099,6 @@
                             <i class="bi bi-chat-heart-fill me-2"></i>Saran
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('pengajuan-menu.index') ? 'active' : '' }}"
-                            href="{{ route('pengajuan-menu.index') }}" style="color:#059669 !important;font-weight:700">
-                            <i class="bi bi-pencil-square me-2" style="color:#059669"></i>Isi Menu
-                        </a>
-                    </li>
                 </ul>
             </div>
         </div>
