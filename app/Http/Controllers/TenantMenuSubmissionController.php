@@ -104,6 +104,8 @@ class TenantMenuSubmissionController extends Controller
         $jenisMenus = $request->input('jenis_menu', []);
         $kategoriMenus = $request->input('kategori_menu', []);
         $existingFotoPaths = $request->input('existing_foto_menu', []);
+        $ukuranNamas = $request->input('ukuran_nama', []);
+        $ukuranHargas = $request->input('ukuran_harga', []);
         $varianNamas = $request->input('varian_nama', []);
         $varianHargas = $request->input('varian_harga', []);
         $toppingNamas = $request->input('topping_nama', []);
@@ -118,7 +120,20 @@ class TenantMenuSubmissionController extends Controller
             }
 
             $variants = [];
-            // 1. Varian Rasa / Ukuran
+            // 1. Pilihan Ukuran (Opsional)
+            if (isset($ukuranNamas[$idx]) && is_array($ukuranNamas[$idx])) {
+                foreach ($ukuranNamas[$idx] as $uIdx => $uNama) {
+                    if (!empty(trim($uNama))) {
+                        $variants[] = [
+                            'nama_varian' => trim($uNama),
+                            'harga' => isset($ukuranHargas[$idx][$uIdx]) ? (int) $ukuranHargas[$idx][$uIdx] : 0,
+                            'tipe' => 'ukuran',
+                        ];
+                    }
+                }
+            }
+
+            // 2. Varian Rasa / Jenis (Opsional)
             if (isset($varianNamas[$idx]) && is_array($varianNamas[$idx])) {
                 foreach ($varianNamas[$idx] as $vIdx => $vNama) {
                     if (!empty(trim($vNama))) {
@@ -131,7 +146,7 @@ class TenantMenuSubmissionController extends Controller
                 }
             }
 
-            // 2. Topping / Add-on
+            // 3. Topping / Add-on (Opsional)
             if (isset($toppingNamas[$idx]) && is_array($toppingNamas[$idx])) {
                 foreach ($toppingNamas[$idx] as $tIdx => $tNama) {
                     if (!empty(trim($tNama))) {

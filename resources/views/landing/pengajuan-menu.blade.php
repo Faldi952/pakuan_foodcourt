@@ -880,17 +880,36 @@
                     </div>
                 </div>
 
-                {{-- 1. PILIHAN UKURAN / VARIAN RASA (PILIH 1) --}}
+                {{-- 1. PILIHAN UKURAN (OPSIONAL) --}}
+                <div class="mt-3 pt-3" style="border-top: 1px dashed rgba(0,216,255,0.3);">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div>
+                            <span class="fw-bold" style="font-size: 0.82rem; color: #00d8ff;">
+                                <i class="bi bi-aspect-ratio me-1"></i> Pilihan Ukuran / Porsi (Opsional)
+                            </span>
+                            <p style="color: #94a3b8; font-size: 0.72rem; margin-bottom: 0;">(Contoh: Regular Rp 10.000, Large Rp 13.000. Kosongkan jika hanya 1 ukuran standar)</p>
+                        </div>
+                        <button type="button" onclick="addUkuranToMenu(${mIdx})" class="btn-add-menu-3d" style="padding: 4px 12px; font-size: 0.75rem; background: rgba(0,216,255,0.15); border-color: rgba(0,216,255,0.35); color: #00d8ff;">
+                            <i class="bi bi-plus-circle"></i> + Ukuran
+                        </button>
+                    </div>
+
+                    <div id="ukuran-wrapper-${mIdx}">
+                        <!-- Baris Ukuran -->
+                    </div>
+                </div>
+
+                {{-- 2. PILIHAN VARIAN RASA / JENIS (OPSIONAL) --}}
                 <div class="mt-3 pt-3" style="border-top: 1px dashed rgba(108,71,255,0.3);">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div>
                             <span class="fw-bold" style="font-size: 0.82rem; color: #a78bfa;">
-                                <i class="bi bi-diagram-3-fill me-1"></i> Pilihan Ukuran / Varian Rasa (Wajib pilih 1 saat pesan)
+                                <i class="bi bi-diagram-3-fill me-1"></i> Pilihan Varian Rasa / Jenis (Opsional)
                             </span>
-                            <p style="color: #94a3b8; font-size: 0.72rem; margin-bottom: 0;">(Contoh: Regular, Large, Level 1-5, Cokelat, Keju)</p>
+                            <p style="color: #94a3b8; font-size: 0.72rem; margin-bottom: 0;">(Contoh: Original Rp 0, Cokelat +Rp 2.000, Strawberry +Rp 2.000, Level 1-5)</p>
                         </div>
                         <button type="button" onclick="addVariantToMenu(${mIdx})" class="btn-add-menu-3d" style="padding: 4px 12px; font-size: 0.75rem; background: rgba(108,71,255,0.2); border-color: rgba(108,71,255,0.4); color: #c4b5fd;">
-                            <i class="bi bi-plus-circle"></i> + Ukuran / Rasa
+                            <i class="bi bi-plus-circle"></i> + Varian Rasa
                         </button>
                     </div>
 
@@ -899,12 +918,12 @@
                     </div>
                 </div>
 
-                {{-- 2. TOPPING / TAMBAHAN EKSTRA (BISA PILIH BANYAK) --}}
+                {{-- 3. TOPPING / TAMBAHAN EKSTRA (OPSIONAL) --}}
                 <div class="mt-3 pt-3" style="border-top: 1px dashed rgba(0,255,148,0.25);">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div>
                             <span class="fw-bold" style="font-size: 0.82rem; color: #00ff94;">
-                                <i class="bi bi-plus-square-dotted me-1"></i> Pilihan Topping / Tambahan Ekstra (Bisa pilih banyak)
+                                <i class="bi bi-plus-square-dotted me-1"></i> Pilihan Topping / Tambahan Ekstra (Opsional)
                             </span>
                             <p style="color: #94a3b8; font-size: 0.72rem; margin-bottom: 0;">(Contoh: Boba +Rp 2.000, Extra Keju +Rp 3.000, Sambal +Rp 1.000)</p>
                         </div>
@@ -924,7 +943,9 @@
 
         if (initialData && initialData.variants && initialData.variants.length > 0) {
             initialData.variants.forEach(v => {
-                if (v.tipe === 'addon') {
+                if (v.tipe === 'ukuran') {
+                    addUkuranToMenu(mIdx, v.nama_varian, v.harga);
+                } else if (v.tipe === 'addon') {
                     addToppingToMenu(mIdx, v.nama_varian, v.harga);
                 } else {
                     addVariantToMenu(mIdx, v.nama_varian, v.harga);
@@ -964,6 +985,25 @@
         }
     };
 
+    window.addUkuranToMenu = function(mIdx, defaultNama = '', defaultHarga = '') {
+        const wrapper = document.getElementById(`ukuran-wrapper-${mIdx}`);
+        if (!wrapper) return;
+
+        const uRow = document.createElement('div');
+        uRow.className = 'variant-row-3d';
+        uRow.innerHTML = `
+            <div>
+                <input type="text" name="ukuran_nama[${mIdx}][]" value="${defaultNama}" class="input-3d-glow" style="padding: 7px 12px; font-size: 0.85rem;" placeholder="Ukuran (misal: Regular, Large, Jumbo)" required>
+            </div>
+            <div style="position: relative;">
+                <span style="position: absolute; left: 10px; top: 7px; font-size: 0.8rem; color: #00d8ff; font-weight: bold;">Rp</span>
+                <input type="number" name="ukuran_harga[${mIdx}][]" value="${defaultHarga}" class="input-3d-glow" style="padding: 7px 6px 7px 34px; font-size: 0.85rem; color: #00d8ff !important; font-weight: 700;" placeholder="Harga Ukuran" required>
+            </div>
+            <button type="button" onclick="this.closest('.variant-row-3d').remove()" class="btn-delete-menu-3d" style="padding: 5px 10px; height: 34px;" title="Hapus ukuran">&times;</button>
+        `;
+        wrapper.appendChild(uRow);
+    };
+
     window.addVariantToMenu = function(mIdx, defaultNama = '', defaultHarga = '') {
         const wrapper = document.getElementById(`variant-wrapper-${mIdx}`);
         if (!wrapper) return;
@@ -972,11 +1012,11 @@
         vRow.className = 'variant-row-3d';
         vRow.innerHTML = `
             <div>
-                <input type="text" name="varian_nama[${mIdx}][]" value="${defaultNama}" class="input-3d-glow" style="padding: 7px 12px; font-size: 0.85rem;" placeholder="Ukuran / Rasa (misal: Sedang, Jumbo, Cokelat)" required>
+                <input type="text" name="varian_nama[${mIdx}][]" value="${defaultNama}" class="input-3d-glow" style="padding: 7px 12px; font-size: 0.85rem;" placeholder="Varian Rasa / Jenis (misal: Cokelat, Balado, Level 1)" required>
             </div>
             <div style="position: relative;">
-                <span style="position: absolute; left: 10px; top: 7px; font-size: 0.8rem; color: #facc15; font-weight: bold;">Rp</span>
-                <input type="number" name="varian_harga[${mIdx}][]" value="${defaultHarga}" class="input-3d-glow" style="padding: 7px 6px 7px 34px; font-size: 0.85rem; color: #facc15 !important; font-weight: 700;" placeholder="Harga" required>
+                <span style="position: absolute; left: 10px; top: 7px; font-size: 0.8rem; color: #c4b5fd; font-weight: bold;">+Rp</span>
+                <input type="number" name="varian_harga[${mIdx}][]" value="${defaultHarga || 0}" class="input-3d-glow" style="padding: 7px 6px 7px 38px; font-size: 0.85rem; color: #c4b5fd !important; font-weight: 700;" placeholder="0 jika gratis" required>
             </div>
             <button type="button" onclick="this.closest('.variant-row-3d').remove()" class="btn-delete-menu-3d" style="padding: 5px 10px; height: 34px;" title="Hapus varian">&times;</button>
         `;

@@ -114,13 +114,19 @@
                         </div>
                         @if($menu->variants && $menu->variants->isNotEmpty())
                             @php
-                                $ukuranItems = $menu->variants->where('tipe', '!=', 'addon');
+                                $ukuranItems = $menu->variants->where('tipe', '===', 'ukuran');
+                                $rasaItems = $menu->variants->filter(fn($v) => $v->tipe === 'varian' || (!$v->tipe && $v->tipe !== 'addon' && $v->tipe !== 'ukuran'));
                                 $toppingItems = $menu->variants->where('tipe', '===', 'addon');
                             @endphp
                             <div class="flex flex-wrap gap-1 mt-1.5">
                                 @foreach($ukuranItems as $v)
-                                    <span class="text-[8px] px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20 font-mono">
+                                    <span class="text-[8px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 font-mono">
                                         {{ $v->nama_varian }}: Rp {{ number_format($v->harga, 0, ',', '.') }}
+                                    </span>
+                                @endforeach
+                                @foreach($rasaItems as $v)
+                                    <span class="text-[8px] px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20 font-mono">
+                                        {{ $v->nama_varian }}{{ $v->harga > 0 ? ': +Rp ' . number_format($v->harga, 0, ',', '.') : '' }}
                                     </span>
                                 @endforeach
                                 @foreach($toppingItems as $v)
