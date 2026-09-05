@@ -20,11 +20,63 @@
         grid-template-columns: 1fr 1fr;
     }
     .menu-card-block {
-        background: rgba(108,71,255,0.04);
-        padding: 16px;
-        border-radius: 14px;
-        border: 1px solid rgba(108,71,255,0.18);
-        margin-bottom: 16px;
+        background: rgba(108,71,255,0.05);
+        border-radius: 16px;
+        border: 1px solid rgba(108,71,255,0.25);
+        margin-bottom: 12px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.25s ease;
+    }
+    .menu-card-block:hover {
+        border-color: rgba(108,71,255,0.45);
+    }
+    .menu-accordion-head-admin {
+        padding: 12px 18px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(255,255,255,0.02);
+        user-select: none;
+        transition: background 0.2s ease;
+    }
+    .menu-accordion-head-admin:hover {
+        background: rgba(108,71,255,0.1);
+    }
+    .menu-accordion-head-admin.active {
+        background: rgba(108,71,255,0.15);
+        border-bottom: 1px solid rgba(108,71,255,0.2);
+    }
+    .menu-accordion-arrow-admin {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: rgba(255,255,255,0.06);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #818cf8;
+        font-size: 0.85rem;
+        transition: transform 0.25s ease;
+        flex-shrink: 0;
+    }
+    .menu-accordion-head-admin.active .menu-accordion-arrow-admin {
+        transform: rotate(180deg);
+        background: rgba(108,71,255,0.3);
+        color: #fff;
+    }
+    .menu-accordion-body-admin {
+        padding: 18px;
+        display: none;
+        animation: fadeInAdmin 0.2s ease forwards;
+    }
+    @keyframes fadeInAdmin {
+        from { opacity: 0; transform: translateY(-6px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .menu-card-block.open .menu-accordion-body-admin {
+        display: block;
     }
     .menu-main-grid {
         display: grid;
@@ -243,65 +295,91 @@
             @forelse ($tenantMasuk->menus as $mIndex => $menu)
                 <div class="menu-card-block" id="menu-card-{{ $mIndex }}">
                     <input type="hidden" name="menu_id[{{ $mIndex }}]" value="{{ $menu->id }}">
-                    <div class="menu-main-grid">
-                        <div>
-                            <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Nama Menu Utama</label>
-                            <input type="text" name="nama_menu[{{ $mIndex }}]" value="{{ $menu->nama_menu }}" class="input-3d" style="padding:8px" required>
-                        </div>
-                        <div>
-                            <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Harga Dasar</label>
-                            <div style="position:relative">
-                                <span style="position:absolute;left:10px;top:9px;font-size:0.8rem;color:var(--text-muted)">Rp</span>
-                                <input type="number" name="harga_menu[{{ $mIndex }}]" value="{{ $menu->harga_menu ?? 0 }}" class="input-3d" style="padding:8px 8px 8px 32px">
+                    
+                    {{-- ACCORDION HEADER --}}
+                    <div class="menu-accordion-head-admin" onclick="toggleAdminMenuAccordion(this)">
+                        <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0">
+                            <span class="badge" style="background:linear-gradient(135deg,#6c47ff,#00d8ff);color:#fff;font-size:0.75rem;padding:4px 8px;border-radius:6px;font-family:monospace;font-weight:700">#{{ $mIndex + 1 }}</span>
+                            <div style="min-width:0;flex:1">
+                                <strong class="admin-menu-name-preview" style="color:#fff;font-size:0.9rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ $menu->nama_menu ?: 'Menu #' . ($mIndex + 1) }}</strong>
+                                <span class="admin-menu-price-preview" style="color:#facc15;font-size:0.75rem;font-weight:700">Rp {{ number_format($menu->harga_menu ?? 0, 0, ',', '.') }}</span>
+                                @if($menu->variants->count() > 0)
+                                    <span style="font-size:0.7rem;color:var(--text-muted);margin-left:8px">({{ $menu->variants->count() }} varian)</span>
+                                @endif
                             </div>
                         </div>
-                        <div>
-                            <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Jenis</label>
-                            <select name="jenis_menu[{{ $mIndex }}]" class="input-3d" style="padding:8px;font-size:0.8rem">
-                                <option value="">Pilih Jenis</option>
-                                @foreach ($jenisMenus as $jenis)
-                                    <option value="{{ $jenis->jenis_menu }}" {{ $menu->jenis_menu == $jenis->jenis_menu ? 'selected' : '' }}>{{ $jenis->jenis_menu }}</option>
-                                @endforeach
-                            </select>
+                        <div style="display:flex;align-items:center;gap:8px" onclick="event.stopPropagation()">
+                            <button type="button" onclick="this.closest('.menu-card-block').remove()" class="icon-btn icon-btn-red" style="width:30px;height:30px;padding:0;display:flex;align-items:center;justify-content:center" title="Hapus Menu">
+                                <i class="bi bi-trash3-fill" style="font-size:0.8rem"></i>
+                            </button>
+                            <div class="menu-accordion-arrow-admin" onclick="toggleAdminMenuAccordion(this.closest('.menu-accordion-head-admin'))">
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
                         </div>
-                        <div>
-                            <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Kategori</label>
-                            <input type="text" name="kategori_menu[{{ $mIndex }}]" value="{{ $menu->kategori_menu }}" class="input-3d" style="padding:8px">
-                        </div>
-                        <div>
-                            <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Foto (Ops.)</label>
-                            <input type="file" name="foto_menu[{{ $mIndex }}]" class="input-3d" style="padding:5px">
-                            @if($menu->foto_menu_path) <a href="{{ asset('storage/' . $menu->foto_menu_path) }}" target="_blank" style="display:block;margin-top:4px;font-size:10px;color:var(--accent-light)">Lihat Foto Lama</a> @endif
-                        </div>
-                        <button type="button" onclick="this.closest('.menu-card-block').remove()" class="icon-btn icon-btn-red btn-delete-menu" style="padding:8px;height:38px" title="Hapus Menu">
-                            <i class="bi bi-trash3-fill"></i> <span class="d-md-none" style="font-size:0.8rem;font-weight:600">Hapus Menu Ini</span>
-                        </button>
                     </div>
 
-                    <!-- Sub-section: Pilihan Varian Rasa / Porsi -->
-                    <div class="variants-container">
-                        <div class="variants-header-wrap" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-                            <div style="font-size:0.8rem;font-weight:700;color:var(--accent-light)">
-                                <i class="bi bi-diagram-3-fill me-1"></i> Varian Rasa / Pilihan Porsi (Opsional)
-                                <span style="font-size:0.7rem;font-weight:normal;color:var(--text-muted);margin-left:6px;display:block">(Contoh: Mie Yamin Baso, Rasa Cokelat, Keju, dll.)</span>
+                    {{-- ACCORDION BODY --}}
+                    <div class="menu-accordion-body-admin">
+                        <div class="menu-main-grid">
+                            <div>
+                                <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Nama Menu Utama</label>
+                                <input type="text" name="nama_menu[{{ $mIndex }}]" value="{{ $menu->nama_menu }}" class="input-3d admin-input-nama" oninput="updateAdminMenuSummary({{ $mIndex }})" style="padding:8px" required>
                             </div>
-                            <button type="button" onclick="addVariantRow({{ $mIndex }})" class="btn-secondary d-flex align-items-center gap-1.5" style="padding:6px 12px;font-size:0.75rem;background:rgba(108,71,255,0.15);border-color:rgba(108,71,255,0.3);white-space:nowrap">
-                                <i class="bi bi-plus-circle-fill"></i> Tambah Pilihan / Rasa
+                            <div>
+                                <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Harga Dasar</label>
+                                <div style="position:relative">
+                                    <span style="position:absolute;left:10px;top:9px;font-size:0.8rem;color:var(--text-muted)">Rp</span>
+                                    <input type="number" name="harga_menu[{{ $mIndex }}]" value="{{ $menu->harga_menu ?? 0 }}" class="input-3d admin-input-harga" oninput="updateAdminMenuSummary({{ $mIndex }})" style="padding:8px 8px 8px 32px">
+                                </div>
+                            </div>
+                            <div>
+                                <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Jenis</label>
+                                <select name="jenis_menu[{{ $mIndex }}]" class="input-3d" style="padding:8px;font-size:0.8rem">
+                                    <option value="">Pilih Jenis</option>
+                                    @foreach ($jenisMenus as $jenis)
+                                        <option value="{{ $jenis->jenis_menu }}" {{ $menu->jenis_menu == $jenis->jenis_menu ? 'selected' : '' }}>{{ $jenis->jenis_menu }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div>
+                                <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Kategori</label>
+                                <input type="text" name="kategori_menu[{{ $mIndex }}]" value="{{ $menu->kategori_menu }}" class="input-3d" style="padding:8px">
+                            </div>
+                            <div>
+                                <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Foto (Ops.)</label>
+                                <input type="file" name="foto_menu[{{ $mIndex }}]" class="input-3d" style="padding:5px">
+                                @if($menu->foto_menu_path) <a href="{{ asset('storage/' . $menu->foto_menu_path) }}" target="_blank" style="display:block;margin-top:4px;font-size:10px;color:var(--accent-light)">Lihat Foto Lama</a> @endif
+                            </div>
+                            <button type="button" onclick="this.closest('.menu-card-block').remove()" class="icon-btn icon-btn-red btn-delete-menu" style="padding:8px;height:38px" title="Hapus Menu">
+                                <i class="bi bi-trash3-fill"></i> <span class="d-md-none" style="font-size:0.8rem;font-weight:600">Hapus Menu Ini</span>
                             </button>
                         </div>
-                        <div id="variant-list-{{ $mIndex }}" style="display:flex;flex-direction:column;gap:6px">
-                            @foreach ($menu->variants as $variant)
-                                <div class="variant-row">
-                                    <div>
-                                        <input type="text" name="varian_nama[{{ $mIndex }}][]" value="{{ $variant->nama_varian }}" class="input-3d" style="padding:6px 10px;font-size:0.8rem" placeholder="Nama Varian" required>
-                                    </div>
-                                    <div style="position:relative">
-                                        <span style="position:absolute;left:8px;top:6px;font-size:0.75rem;color:var(--text-muted)">Rp</span>
-                                        <input type="number" name="varian_harga[{{ $mIndex }}][]" value="{{ $variant->harga }}" class="input-3d" style="padding:6px 6px 6px 30px;font-size:0.8rem" placeholder="Harga" required>
-                                    </div>
-                                    <button type="button" onclick="this.closest('.variant-row').remove()" class="icon-btn icon-btn-red" style="padding:4px 8px;height:30px;line-height:1" title="Hapus Varian">&times;</button>
+
+                        <!-- Sub-section: Pilihan Varian Rasa / Porsi -->
+                        <div class="variants-container">
+                            <div class="variants-header-wrap" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                                <div style="font-size:0.8rem;font-weight:700;color:var(--accent-light)">
+                                    <i class="bi bi-diagram-3-fill me-1"></i> Varian Rasa / Pilihan Porsi (Opsional)
+                                    <span style="font-size:0.7rem;font-weight:normal;color:var(--text-muted);margin-left:6px;display:block">(Contoh: Mie Yamin Baso, Rasa Cokelat, Keju, dll.)</span>
                                 </div>
-                            @endforeach
+                                <button type="button" onclick="addVariantRow({{ $mIndex }})" class="btn-secondary d-flex align-items-center gap-1.5" style="padding:6px 12px;font-size:0.75rem;background:rgba(108,71,255,0.15);border-color:rgba(108,71,255,0.3);white-space:nowrap">
+                                    <i class="bi bi-plus-circle-fill"></i> Tambah Pilihan / Rasa
+                                </button>
+                            </div>
+                            <div id="variant-list-{{ $mIndex }}" style="display:flex;flex-direction:column;gap:6px">
+                                @foreach ($menu->variants as $variant)
+                                    <div class="variant-row">
+                                        <div>
+                                            <input type="text" name="varian_nama[{{ $mIndex }}][]" value="{{ $variant->nama_varian }}" class="input-3d" style="padding:6px 10px;font-size:0.8rem" placeholder="Nama Varian" required>
+                                        </div>
+                                        <div style="position:relative">
+                                            <span style="position:absolute;left:8px;top:6px;font-size:0.75rem;color:var(--text-muted)">Rp</span>
+                                            <input type="number" name="varian_harga[{{ $mIndex }}][]" value="{{ $variant->harga }}" class="input-3d" style="padding:6px 6px 6px 30px;font-size:0.8rem" placeholder="Harga" required>
+                                        </div>
+                                        <button type="button" onclick="this.closest('.variant-row').remove()" class="icon-btn icon-btn-red" style="padding:4px 8px;height:30px;line-line:1" title="Hapus Varian">&times;</button>
+                                    </div>
+                                @endforeach
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -359,56 +437,113 @@
     document.getElementById('add-menu').addEventListener('click', () => {
         const mIdx = menuCount++;
         const div = document.createElement('div');
-        div.className = 'menu-card-block';
+        div.className = 'menu-card-block open';
         div.id = `menu-card-${mIdx}`;
         div.innerHTML = `
-            <div class="menu-main-grid">
-                <div>
-                    <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Nama Menu Utama</label>
-                    <input type="text" name="nama_menu[${mIdx}]" class="input-3d" style="padding:8px" placeholder="Misal: Mie Yamin, Roti Bakar" required>
-                </div>
-                <div>
-                    <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Harga Dasar</label>
-                    <div style="position:relative">
-                        <span style="position:absolute;left:10px;top:9px;font-size:0.8rem;color:var(--text-muted)">Rp</span>
-                        <input type="number" name="harga_menu[${mIdx}]" class="input-3d" style="padding:8px 8px 8px 32px" placeholder="0 jika pakai varian">
+            {{-- ACCORDION HEADER --}}
+            <div class="menu-accordion-head-admin active" onclick="toggleAdminMenuAccordion(this)">
+                <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0">
+                    <span class="badge" style="background:linear-gradient(135deg,#6c47ff,#00d8ff);color:#fff;font-size:0.75rem;padding:4px 8px;border-radius:6px;font-family:monospace;font-weight:700">#${mIdx + 1}</span>
+                    <div style="min-width:0;flex:1">
+                        <strong class="admin-menu-name-preview" style="color:#fff;font-size:0.9rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Menu Baru</strong>
+                        <span class="admin-menu-price-preview" style="color:#facc15;font-size:0.75rem;font-weight:700">Rp 0</span>
                     </div>
                 </div>
-                <div>
-                    <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Jenis</label>
-                    <select name="jenis_menu[${mIdx}]" class="input-3d" style="padding:8px;font-size:0.8rem">${jenisOptions}</select>
+                <div style="display:flex;align-items:center;gap:8px" onclick="event.stopPropagation()">
+                    <button type="button" onclick="this.closest('.menu-card-block').remove()" class="icon-btn icon-btn-red" style="width:30px;height:30px;padding:0;display:flex;align-items:center;justify-content:center" title="Hapus Menu">
+                        <i class="bi bi-trash3-fill" style="font-size:0.8rem"></i>
+                    </button>
+                    <div class="menu-accordion-arrow-admin" onclick="toggleAdminMenuAccordion(this.closest('.menu-accordion-head-admin'))">
+                        <i class="bi bi-chevron-down"></i>
+                    </div>
                 </div>
-                <div>
-                    <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Kategori</label>
-                    <input type="text" name="kategori_menu[${mIdx}]" class="input-3d" style="padding:8px" placeholder="Makanan / Minuman">
-                </div>
-                <div>
-                    <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Foto (Ops.)</label>
-                    <input type="file" name="foto_menu[${mIdx}]" accept="image/*" class="input-3d" style="padding:5px">
-                </div>
-                <button type="button" onclick="this.closest('.menu-card-block').remove()" class="icon-btn icon-btn-red btn-delete-menu" style="padding:8px;height:38px" title="Hapus Menu">
-                    <i class="bi bi-trash3-fill"></i> <span class="d-md-none" style="font-size:0.8rem;font-weight:600">Hapus Menu Ini</span>
-                </button>
             </div>
 
-            <!-- Sub-section: Pilihan Varian Rasa / Porsi -->
-            <div class="variants-container">
-                <div class="variants-header-wrap" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-                    <div style="font-size:0.8rem;font-weight:700;color:var(--accent-light)">
-                        <i class="bi bi-diagram-3-fill me-1"></i> Varian Rasa / Pilihan Porsi (Opsional)
-                        <span style="font-size:0.7rem;font-weight:normal;color:var(--text-muted);margin-left:6px;display:block">(Contoh: Mie Yamin Baso, Rasa Cokelat, Keju, dll.)</span>
+            {{-- ACCORDION BODY --}}
+            <div class="menu-accordion-body-admin">
+                <div class="menu-main-grid">
+                    <div>
+                        <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Nama Menu Utama</label>
+                        <input type="text" name="nama_menu[${mIdx}]" class="input-3d admin-input-nama" 
+                               oninput="updateAdminMenuSummary(${mIdx})"
+                               style="padding:8px" placeholder="Misal: Mie Yamin, Roti Bakar" required>
                     </div>
-                    <button type="button" onclick="addVariantRow(${mIdx})" class="btn-secondary d-flex align-items-center gap-1.5" style="padding:6px 12px;font-size:0.75rem;background:rgba(108,71,255,0.15);border-color:rgba(108,71,255,0.3);white-space:nowrap">
-                        <i class="bi bi-plus-circle-fill"></i> Tambah Pilihan / Rasa
+                    <div>
+                        <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Harga Dasar</label>
+                        <div style="position:relative">
+                            <span style="position:absolute;left:10px;top:9px;font-size:0.8rem;color:var(--text-muted)">Rp</span>
+                            <input type="number" name="harga_menu[${mIdx}]" class="input-3d admin-input-harga" 
+                                   oninput="updateAdminMenuSummary(${mIdx})"
+                                   style="padding:8px 8px 8px 32px" placeholder="0 jika pakai varian">
+                        </div>
+                    </div>
+                    <div>
+                        <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Jenis</label>
+                        <select name="jenis_menu[${mIdx}]" class="input-3d" style="padding:8px;font-size:0.8rem">${jenisOptions}</select>
+                    </div>
+                    <div>
+                        <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Kategori</label>
+                        <input type="text" name="kategori_menu[${mIdx}]" class="input-3d" style="padding:8px" placeholder="Makanan / Minuman">
+                    </div>
+                    <div>
+                        <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Foto (Ops.)</label>
+                        <input type="file" name="foto_menu[${mIdx}]" accept="image/*" class="input-3d" style="padding:5px">
+                    </div>
+                    <button type="button" onclick="this.closest('.menu-card-block').remove()" class="icon-btn icon-btn-red btn-delete-menu" style="padding:8px;height:38px" title="Hapus Menu">
+                        <i class="bi bi-trash3-fill"></i> <span class="d-md-none" style="font-size:0.8rem;font-weight:600">Hapus Menu Ini</span>
                     </button>
                 </div>
-                <div id="variant-list-${mIdx}" style="display:flex;flex-direction:column;gap:6px">
-                    <!-- Variant items appended here -->
+
+                <!-- Sub-section: Pilihan Varian Rasa / Porsi -->
+                <div class="variants-container">
+                    <div class="variants-header-wrap" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                        <div style="font-size:0.8rem;font-weight:700;color:var(--accent-light)">
+                            <i class="bi bi-diagram-3-fill me-1"></i> Varian Rasa / Pilihan Porsi (Opsional)
+                            <span style="font-size:0.7rem;font-weight:normal;color:var(--text-muted);margin-left:6px;display:block">(Contoh: Mie Yamin Baso, Rasa Cokelat, Keju, dll.)</span>
+                        </div>
+                        <button type="button" onclick="addVariantRow(${mIdx})" class="btn-secondary d-flex align-items-center gap-1.5" style="padding:6px 12px;font-size:0.75rem;background:rgba(108,71,255,0.15);border-color:rgba(108,71,255,0.3);white-space:nowrap">
+                            <i class="bi bi-plus-circle-fill"></i> Tambah Pilihan / Rasa
+                        </button>
+                    </div>
+                    <div id="variant-list-${mIdx}" style="display:flex;flex-direction:column;gap:6px">
+                        <!-- Variant items appended here -->
+                    </div>
                 </div>
             </div>
         `;
         document.getElementById('menu-fields').appendChild(div);
     });
+
+    window.toggleAdminMenuAccordion = function(headerElem) {
+        const item = headerElem.closest('.menu-card-block');
+        const isOpen = item.classList.contains('open');
+
+        if (isOpen) {
+            item.classList.remove('open');
+            headerElem.classList.remove('active');
+        } else {
+            item.classList.add('open');
+            headerElem.classList.add('active');
+        }
+    };
+
+    window.updateAdminMenuSummary = function(mIdx) {
+        const card = document.getElementById(`menu-card-${mIdx}`);
+        if (!card) return;
+
+        const namaInput = card.querySelector('.admin-input-nama');
+        const hargaInput = card.querySelector('.admin-input-harga');
+        const namePreview = card.querySelector('.admin-menu-name-preview');
+        const pricePreview = card.querySelector('.admin-menu-price-preview');
+
+        if (namaInput && namePreview) {
+            namePreview.textContent = namaInput.value.trim() ? namaInput.value.trim() : `Menu #${mIdx + 1}`;
+        }
+        if (hargaInput && pricePreview) {
+            const val = Number(hargaInput.value);
+            pricePreview.textContent = val ? `Rp ${val.toLocaleString('id-ID')}` : 'Rp 0';
+        }
+    };
 
     window.addVariantRow = function(mIdx, defaultNama = '', defaultHarga = '') {
         const container = document.getElementById(`variant-list-${mIdx}`);
