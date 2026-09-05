@@ -239,22 +239,80 @@
         color: #fff;
     }
 
-    /* ========== MENU CARD 3D ========== */
-    .menu-card-3d {
-        background: linear-gradient(145deg, rgba(25, 33, 60, 0.5) 0%, rgba(15, 20, 40, 0.7) 100%);
-        border: 1px solid rgba(108, 71, 255, 0.2);
-        border-radius: 20px;
-        padding: 24px;
-        margin-bottom: 20px;
-        position: relative;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    /* ========== MENU ACCORDION 3D (DROPDOWN BUKA-TUTUP) ========== */
+    .menu-accordion-item {
+        background: linear-gradient(145deg, rgba(22, 29, 52, 0.6) 0%, rgba(14, 18, 36, 0.8) 100%);
+        border: 1px solid rgba(108, 71, 255, 0.25);
+        border-radius: 18px;
+        margin-bottom: 12px;
+        overflow: hidden;
+        transition: all 0.25s ease;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
     }
 
-    .menu-card-3d:hover {
+    .menu-accordion-item:hover {
         border-color: rgba(0, 255, 148, 0.4);
-        transform: translateY(-2px);
-        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45), 0 0 20px rgba(0, 255, 148, 0.1);
+    }
+
+    .menu-accordion-header {
+        padding: 14px 18px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        user-select: none;
+        transition: background 0.2s ease;
+    }
+
+    .menu-accordion-header:hover {
+        background: rgba(255, 255, 255, 0.03);
+    }
+
+    .menu-accordion-header.active {
+        background: rgba(108, 71, 255, 0.12);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .accordion-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .accordion-arrow-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.06);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #00ff94;
+        font-size: 0.85rem;
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        flex-shrink: 0;
+    }
+
+    .menu-accordion-header.active .accordion-arrow-icon {
+        transform: rotate(180deg);
+        background: rgba(0, 255, 148, 0.2);
+    }
+
+    .menu-accordion-body {
+        padding: 20px 18px;
+        display: none;
+        animation: fadeInSlide 0.25s ease forwards;
+    }
+
+    @keyframes fadeInSlide {
+        from { opacity: 0; transform: translateY(-8px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .menu-accordion-item.open .menu-accordion-body {
+        display: block;
     }
 
     .variant-row-3d {
@@ -404,34 +462,32 @@
             height: 24px;
             font-size: 0.78rem;
         }
-        .menu-card-3d {
-            padding: 16px 12px;
-            border-radius: 16px;
-            margin-bottom: 16px;
+        .menu-accordion-item {
+            border-radius: 14px;
+            margin-bottom: 10px;
         }
-        .menu-card-header-mobile {
-            flex-direction: column;
-            align-items: stretch !important;
-            gap: 10px;
+        .menu-accordion-header {
+            padding: 12px 14px;
+        }
+        .menu-accordion-body {
+            padding: 16px 12px;
         }
         .btn-delete-menu-3d {
-            width: 100%;
-            justify-content: center;
-            padding: 8px;
-            font-size: 0.82rem;
+            padding: 6px 10px;
+            font-size: 0.75rem;
         }
         .btn-add-menu-3d {
             width: 100%;
             justify-content: center;
-            padding: 10px;
-            font-size: 0.85rem;
+            padding: 9px;
+            font-size: 0.82rem;
         }
         .variant-row-3d {
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            padding: 10px;
-            border-radius: 12px;
+            gap: 6px;
+            padding: 8px 10px;
+            border-radius: 10px;
         }
         .variant-row-3d > div {
             width: 100%;
@@ -439,7 +495,8 @@
         .variant-row-3d > button {
             width: 100%;
             justify-content: center;
-            height: 36px;
+            height: 32px;
+            font-size: 0.75rem;
         }
         .btn-submit-glow {
             font-size: 0.95rem;
@@ -723,7 +780,7 @@
     function renderMenuCard(initialData = null) {
         const mIdx = menuIndexCounter++;
         const card = document.createElement('div');
-        card.className = 'menu-card-3d';
+        card.className = 'menu-accordion-item';
         card.id = `menu-card-${mIdx}`;
 
         const namaVal = initialData ? (initialData.nama_menu || '') : '';
@@ -733,81 +790,113 @@
         const existingFotoPath = initialData ? (initialData.foto_path || '') : '';
         const existingFotoUrl = initialData ? (initialData.foto_url || '') : '';
 
+        // Teks awal pada header accordion
+        const displayNama = namaVal ? namaVal : `Menu Baru #${mIdx + 1}`;
+        const displayHarga = hargaVal ? `Rp ${Number(hargaVal).toLocaleString('id-ID')}` : 'Rp 0';
+        const variantCount = (initialData && initialData.variants) ? initialData.variants.length : 0;
+        const displayBadge = variantCount > 0 ? `<span class="badge" style="background:rgba(0,255,148,0.15);color:#00ff94;font-size:0.7rem;padding:2px 8px;border-radius:6px">${variantCount} Varian</span>` : '';
+
         let jenisSelectedOptions = '<option value="">-- Pilih Jenis --</option>';
         jenisMenus.forEach(j => {
             const isSel = (jenisVal.toLowerCase() === j.jenis_menu.toLowerCase()) ? 'selected' : '';
             jenisSelectedOptions += `<option value="${j.jenis_menu}" ${isSel}>${j.jenis_menu}</option>`;
         });
 
+        // Buka accordion secara otomatis jika ini menu baru yang ditambahkan manual
+        const isOpenByDefault = initialData ? false : true;
+        if (isOpenByDefault) {
+            card.classList.add('open');
+        }
+
         card.innerHTML = `
-            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 menu-card-header-mobile" style="border-bottom: 1px solid rgba(255,255,255,0.12);">
-                <div class="d-flex align-items-center gap-2">
-                    <span class="badge" style="background:linear-gradient(135deg,#6c47ff,#00d8ff);color:#ffffff;font-family:monospace;font-size:0.82rem;padding:5px 12px;border-radius:8px;font-weight:700">Menu #${mIdx + 1}</span>
-                    <span class="fw-bold text-white fs-6">Informasi Menu</span>
-                </div>
-                <button type="button" onclick="this.closest('.menu-card-3d').remove()" class="btn-delete-menu-3d" title="Hapus menu ini">
-                    <i class="bi bi-trash3-fill"></i> Hapus Menu Ini
-                </button>
-            </div>
-
-            <div class="row g-3">
-                <div class="col-md-6">
-                    <label class="form-label-3d">
-                        Nama Menu Utama <span style="color:#ef4444;font-weight:900">* (Wajib)</span>
-                    </label>
-                    <input type="text" name="nama_menu[${mIdx}]" value="${namaVal}" class="input-3d-glow" placeholder="Contoh: Nasi Goreng Spesial, Roti Bakar, Jus Alpukat" required>
-                </div>
-                <div class="col-md-3 col-6">
-                    <label class="form-label-3d form-label-yellow">
-                        Harga Dasar (Rp) <span style="color:#ef4444;font-weight:900">* (Wajib)</span>
-                    </label>
-                    <input type="number" name="harga_menu[${mIdx}]" value="${hargaVal}" class="input-3d-glow" placeholder="0 jika pakai varian" required>
-                </div>
-                <div class="col-md-3 col-6">
-                    <label class="form-label-3d form-label-green">
-                        Jenis Menu
-                    </label>
-                    <select name="jenis_menu[${mIdx}]" class="input-3d-glow">
-                        ${jenisSelectedOptions}
-                    </select>
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label-3d">
-                        Kategori / Keterangan Singkat
-                    </label>
-                    <input type="text" name="kategori_menu[${mIdx}]" value="${kategoriVal}" class="input-3d-glow" placeholder="Misal: Makanan Berat / Minuman Dingin">
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label-3d" style="color:#38bdf8 !important;">
-                        Foto Makanan / Minuman
-                    </label>
-                    <input type="file" name="foto_menu[${mIdx}]" accept="image/*" class="input-3d-glow" style="padding:7px 12px">
-                    <input type="hidden" name="existing_foto_menu[${mIdx}]" value="${existingFotoPath}">
-                    ${existingFotoUrl ? `
-                        <div class="d-flex align-items-center gap-2 mt-2">
-                            <img src="${existingFotoUrl}" style="width:42px;height:42px;border-radius:8px;object-fit:cover;border:1.5px solid #00ff94">
-                            <span style="color:#94a3b8;font-size:0.75rem;">Foto sudah ada. Pilih file baru jika ingin mengganti.</span>
+            {{-- ACCORDION HEADER (BARIS RINGKAS BISA DIKLIK) --}}
+            <div class="menu-accordion-header ${isOpenByDefault ? 'active' : ''}" onclick="toggleAccordion(this)">
+                <div class="accordion-title-wrap">
+                    <span class="badge" style="background:linear-gradient(135deg,#6c47ff,#00d8ff);color:#fff;font-size:0.75rem;padding:4px 8px;border-radius:6px;font-family:monospace;font-weight:700">#${mIdx + 1}</span>
+                    <div style="min-width:0">
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <strong class="text-white accordion-menu-name" style="font-size:0.92rem">${displayNama}</strong>
+                            <span class="accordion-variant-badge">${displayBadge}</span>
                         </div>
-                    ` : ''}
+                        <span class="accordion-menu-price" style="font-size:0.78rem;color:#facc15;font-weight:700">${displayHarga}</span>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-2" onclick="event.stopPropagation()">
+                    <button type="button" onclick="this.closest('.menu-accordion-item').remove()" class="btn-delete-menu-3d" title="Hapus menu ini">
+                        <i class="bi bi-trash3-fill"></i>
+                    </button>
+                    <div class="accordion-arrow-icon" onclick="toggleAccordion(this.closest('.menu-accordion-header'))">
+                        <i class="bi bi-chevron-down"></i>
+                    </div>
                 </div>
             </div>
 
-            {{-- VARIAN RASA / PORSI --}}
-            <div class="mt-3 pt-3" style="border-top: 1px dashed rgba(108,71,255,0.3);">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <div>
-                        <span class="fw-bold" style="font-size: 0.84rem; color: #00ff94;">
-                            <i class="bi bi-diagram-3-fill me-1"></i> Pilihan Varian Rasa / Porsi (Opsional)
-                        </span>
-                        <p style="color: #cbd5e1; font-size: 0.73rem; margin-bottom: 0;">(Contoh: Rasa Keju, Cokelat, Baso, Porsi Jumbo, dll)</p>
+            {{-- ACCORDION BODY (DETAIL INPUT YANG DILIPAT) --}}
+            <div class="menu-accordion-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label-3d">
+                            Nama Menu Utama <span style="color:#ef4444;font-weight:900">* (Wajib)</span>
+                        </label>
+                        <input type="text" name="nama_menu[${mIdx}]" value="${namaVal}" class="input-3d-glow input-nama-menu" 
+                               oninput="updateAccordionSummary(${mIdx})"
+                               placeholder="Contoh: Nasi Goreng Spesial, Roti Bakar, Jus Alpukat" required>
                     </div>
-                    <button type="button" onclick="addVariantToMenu(${mIdx})" class="btn-add-menu-3d" style="padding: 5px 14px; font-size: 0.78rem;">
-                        <i class="bi bi-plus-circle"></i> + Tambah Varian
-                    </button>
+                    <div class="col-md-3 col-6">
+                        <label class="form-label-3d form-label-yellow">
+                            Harga Dasar (Rp) <span style="color:#ef4444;font-weight:900">* (Wajib)</span>
+                        </label>
+                        <input type="number" name="harga_menu[${mIdx}]" value="${hargaVal}" class="input-3d-glow input-harga-menu" 
+                               oninput="updateAccordionSummary(${mIdx})"
+                               placeholder="0 jika pakai varian" required>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <label class="form-label-3d form-label-green">
+                            Jenis Menu
+                        </label>
+                        <select name="jenis_menu[${mIdx}]" class="input-3d-glow">
+                            ${jenisSelectedOptions}
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-3d">
+                            Kategori / Keterangan Singkat
+                        </label>
+                        <input type="text" name="kategori_menu[${mIdx}]" value="${kategoriVal}" class="input-3d-glow" placeholder="Misal: Makanan Berat / Minuman Dingin">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-3d" style="color:#38bdf8 !important;">
+                            Foto Makanan / Minuman
+                        </label>
+                        <input type="file" name="foto_menu[${mIdx}]" accept="image/*" class="input-3d-glow" style="padding:7px 12px">
+                        <input type="hidden" name="existing_foto_menu[${mIdx}]" value="${existingFotoPath}">
+                        ${existingFotoUrl ? `
+                            <div class="d-flex align-items-center gap-2 mt-2">
+                                <img src="${existingFotoUrl}" style="width:40px;height:40px;border-radius:8px;object-fit:cover;border:1.5px solid #00ff94">
+                                <span style="color:#94a3b8;font-size:0.75rem;">Foto sudah ada. Ganti jika perlu.</span>
+                            </div>
+                        ` : ''}
+                    </div>
                 </div>
 
-                <div id="variant-wrapper-${mIdx}">
-                    <!-- Baris Varian -->
+                {{-- VARIAN RASA / PORSI --}}
+                <div class="mt-3 pt-3" style="border-top: 1px dashed rgba(108,71,255,0.3);">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div>
+                            <span class="fw-bold" style="font-size: 0.82rem; color: #00ff94;">
+                                <i class="bi bi-diagram-3-fill me-1"></i> Pilihan Varian Rasa / Porsi (Opsional)
+                            </span>
+                            <p style="color: #cbd5e1; font-size: 0.72rem; margin-bottom: 0;">(Contoh: Rasa Keju, Cokelat, Baso, Porsi Jumbo)</p>
+                        </div>
+                        <button type="button" onclick="addVariantToMenu(${mIdx})" class="btn-add-menu-3d" style="padding: 4px 12px; font-size: 0.75rem;">
+                            <i class="bi bi-plus-circle"></i> + Varian
+                        </button>
+                    </div>
+
+                    <div id="variant-wrapper-${mIdx}">
+                        <!-- Baris Varian -->
+                    </div>
                 </div>
             </div>
         `;
@@ -820,6 +909,37 @@
             });
         }
     }
+
+    window.toggleAccordion = function(headerElem) {
+        const item = headerElem.closest('.menu-accordion-item');
+        const isOpen = item.classList.contains('open');
+
+        if (isOpen) {
+            item.classList.remove('open');
+            headerElem.classList.remove('active');
+        } else {
+            item.classList.add('open');
+            headerElem.classList.add('active');
+        }
+    };
+
+    window.updateAccordionSummary = function(mIdx) {
+        const card = document.getElementById(`menu-card-${mIdx}`);
+        if (!card) return;
+
+        const namaInput = card.querySelector('.input-nama-menu');
+        const hargaInput = card.querySelector('.input-harga-menu');
+        const nameDisplay = card.querySelector('.accordion-menu-name');
+        const priceDisplay = card.querySelector('.accordion-menu-price');
+
+        if (namaInput && nameDisplay) {
+            nameDisplay.textContent = namaInput.value.trim() ? namaInput.value.trim() : `Menu #${mIdx + 1}`;
+        }
+        if (hargaInput && priceDisplay) {
+            const val = Number(hargaInput.value);
+            priceDisplay.textContent = val ? `Rp ${val.toLocaleString('id-ID')}` : 'Rp 0';
+        }
+    };
 
     window.addVariantToMenu = function(mIdx, defaultNama = '', defaultHarga = '') {
         const wrapper = document.getElementById(`variant-wrapper-${mIdx}`);
