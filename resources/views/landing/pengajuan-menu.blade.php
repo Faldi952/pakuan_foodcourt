@@ -340,11 +340,112 @@
         color: #000;
     }
 
+    /* ========== RESPONSIVE MOBILE OVERHAUL ========== */
+    @media (max-width: 768px) {
+        .submit-page-wrap {
+            padding: 24px 12px 100px;
+        }
+        .glass-card-3d {
+            padding: 24px 18px;
+            border-radius: 22px;
+        }
+    }
+
     @media (max-width: 576px) {
-        .glass-card-3d { padding: 22px 16px; border-radius: 20px; }
-        .menu-card-3d { padding: 16px 12px; border-radius: 16px; }
-        .variant-row-3d { grid-template-columns: 1fr 100px auto; gap: 6px; padding: 8px 10px; }
-        .tenant-selected-card { flex-direction: column; align-items: flex-start; gap: 12px; }
+        .submit-page-wrap {
+            padding: 16px 10px 110px;
+        }
+        .glass-card-3d {
+            padding: 18px 14px;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+        }
+        .title-dark-3d {
+            font-size: 1.65rem;
+            line-height: 1.25;
+        }
+        .subtitle-dark-3d {
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+        .input-search-tenant {
+            font-size: 0.88rem;
+            padding: 12px 16px 12px 42px;
+            border-radius: 14px;
+        }
+        .search-icon-inside {
+            left: 14px;
+            font-size: 1.05rem;
+        }
+        .tenant-dropdown-item {
+            padding: 10px 14px;
+        }
+        .tenant-selected-card {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 14px;
+            padding: 14px;
+            border-radius: 16px;
+        }
+        .tenant-selected-card > div:first-child {
+            width: 100%;
+        }
+        .tenant-selected-card button {
+            width: 100%;
+            justify-content: center;
+            padding: 8px;
+        }
+        .section-title-3d {
+            font-size: 1.02rem;
+            gap: 8px;
+        }
+        .badge-step-num {
+            width: 24px;
+            height: 24px;
+            font-size: 0.78rem;
+        }
+        .menu-card-3d {
+            padding: 16px 12px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+        }
+        .menu-card-header-mobile {
+            flex-direction: column;
+            align-items: stretch !important;
+            gap: 10px;
+        }
+        .btn-delete-menu-3d {
+            width: 100%;
+            justify-content: center;
+            padding: 8px;
+            font-size: 0.82rem;
+        }
+        .btn-add-menu-3d {
+            width: 100%;
+            justify-content: center;
+            padding: 10px;
+            font-size: 0.85rem;
+        }
+        .variant-row-3d {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 10px;
+            border-radius: 12px;
+        }
+        .variant-row-3d > div {
+            width: 100%;
+        }
+        .variant-row-3d > button {
+            width: 100%;
+            justify-content: center;
+            height: 36px;
+        }
+        .btn-submit-glow {
+            font-size: 0.95rem;
+            padding: 14px 20px;
+            border-radius: 14px;
+        }
     }
 </style>
 
@@ -639,7 +740,7 @@
         });
 
         card.innerHTML = `
-            <div class="d-flex justify-content-between align-items-center mb-3 pb-2" style="border-bottom: 1px solid rgba(255,255,255,0.12);">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 menu-card-header-mobile" style="border-bottom: 1px solid rgba(255,255,255,0.12);">
                 <div class="d-flex align-items-center gap-2">
                     <span class="badge" style="background:linear-gradient(135deg,#6c47ff,#00d8ff);color:#ffffff;font-family:monospace;font-size:0.82rem;padding:5px 12px;border-radius:8px;font-weight:700">Menu #${mIdx + 1}</span>
                     <span class="fw-bold text-white fs-6">Informasi Menu</span>
