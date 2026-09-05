@@ -174,6 +174,20 @@ class TenantMasukController extends Controller
                             }
                         }
                     }
+
+                    // Simpan Topping / Addon Menu jika ada
+                    if ($request->has('topping_nama') && isset($request->topping_nama[$index])) {
+                        foreach ($request->topping_nama[$index] as $tIdx => $tNama) {
+                            if (!empty(trim($tNama))) {
+                                \App\Models\MenuVariant::create([
+                                    'menu_tenant_id' => $menuCreated->id,
+                                    'nama_varian'    => trim($tNama),
+                                    'harga'          => $request->topping_harga[$index][$tIdx] ?? 0,
+                                    'tipe'           => 'addon',
+                                ]);
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -349,6 +363,20 @@ class TenantMasukController extends Controller
                             }
                         }
                     }
+
+                    // Sync Topping / Addon Menu
+                    if ($request->has('topping_nama') && isset($request->topping_nama[$index])) {
+                        foreach ($request->topping_nama[$index] as $tIdx => $tNama) {
+                            if (!empty(trim($tNama))) {
+                                \App\Models\MenuVariant::create([
+                                    'menu_tenant_id' => $menu->id,
+                                    'nama_varian'    => trim($tNama),
+                                    'harga'          => $request->topping_harga[$index][$tIdx] ?? 0,
+                                    'tipe'           => 'addon',
+                                ]);
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -386,6 +414,19 @@ class TenantMasukController extends Controller
                                     'nama_varian'    => trim($vNama),
                                     'harga'          => $request->varian_harga[$index][$vIdx] ?? 0,
                                     'tipe'           => 'varian',
+                                ]);
+                            }
+                        }
+                    }
+
+                    if ($request->has('topping_nama') && isset($request->topping_nama[$index])) {
+                        foreach ($request->topping_nama[$index] as $tIdx => $tNama) {
+                            if (!empty(trim($tNama))) {
+                                \App\Models\MenuVariant::create([
+                                    'menu_tenant_id' => $newMenu->id,
+                                    'nama_varian'    => trim($tNama),
+                                    'harga'          => $request->topping_harga[$index][$tIdx] ?? 0,
+                                    'tipe'           => 'addon',
                                 ]);
                             }
                         }

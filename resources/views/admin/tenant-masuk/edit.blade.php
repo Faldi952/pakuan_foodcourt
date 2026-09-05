@@ -355,28 +355,60 @@
                             </button>
                         </div>
 
-                        <!-- Sub-section: Pilihan Varian Rasa / Porsi -->
-                        <div class="variants-container">
+                        @php
+                            $ukuranVariants = $menu->variants->where('tipe', '!=', 'addon');
+                            $toppingVariants = $menu->variants->where('tipe', '===', 'addon');
+                        @endphp
+
+                        <!-- Sub-section: Pilihan Ukuran / Varian Rasa (Pilih 1) -->
+                        <div class="variants-container" style="margin-bottom: 12px;">
                             <div class="variants-header-wrap" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
                                 <div style="font-size:0.8rem;font-weight:700;color:var(--accent-light)">
-                                    <i class="bi bi-diagram-3-fill me-1"></i> Varian Rasa / Pilihan Porsi (Opsional)
-                                    <span style="font-size:0.7rem;font-weight:normal;color:var(--text-muted);margin-left:6px;display:block">(Contoh: Mie Yamin Baso, Rasa Cokelat, Keju, dll.)</span>
+                                    <i class="bi bi-diagram-3-fill me-1"></i> Ukuran / Varian Rasa (Wajib pilih 1 saat dipesan)
+                                    <span style="font-size:0.7rem;font-weight:normal;color:var(--text-muted);margin-left:6px;display:block">(Contoh: Regular, Large, Level 1-5, Cokelat, Keju)</span>
                                 </div>
                                 <button type="button" onclick="addVariantRow({{ $mIndex }})" class="btn-secondary d-flex align-items-center gap-1.5" style="padding:6px 12px;font-size:0.75rem;background:rgba(108,71,255,0.15);border-color:rgba(108,71,255,0.3);white-space:nowrap">
-                                    <i class="bi bi-plus-circle-fill"></i> Tambah Pilihan / Rasa
+                                    <i class="bi bi-plus-circle-fill"></i> + Ukuran/Rasa
                                 </button>
                             </div>
                             <div id="variant-list-{{ $mIndex }}" style="display:flex;flex-direction:column;gap:6px">
-                                @foreach ($menu->variants as $variant)
+                                @foreach ($ukuranVariants as $variant)
                                     <div class="variant-row">
                                         <div>
-                                            <input type="text" name="varian_nama[{{ $mIndex }}][]" value="{{ $variant->nama_varian }}" class="input-3d" style="padding:6px 10px;font-size:0.8rem" placeholder="Nama Varian" required>
+                                            <input type="text" name="varian_nama[{{ $mIndex }}][]" value="{{ $variant->nama_varian }}" class="input-3d" style="padding:6px 10px;font-size:0.8rem" placeholder="Ukuran / Rasa" required>
                                         </div>
                                         <div style="position:relative">
                                             <span style="position:absolute;left:8px;top:6px;font-size:0.75rem;color:var(--text-muted)">Rp</span>
                                             <input type="number" name="varian_harga[{{ $mIndex }}][]" value="{{ $variant->harga }}" class="input-3d" style="padding:6px 6px 6px 30px;font-size:0.8rem" placeholder="Harga" required>
                                         </div>
-                                        <button type="button" onclick="this.closest('.variant-row').remove()" class="icon-btn icon-btn-red" style="padding:4px 8px;height:30px;line-line:1" title="Hapus Varian">&times;</button>
+                                        <button type="button" onclick="this.closest('.variant-row').remove()" class="icon-btn icon-btn-red" style="padding:4px 8px;height:30px;line-height:1" title="Hapus Varian">&times;</button>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+
+                        <!-- Sub-section: Pilihan Topping / Tambahan Ekstra (Bisa pilih banyak) -->
+                        <div class="variants-container" style="background: rgba(0,255,148,0.02); border-color: rgba(0,255,148,0.15);">
+                            <div class="variants-header-wrap" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                                <div style="font-size:0.8rem;font-weight:700;color:#00ff94">
+                                    <i class="bi bi-plus-square-dotted me-1"></i> Pilihan Topping / Tambahan Ekstra (Bisa pilih banyak)
+                                    <span style="font-size:0.7rem;font-weight:normal;color:var(--text-muted);margin-left:6px;display:block">(Contoh: Boba +Rp 2.000, Keju +Rp 3.000, Sambal +Rp 1.000)</span>
+                                </div>
+                                <button type="button" onclick="addToppingRow({{ $mIndex }})" class="btn-secondary d-flex align-items-center gap-1.5" style="padding:6px 12px;font-size:0.75rem;background:rgba(0,255,148,0.12);border-color:rgba(0,255,148,0.3);color:#00ff94;white-space:nowrap">
+                                    <i class="bi bi-plus-circle-fill"></i> + Topping Ekstra
+                                </button>
+                            </div>
+                            <div id="topping-list-{{ $mIndex }}" style="display:flex;flex-direction:column;gap:6px">
+                                @foreach ($toppingVariants as $variant)
+                                    <div class="variant-row">
+                                        <div>
+                                            <input type="text" name="topping_nama[{{ $mIndex }}][]" value="{{ $variant->nama_varian }}" class="input-3d" style="padding:6px 10px;font-size:0.8rem" placeholder="Nama Topping" required>
+                                        </div>
+                                        <div style="position:relative">
+                                            <span style="position:absolute;left:8px;top:6px;font-size:0.75rem;color:#00ff94;font-weight:bold">+Rp</span>
+                                            <input type="number" name="topping_harga[{{ $mIndex }}][]" value="{{ $variant->harga }}" class="input-3d" style="padding:6px 6px 6px 34px;font-size:0.8rem;color:#00ff94;font-weight:bold" placeholder="Tambahan (+Rp)" required>
+                                        </div>
+                                        <button type="button" onclick="this.closest('.variant-row').remove()" class="icon-btn icon-btn-red" style="padding:4px 8px;height:30px;line-height:1" title="Hapus Topping">&times;</button>
                                     </div>
                                 @endforeach
                             </div>
@@ -494,19 +526,35 @@
                     </button>
                 </div>
 
-                <!-- Sub-section: Pilihan Varian Rasa / Porsi -->
-                <div class="variants-container">
+                <!-- Sub-section: Pilihan Ukuran / Varian Rasa (Pilih 1) -->
+                <div class="variants-container" style="margin-bottom: 12px;">
                     <div class="variants-header-wrap" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
                         <div style="font-size:0.8rem;font-weight:700;color:var(--accent-light)">
-                            <i class="bi bi-diagram-3-fill me-1"></i> Varian Rasa / Pilihan Porsi (Opsional)
-                            <span style="font-size:0.7rem;font-weight:normal;color:var(--text-muted);margin-left:6px;display:block">(Contoh: Mie Yamin Baso, Rasa Cokelat, Keju, dll.)</span>
+                            <i class="bi bi-diagram-3-fill me-1"></i> Ukuran / Varian Rasa (Wajib pilih 1 saat dipesan)
+                            <span style="font-size:0.7rem;font-weight:normal;color:var(--text-muted);margin-left:6px;display:block">(Contoh: Regular, Large, Level 1-5, Cokelat, Keju)</span>
                         </div>
                         <button type="button" onclick="addVariantRow(${mIdx})" class="btn-secondary d-flex align-items-center gap-1.5" style="padding:6px 12px;font-size:0.75rem;background:rgba(108,71,255,0.15);border-color:rgba(108,71,255,0.3);white-space:nowrap">
-                            <i class="bi bi-plus-circle-fill"></i> Tambah Pilihan / Rasa
+                            <i class="bi bi-plus-circle-fill"></i> + Ukuran/Rasa
                         </button>
                     </div>
                     <div id="variant-list-${mIdx}" style="display:flex;flex-direction:column;gap:6px">
                         <!-- Variant items appended here -->
+                    </div>
+                </div>
+
+                <!-- Sub-section: Pilihan Topping / Tambahan Ekstra (Bisa pilih banyak) -->
+                <div class="variants-container" style="background: rgba(0,255,148,0.02); border-color: rgba(0,255,148,0.15);">
+                    <div class="variants-header-wrap" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                        <div style="font-size:0.8rem;font-weight:700;color:#00ff94">
+                            <i class="bi bi-plus-square-dotted me-1"></i> Pilihan Topping / Tambahan Ekstra (Bisa pilih banyak)
+                            <span style="font-size:0.7rem;font-weight:normal;color:var(--text-muted);margin-left:6px;display:block">(Contoh: Boba +Rp 2.000, Keju +Rp 3.000, Sambal +Rp 1.000)</span>
+                        </div>
+                        <button type="button" onclick="addToppingRow(${mIdx})" class="btn-secondary d-flex align-items-center gap-1.5" style="padding:6px 12px;font-size:0.75rem;background:rgba(0,255,148,0.12);border-color:rgba(0,255,148,0.3);color:#00ff94;white-space:nowrap">
+                            <i class="bi bi-plus-circle-fill"></i> + Topping Ekstra
+                        </button>
+                    </div>
+                    <div id="topping-list-${mIdx}" style="display:flex;flex-direction:column;gap:6px">
+                        <!-- Topping items appended here -->
                     </div>
                 </div>
             </div>
@@ -552,13 +600,31 @@
         row.className = 'variant-row';
         row.innerHTML = `
             <div>
-                <input type="text" name="varian_nama[${mIdx}][]" value="${defaultNama}" class="input-3d" style="padding:6px 10px;font-size:0.8rem" placeholder="Nama Varian (misal: Cokelat, Keju, Baso)" required>
+                <input type="text" name="varian_nama[${mIdx}][]" value="${defaultNama}" class="input-3d" style="padding:6px 10px;font-size:0.8rem" placeholder="Ukuran / Rasa (misal: Sedang, Jumbo, Cokelat)" required>
             </div>
             <div style="position:relative">
                 <span style="position:absolute;left:8px;top:6px;font-size:0.75rem;color:var(--text-muted)">Rp</span>
                 <input type="number" name="varian_harga[${mIdx}][]" value="${defaultHarga}" class="input-3d" style="padding:6px 6px 6px 30px;font-size:0.8rem" placeholder="Harga" required>
             </div>
             <button type="button" onclick="this.closest('.variant-row').remove()" class="icon-btn icon-btn-red" style="padding:4px 8px;height:30px;line-height:1" title="Hapus Varian">&times;</button>
+        `;
+        container.appendChild(row);
+    };
+
+    window.addToppingRow = function(mIdx, defaultNama = '', defaultHarga = '') {
+        const container = document.getElementById(`topping-list-${mIdx}`);
+        if (!container) return;
+        const row = document.createElement('div');
+        row.className = 'variant-row';
+        row.innerHTML = `
+            <div>
+                <input type="text" name="topping_nama[${mIdx}][]" value="${defaultNama}" class="input-3d" style="padding:6px 10px;font-size:0.8rem" placeholder="Nama Topping (misal: Boba, Keju, Telur)" required>
+            </div>
+            <div style="position:relative">
+                <span style="position:absolute;left:8px;top:6px;font-size:0.75rem;color:#00ff94;font-weight:bold">+Rp</span>
+                <input type="number" name="topping_harga[${mIdx}][]" value="${defaultHarga}" class="input-3d" style="padding:6px 6px 6px 34px;font-size:0.8rem;color:#00ff94;font-weight:bold" placeholder="Tambahan (+Rp)" required>
+            </div>
+            <button type="button" onclick="this.closest('.variant-row').remove()" class="icon-btn icon-btn-red" style="padding:4px 8px;height:30px;line-height:1" title="Hapus Topping">&times;</button>
         `;
         container.appendChild(row);
     };

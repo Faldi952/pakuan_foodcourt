@@ -94,6 +94,7 @@ class AdminMenuSubmissionController extends Controller
                             'menu_tenant_id' => $menu->id,
                             'nama_varian' => $v['nama_varian'],
                             'harga' => $v['harga'] ?? 0,
+                            'tipe' => $v['tipe'] ?? 'varian',
                         ]);
                     }
                 }

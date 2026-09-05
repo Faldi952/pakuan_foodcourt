@@ -880,22 +880,41 @@
                     </div>
                 </div>
 
-                {{-- VARIAN RASA / PORSI --}}
+                {{-- 1. PILIHAN UKURAN / VARIAN RASA (PILIH 1) --}}
                 <div class="mt-3 pt-3" style="border-top: 1px dashed rgba(108,71,255,0.3);">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div>
-                            <span class="fw-bold" style="font-size: 0.82rem; color: #00ff94;">
-                                <i class="bi bi-diagram-3-fill me-1"></i> Pilihan Varian Rasa / Porsi (Opsional)
+                            <span class="fw-bold" style="font-size: 0.82rem; color: #a78bfa;">
+                                <i class="bi bi-diagram-3-fill me-1"></i> Pilihan Ukuran / Varian Rasa (Wajib pilih 1 saat pesan)
                             </span>
-                            <p style="color: #cbd5e1; font-size: 0.72rem; margin-bottom: 0;">(Contoh: Rasa Keju, Cokelat, Baso, Porsi Jumbo)</p>
+                            <p style="color: #94a3b8; font-size: 0.72rem; margin-bottom: 0;">(Contoh: Regular, Large, Level 1-5, Cokelat, Keju)</p>
                         </div>
-                        <button type="button" onclick="addVariantToMenu(${mIdx})" class="btn-add-menu-3d" style="padding: 4px 12px; font-size: 0.75rem;">
-                            <i class="bi bi-plus-circle"></i> + Varian
+                        <button type="button" onclick="addVariantToMenu(${mIdx})" class="btn-add-menu-3d" style="padding: 4px 12px; font-size: 0.75rem; background: rgba(108,71,255,0.2); border-color: rgba(108,71,255,0.4); color: #c4b5fd;">
+                            <i class="bi bi-plus-circle"></i> + Ukuran / Rasa
                         </button>
                     </div>
 
                     <div id="variant-wrapper-${mIdx}">
                         <!-- Baris Varian -->
+                    </div>
+                </div>
+
+                {{-- 2. TOPPING / TAMBAHAN EKSTRA (BISA PILIH BANYAK) --}}
+                <div class="mt-3 pt-3" style="border-top: 1px dashed rgba(0,255,148,0.25);">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div>
+                            <span class="fw-bold" style="font-size: 0.82rem; color: #00ff94;">
+                                <i class="bi bi-plus-square-dotted me-1"></i> Pilihan Topping / Tambahan Ekstra (Bisa pilih banyak)
+                            </span>
+                            <p style="color: #94a3b8; font-size: 0.72rem; margin-bottom: 0;">(Contoh: Boba +Rp 2.000, Extra Keju +Rp 3.000, Sambal +Rp 1.000)</p>
+                        </div>
+                        <button type="button" onclick="addToppingToMenu(${mIdx})" class="btn-add-menu-3d" style="padding: 4px 12px; font-size: 0.75rem; background: rgba(0,255,148,0.15); border-color: rgba(0,255,148,0.35); color: #00ff94;">
+                            <i class="bi bi-plus-circle"></i> + Topping
+                        </button>
+                    </div>
+
+                    <div id="topping-wrapper-${mIdx}">
+                        <!-- Baris Topping -->
                     </div>
                 </div>
             </div>
@@ -905,7 +924,11 @@
 
         if (initialData && initialData.variants && initialData.variants.length > 0) {
             initialData.variants.forEach(v => {
-                addVariantToMenu(mIdx, v.nama_varian, v.harga);
+                if (v.tipe === 'addon') {
+                    addToppingToMenu(mIdx, v.nama_varian, v.harga);
+                } else {
+                    addVariantToMenu(mIdx, v.nama_varian, v.harga);
+                }
             });
         }
     }
@@ -949,7 +972,7 @@
         vRow.className = 'variant-row-3d';
         vRow.innerHTML = `
             <div>
-                <input type="text" name="varian_nama[${mIdx}][]" value="${defaultNama}" class="input-3d-glow" style="padding: 7px 12px; font-size: 0.85rem;" placeholder="Pilihan Rasa/Porsi (misal: Cokelat, Keju, Baso)" required>
+                <input type="text" name="varian_nama[${mIdx}][]" value="${defaultNama}" class="input-3d-glow" style="padding: 7px 12px; font-size: 0.85rem;" placeholder="Ukuran / Rasa (misal: Sedang, Jumbo, Cokelat)" required>
             </div>
             <div style="position: relative;">
                 <span style="position: absolute; left: 10px; top: 7px; font-size: 0.8rem; color: #facc15; font-weight: bold;">Rp</span>
@@ -958,6 +981,25 @@
             <button type="button" onclick="this.closest('.variant-row-3d').remove()" class="btn-delete-menu-3d" style="padding: 5px 10px; height: 34px;" title="Hapus varian">&times;</button>
         `;
         wrapper.appendChild(vRow);
+    };
+
+    window.addToppingToMenu = function(mIdx, defaultNama = '', defaultHarga = '') {
+        const wrapper = document.getElementById(`topping-wrapper-${mIdx}`);
+        if (!wrapper) return;
+
+        const tRow = document.createElement('div');
+        tRow.className = 'variant-row-3d';
+        tRow.innerHTML = `
+            <div>
+                <input type="text" name="topping_nama[${mIdx}][]" value="${defaultNama}" class="input-3d-glow" style="padding: 7px 12px; font-size: 0.85rem;" placeholder="Nama Topping (misal: Boba, Keju, Telur)" required>
+            </div>
+            <div style="position: relative;">
+                <span style="position: absolute; left: 10px; top: 7px; font-size: 0.8rem; color: #00ff94; font-weight: bold;">+Rp</span>
+                <input type="number" name="topping_harga[${mIdx}][]" value="${defaultHarga}" class="input-3d-glow" style="padding: 7px 6px 7px 38px; font-size: 0.85rem; color: #00ff94 !important; font-weight: 700;" placeholder="Tambahan (+Rp)" required>
+            </div>
+            <button type="button" onclick="this.closest('.variant-row-3d').remove()" class="btn-delete-menu-3d" style="padding: 5px 10px; height: 34px;" title="Hapus topping">&times;</button>
+        `;
+        wrapper.appendChild(tRow);
     };
 
     menusContainer.innerHTML = '<div class="text-center py-5 text-muted"><i class="bi bi-arrow-up-circle fs-3 d-block mb-2 text-success"></i>Ketik nama gerai Anda di kolom pencarian atas untuk memuat menu.</div>';

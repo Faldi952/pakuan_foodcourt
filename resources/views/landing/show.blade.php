@@ -192,10 +192,21 @@
                                             </div>
 
                                             @if($hasVariants)
-                                                <div class="d-flex align-items-center gap-1.5 mt-1 mb-1">
-                                                    <span class="badge rounded-pill bg-purple-subtle text-purple px-2 py-0.5" style="font-size: 0.7rem; font-weight: 700; background: rgba(108,71,255,0.12); color: #818cf8; border: 1px solid rgba(108,71,255,0.25);">
-                                                        <i class="bi bi-diagram-3-fill me-1"></i> {{ $menu->variants->count() }} Pilihan Rasa / Porsi
-                                                    </span>
+                                                @php
+                                                    $countUkuran = $menu->variants->where('tipe', '!=', 'addon')->count();
+                                                    $countTopping = $menu->variants->where('tipe', '===', 'addon')->count();
+                                                @endphp
+                                                <div class="d-flex align-items-center flex-wrap gap-1.5 mt-1 mb-1">
+                                                    @if($countUkuran > 0)
+                                                        <span class="badge rounded-pill bg-purple-subtle text-purple px-2 py-0.5" style="font-size: 0.7rem; font-weight: 700; background: rgba(108,71,255,0.12); color: #818cf8; border: 1px solid rgba(108,71,255,0.25);">
+                                                            <i class="bi bi-diagram-3-fill me-1"></i> {{ $countUkuran }} Ukuran / Rasa
+                                                        </span>
+                                                    @endif
+                                                    @if($countTopping > 0)
+                                                        <span class="badge rounded-pill bg-success-subtle text-success px-2 py-0.5" style="font-size: 0.7rem; font-weight: 700; background: rgba(0,255,148,0.12); color: #00ff94; border: 1px solid rgba(0,255,148,0.25);">
+                                                            <i class="bi bi-plus-square-dotted me-1"></i> {{ $countTopping }} Topping
+                                                        </span>
+                                                    @endif
                                                 </div>
                                             @endif
 
@@ -223,7 +234,7 @@
                                                 @if($hasVariants)
                                                     <button type="button" class="btn-order-3d" onclick="openVariantModal({{ json_encode($menu) }})">
                                                         <i class="bi bi-sliders"></i>
-                                                        <span>Pilih Varian</span>
+                                                        <span>Pilih Opsi</span>
                                                     </button>
                                                 @else
                                                     <a href="{{ $linkWa }}" target="_blank" class="btn-order-3d">
@@ -1225,11 +1236,25 @@
                 <img id="vmMenuImage" src="" alt="Menu Foto" style="width: 100%; height: 160px; object-fit: cover;">
             </div>
 
-            <label class="fw-bold text-dark d-block mb-2" style="font-size: 0.88rem;">
-                Pilih Varian / Rasa: <span class="text-danger">*</span>
-            </label>
-            <div id="vmVariantOptions" class="variant-options-list mb-3">
-                <!-- Variant Radio Options will be inserted dynamically -->
+            {{-- 1. Pilihan Ukuran / Varian Rasa (Radio) --}}
+            <div id="vmUkuranSection" class="mb-3">
+                <label class="fw-bold text-dark d-block mb-1.5" style="font-size: 0.88rem;">
+                    1. Pilih Ukuran / Varian Rasa: <span class="text-danger">*</span>
+                </label>
+                <div id="vmVariantOptions" class="variant-options-list">
+                    <!-- Variant Radio Options will be inserted dynamically -->
+                </div>
+            </div>
+
+            {{-- 2. Pilihan Topping / Tambahan (Checkbox) --}}
+            <div id="vmToppingSection" class="mb-3" style="display: none;">
+                <label class="fw-bold text-dark d-flex justify-content-between align-items-center mb-1.5" style="font-size: 0.88rem;">
+                    <span>2. Pilihan Topping / Tambahan:</span>
+                    <span class="text-muted small fw-normal">(Bisa pilih banyak)</span>
+                </label>
+                <div id="vmToppingOptions" class="variant-options-list">
+                    <!-- Topping Checkbox Options will be inserted dynamically -->
+                </div>
             </div>
 
             {{-- Jumlah Porsi --}}
@@ -1250,7 +1275,7 @@
                 <label for="vmNotes" class="fw-bold text-dark d-block mb-1" style="font-size: 0.88rem;">
                     Catatan Khusus (Opsional):
                 </label>
-                <input type="text" id="vmNotes" class="form-control form-control-sm" placeholder="Contoh: Jangan pedas, kuah dipisah, dll." style="border-radius: 10px; padding: 9px 12px; font-size: 0.85rem; border: 1px solid #cbd5e1;">
+                <input type="text" id="vmNotes" class="form-control form-control-sm" placeholder="Contoh: Jangan pedas, es sedikit, kuah dipisah..." style="border-radius: 10px; padding: 9px 12px; font-size: 0.85rem; border: 1px solid #cbd5e1;">
             </div>
         </div>
 
@@ -1360,6 +1385,26 @@
         background: rgba(108,71,255,0.06);
         box-shadow: 0 0 0 1px #6c47ff;
     }
+    .topping-option-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1.5px solid #e2e8f0;
+        background: #ffffff;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .topping-option-card:hover {
+        border-color: #00ff94;
+        background: rgba(0,255,148,0.03);
+    }
+    .topping-option-card.checked {
+        border-color: #10b981;
+        background: rgba(16,185,129,0.06);
+        box-shadow: 0 0 0 1px #10b981;
+    }
     .btn-qty {
         width: 32px;
         height: 32px;
@@ -1414,6 +1459,7 @@
 <script>
     let currentModalMenu = null;
     let selectedVariant = null;
+    let selectedToppings = [];
     let orderQty = 1;
     const tenantWhatsApp = "{{ $phone }}";
     const tenantName = "{{ $tenant->nama_tenant }}";
@@ -1421,11 +1467,12 @@
     function openVariantModal(menu) {
         currentModalMenu = menu;
         orderQty = 1;
+        selectedToppings = [];
         document.getElementById('vmQtyDisplay').innerText = orderQty;
         document.getElementById('vmNotes').value = '';
 
         document.getElementById('vmMenuName').innerText = menu.nama_menu;
-        document.getElementById('vmMenuDesc').innerText = menu.deskripsi || 'Silakan tentukan rasa / varian yang Anda inginkan:';
+        document.getElementById('vmMenuDesc').innerText = menu.deskripsi || 'Silakan tentukan pilihan Anda:';
 
         // Set foto jika ada
         const imgContainer = document.getElementById('vmImageContainer');
@@ -1437,12 +1484,16 @@
             imgContainer.style.display = 'none';
         }
 
-        // Render variants options
-        const container = document.getElementById('vmVariantOptions');
-        container.innerHTML = '';
+        const allVariants = menu.variants || [];
+        const ukuranList = allVariants.filter(v => v.tipe !== 'addon');
+        const toppingList = allVariants.filter(v => v.tipe === 'addon');
 
-        if (menu.variants && menu.variants.length > 0) {
-            menu.variants.forEach((v, idx) => {
+        // 1. Render Ukuran / Varian Utama
+        const containerUkuran = document.getElementById('vmVariantOptions');
+        containerUkuran.innerHTML = '';
+
+        if (ukuranList.length > 0) {
+            ukuranList.forEach((v, idx) => {
                 const opt = document.createElement('div');
                 opt.className = 'variant-option-card' + (idx === 0 ? ' selected' : '');
                 opt.id = `v-opt-${v.id}`;
@@ -1456,15 +1507,42 @@
                         Rp ${new Intl.NumberFormat('id-ID').format(v.harga)}
                     </span>
                 `;
-                container.appendChild(opt);
+                containerUkuran.appendChild(opt);
             });
-            selectedVariant = menu.variants[0];
+            selectedVariant = ukuranList[0];
         } else {
             selectedVariant = {
                 nama_varian: 'Standar',
                 harga: menu.harga_menu || 0
             };
-            container.innerHTML = '<p class="text-muted small">Menu reguler tanpa varian pilihan khusus.</p>';
+            containerUkuran.innerHTML = '<p class="text-muted small mb-1">Menu standar tanpa pilihan ukuran.</p>';
+        }
+
+        // 2. Render Topping / Ekstra
+        const containerTopping = document.getElementById('vmToppingOptions');
+        const sectionTopping = document.getElementById('vmToppingSection');
+        containerTopping.innerHTML = '';
+
+        if (toppingList.length > 0) {
+            sectionTopping.style.display = 'block';
+            toppingList.forEach((t) => {
+                const opt = document.createElement('div');
+                opt.className = 'topping-option-card';
+                opt.id = `t-opt-${t.id}`;
+                opt.onclick = (e) => toggleToppingOption(t, e);
+                opt.innerHTML = `
+                    <div class="d-flex align-items-center gap-2.5">
+                        <input type="checkbox" id="chk-top-${t.id}" value="${t.id}" style="accent-color: #10b981; width: 16px; height: 16px;">
+                        <span class="fw-bold text-dark" style="font-size: 0.9rem;">${t.nama_varian}</span>
+                    </div>
+                    <span class="fw-bold" style="color: #059669; font-size: 0.9rem;">
+                        +Rp ${new Intl.NumberFormat('id-ID').format(t.harga)}
+                    </span>
+                `;
+                containerTopping.appendChild(opt);
+            });
+        } else {
+            sectionTopping.style.display = 'none';
         }
 
         updateModalTotalPrice();
@@ -1486,6 +1564,28 @@
         updateModalTotalPrice();
     }
 
+    function toggleToppingOption(topping, e) {
+        const chk = document.getElementById(`chk-top-${topping.id}`);
+        const card = document.getElementById(`t-opt-${topping.id}`);
+        
+        // Cegah double-toggle jika user mengklik langsung input checkbox
+        if (e.target !== chk) {
+            chk.checked = !chk.checked;
+        }
+
+        if (chk.checked) {
+            card.classList.add('checked');
+            if (!selectedToppings.find(t => t.id === topping.id)) {
+                selectedToppings.push(topping);
+            }
+        } else {
+            card.classList.remove('checked');
+            selectedToppings = selectedToppings.filter(t => t.id !== topping.id);
+        }
+
+        updateModalTotalPrice();
+    }
+
     function changeQty(delta) {
         orderQty = Math.max(1, orderQty + delta);
         document.getElementById('vmQtyDisplay').innerText = orderQty;
@@ -1494,7 +1594,10 @@
 
     function updateModalTotalPrice() {
         if (!selectedVariant) return;
-        const total = (selectedVariant.harga || 0) * orderQty;
+        const variantPrice = selectedVariant.harga || 0;
+        const toppingsTotal = selectedToppings.reduce((sum, t) => sum + (t.harga || 0), 0);
+        const total = (variantPrice + toppingsTotal) * orderQty;
+
         document.getElementById('vmTotalPrice').innerText = 'Rp ' + new Intl.NumberFormat('id-ID').format(total);
     }
 
@@ -1515,13 +1618,19 @@
 
         const notes = document.getElementById('vmNotes').value.trim();
         const unitPrice = selectedVariant.harga || 0;
-        const total = unitPrice * orderQty;
+        const toppingsTotal = selectedToppings.reduce((sum, t) => sum + (t.harga || 0), 0);
+        const total = (unitPrice + toppingsTotal) * orderQty;
 
         let pesan = `Halo ${tenantName}, saya ingin pesan menu:\n\n`;
         pesan += `*${currentModalMenu.nama_menu}*\n`;
-        pesan += `- Pilihan Varian: *${selectedVariant.nama_varian}*\n`;
+        pesan += `- Ukuran/Varian: *${selectedVariant.nama_varian}* (Rp ${new Intl.NumberFormat('id-ID').format(unitPrice)})\n`;
+        
+        if (selectedToppings.length > 0) {
+            const toppingListStr = selectedToppings.map(t => `${t.nama_varian} (+Rp ${new Intl.NumberFormat('id-ID').format(t.harga)})`).join(', ');
+            pesan += `- Topping Tambahan: *${toppingListStr}*\n`;
+        }
+
         pesan += `- Jumlah: *${orderQty} porsi*\n`;
-        pesan += `- Harga Satuan: Rp ${new Intl.NumberFormat('id-ID').format(unitPrice)}\n`;
         if (notes) {
             pesan += `- Catatan: _${notes}_\n`;
         }

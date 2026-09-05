@@ -54,6 +54,7 @@ class TenantMenuSubmissionController extends Controller
                         return [
                             'nama_varian' => $v->nama_varian,
                             'harga' => $v->harga,
+                            'tipe' => $v->tipe ?? 'varian',
                         ];
                     }),
                 ];
@@ -96,7 +97,7 @@ class TenantMenuSubmissionController extends Controller
             $fotoTenantPath = $tenant->foto_tenant_path;
         }
 
-        // Susun payload daftar menu & varian
+        // Susun payload daftar menu & varian & topping
         $menusPayload = [];
         $namaMenus = $request->input('nama_menu', []);
         $hargaMenus = $request->input('harga_menu', []);
@@ -105,6 +106,8 @@ class TenantMenuSubmissionController extends Controller
         $existingFotoPaths = $request->input('existing_foto_menu', []);
         $varianNamas = $request->input('varian_nama', []);
         $varianHargas = $request->input('varian_harga', []);
+        $toppingNamas = $request->input('topping_nama', []);
+        $toppingHargas = $request->input('topping_harga', []);
 
         foreach ($namaMenus as $idx => $nama) {
             if (empty(trim($nama))) continue;
@@ -115,12 +118,27 @@ class TenantMenuSubmissionController extends Controller
             }
 
             $variants = [];
+            // 1. Varian Rasa / Ukuran
             if (isset($varianNamas[$idx]) && is_array($varianNamas[$idx])) {
                 foreach ($varianNamas[$idx] as $vIdx => $vNama) {
                     if (!empty(trim($vNama))) {
                         $variants[] = [
                             'nama_varian' => trim($vNama),
                             'harga' => isset($varianHargas[$idx][$vIdx]) ? (int) $varianHargas[$idx][$vIdx] : 0,
+                            'tipe' => 'varian',
+                        ];
+                    }
+                }
+            }
+
+            // 2. Topping / Add-on
+            if (isset($toppingNamas[$idx]) && is_array($toppingNamas[$idx])) {
+                foreach ($toppingNamas[$idx] as $tIdx => $tNama) {
+                    if (!empty(trim($tNama))) {
+                        $variants[] = [
+                            'nama_varian' => trim($tNama),
+                            'harga' => isset($toppingHargas[$idx][$tIdx]) ? (int) $toppingHargas[$idx][$tIdx] : 0,
+                            'tipe' => 'addon',
                         ];
                     }
                 }

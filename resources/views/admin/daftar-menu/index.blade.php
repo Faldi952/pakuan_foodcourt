@@ -113,10 +113,19 @@
                             <span class="text-[9px] font-black text-accent uppercase">{{ $menu->kategori_menu ?? '-' }}</span>
                         </div>
                         @if($menu->variants && $menu->variants->isNotEmpty())
+                            @php
+                                $ukuranItems = $menu->variants->where('tipe', '!=', 'addon');
+                                $toppingItems = $menu->variants->where('tipe', '===', 'addon');
+                            @endphp
                             <div class="flex flex-wrap gap-1 mt-1.5">
-                                @foreach($menu->variants as $v)
+                                @foreach($ukuranItems as $v)
                                     <span class="text-[8px] px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20 font-mono">
                                         {{ $v->nama_varian }}: Rp {{ number_format($v->harga, 0, ',', '.') }}
+                                    </span>
+                                @endforeach
+                                @foreach($toppingItems as $v)
+                                    <span class="text-[8px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-mono">
+                                        +{{ $v->nama_varian }}: Rp {{ number_format($v->harga, 0, ',', '.') }}
                                     </span>
                                 @endforeach
                             </div>
@@ -132,8 +141,9 @@
                     <td class="text-right">
                         @if($menu->variants && $menu->variants->isNotEmpty())
                             @php
-                                $minH = $menu->variants->min('harga');
-                                $maxH = $menu->variants->max('harga');
+                                $ukuranForPrice = $menu->variants->where('tipe', '!=', 'addon');
+                                $minH = $ukuranForPrice->isNotEmpty() ? $ukuranForPrice->min('harga') : $menu->variants->min('harga');
+                                $maxH = $ukuranForPrice->isNotEmpty() ? $ukuranForPrice->max('harga') : $menu->variants->max('harga');
                             @endphp
                             <div class="text-sm font-black text-main">
                                 @if($minH == $maxH)
@@ -142,7 +152,9 @@
                                     Rp {{ number_format($minH, 0, ',', '.') }} - {{ number_format($maxH, 0, ',', '.') }}
                                 @endif
                             </div>
-                            <div class="text-[8px] font-bold text-accent uppercase tracking-widest">{{ $menu->variants->count() }} Pilihan Varian</div>
+                            <div class="text-[8px] font-bold text-accent uppercase tracking-widest">
+                                {{ $ukuranForPrice->count() }} Ukuran / {{ $menu->variants->where('tipe', '===', 'addon')->count() }} Topping
+                            </div>
                         @else
                             <div class="text-sm font-black text-main">Rp {{ number_format($menu->harga_menu, 0, ',', '.') }}</div>
                             <div class="text-[8px] font-bold text-muted uppercase tracking-widest opacity-50">Nett per unit</div>

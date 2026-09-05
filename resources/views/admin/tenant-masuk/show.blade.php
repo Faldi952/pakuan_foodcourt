@@ -142,8 +142,12 @@
                         <p style="font-size:0.9rem;font-weight:700;color:#fff;margin-bottom:4px">{{ $menu->nama_menu }}</p>
                         @if($menu->variants && $menu->variants->isNotEmpty())
                             @php
-                                $minHarga = $menu->variants->min('harga');
-                                $maxHarga = $menu->variants->max('harga');
+                                $ukuranItems = $menu->variants->where('tipe', '!=', 'addon');
+                                $toppingItems = $menu->variants->where('tipe', '===', 'addon');
+
+                                $vPrices = $ukuranItems->isNotEmpty() ? $ukuranItems->pluck('harga')->all() : $menu->variants->pluck('harga')->all();
+                                $minHarga = count($vPrices) > 0 ? min($vPrices) : ($menu->harga_menu ?? 0);
+                                $maxHarga = count($vPrices) > 0 ? max($vPrices) : ($menu->harga_menu ?? 0);
                             @endphp
                             <p style="font-size:1rem;font-weight:800;color:var(--accent-light);margin-bottom:8px">
                                 @if($minHarga == $maxHarga)
@@ -152,17 +156,35 @@
                                     Rp {{ number_format($minHarga, 0, ',', '.') }} - {{ number_format($maxHarga, 0, ',', '.') }}
                                 @endif
                             </p>
-                            <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:8px;margin-bottom:10px">
-                                <span style="font-size:0.7rem;font-weight:700;color:var(--accent-light);display:block;margin-bottom:4px">
-                                    <i class="bi bi-diagram-3-fill me-1"></i> {{ $menu->variants->count() }} Pilihan Varian:
-                                </span>
-                                <div style="display:flex;flex-wrap:wrap;gap:4px">
-                                    @foreach($menu->variants as $v)
-                                        <span style="font-size:0.68rem;background:rgba(108,71,255,0.15);color:#d1c4e9;padding:2px 8px;border-radius:6px;border:1px solid rgba(108,71,255,0.25)">
-                                            {{ $v->nama_varian }}: <b>Rp {{ number_format($v->harga, 0, ',', '.') }}</b>
+                            <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:8px;margin-bottom:10px;display:flex;flex-direction:column;gap:6px">
+                                @if($ukuranItems->isNotEmpty())
+                                    <div>
+                                        <span style="font-size:0.68rem;font-weight:700;color:#c084fc;display:block;margin-bottom:3px">
+                                            <i class="bi bi-diagram-3-fill me-1"></i> {{ $ukuranItems->count() }} Ukuran / Rasa:
                                         </span>
-                                    @endforeach
-                                </div>
+                                        <div style="display:flex;flex-wrap:wrap;gap:4px">
+                                            @foreach($ukuranItems as $v)
+                                                <span style="font-size:0.68rem;background:rgba(108,71,255,0.15);color:#d1c4e9;padding:2px 8px;border-radius:6px;border:1px solid rgba(108,71,255,0.25)">
+                                                    {{ $v->nama_varian }}: <b>Rp {{ number_format($v->harga, 0, ',', '.') }}</b>
+                                                </span>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                @endif
+                                @if($toppingItems->isNotEmpty())
+                                    <div>
+                                        <span style="font-size:0.68rem;font-weight:700;color:#00ff94;display:block;margin-bottom:3px">
+                                            <i class="bi bi-plus-square-dotted me-1"></i> {{ $toppingItems->count() }} Topping / Ekstra:
+                                        </span>
+                                        <div style="display:flex;flex-wrap:wrap;gap:4px">
+                                            @foreach($toppingItems as $v)
+                                                <span style="font-size:0.68rem;background:rgba(0,255,148,0.1);color:#00ff94;padding:2px 8px;border-radius:6px;border:1px solid rgba(0,255,148,0.25)">
+                                                    {{ $v->nama_varian }}: <b>+Rp {{ number_format($v->harga, 0, ',', '.') }}</b>
+                                                </span>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                @endif
                             </div>
                         @else
                             <p style="font-size:1rem;font-weight:800;color:var(--accent-light);margin-bottom:12px">Rp {{ number_format($menu->harga_menu, 0, ',', '.') }}</p>
