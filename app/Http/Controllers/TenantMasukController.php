@@ -161,40 +161,43 @@ class TenantMasukController extends Controller
                         'foto_menu_path' => $fotoMenuPath,
                     ]);
 
-                    // 1. Simpan Pilihan Ukuran jika ada
-                    if ($request->has('ukuran_nama') && isset($request->ukuran_nama[$index])) {
-                        foreach ($request->ukuran_nama[$index] as $uIdx => $uNama) {
-                            if (!empty(trim($uNama))) {
-                                \App\Models\MenuVariant::create([
-                                    'menu_tenant_id' => $menuCreated->id,
-                                    'nama_varian'    => trim($uNama),
-                                    'harga'          => $request->ukuran_harga[$index][$uIdx] ?? 0,
-                                    'tipe'           => 'ukuran',
-                                ]);
-                            }
-                        }
-                    }
-
-                    // 2. Simpan Varian Rasa / Jenis jika ada
+                    // 1. Simpan Varian Rasa & Ukurannya (Model B)
                     if ($request->has('varian_nama') && isset($request->varian_nama[$index])) {
                         foreach ($request->varian_nama[$index] as $vIdx => $vNama) {
                             if (!empty(trim($vNama))) {
-                                \App\Models\MenuVariant::create([
+                                $varianModel = \App\Models\MenuVariant::create([
                                     'menu_tenant_id' => $menuCreated->id,
+                                    'parent_id'      => null,
                                     'nama_varian'    => trim($vNama),
                                     'harga'          => $request->varian_harga[$index][$vIdx] ?? 0,
                                     'tipe'           => 'varian',
                                 ]);
+
+                                // Simpan sub-ukuran jika ada di dalam rasa ini
+                                if ($request->has('ukuran_nama') && isset($request->ukuran_nama[$index][$vIdx])) {
+                                    foreach ($request->ukuran_nama[$index][$vIdx] as $uIdx => $uNama) {
+                                        if (!empty(trim($uNama))) {
+                                            \App\Models\MenuVariant::create([
+                                                'menu_tenant_id' => $menuCreated->id,
+                                                'parent_id'      => $varianModel->id,
+                                                'nama_varian'    => trim($uNama),
+                                                'harga'          => $request->ukuran_harga[$index][$vIdx][$uIdx] ?? 0,
+                                                'tipe'           => 'ukuran',
+                                            ]);
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
 
-                    // 3. Simpan Topping / Addon Menu jika ada
+                    // 2. Simpan Topping / Addon Menu jika ada
                     if ($request->has('topping_nama') && isset($request->topping_nama[$index])) {
                         foreach ($request->topping_nama[$index] as $tIdx => $tNama) {
                             if (!empty(trim($tNama))) {
                                 \App\Models\MenuVariant::create([
                                     'menu_tenant_id' => $menuCreated->id,
+                                    'parent_id'      => null,
                                     'nama_varian'    => trim($tNama),
                                     'harga'          => $request->topping_harga[$index][$tIdx] ?? 0,
                                     'tipe'           => 'addon',
@@ -363,43 +366,45 @@ class TenantMasukController extends Controller
                         'foto_menu_path' => $fotoMenuPath,
                     ]);
 
-                    // Sync Varian / Ukuran / Topping Menu
+                    // Sync Varian Rasa & Ukurannya serta Topping
                     $menu->variants()->delete();
 
-                    // 1. Ukuran
-                    if ($request->has('ukuran_nama') && isset($request->ukuran_nama[$index])) {
-                        foreach ($request->ukuran_nama[$index] as $uIdx => $uNama) {
-                            if (!empty(trim($uNama))) {
-                                \App\Models\MenuVariant::create([
-                                    'menu_tenant_id' => $menu->id,
-                                    'nama_varian'    => trim($uNama),
-                                    'harga'          => $request->ukuran_harga[$index][$uIdx] ?? 0,
-                                    'tipe'           => 'ukuran',
-                                ]);
-                            }
-                        }
-                    }
-
-                    // 2. Varian Rasa
+                    // 1. Varian Rasa & Ukuran
                     if ($request->has('varian_nama') && isset($request->varian_nama[$index])) {
                         foreach ($request->varian_nama[$index] as $vIdx => $vNama) {
                             if (!empty(trim($vNama))) {
-                                \App\Models\MenuVariant::create([
+                                $varianModel = \App\Models\MenuVariant::create([
                                     'menu_tenant_id' => $menu->id,
+                                    'parent_id'      => null,
                                     'nama_varian'    => trim($vNama),
                                     'harga'          => $request->varian_harga[$index][$vIdx] ?? 0,
                                     'tipe'           => 'varian',
                                 ]);
+
+                                if ($request->has('ukuran_nama') && isset($request->ukuran_nama[$index][$vIdx])) {
+                                    foreach ($request->ukuran_nama[$index][$vIdx] as $uIdx => $uNama) {
+                                        if (!empty(trim($uNama))) {
+                                            \App\Models\MenuVariant::create([
+                                                'menu_tenant_id' => $menu->id,
+                                                'parent_id'      => $varianModel->id,
+                                                'nama_varian'    => trim($uNama),
+                                                'harga'          => $request->ukuran_harga[$index][$vIdx][$uIdx] ?? 0,
+                                                'tipe'           => 'ukuran',
+                                            ]);
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
 
-                    // 3. Topping
+                    // 2. Topping
                     if ($request->has('topping_nama') && isset($request->topping_nama[$index])) {
                         foreach ($request->topping_nama[$index] as $tIdx => $tNama) {
                             if (!empty(trim($tNama))) {
                                 \App\Models\MenuVariant::create([
                                     'menu_tenant_id' => $menu->id,
+                                    'parent_id'      => null,
                                     'nama_varian'    => trim($tNama),
                                     'harga'          => $request->topping_harga[$index][$tIdx] ?? 0,
                                     'tipe'           => 'addon',
@@ -436,28 +441,30 @@ class TenantMasukController extends Controller
                         'foto_menu_path'  => $fotoMenuPath,
                     ]);
 
-                    if ($request->has('ukuran_nama') && isset($request->ukuran_nama[$index])) {
-                        foreach ($request->ukuran_nama[$index] as $uIdx => $uNama) {
-                            if (!empty(trim($uNama))) {
-                                \App\Models\MenuVariant::create([
-                                    'menu_tenant_id' => $newMenu->id,
-                                    'nama_varian'    => trim($uNama),
-                                    'harga'          => $request->ukuran_harga[$index][$uIdx] ?? 0,
-                                    'tipe'           => 'ukuran',
-                                ]);
-                            }
-                        }
-                    }
-
                     if ($request->has('varian_nama') && isset($request->varian_nama[$index])) {
                         foreach ($request->varian_nama[$index] as $vIdx => $vNama) {
                             if (!empty(trim($vNama))) {
-                                \App\Models\MenuVariant::create([
+                                $varianModel = \App\Models\MenuVariant::create([
                                     'menu_tenant_id' => $newMenu->id,
+                                    'parent_id'      => null,
                                     'nama_varian'    => trim($vNama),
                                     'harga'          => $request->varian_harga[$index][$vIdx] ?? 0,
                                     'tipe'           => 'varian',
                                 ]);
+
+                                if ($request->has('ukuran_nama') && isset($request->ukuran_nama[$index][$vIdx])) {
+                                    foreach ($request->ukuran_nama[$index][$vIdx] as $uIdx => $uNama) {
+                                        if (!empty(trim($uNama))) {
+                                            \App\Models\MenuVariant::create([
+                                                'menu_tenant_id' => $newMenu->id,
+                                                'parent_id'      => $varianModel->id,
+                                                'nama_varian'    => trim($uNama),
+                                                'harga'          => $request->ukuran_harga[$index][$vIdx][$uIdx] ?? 0,
+                                                'tipe'           => 'ukuran',
+                                            ]);
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -467,6 +474,7 @@ class TenantMasukController extends Controller
                             if (!empty(trim($tNama))) {
                                 \App\Models\MenuVariant::create([
                                     'menu_tenant_id' => $newMenu->id,
+                                    'parent_id'      => null,
                                     'nama_varian'    => trim($tNama),
                                     'harga'          => $request->topping_harga[$index][$tIdx] ?? 0,
                                     'tipe'           => 'addon',

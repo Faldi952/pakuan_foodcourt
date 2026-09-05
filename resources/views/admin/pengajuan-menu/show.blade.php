@@ -190,80 +190,90 @@
                                 {{ $m['nama_menu'] ?? '-' }}
                             </h4>
 
-                            @if(!empty($m['variants']) && count($m['variants']) > 0)
-                                @php
-                                    $ukuranItems = array_filter($m['variants'], fn($v) => ($v['tipe'] ?? '') === 'ukuran');
-                                    $rasaItems = array_filter($m['variants'], fn($v) => ($v['tipe'] ?? 'varian') === 'varian');
-                                    $toppingItems = array_filter($m['variants'], fn($v) => ($v['tipe'] ?? '') === 'addon');
-                                    
-                                    $basePriceGroup = count($ukuranItems) > 0 ? $ukuranItems : (count($rasaItems) > 0 ? $rasaItems : $m['variants']);
-                                    $vPrices = array_column($basePriceGroup, 'harga');
-                                    $minP = count($vPrices) > 0 ? min($vPrices) : ($m['harga_menu'] ?? 0);
-                                    $maxP = count($vPrices) > 0 ? max($vPrices) : ($m['harga_menu'] ?? 0);
-                                @endphp
-                                <p style="font-size:1.05rem;font-weight:800;color:var(--accent-light);margin-bottom:10px">
-                                    @if($minP == $maxP)
-                                        Rp {{ number_format($minP, 0, ',', '.') }}
-                                    @else
-                                        Rp {{ number_format($minP, 0, ',', '.') }} - {{ number_format($maxP, 0, ',', '.') }}
-                                    @endif
-                                </p>
+                            @php
+                                $hasVariants = (!empty($m['variants']) && count($m['variants']) > 0);
+                                $hasToppings = (!empty($m['toppings']) && count($m['toppings']) > 0);
 
+                                // Kumpulkan semua harga ukuran / varian untuk rentang harga
+                                $allPrices = [];
+                                if ($hasVariants) {
+                                    foreach ($m['variants'] as $v) {
+                                        if (!empty($v['ukurans']) && count($v['ukurans']) > 0) {
+                                            foreach ($v['ukurans'] as $u) {
+                                                $allPrices[] = $u['harga'];
+                                            }
+                                        } else {
+                                            $allPrices[] = $v['harga'] ?? 0;
+                                        }
+                                    }
+                                } else {
+                                    $allPrices[] = $m['harga_menu'] ?? 0;
+                                }
+
+                                $minP = count($allPrices) > 0 ? min($allPrices) : ($m['harga_menu'] ?? 0);
+                                $maxP = count($allPrices) > 0 ? max($allPrices) : ($m['harga_menu'] ?? 0);
+                            @endphp
+
+                            <p style="font-size:1.05rem;font-weight:800;color:var(--accent-light);margin-bottom:10px">
+                                @if($minP == $maxP)
+                                    Rp {{ number_format($minP, 0, ',', '.') }}
+                                @else
+                                    Rp {{ number_format($minP, 0, ',', '.') }} - {{ number_format($maxP, 0, ',', '.') }}
+                                @endif
+                            </p>
+
+                            @if($hasVariants || $hasToppings)
                                 <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:10px;margin-top:auto;display:flex;flex-direction:column;gap:8px">
-                                    @if(count($ukuranItems) > 0)
-                                        <div>
-                                            <span style="font-size:0.72rem;font-weight:700;color:#06b6d4;display:block;margin-bottom:4px">
-                                                <i class="bi bi-aspect-ratio me-1"></i> Ukuran ({{ count($ukuranItems) }}):
-                                            </span>
-                                            <div style="display:flex;flex-direction:column;gap:3px">
-                                                @foreach($ukuranItems as $v)
-                                                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.75rem;background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.2);padding:3px 8px;border-radius:6px">
-                                                        <span style="color:#e2e8f0">{{ $v['nama_varian'] }}</span>
-                                                        <span style="font-weight:700;color:#06b6d4">Rp {{ number_format($v['harga'], 0, ',', '.') }}</span>
-                                                    </div>
-                                                @endforeach
-                                            </div>
-                                        </div>
-                                    @endif
-
-                                    @if(count($rasaItems) > 0)
+                                    {{-- Varian Rasa & Ukurannya --}}
+                                    @if($hasVariants)
                                         <div>
                                             <span style="font-size:0.72rem;font-weight:700;color:#c084fc;display:block;margin-bottom:4px">
-                                                <i class="bi bi-palette-fill me-1"></i> Varian Rasa ({{ count($rasaItems) }}):
+                                                <i class="bi bi-diagram-3-fill me-1"></i> Pilihan Varian Rasa ({{ count($m['variants']) }}):
                                             </span>
-                                            <div style="display:flex;flex-direction:column;gap:3px">
-                                                @foreach($rasaItems as $v)
-                                                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.75rem;background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.2);padding:3px 8px;border-radius:6px">
-                                                        <span style="color:#e2e8f0">{{ $v['nama_varian'] }}</span>
-                                                        <span style="font-weight:700;color:#c084fc">
-                                                            {{ $v['harga'] > 0 ? '+Rp ' . number_format($v['harga'], 0, ',', '.') : 'Standar' }}
-                                                        </span>
+                                            <div style="display:flex;flex-direction:column;gap:5px">
+                                                @foreach($m['variants'] as $v)
+                                                    <div style="background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.2);padding:5px 8px;border-radius:6px">
+                                                        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.75rem">
+                                                            <strong style="color:#e2e8f0">{{ $v['nama_varian'] }}</strong>
+                                                            @if(empty($v['ukurans']) || count($v['ukurans']) == 0)
+                                                                <span style="font-weight:700;color:#c084fc">
+                                                                    {{ ($v['harga'] ?? 0) > 0 ? 'Rp ' . number_format($v['harga'], 0, ',', '.') : 'Standar' }}
+                                                                </span>
+                                                            @endif
+                                                        </div>
+
+                                                        @if(!empty($v['ukurans']) && count($v['ukurans']) > 0)
+                                                            <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;padding-top:4px;border-top:1px dashed rgba(255,255,255,0.08)">
+                                                                @foreach($v['ukurans'] as $u)
+                                                                    <span style="font-size:0.68rem;background:rgba(6,182,212,0.15);color:#06b6d4;padding:1px 6px;border-radius:4px;border:1px solid rgba(6,182,212,0.3)">
+                                                                        {{ $u['nama_ukuran'] }}: <b>Rp {{ number_format($u['harga'], 0, ',', '.') }}</b>
+                                                                    </span>
+                                                                @endforeach
+                                                            </div>
+                                                        @endif
                                                     </div>
                                                 @endforeach
                                             </div>
                                         </div>
                                     @endif
 
-                                    @if(count($toppingItems) > 0)
+                                    {{-- Topping Ekstra --}}
+                                    @if($hasToppings)
                                         <div>
                                             <span style="font-size:0.72rem;font-weight:700;color:#00ff94;display:block;margin-bottom:4px">
-                                                <i class="bi bi-plus-square-dotted me-1"></i> Topping Ekstra ({{ count($toppingItems) }}):
+                                                <i class="bi bi-plus-square-dotted me-1"></i> Topping Ekstra ({{ count($m['toppings']) }}):
                                             </span>
                                             <div style="display:flex;flex-direction:column;gap:3px">
-                                                @foreach($toppingItems as $v)
+                                                @foreach($m['toppings'] as $t)
                                                     <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.75rem;background:rgba(0,255,148,0.05);border:1px solid rgba(0,255,148,0.15);padding:3px 8px;border-radius:6px">
-                                                        <span style="color:#e2e8f0">{{ $v['nama_varian'] }}</span>
-                                                        <span style="font-weight:700;color:#00ff94">+Rp {{ number_format($v['harga'], 0, ',', '.') }}</span>
+                                                        <span style="color:#e2e8f0">{{ $t['nama_topping'] }}</span>
+                                                        <span style="font-weight:700;color:#00ff94">+Rp {{ number_format($t['harga'], 0, ',', '.') }}</span>
                                                     </div>
                                                 @endforeach
                                             </div>
                                         </div>
                                     @endif
                                 </div>
-                            @else
-                                <p style="font-size:1.05rem;font-weight:800;color:#00ff94;margin-bottom:10px">
-                                    Rp {{ number_format($m['harga_menu'] ?? 0, 0, ',', '.') }}
-                                </p>
                             @endif
 
                             @if(!empty($m['kategori_menu']))

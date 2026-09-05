@@ -88,13 +88,44 @@ class AdminMenuSubmissionController extends Controller
                     'foto_menu_path' => $item['foto_path'] ?? null,
                 ]);
 
+                // Simpan Varian Rasa & Ukuran di bawahnya
                 if (!empty($item['variants']) && is_array($item['variants'])) {
                     foreach ($item['variants'] as $v) {
-                        MenuVariant::create([
+                        // Jika tipe varian rasa (atau legacy tanpa tipe)
+                        $tipe = $v['tipe'] ?? 'varian';
+                        
+                        $varianModel = MenuVariant::create([
                             'menu_tenant_id' => $menu->id,
+                            'parent_id' => null,
                             'nama_varian' => $v['nama_varian'],
                             'harga' => $v['harga'] ?? 0,
-                            'tipe' => $v['tipe'] ?? 'varian',
+                            'tipe' => $tipe,
+                        ]);
+
+                        // Simpan sub-ukuran jika ada di dalam varian rasa ini
+                        if (!empty($v['ukurans']) && is_array($v['ukurans'])) {
+                            foreach ($v['ukurans'] as $u) {
+                                MenuVariant::create([
+                                    'menu_tenant_id' => $menu->id,
+                                    'parent_id' => $varianModel->id,
+                                    'nama_varian' => $u['nama_ukuran'] ?? $u['nama_varian'],
+                                    'harga' => $u['harga'] ?? 0,
+                                    'tipe' => 'ukuran',
+                                ]);
+                            }
+                        }
+                    }
+                }
+
+                // Simpan Topping / Tambahan Ekstra di menu ini
+                if (!empty($item['toppings']) && is_array($item['toppings'])) {
+                    foreach ($item['toppings'] as $t) {
+                        MenuVariant::create([
+                            'menu_tenant_id' => $menu->id,
+                            'parent_id' => null,
+                            'nama_varian' => $t['nama_topping'] ?? $t['nama_varian'],
+                            'harga' => $t['harga'] ?? 0,
+                            'tipe' => 'addon',
                         ]);
                     }
                 }

@@ -42,6 +42,53 @@ class TenantMenuSubmissionController extends Controller
                 'foto_tenant_url' => $tenant->foto_tenant_path ? asset('storage/' . $tenant->foto_tenant_path) : null,
             ],
             'menus' => $tenant->menus->map(function ($m) {
+                // Kelompokkan: rasa (tipe varian), ukuran (tipe ukuran dengan parent_id), dan topping (tipe addon)
+                $rasaList = $m->variants->where('tipe', '===', 'varian');
+                $toppingList = $m->variants->where('tipe', '===', 'addon');
+                
+                // Fallback untuk varian legacy tanpa parent_id jika ada
+                $formattedVariants = [];
+
+                foreach ($rasaList as $r) {
+                    $ukurans = $m->variants->where('tipe', '===', 'ukuran')->where('parent_id', $r->id)->map(function ($u) {
+                        return [
+                            'id' => $u->id,
+                            'nama_ukuran' => $u->nama_varian,
+                            'harga' => $u->harga,
+                        ];
+                    })->values()->all();
+
+                    $formattedVariants[] = [
+                        'id' => $r->id,
+                        'nama_varian' => $r->nama_varian,
+                        'harga' => $r->harga,
+                        'tipe' => 'varian',
+                        'ukurans' => $ukurans,
+                    ];
+                }
+
+                // Jika ada rasa legacy yang belum tercakup
+                if ($rasaList->isEmpty() && $m->variants->where('tipe', '!=', 'addon')->isNotEmpty()) {
+                    foreach ($m->variants->where('tipe', '!=', 'addon') as $legacyV) {
+                        $formattedVariants[] = [
+                            'id' => $legacyV->id,
+                            'nama_varian' => $legacyV->nama_varian,
+                            'harga' => $legacyV->harga,
+                            'tipe' => 'varian',
+                            'ukurans' => [],
+                        ];
+                    }
+                }
+
+                $formattedToppings = $toppingList->map(function ($t) {
+                    return [
+                        'id' => $t->id,
+                        'nama_topping' => $t->nama_varian,
+                        'harga' => $t->harga,
+                        'tipe' => 'addon',
+                    ];
+                })->values()->all();
+
                 return [
                     'id' => $m->id,
                     'nama_menu' => $m->nama_menu,
@@ -50,13 +97,8 @@ class TenantMenuSubmissionController extends Controller
                     'kategori_menu' => $m->kategori_menu,
                     'foto_url' => $m->foto_menu_path ? asset('storage/' . $m->foto_menu_path) : null,
                     'foto_path' => $m->foto_menu_path,
-                    'variants' => $m->variants->map(function ($v) {
-                        return [
-                            'nama_varian' => $v->nama_varian,
-                            'harga' => $v->harga,
-                            'tipe' => $v->tipe ?? 'varian',
-                        ];
-                    }),
+                    'variants' => $formattedVariants,
+                    'toppings' => $formattedToppings,
                 ];
             }),
         ]);
@@ -97,17 +139,24 @@ class TenantMenuSubmissionController extends Controller
             $fotoTenantPath = $tenant->foto_tenant_path;
         }
 
-        // Susun payload daftar menu & varian & topping
+        // Susun payload daftar menu & varian (dengan nested ukuran) & topping
         $menusPayload = [];
         $namaMenus = $request->input('nama_menu', []);
         $hargaMenus = $request->input('harga_menu', []);
         $jenisMenus = $request->input('jenis_menu', []);
         $kategoriMenus = $request->input('kategori_menu', []);
         $existingFotoPaths = $request->input('existing_foto_menu', []);
-        $ukuranNamas = $request->input('ukuran_nama', []);
-        $ukuranHargas = $request->input('ukuran_harga', []);
+
+        // Input varian rasa & ukuran per varian
+        // varian_nama[$mIdx][$vIdx], varian_harga[$mIdx][$vIdx]
+        // ukuran_nama[$mIdx][$vIdx][], ukuran_harga[$mIdx][$vIdx][]
         $varianNamas = $request->input('varian_nama', []);
         $varianHargas = $request->input('varian_harga', []);
+        $ukuranNamas = $request->input('ukuran_nama', []);
+        $ukuranHargas = $request->input('ukuran_harga', []);
+
+        // Input topping per menu
+        // topping_nama[$mIdx][], topping_harga[$mIdx][]
         $toppingNamas = $request->input('topping_nama', []);
         $toppingHargas = $request->input('topping_harga', []);
 
@@ -120,38 +169,41 @@ class TenantMenuSubmissionController extends Controller
             }
 
             $variants = [];
-            // 1. Pilihan Ukuran (Opsional)
-            if (isset($ukuranNamas[$idx]) && is_array($ukuranNamas[$idx])) {
-                foreach ($ukuranNamas[$idx] as $uIdx => $uNama) {
-                    if (!empty(trim($uNama))) {
-                        $variants[] = [
-                            'nama_varian' => trim($uNama),
-                            'harga' => isset($ukuranHargas[$idx][$uIdx]) ? (int) $ukuranHargas[$idx][$uIdx] : 0,
-                            'tipe' => 'ukuran',
-                        ];
-                    }
-                }
-            }
 
-            // 2. Varian Rasa / Jenis (Opsional)
+            // 1. Varian Rasa & Ukuran di dalam Varian Rasa tersebut
             if (isset($varianNamas[$idx]) && is_array($varianNamas[$idx])) {
                 foreach ($varianNamas[$idx] as $vIdx => $vNama) {
                     if (!empty(trim($vNama))) {
+                        $subUkurans = [];
+                        if (isset($ukuranNamas[$idx][$vIdx]) && is_array($ukuranNamas[$idx][$vIdx])) {
+                            foreach ($ukuranNamas[$idx][$vIdx] as $uIdx => $uNama) {
+                                if (!empty(trim($uNama))) {
+                                    $subUkurans[] = [
+                                        'nama_ukuran' => trim($uNama),
+                                        'harga' => isset($ukuranHargas[$idx][$vIdx][$uIdx]) ? (int) $ukuranHargas[$idx][$vIdx][$uIdx] : 0,
+                                        'tipe' => 'ukuran',
+                                    ];
+                                }
+                            }
+                        }
+
                         $variants[] = [
                             'nama_varian' => trim($vNama),
                             'harga' => isset($varianHargas[$idx][$vIdx]) ? (int) $varianHargas[$idx][$vIdx] : 0,
                             'tipe' => 'varian',
+                            'ukurans' => $subUkurans,
                         ];
                     }
                 }
             }
 
-            // 3. Topping / Add-on (Opsional)
+            // 2. Topping Ekstra (Tingkat Menu)
+            $toppings = [];
             if (isset($toppingNamas[$idx]) && is_array($toppingNamas[$idx])) {
                 foreach ($toppingNamas[$idx] as $tIdx => $tNama) {
                     if (!empty(trim($tNama))) {
-                        $variants[] = [
-                            'nama_varian' => trim($tNama),
+                        $toppings[] = [
+                            'nama_topping' => trim($tNama),
                             'harga' => isset($toppingHargas[$idx][$tIdx]) ? (int) $toppingHargas[$idx][$tIdx] : 0,
                             'tipe' => 'addon',
                         ];
@@ -166,6 +218,7 @@ class TenantMenuSubmissionController extends Controller
                 'kategori_menu' => $kategoriMenus[$idx] ?? null,
                 'foto_path' => $fotoMenuPath,
                 'variants' => $variants,
+                'toppings' => $toppings,
             ];
         }
 

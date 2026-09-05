@@ -142,14 +142,15 @@
                         <p style="font-size:0.9rem;font-weight:700;color:#fff;margin-bottom:4px">{{ $menu->nama_menu }}</p>
                         @if($menu->variants && $menu->variants->isNotEmpty())
                             @php
-                                $ukuranItems = $menu->variants->where('tipe', '===', 'ukuran');
-                                $rasaItems = $menu->variants->filter(fn($v) => $v->tipe === 'varian' || (!$v->tipe && $v->tipe !== 'addon' && $v->tipe !== 'ukuran'));
+                                $rasaItems = $menu->variants->where('tipe', '===', 'varian');
+                                $legacyVariants = $menu->variants->whereNotIn('tipe', ['ukuran', 'addon', 'varian']);
+                                $allRasaItems = $rasaItems->merge($legacyVariants);
                                 $toppingItems = $menu->variants->where('tipe', '===', 'addon');
 
-                                $basePriceGroup = $ukuranItems->isNotEmpty() ? $ukuranItems : ($rasaItems->isNotEmpty() ? $rasaItems : $menu->variants);
-                                $vPrices = $basePriceGroup->pluck('harga')->all();
-                                $minHarga = count($vPrices) > 0 ? min($vPrices) : ($menu->harga_menu ?? 0);
-                                $maxHarga = count($vPrices) > 0 ? max($vPrices) : ($menu->harga_menu ?? 0);
+                                // Hitung min & max dari semua ukuran / varian
+                                $allPrices = $menu->variants->where('tipe', '!=', 'addon')->pluck('harga')->all();
+                                $minHarga = count($allPrices) > 0 ? min($allPrices) : ($menu->harga_menu ?? 0);
+                                $maxHarga = count($allPrices) > 0 ? max($allPrices) : ($menu->harga_menu ?? 0);
                             @endphp
                             <p style="font-size:1rem;font-weight:800;color:var(--accent-light);margin-bottom:8px">
                                 @if($minHarga == $maxHarga)
@@ -159,30 +160,35 @@
                                 @endif
                             </p>
                             <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:8px;margin-bottom:10px;display:flex;flex-direction:column;gap:6px">
-                                @if($ukuranItems->isNotEmpty())
-                                    <div>
-                                        <span style="font-size:0.68rem;font-weight:700;color:#06b6d4;display:block;margin-bottom:3px">
-                                            <i class="bi bi-aspect-ratio me-1"></i> {{ $ukuranItems->count() }} Ukuran:
-                                        </span>
-                                        <div style="display:flex;flex-wrap:wrap;gap:4px">
-                                            @foreach($ukuranItems as $v)
-                                                <span style="font-size:0.68rem;background:rgba(6,182,212,0.12);color:#06b6d4;padding:2px 8px;border-radius:6px;border:1px solid rgba(6,182,212,0.25)">
-                                                    {{ $v->nama_varian }}: <b>Rp {{ number_format($v->harga, 0, ',', '.') }}</b>
-                                                </span>
-                                            @endforeach
-                                        </div>
-                                    </div>
-                                @endif
-                                @if($rasaItems->isNotEmpty())
+                                @if($allRasaItems->isNotEmpty())
                                     <div>
                                         <span style="font-size:0.68rem;font-weight:700;color:#c084fc;display:block;margin-bottom:3px">
-                                            <i class="bi bi-palette-fill me-1"></i> {{ $rasaItems->count() }} Varian Rasa:
+                                            <i class="bi bi-diagram-3-fill me-1"></i> {{ $allRasaItems->count() }} Varian Rasa:
                                         </span>
-                                        <div style="display:flex;flex-wrap:wrap;gap:4px">
-                                            @foreach($rasaItems as $v)
-                                                <span style="font-size:0.68rem;background:rgba(168,85,247,0.12);color:#d1c4e9;padding:2px 8px;border-radius:6px;border:1px solid rgba(168,85,247,0.25)">
-                                                    {{ $v->nama_varian }}: <b>{{ $v->harga > 0 ? '+Rp ' . number_format($v->harga, 0, ',', '.') : 'Standar' }}</b>
-                                                </span>
+                                        <div style="display:flex;flex-direction:column;gap:4px">
+                                            @foreach($allRasaItems as $v)
+                                                @php
+                                                    $subUkurans = $menu->variants->where('tipe', '===', 'ukuran')->where('parent_id', $v->id);
+                                                @endphp
+                                                <div style="background:rgba(168,85,247,0.1);padding:4px 8px;border-radius:6px;border:1px solid rgba(168,85,247,0.2)">
+                                                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.7rem">
+                                                        <strong style="color:#d1c4e9">{{ $v->nama_varian }}</strong>
+                                                        @if($subUkurans->isEmpty())
+                                                            <span style="color:#c084fc;font-weight:700">
+                                                                {{ $v->harga > 0 ? 'Rp ' . number_format($v->harga, 0, ',', '.') : 'Standar' }}
+                                                            </span>
+                                                        @endif
+                                                    </div>
+                                                    @if($subUkurans->isNotEmpty())
+                                                        <div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:3px;padding-top:3px;border-top:1px dashed rgba(255,255,255,0.08)">
+                                                            @foreach($subUkurans as $u)
+                                                                <span style="font-size:0.65rem;background:rgba(6,182,212,0.15);color:#06b6d4;padding:1px 6px;border-radius:4px;border:1px solid rgba(6,182,212,0.3)">
+                                                                    {{ $u->nama_varian }}: <b>Rp {{ number_format($u->harga, 0, ',', '.') }}</b>
+                                                                </span>
+                                                            @endforeach
+                                                        </div>
+                                                    @endif
+                                                </div>
                                             @endforeach
                                         </div>
                                     </div>

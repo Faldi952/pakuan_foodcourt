@@ -11,6 +11,7 @@ class MenuVariant extends Model
 
     protected $fillable = [
         'menu_tenant_id',
+        'parent_id',
         'nama_varian',
         'harga',
         'tipe',
@@ -18,10 +19,21 @@ class MenuVariant extends Model
 
     protected $casts = [
         'harga' => 'integer',
+        'parent_id' => 'integer',
     ];
 
     public function menuTenant()
     {
         return $this->belongsTo(MenuTenant::class, 'menu_tenant_id');
+    }
+
+    public function parent()
+    {
+        return $this->belongsTo(MenuVariant::class, 'parent_id');
+    }
+
+    public function ukurans()
+    {
+        return $this->hasMany(MenuVariant::class, 'parent_id');
     }
 }
