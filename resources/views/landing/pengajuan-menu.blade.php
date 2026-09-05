@@ -55,14 +55,22 @@
         margin-bottom: 12px;
     }
 
-    .title-gradient-3d {
+    .title-dark-3d {
         font-size: clamp(1.8rem, 4.5vw, 2.7rem);
         font-weight: 900;
-        background: linear-gradient(135deg, #ffffff 30%, #a89ce0 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+        color: #0f172a !important;
         letter-spacing: -0.02em;
         margin-bottom: 8px;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .subtitle-dark-3d {
+        color: #1e293b !important;
+        font-size: 0.95rem;
+        font-weight: 600;
+        max-width: 620px;
+        margin: 0 auto;
+        line-height: 1.6;
     }
 
     /* ========== LIVE SEARCH TENANT AUTOCOMPLETE ========== */
@@ -179,31 +187,51 @@
 
     /* ========== FORM CONTROLS ========== */
     .form-label-3d {
-        font-size: 0.8rem;
+        font-size: 0.82rem;
         font-weight: 700;
-        color: #cbd5e1;
+        color: #ffffff !important;
         margin-bottom: 6px;
         display: block;
         text-transform: uppercase;
         letter-spacing: 0.03em;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    }
+
+    .form-label-yellow {
+        color: #facc15 !important;
+    }
+
+    .form-label-green {
+        color: #4ade80 !important;
+    }
+
+    .form-label-red {
+        color: #f87171 !important;
     }
 
     .input-3d-glow {
         width: 100%;
-        background: rgba(10, 14, 28, 0.75);
-        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: rgba(10, 14, 28, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.22);
         border-radius: 14px;
         padding: 11px 16px;
-        color: #fff;
+        color: #ffffff !important;
         font-size: 0.9rem;
+        font-weight: 500;
         transition: all 0.25s ease;
         outline: none;
     }
 
+    .input-3d-glow::placeholder {
+        color: #94a3b8 !important;
+        font-weight: 400;
+    }
+
     .input-3d-glow:focus {
         border-color: #00ff94;
-        box-shadow: 0 0 0 3px rgba(0, 255, 148, 0.2);
-        background: rgba(10, 14, 28, 0.95);
+        box-shadow: 0 0 0 3px rgba(0, 255, 148, 0.25);
+        background: rgba(10, 14, 28, 0.98);
+        color: #ffffff !important;
     }
 
     select.input-3d-glow option {
@@ -321,13 +349,13 @@
 </style>
 
 <div class="submit-page-wrap">
-    {{-- HEADER 3D --}}
+    {{-- HEADER 3D (Warna Hitam Pekat Sesuai Request) --}}
     <div class="text-center mb-5">
         <span class="badge-glow-3d">
             <i class="bi bi-shield-check"></i> Portal Mitra Tenant • Pakuan Food Court
         </span>
-        <h1 class="title-gradient-3d">Input & Lengkapi Data Menu</h1>
-        <p style="color: #94a3b8; font-size: 0.95rem; max-width: 620px; margin: 0 auto; line-height: 1.6;">
+        <h1 class="title-dark-3d">Input & Lengkapi Data Menu</h1>
+        <p class="subtitle-dark-3d">
             Ketik nama gerai/kios Anda di bawah untuk memuat menu secara otomatis. Perbaiki harga, hapus menu lama, atau tambahkan menu baru beserta varian rasa.
         </p>
     </div>
@@ -611,10 +639,10 @@
         });
 
         card.innerHTML = `
-            <div class="d-flex justify-content-between align-items-center mb-3 pb-2" style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-2" style="border-bottom: 1px solid rgba(255,255,255,0.12);">
                 <div class="d-flex align-items-center gap-2">
-                    <span class="badge" style="background:linear-gradient(135deg,#6c47ff,#00d8ff);color:#fff;font-family:monospace;font-size:0.8rem;padding:4px 10px;border-radius:8px">#${mIdx + 1}</span>
-                    <span class="fw-bold text-white fs-6">Data Menu</span>
+                    <span class="badge" style="background:linear-gradient(135deg,#6c47ff,#00d8ff);color:#ffffff;font-family:monospace;font-size:0.82rem;padding:5px 12px;border-radius:8px;font-weight:700">Menu #${mIdx + 1}</span>
+                    <span class="fw-bold text-white fs-6">Informasi Menu</span>
                 </div>
                 <button type="button" onclick="this.closest('.menu-card-3d').remove()" class="btn-delete-menu-3d" title="Hapus menu ini">
                     <i class="bi bi-trash3-fill"></i> Hapus Menu Ini
@@ -623,47 +651,57 @@
 
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label class="form-label-3d">Nama Menu Utama <span class="text-danger">*</span></label>
+                    <label class="form-label-3d">
+                        Nama Menu Utama <span style="color:#ef4444;font-weight:900">* (Wajib)</span>
+                    </label>
                     <input type="text" name="nama_menu[${mIdx}]" value="${namaVal}" class="input-3d-glow" placeholder="Contoh: Nasi Goreng Spesial, Roti Bakar, Jus Alpukat" required>
                 </div>
                 <div class="col-md-3 col-6">
-                    <label class="form-label-3d">Harga Dasar (Rp) <span class="text-danger">*</span></label>
-                    <input type="number" name="harga_menu[${mIdx}]" value="${hargaVal}" class="input-3d-glow" placeholder="0 jika ada varian" required>
+                    <label class="form-label-3d form-label-yellow">
+                        Harga Dasar (Rp) <span style="color:#ef4444;font-weight:900">* (Wajib)</span>
+                    </label>
+                    <input type="number" name="harga_menu[${mIdx}]" value="${hargaVal}" class="input-3d-glow" placeholder="0 jika pakai varian" required>
                 </div>
                 <div class="col-md-3 col-6">
-                    <label class="form-label-3d">Jenis Menu</label>
+                    <label class="form-label-3d form-label-green">
+                        Jenis Menu
+                    </label>
                     <select name="jenis_menu[${mIdx}]" class="input-3d-glow">
                         ${jenisSelectedOptions}
                     </select>
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label-3d">Kategori / Keterangan</label>
+                    <label class="form-label-3d">
+                        Kategori / Keterangan Singkat
+                    </label>
                     <input type="text" name="kategori_menu[${mIdx}]" value="${kategoriVal}" class="input-3d-glow" placeholder="Misal: Makanan Berat / Minuman Dingin">
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label-3d">Foto Makanan / Minuman</label>
+                    <label class="form-label-3d" style="color:#38bdf8 !important;">
+                        Foto Makanan / Minuman
+                    </label>
                     <input type="file" name="foto_menu[${mIdx}]" accept="image/*" class="input-3d-glow" style="padding:7px 12px">
                     <input type="hidden" name="existing_foto_menu[${mIdx}]" value="${existingFotoPath}">
                     ${existingFotoUrl ? `
                         <div class="d-flex align-items-center gap-2 mt-2">
-                            <img src="${existingFotoUrl}" style="width:40px;height:40px;border-radius:8px;object-fit:cover;border:1px solid rgba(255,255,255,0.2)">
-                            <span class="text-muted" style="font-size:0.75rem;">Foto sudah ada. Pilih file baru jika ingin mengganti.</span>
+                            <img src="${existingFotoUrl}" style="width:42px;height:42px;border-radius:8px;object-fit:cover;border:1.5px solid #00ff94">
+                            <span style="color:#94a3b8;font-size:0.75rem;">Foto sudah ada. Pilih file baru jika ingin mengganti.</span>
                         </div>
                     ` : ''}
                 </div>
             </div>
 
             {{-- VARIAN RASA / PORSI --}}
-            <div class="mt-3 pt-3" style="border-top: 1px dashed rgba(108,71,255,0.25);">
+            <div class="mt-3 pt-3" style="border-top: 1px dashed rgba(108,71,255,0.3);">
                 <div class="d-flex justify-content-between align-items-center mb-2">
                     <div>
-                        <span class="fw-bold text-success" style="font-size: 0.82rem;">
+                        <span class="fw-bold" style="font-size: 0.84rem; color: #00ff94;">
                             <i class="bi bi-diagram-3-fill me-1"></i> Pilihan Varian Rasa / Porsi (Opsional)
                         </span>
-                        <p class="text-muted mb-0" style="font-size: 0.72rem;">(Misal: Rasa Keju, Cokelat, Baso, Porsi Jumbo, dll)</p>
+                        <p style="color: #cbd5e1; font-size: 0.73rem; margin-bottom: 0;">(Contoh: Rasa Keju, Cokelat, Baso, Porsi Jumbo, dll)</p>
                     </div>
-                    <button type="button" onclick="addVariantToMenu(${mIdx})" class="btn-add-menu-3d" style="padding: 4px 12px; font-size: 0.75rem;">
-                        <i class="bi bi-plus-circle"></i> Tambah Varian
+                    <button type="button" onclick="addVariantToMenu(${mIdx})" class="btn-add-menu-3d" style="padding: 5px 14px; font-size: 0.78rem;">
+                        <i class="bi bi-plus-circle"></i> + Tambah Varian
                     </button>
                 </div>
 
@@ -690,13 +728,13 @@
         vRow.className = 'variant-row-3d';
         vRow.innerHTML = `
             <div>
-                <input type="text" name="varian_nama[${mIdx}][]" value="${defaultNama}" class="input-3d-glow" style="padding: 6px 12px; font-size: 0.82rem;" placeholder="Pilihan Rasa/Porsi (Cokelat, Keju, Baso, dll)" required>
+                <input type="text" name="varian_nama[${mIdx}][]" value="${defaultNama}" class="input-3d-glow" style="padding: 7px 12px; font-size: 0.85rem;" placeholder="Pilihan Rasa/Porsi (misal: Cokelat, Keju, Baso)" required>
             </div>
             <div style="position: relative;">
-                <span style="position: absolute; left: 10px; top: 7px; font-size: 0.75rem; color: #818cf8;">Rp</span>
-                <input type="number" name="varian_harga[${mIdx}][]" value="${defaultHarga}" class="input-3d-glow" style="padding: 6px 6px 6px 30px; font-size: 0.82rem;" placeholder="Harga" required>
+                <span style="position: absolute; left: 10px; top: 7px; font-size: 0.8rem; color: #facc15; font-weight: bold;">Rp</span>
+                <input type="number" name="varian_harga[${mIdx}][]" value="${defaultHarga}" class="input-3d-glow" style="padding: 7px 6px 7px 34px; font-size: 0.85rem; color: #facc15 !important; font-weight: 700;" placeholder="Harga" required>
             </div>
-            <button type="button" onclick="this.closest('.variant-row-3d').remove()" class="btn-delete-menu-3d" style="padding: 4px 10px; height: 32px;" title="Hapus varian">&times;</button>
+            <button type="button" onclick="this.closest('.variant-row-3d').remove()" class="btn-delete-menu-3d" style="padding: 5px 10px; height: 34px;" title="Hapus varian">&times;</button>
         `;
         wrapper.appendChild(vRow);
     };
