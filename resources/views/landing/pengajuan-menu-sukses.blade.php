@@ -9,9 +9,9 @@
                 <i class="bi bi-check-circle-fill" style="font-size: 2.5rem;"></i>
             </span>
         </div>
-        <h2 class="fw-bold mb-2">Pengajuan Menu Berhasil!</h2>
-        <p class="text-muted mb-4" style="font-size: 0.95rem;">
-            Terima kasih telah melengkapi data menu untuk <strong class="text-white">{{ $submission->tenant->nama_tenant ?? 'Tenant' }}</strong>.
+        <h2 class="fw-bold mb-2" style="color: #ffffff !important; font-size: clamp(1.5rem, 4vw, 2rem);">Pengajuan Menu Berhasil!</h2>
+        <p class="mb-4" style="color: #e2e8f0 !important; font-size: 0.95rem;">
+            Terima kasih telah melengkapi data menu untuk <strong style="color: #00ff94;">{{ $submission->tenant->nama_tenant ?? 'Tenant' }}</strong>.
         </p>
 
         <div class="p-3 mb-4 rounded-3 text-start" style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.88rem;">
