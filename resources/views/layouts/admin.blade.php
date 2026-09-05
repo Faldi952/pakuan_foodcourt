@@ -799,6 +799,17 @@
                     @if(\App\Models\AppFeature::isActive('tenant-menu'))
                     <a href="{{ route('admin.daftar-menu.index') }}" class="nav-link submenu-item">Daftar Menu</a>
                     @endif
+                    @php
+                        $sidebarPendingCount = \App\Models\MenuSubmission::where('status', 'pending')->count();
+                    @endphp
+                    <a href="{{ route('admin.pengajuan-menu.index') }}" class="nav-link submenu-item" style="display:flex;justify-content:space-between;align-items:center">
+                        <span>Pengajuan Menu</span>
+                        @if($sidebarPendingCount > 0)
+                            <span class="badge" style="background:rgba(245,158,11,0.25);color:#fbbf24;font-size:0.65rem;padding:2px 7px;border-radius:10px;font-weight:700">
+                                {{ $sidebarPendingCount }}
+                            </span>
+                        @endif
+                    </a>
                     @if(\App\Models\AppFeature::isActive('tenant-menu-rekomendasi'))
                     <a href="{{ route('admin.menu-rekomendasi.index') }}" class="nav-link submenu-item">Menu Rekomendasi</a>
                     @endif

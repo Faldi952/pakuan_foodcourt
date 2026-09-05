@@ -163,6 +163,25 @@ Route::get('/admin/tenant-masuk/{tenantMasuk}/print', [TenantMasukController::cl
     ->middleware('auth', 'admin.or.mo.or.gm')
     ->name('admin.tenant-masuk.print');
 
+// =====================
+// PENGAJUAN MENU TENANT (MODERASI ADMIN)
+// =====================
+Route::get('/admin/pengajuan-menu', [\App\Http\Controllers\Admin\AdminMenuSubmissionController::class, 'index'])
+    ->middleware('auth', 'admin.or.mo.or.gm')
+    ->name('admin.pengajuan-menu.index');
+
+Route::get('/admin/pengajuan-menu/{id}', [\App\Http\Controllers\Admin\AdminMenuSubmissionController::class, 'show'])
+    ->middleware('auth', 'admin.or.mo.or.gm')
+    ->name('admin.pengajuan-menu.show');
+
+Route::post('/admin/pengajuan-menu/{id}/approve', [\App\Http\Controllers\Admin\AdminMenuSubmissionController::class, 'approve'])
+    ->middleware('auth', 'admin.or.mo.or.gm')
+    ->name('admin.pengajuan-menu.approve');
+
+Route::post('/admin/pengajuan-menu/{id}/reject', [\App\Http\Controllers\Admin\AdminMenuSubmissionController::class, 'reject'])
+    ->middleware('auth', 'admin.or.mo.or.gm')
+    ->name('admin.pengajuan-menu.reject');
+
 Route::get('/admin/tenant-keluar', [TenantKeluarController::class, 'index'])
     ->middleware('auth', 'admin.or.mo.or.gm')
     ->name('admin.tenant-keluar.index');
@@ -654,6 +673,14 @@ Route::controller(LandingPageController::class)->group(function () {
     Route::get('/formulir-proposal', 'showProposalForm')->name('landing.formulir-proposal');
     Route::post('/formulir-proposal', 'storeProposal')->name('landing.store-proposal');
 });
+
+// =====================
+// FORM PUBLIK PENGAJUAN MENU OLEH TENANT
+// =====================
+Route::get('/pengajuan-menu', [\App\Http\Controllers\TenantMenuSubmissionController::class, 'index'])->name('pengajuan-menu.index');
+Route::get('/pengajuan-menu/data-tenant/{id}', [\App\Http\Controllers\TenantMenuSubmissionController::class, 'getTenantData'])->name('pengajuan-menu.tenant-data');
+Route::post('/pengajuan-menu/submit', [\App\Http\Controllers\TenantMenuSubmissionController::class, 'store'])->name('pengajuan-menu.store');
+Route::get('/pengajuan-menu/sukses/{id}', [\App\Http\Controllers\TenantMenuSubmissionController::class, 'sukses'])->name('pengajuan-menu.sukses');
 // ... Route invoice lainnya ...
 
 Route::get('/admin/invoice/{invoice}/print', [InvoiceController::class, 'print'])
