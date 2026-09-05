@@ -67,7 +67,9 @@
                 @forelse($tenants as $tenant)
                     @php
                         $menuList = $tenant->menus->pluck('nama_menu')->implode(', ');
-                        $firstCategory = $tenant->menus->first()->kategori ?? 'Kuliner';
+                        $allJenisMenu = $tenant->menus->pluck('jenis_menu')->filter()->unique()->implode(', ');
+                        $allKategoriMenu = $tenant->menus->pluck('kategori_menu')->filter()->unique()->implode(', ');
+                        $firstCategory = $tenant->menus->first()->kategori_menu ?? ($tenant->menus->first()->jenis_menu ?? 'Kuliner');
                         $rawPhone = $tenant->no_whatsapp ?? '';
                         $phone = $rawPhone;
                         if (substr($rawPhone, 0, 1) == '0') {
@@ -77,8 +79,12 @@
                     @endphp
 
                     <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 tenant-item reveal"
-                        data-name="{{ strtolower($tenant->nama_tenant) }}" data-menus="{{ strtolower($menuList) }}"
-                        data-phone="{{ $phone }}" data-category="{{ strtolower($firstCategory) }}" data-status="{{ $isOpen ? 'buka' : 'tutup' }}">
+                        data-name="{{ strtolower($tenant->nama_tenant) }}" 
+                        data-menus="{{ strtolower($menuList) }}"
+                        data-jenis="{{ strtolower($allJenisMenu) }}"
+                        data-category="{{ strtolower($allKategoriMenu) }}"
+                        data-phone="{{ $phone }}" 
+                        data-status="{{ $isOpen ? 'buka' : 'tutup' }}">
 
                         <a href="{{ route('tenant.show', $tenant->id) }}" class="tenant-card-link-3d">
                             <div class="tenant-card-3d tilt-card {{ !$isOpen ? 'closed-mode-3d' : '' }}">
@@ -197,6 +203,7 @@
                 tenantItems.forEach(function(item) {
                     const tenantName = item.getAttribute('data-name') || '';
                     const menuList = item.getAttribute('data-menus') || '';
+                    const jenis = item.getAttribute('data-jenis') || '';
                     const category = item.getAttribute('data-category') || '';
                     const status = item.getAttribute('data-status') || '';
                     const phone = item.getAttribute('data-phone') || '';
@@ -214,7 +221,10 @@
                     } else if (selectedCategoryFilter === 'buka') {
                         isCategoryMatch = (status === 'buka');
                     } else {
-                        isCategoryMatch = category.includes(selectedCategoryFilter) || menuList.includes(selectedCategoryFilter);
+                        // Mencocokkan dengan Jenis Menu (Makanan Berat, Minuman, Makanan Ringan), Kategori Menu, atau Nama Menu
+                        isCategoryMatch = jenis.includes(selectedCategoryFilter) || 
+                                          category.includes(selectedCategoryFilter) || 
+                                          menuList.includes(selectedCategoryFilter);
                     }
 
                     if (isQueryMatch && isCategoryMatch) {

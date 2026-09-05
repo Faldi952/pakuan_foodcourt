@@ -119,7 +119,35 @@
                     <div class="section-line-3d"></div>
                 </div>
 
-                <div class="row g-4">
+                @php
+                    $tenantJenisList = $tenant->menus->pluck('jenis_menu')->filter(function($val) {
+                        return !empty($val) && $val !== '-';
+                    })->unique()->values();
+                @endphp
+
+                @if($tenantJenisList->count() > 1)
+                    <div class="d-flex justify-content-center flex-wrap gap-2 mb-4">
+                        <button type="button" class="btn-menu-filter-pill active" onclick="filterMenuByJenis('all', this)">
+                            <i class="bi bi-grid-fill me-1"></i> Semua Menu
+                        </button>
+                        @foreach($tenantJenisList as $jName)
+                            <button type="button" class="btn-menu-filter-pill" onclick="filterMenuByJenis('{{ strtolower($jName) }}', this)">
+                                @if(stripos($jName, 'minum') !== false)
+                                    <i class="bi bi-cup-straw me-1"></i>
+                                @elseif(stripos($jName, 'berat') !== false)
+                                    <i class="bi bi-egg-fried me-1"></i>
+                                @elseif(stripos($jName, 'ringan') !== false || stripos($jName, 'snack') !== false)
+                                    <i class="bi bi-cookie me-1"></i>
+                                @else
+                                    <i class="bi bi-tag-fill me-1"></i>
+                                @endif
+                                {{ $jName }}
+                            </button>
+                        @endforeach
+                    </div>
+                @endif
+
+                <div class="row g-4" id="menuCardsContainer">
                     @forelse($tenant->menus as $menu)
                         @php
                             $hasVariants = $menu->variants && $menu->variants->isNotEmpty();
@@ -130,7 +158,7 @@
                             $linkWa = 'https://wa.me/' . $phone . '?text=' . rawurlencode($pesan);
                         @endphp
 
-                        <div class="col-lg-6 reveal" style="transition-delay: {{ $loop->index * 0.05 }}s;">
+                        <div class="col-lg-6 reveal menu-item-col" data-jenis="{{ strtolower($menu->jenis_menu ?? '') }}" data-kategori="{{ strtolower($menu->kategori_menu ?? '') }}" style="transition-delay: {{ $loop->index * 0.05 }}s;">
                             <div class="menu-card-3d">
                                 
                                 {{-- 1. DESKTOP VIEW: Card Horizontal Lengkap --}}
@@ -1503,5 +1531,52 @@
         window.open(waUrl, '_blank');
         closeVariantModal();
     }
+
+    function filterMenuByJenis(cat, btn) {
+        document.querySelectorAll('.btn-menu-filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const items = document.querySelectorAll('.menu-item-col');
+        items.forEach(item => {
+            const itemJenis = item.getAttribute('data-jenis') || '';
+            const itemKategori = item.getAttribute('data-kategori') || '';
+
+            if (cat === 'all' || itemJenis.includes(cat) || itemKategori.includes(cat)) {
+                item.style.display = '';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    }
 </script>
+
+<style>
+    .btn-menu-filter-pill {
+        background: #ffffff;
+        color: #475569;
+        border: 1px solid #e2e8f0;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        transition: all 0.25s ease;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .btn-menu-filter-pill:hover {
+        border-color: #6c47ff;
+        color: #6c47ff;
+        background: rgba(108,71,255,0.04);
+        transform: translateY(-1px);
+    }
+    .btn-menu-filter-pill.active {
+        background: linear-gradient(135deg, #6c47ff, #00d8ff);
+        color: #ffffff;
+        border-color: transparent;
+        box-shadow: 0 4px 14px rgba(108,71,255,0.35);
+        transform: translateY(-1px);
+    }
+</style>
 
