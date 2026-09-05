@@ -66,22 +66,34 @@ class TenantMenuSubmissionController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+        $tenant = TenantMasuk::findOrFail($request->tenant_masuk_id);
+
+        $rules = [
             'tenant_masuk_id' => 'required|exists:tenant_masuks,id',
-            'nama_pengaju' => 'nullable|string|max:100',
-            'no_whatsapp' => 'nullable|string|max:20',
-            'catatan_tenant' => 'nullable|string|max:1000',
-            'foto_tenant' => 'nullable|image|max:3072',
             'nama_menu' => 'required|array|min:1',
             'nama_menu.*' => 'required|string|max:150',
-        ]);
+            'harga_menu' => 'required|array',
+        ];
 
-        $tenant = TenantMasuk::findOrFail($request->tenant_masuk_id);
+        // Jika tenant belum punya foto, maka foto_tenant Wajib diupload
+        if (!$tenant->foto_tenant_path) {
+            $rules['foto_tenant'] = 'required|image|max:3072';
+        } else {
+            $rules['foto_tenant'] = 'nullable|image|max:3072';
+        }
+
+        $request->validate($rules, [
+            'foto_tenant.required' => 'Foto Gerai / Tenant wajib diupload!',
+            'nama_menu.required' => 'Minimal harus ada 1 menu yang didaftarkan.',
+            'nama_menu.*.required' => 'Nama menu tidak boleh kosong.',
+        ]);
 
         // Upload foto tenant baru jika diisi
         $fotoTenantPath = null;
         if ($request->hasFile('foto_tenant')) {
             $fotoTenantPath = $request->file('foto_tenant')->store('submissions/tenant', 'public');
+        } elseif ($tenant->foto_tenant_path) {
+            $fotoTenantPath = $tenant->foto_tenant_path;
         }
 
         // Susun payload daftar menu & varian
@@ -126,9 +138,9 @@ class TenantMenuSubmissionController extends Controller
 
         $submission = MenuSubmission::create([
             'tenant_masuk_id' => $tenant->id,
-            'nama_pengaju' => $request->nama_pengaju,
-            'no_whatsapp' => $request->no_whatsapp,
-            'catatan_tenant' => $request->catatan_tenant,
+            'nama_pengaju' => $tenant->nama_pemilik,
+            'no_whatsapp' => $tenant->no_whatsapp,
+            'catatan_tenant' => null,
             'foto_tenant_path' => $fotoTenantPath,
             'status' => 'pending',
             'payload_json' => $menusPayload,

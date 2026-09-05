@@ -3,169 +3,339 @@
 
 @section('content')
 <style>
+    /* ========== 3D FUTURISTIC GLASS CONTAINER ========== */
     .submit-page-wrap {
-        padding: 40px 15px 90px;
-        min-height: 80vh;
-        max-width: 900px;
+        padding: 40px 16px 110px;
+        min-height: 85vh;
+        max-width: 960px;
         margin: 0 auto;
+        position: relative;
+        z-index: 10;
     }
-    .submit-card {
-        background: rgba(15, 23, 42, 0.75);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 20px;
-        padding: 30px;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    
+    .glass-card-3d {
+        background: linear-gradient(135deg, rgba(20, 26, 48, 0.85) 0%, rgba(10, 14, 28, 0.95) 100%);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid rgba(108, 71, 255, 0.25);
+        border-radius: 28px;
+        padding: 36px 32px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), 
+                    0 0 40px rgba(108, 71, 255, 0.15),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        position: relative;
+        overflow: visible;
     }
-    .step-badge {
+
+    .glass-card-3d::before {
+        content: '';
+        position: absolute;
+        top: -2px; left: -2px; right: -2px; bottom: -2px;
+        background: linear-gradient(135deg, rgba(0, 255, 148, 0.4), rgba(108, 71, 255, 0.4), transparent);
+        border-radius: 30px;
+        z-index: -1;
+        opacity: 0.5;
+        pointer-events: none;
+    }
+
+    .badge-glow-3d {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        padding: 4px 12px;
-        border-radius: 30px;
-        font-size: 0.75rem;
-        font-weight: 700;
-        background: rgba(107, 254, 156, 0.15);
-        color: #6bfe9c;
-        border: 1px solid rgba(107, 254, 156, 0.3);
+        gap: 8px;
+        padding: 6px 16px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        background: linear-gradient(135deg, rgba(0, 255, 148, 0.2), rgba(0, 216, 255, 0.2));
+        color: #00ff94;
+        border: 1px solid rgba(0, 255, 148, 0.4);
+        box-shadow: 0 0 20px rgba(0, 255, 148, 0.25);
+        margin-bottom: 12px;
+    }
+
+    .title-gradient-3d {
+        font-size: clamp(1.8rem, 4.5vw, 2.7rem);
+        font-weight: 900;
+        background: linear-gradient(135deg, #ffffff 30%, #a89ce0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: -0.02em;
         margin-bottom: 8px;
     }
-    .form-label-custom {
-        font-size: 0.82rem;
-        font-weight: 700;
-        color: #e2e8f0;
-        margin-bottom: 6px;
-        display: block;
+
+    /* ========== LIVE SEARCH TENANT AUTOCOMPLETE ========== */
+    .search-tenant-wrapper {
+        position: relative;
     }
-    .form-control-custom, .form-select-custom {
+
+    .input-search-tenant {
         width: 100%;
-        background: rgba(10, 15, 30, 0.7);
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        border-radius: 12px;
-        padding: 10px 14px;
+        background: rgba(10, 14, 28, 0.85);
+        border: 2px solid rgba(108, 71, 255, 0.35);
+        border-radius: 18px;
+        padding: 14px 20px 14px 48px;
         color: #fff;
-        font-size: 0.88rem;
-        transition: all 0.25s ease;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
         outline: none;
     }
-    .form-control-custom:focus, .form-select-custom:focus {
-        border-color: #6bfe9c;
-        box-shadow: 0 0 0 3px rgba(107, 254, 156, 0.2);
-        background: rgba(10, 15, 30, 0.9);
+
+    .input-search-tenant:focus {
+        border-color: #00ff94;
+        box-shadow: 0 0 0 4px rgba(0, 255, 148, 0.2), inset 0 2px 4px rgba(0,0,0,0.3);
+        background: rgba(10, 14, 28, 0.98);
     }
-    .form-select-custom option {
-        background: #0f172a;
-        color: #fff;
+
+    .search-icon-inside {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.2rem;
+        color: #818cf8;
+        pointer-events: none;
     }
-    .menu-item-box {
-        background: rgba(30, 41, 59, 0.45);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 16px;
-        padding: 20px;
-        margin-bottom: 16px;
-        position: relative;
-        transition: all 0.25s ease;
+
+    .tenant-dropdown-results {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        background: rgba(15, 20, 38, 0.98);
+        border: 1px solid rgba(108, 71, 255, 0.4);
+        border-radius: 18px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+        max-height: 280px;
+        overflow-y: auto;
+        z-index: 100;
+        display: none;
+        backdrop-filter: blur(20px);
     }
-    .menu-item-box:hover {
-        border-color: rgba(107, 254, 156, 0.3);
-        background: rgba(30, 41, 59, 0.65);
-    }
-    .variant-item-box {
-        display: grid;
-        grid-template-columns: 1fr 140px auto;
-        gap: 8px;
-        align-items: center;
-        background: rgba(15, 23, 42, 0.6);
-        padding: 8px 12px;
-        border-radius: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        margin-bottom: 8px;
-    }
-    .btn-action-remove {
-        background: rgba(239, 68, 68, 0.15);
-        color: #ef4444;
-        border: 1px solid rgba(239, 68, 68, 0.3);
-        border-radius: 10px;
-        padding: 8px 14px;
-        font-size: 0.8rem;
+
+    .tenant-dropdown-item {
+        padding: 12px 18px;
         cursor: pointer;
-        display: inline-flex;
+        display: flex;
         align-items: center;
-        gap: 6px;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         transition: all 0.2s ease;
     }
-    .btn-action-remove:hover {
-        background: #ef4444;
-        color: #fff;
+
+    .tenant-dropdown-item:last-child {
+        border-bottom: none;
     }
-    .btn-action-add {
-        background: rgba(107, 254, 156, 0.12);
-        color: #6bfe9c;
-        border: 1px solid rgba(107, 254, 156, 0.3);
-        border-radius: 10px;
-        padding: 6px 14px;
-        font-size: 0.78rem;
-        font-weight: 700;
-        cursor: pointer;
-        display: inline-flex;
+
+    .tenant-dropdown-item:hover, .tenant-dropdown-item.active {
+        background: linear-gradient(90deg, rgba(108, 71, 255, 0.35), rgba(0, 255, 148, 0.15));
+    }
+
+    .tenant-selected-card {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(6, 78, 59, 0.2));
+        border: 1.5px solid rgba(16, 185, 129, 0.45);
+        border-radius: 20px;
+        padding: 18px 22px;
+        margin-top: 16px;
+        display: flex;
         align-items: center;
-        gap: 6px;
-        transition: all 0.2s ease;
+        justify-content: space-between;
+        box-shadow: 0 10px 30px rgba(16, 185, 129, 0.15);
     }
-    .btn-action-add:hover {
-        background: #6bfe9c;
-        color: #0f172a;
+
+    /* ========== SECTION HEADERS ========== */
+    .section-title-3d {
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
     }
-    .btn-submit-main {
-        background: linear-gradient(135deg, #10b981, #059669);
+
+    .section-subtitle-3d {
+        font-size: 0.82rem;
+        color: #94a3b8;
+        margin-bottom: 18px;
+    }
+
+    .badge-step-num {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #6c47ff, #00d8ff);
         color: #fff;
         font-weight: 800;
-        font-size: 1rem;
-        padding: 14px 30px;
-        border-radius: 14px;
-        border: none;
-        box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
-        cursor: pointer;
-        transition: all 0.3s ease;
+        font-size: 0.85rem;
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        box-shadow: 0 4px 12px rgba(108, 71, 255, 0.4);
+    }
+
+    /* ========== FORM CONTROLS ========== */
+    .form-label-3d {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #cbd5e1;
+        margin-bottom: 6px;
+        display: block;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+
+    .input-3d-glow {
+        width: 100%;
+        background: rgba(10, 14, 28, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 14px;
+        padding: 11px 16px;
+        color: #fff;
+        font-size: 0.9rem;
+        transition: all 0.25s ease;
+        outline: none;
+    }
+
+    .input-3d-glow:focus {
+        border-color: #00ff94;
+        box-shadow: 0 0 0 3px rgba(0, 255, 148, 0.2);
+        background: rgba(10, 14, 28, 0.95);
+    }
+
+    select.input-3d-glow option {
+        background: #0f172a;
+        color: #fff;
+    }
+
+    /* ========== MENU CARD 3D ========== */
+    .menu-card-3d {
+        background: linear-gradient(145deg, rgba(25, 33, 60, 0.5) 0%, rgba(15, 20, 40, 0.7) 100%);
+        border: 1px solid rgba(108, 71, 255, 0.2);
+        border-radius: 20px;
+        padding: 24px;
+        margin-bottom: 20px;
+        position: relative;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .menu-card-3d:hover {
+        border-color: rgba(0, 255, 148, 0.4);
+        transform: translateY(-2px);
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45), 0 0 20px rgba(0, 255, 148, 0.1);
+    }
+
+    .variant-row-3d {
+        display: grid;
+        grid-template-columns: 1fr 140px auto;
         gap: 10px;
+        align-items: center;
+        background: rgba(10, 14, 28, 0.6);
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        margin-bottom: 8px;
+    }
+
+    /* ========== BUTTONS 3D ========== */
+    .btn-add-menu-3d {
+        background: linear-gradient(135deg, rgba(108, 71, 255, 0.25), rgba(0, 216, 255, 0.25));
+        color: #00d8ff;
+        border: 1px solid rgba(0, 216, 255, 0.4);
+        padding: 8px 18px;
+        border-radius: 14px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.25s ease;
+        box-shadow: 0 4px 14px rgba(0, 216, 255, 0.2);
+    }
+
+    .btn-add-menu-3d:hover {
+        background: linear-gradient(135deg, #6c47ff, #00d8ff);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 216, 255, 0.4);
+    }
+
+    .btn-delete-menu-3d {
+        background: rgba(239, 68, 68, 0.12);
+        color: #f87171;
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        border-radius: 10px;
+        padding: 6px 12px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .btn-delete-menu-3d:hover {
+        background: #ef4444;
+        color: #fff;
+        border-color: #ef4444;
+    }
+
+    .btn-submit-glow {
+        background: linear-gradient(135deg, #00ff94 0%, #00b86b 100%);
+        color: #0a0f1d;
+        font-weight: 900;
+        font-size: 1.1rem;
+        letter-spacing: 0.02em;
+        padding: 16px 36px;
+        border-radius: 18px;
+        border: none;
+        box-shadow: 0 10px 30px rgba(0, 255, 148, 0.4), 
+                    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
         width: 100%;
     }
-    .btn-submit-main:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 14px 30px rgba(16, 185, 129, 0.5);
+
+    .btn-submit-glow:hover {
+        transform: translateY(-3px) scale(1.01);
+        box-shadow: 0 16px 40px rgba(0, 255, 148, 0.6);
+        color: #000;
     }
+
     @media (max-width: 576px) {
-        .submit-card { padding: 20px 14px; }
-        .menu-item-box { padding: 14px 12px; }
-        .variant-item-box {
-            grid-template-columns: 1fr 100px auto;
-            gap: 6px;
-            padding: 8px 10px;
-        }
+        .glass-card-3d { padding: 22px 16px; border-radius: 20px; }
+        .menu-card-3d { padding: 16px 12px; border-radius: 16px; }
+        .variant-row-3d { grid-template-columns: 1fr 100px auto; gap: 6px; padding: 8px 10px; }
+        .tenant-selected-card { flex-direction: column; align-items: flex-start; gap: 12px; }
     }
 </style>
 
 <div class="submit-page-wrap">
-    <div class="text-center mb-4">
-        <span class="step-badge">
-            <i class="bi bi-pencil-square"></i> Portal Mandiri Mitra Tenant
+    {{-- HEADER 3D --}}
+    <div class="text-center mb-5">
+        <span class="badge-glow-3d">
+            <i class="bi bi-shield-check"></i> Portal Mitra Tenant • Pakuan Food Court
         </span>
-        <h1 style="font-size: clamp(1.6rem, 4vw, 2.3rem); font-weight: 800; color: #fff; margin-bottom: 8px;">
-            Lengkapi & Perbarui Data Menu
-        </h1>
-        <p style="color: #94a3b8; font-size: 0.9rem; max-width: 600px; margin: 0 auto;">
-            Pilih nama tenant Anda untuk memuat menu yang sudah terdaftar. Anda dapat memperbaiki nama, harga, varian rasa, atau menambah hidangan baru. Menu yang dikirim akan diverifikasi oleh admin sebelum tayang.
+        <h1 class="title-gradient-3d">Input & Lengkapi Data Menu</h1>
+        <p style="color: #94a3b8; font-size: 0.95rem; max-width: 620px; margin: 0 auto; line-height: 1.6;">
+            Ketik nama gerai/kios Anda di bawah untuk memuat menu secara otomatis. Perbaiki harga, hapus menu lama, atau tambahkan menu baru beserta varian rasa.
         </p>
     </div>
 
     @if ($errors->any())
-        <div class="alert alert-danger mb-4" style="border-radius: 14px; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5;">
+        <div class="alert alert-danger mb-4" style="border-radius: 16px; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5; backdrop-filter: blur(10px);">
             <div class="d-flex align-items-center gap-2 mb-1 fw-bold">
-                <i class="bi bi-exclamation-triangle-fill"></i> Ada kolom yang belum lengkap:
+                <i class="bi bi-exclamation-octagon-fill fs-5"></i> Mohon lengkapi kolom berikut:
             </div>
             <ul class="mb-0 ps-3 font-sm">
                 @foreach ($errors->all() as $error)
@@ -175,100 +345,111 @@
         </div>
     @endif
 
-    <div class="submit-card">
+    <div class="glass-card-3d">
         <form method="POST" action="{{ route('pengajuan-menu.store') }}" enctype="multipart/form-data" id="formPengajuan">
             @csrf
 
-            {{-- 1. PILIH TENANT --}}
-            <div class="mb-4 pb-4" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <label class="form-label-custom fs-6 text-warning">
-                        <i class="bi bi-shop me-1"></i> Langkah 1: Pilih Nama Tenant Anda
-                    </label>
-                    <span id="loading-spinner" class="spinner-border spinner-border-sm text-success d-none" role="status"></span>
-                </div>
-                
-                <select name="tenant_masuk_id" id="tenantSelector" class="form-select-custom" required>
-                    <option value="">-- Ketik / Pilih Nama Tenant Anda --</option>
-                    @foreach($tenants as $t)
-                        <option value="{{ $t->id }}">
-                            {{ $t->nama_tenant }} (Kode: {{ $t->kode_tenant }})
-                        </option>
-                    @endforeach
-                </select>
-                <small class="text-muted d-block mt-1">
-                    *Pilih gerai Anda, maka menu yang sudah ada akan otomatis muncul di bawah.
-                </small>
+            <input type="hidden" name="tenant_masuk_id" id="tenant_masuk_id" required>
 
-                {{-- Banner Info Tenant yang Terpilih --}}
-                <div id="tenant-preview-box" class="mt-3 p-3 rounded-3 d-none" style="background: rgba(16, 185, 129, 0.08); border: 1px dashed rgba(16, 185, 129, 0.3);">
+            {{-- 1. CARI TENANT DENGAN KETIK (LIVE AUTOCOMPLETE) --}}
+            <div class="mb-5 pb-4" style="border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                <div class="section-title-3d">
+                    <span class="badge-step-num">1</span>
+                    <span>Cari & Pilih Nama Tenant Anda</span>
+                </div>
+                <p class="section-subtitle-3d">
+                    Cukup ketik 1-2 huruf nama gerai Anda, lalu klik dari pilihan yang muncul.
+                </p>
+
+                <div class="search-tenant-wrapper">
+                    <i class="bi bi-search search-icon-inside"></i>
+                    <input type="text" id="tenantSearchInput" class="input-search-tenant" 
+                           placeholder="Ketik nama tenant Anda di sini (misal: Ayam Geprek, Kopi, Jus, dll)..." 
+                           autocomplete="off">
+                    
+                    {{-- Dropdown Auto Suggestion --}}
+                    <div id="tenantDropdown" class="tenant-dropdown-results">
+                        @foreach($tenants as $t)
+                            <div class="tenant-dropdown-item" 
+                                 data-id="{{ $t->id }}" 
+                                 data-name="{{ $t->nama_tenant }}" 
+                                 data-kode="{{ $t->kode_tenant }}">
+                                <div>
+                                    <strong style="color: #fff; font-size: 0.95rem;">{{ $t->nama_tenant }}</strong>
+                                    <span style="font-size: 0.75rem; color: #818cf8; margin-left: 8px;">(Kode: {{ $t->kode_tenant }})</span>
+                                </div>
+                                <span class="badge" style="background: rgba(0, 255, 148, 0.15); color: #00ff94; border: 1px solid rgba(0, 255, 148, 0.3); font-size: 0.7rem;">Pilih</span>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+
+                {{-- CARD INFO TENANT TERPILIH --}}
+                <div id="selectedTenantBox" class="tenant-selected-card d-none">
                     <div class="d-flex align-items-center gap-3">
-                        <div id="tenant-foto-preview" style="width: 54px; height: 54px; border-radius: 12px; background: #1e293b; overflow: hidden; display: flex; align-items: center; justify-content: center;">
-                            <i class="bi bi-shop text-muted fs-4"></i>
+                        <div id="tenantFotoDisplay" style="width: 60px; height: 60px; border-radius: 14px; background: rgba(0,0,0,0.3); overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.15); flex-shrink: 0;">
+                            <i class="bi bi-shop text-muted fs-3"></i>
                         </div>
                         <div>
-                            <h4 id="preview-nama-tenant" class="mb-0 fw-bold text-white fs-6"></h4>
-                            <p id="preview-pemilik" class="mb-0 text-muted" style="font-size: 0.8rem;"></p>
+                            <div class="d-flex align-items-center gap-2">
+                                <h3 id="selectedTenantName" class="mb-0 fw-bold text-white fs-5"></h3>
+                                <span class="badge bg-success text-dark fw-bold" style="font-size: 0.7rem;">Terpilih</span>
+                            </div>
+                            <p id="selectedTenantOwner" class="mb-0 text-muted" style="font-size: 0.85rem; margin-top: 3px;"></p>
                         </div>
                     </div>
-                </div>
-            </div>
-
-            {{-- 2. INFORMASI PENGAJU & FOTO TENANT --}}
-            <div class="mb-4 pb-4" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
-                <label class="form-label-custom fs-6 text-info mb-3">
-                    <i class="bi bi-person-badge me-1"></i> Langkah 2: Data Pengisi & Foto Gerai (Opsional)
-                </label>
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <label class="form-label-custom">Nama Pengisi / Penanggung Jawab</label>
-                        <input type="text" name="nama_pengaju" class="form-control-custom" placeholder="Nama Anda (Pemilik/Kasir/Koki)">
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label-custom">No. WhatsApp yang Bisa Dihubungi</label>
-                        <input type="text" name="no_whatsapp" class="form-control-custom" placeholder="Contoh: 081234567890">
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label-custom">Perbarui Foto Banner Tenant / Gerai (Opsional)</label>
-                        <input type="file" name="foto_tenant" accept="image/*" class="form-control-custom">
-                        <small class="text-muted d-block mt-1">Kosongkan jika tidak ingin mengganti foto banner gerai.</small>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label-custom">Catatan Tambahan untuk Admin</label>
-                        <input type="text" name="catatan_tenant" class="form-control-custom" placeholder="Misal: Foto menu mie ayam baru, menu lama diganti...">
-                    </div>
-                </div>
-            </div>
-
-            {{-- 3. DAFTAR MENU & VARIAN --}}
-            <div class="mb-4">
-                <div class="d-flex align-items-center justify-content-between mb-3">
                     <div>
-                        <label class="form-label-custom fs-6 text-success mb-0">
-                            <i class="bi bi-journal-text me-1"></i> Langkah 3: Susun Daftar Menu & Varian
+                        <button type="button" id="btnChangeTenant" class="btn btn-sm btn-outline-light" style="border-radius: 10px; font-size: 0.78rem;">
+                            <i class="bi bi-arrow-repeat me-1"></i> Ganti Tenant
+                        </button>
+                    </div>
+                </div>
+
+                {{-- FOTO TENANT (WAJIB JIKA BELUM ADA) --}}
+                <div id="uploadFotoTenantSection" class="mt-4 p-3 rounded-4 d-none" style="background: rgba(108, 71, 255, 0.08); border: 1px dashed rgba(108, 71, 255, 0.35);">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <label class="form-label-3d mb-0 text-warning" style="font-size: 0.85rem;">
+                            <i class="bi bi-camera-fill me-1"></i> Foto Gerai / Tenant <span id="fotoTenantRequiredLabel" class="text-danger fw-bold">(Wajib)</span>
                         </label>
-                        <p class="text-muted mb-0" style="font-size: 0.78rem;">
-                            Periksa menu di bawah. Hapus menu yang sudah tidak ada, edit harga/nama, atau klik tombol tambah untuk menu baru.
+                        <span id="fotoStatusNote" class="badge" style="font-size: 0.7rem; background: rgba(255,255,255,0.1);">Foto Baru</span>
+                    </div>
+                    <p style="font-size: 0.78rem; color: #94a3b8; margin-bottom: 10px;">
+                        Foto gerai akan ditampilkan sebagai banner profil tenant Anda di website pengunjung.
+                    </p>
+                    <input type="file" name="foto_tenant" id="foto_tenant" accept="image/*" class="input-3d-glow">
+                </div>
+            </div>
+
+            {{-- 2. DAFTAR MENU & VARIAN --}}
+            <div class="mb-5">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                    <div>
+                        <div class="section-title-3d">
+                            <span class="badge-step-num" style="background: linear-gradient(135deg, #00ff94, #059669);">2</span>
+                            <span>Daftar Menu & Varian Rasa</span>
+                        </div>
+                        <p class="section-subtitle-3d mb-0">
+                            Setiap menu wajib memiliki Nama & Harga. Upload foto makanan/minuman agar tampil menarik di website.
                         </p>
                     </div>
-                    <button type="button" id="btn-add-menu" class="btn-action-add">
+                    <button type="button" id="btn-add-menu" class="btn-add-menu-3d">
                         <i class="bi bi-plus-circle-fill"></i> + Tambah Menu Baru
                     </button>
                 </div>
 
                 <div id="menus-container">
-                    {{-- Container Menu Dinamis Diisi oleh JS --}}
+                    {{-- Diisi secara dinamis oleh JavaScript --}}
                 </div>
             </div>
 
-            {{-- TOMBOL SUBMIT --}}
+            {{-- TOMBOL SUBMIT 3D GLOW --}}
             <div class="pt-3">
-                <button type="submit" class="btn-submit-main">
+                <button type="submit" class="btn-submit-glow">
                     <i class="bi bi-send-check-fill fs-5"></i> Kirim Pengajuan Menu untuk Direview Admin
                 </button>
-                <p class="text-center text-muted mt-2" style="font-size: 0.78rem;">
-                    *Menu tidak akan langsung aktif di website sebelum disetujui oleh admin pengelola.
-                </p>
+                <div class="text-center mt-3 text-muted" style="font-size: 0.8rem;">
+                    <i class="bi bi-info-circle me-1"></i> Data yang Anda kirim akan ditampung terlebih dahulu untuk diperiksa oleh admin sebelum tayang resmi.
+                </div>
             </div>
         </form>
     </div>
@@ -283,37 +464,108 @@
 
     let menuIndexCounter = 0;
     const menusContainer = document.getElementById('menus-container');
-    const tenantSelector = document.getElementById('tenantSelector');
-    const loadingSpinner = document.getElementById('loading-spinner');
-    const tenantPreviewBox = document.getElementById('tenant-preview-box');
+    const tenantSearchInput = document.getElementById('tenantSearchInput');
+    const tenantDropdown = document.getElementById('tenantDropdown');
+    const tenantIdHidden = document.getElementById('tenant_masuk_id');
+    const selectedTenantBox = document.getElementById('selectedTenantBox');
+    const selectedTenantName = document.getElementById('selectedTenantName');
+    const selectedTenantOwner = document.getElementById('selectedTenantOwner');
+    const tenantFotoDisplay = document.getElementById('tenantFotoDisplay');
+    const btnChangeTenant = document.getElementById('btnChangeTenant');
+    const uploadFotoTenantSection = document.getElementById('uploadFotoTenantSection');
+    const fotoTenantInput = document.getElementById('foto_tenant');
+    const fotoTenantRequiredLabel = document.getElementById('fotoTenantRequiredLabel');
+    const fotoStatusNote = document.getElementById('fotoStatusNote');
 
-    // Live search / load menu saat tenant dipilih
-    tenantSelector.addEventListener('change', function() {
-        const tenantId = this.value;
-        if (!tenantId) {
-            tenantPreviewBox.classList.add('d-none');
-            menusContainer.innerHTML = '<div class="text-center py-5 text-muted"><i class="bi bi-arrow-up-circle fs-3 d-block mb-2"></i>Pilih tenant di atas untuk mulai menyusun menu.</div>';
+    // LIVE SEARCH AUTOCOMPLETE
+    tenantSearchInput.addEventListener('input', function() {
+        const query = this.value.toLowerCase().trim();
+        const items = tenantDropdown.querySelectorAll('.tenant-dropdown-item');
+        let matchCount = 0;
+
+        if (query.length === 0) {
+            tenantDropdown.style.display = 'none';
             return;
         }
 
-        loadingSpinner.classList.remove('d-none');
-        menusContainer.innerHTML = '<div class="text-center py-5 text-muted"><span class="spinner-border spinner-border-sm me-2"></span>Memuat daftar menu tenant...</div>';
+        items.forEach(item => {
+            const name = item.getAttribute('data-name').toLowerCase();
+            const kode = item.getAttribute('data-kode').toLowerCase();
+            if (name.includes(query) || kode.includes(query)) {
+                item.style.display = 'flex';
+                matchCount++;
+            } else {
+                item.style.display = 'none';
+            }
+        });
 
-        fetch(`/pengajuan-menu/data-tenant/${tenantId}`)
+        tenantDropdown.style.display = matchCount > 0 ? 'block' : 'none';
+    });
+
+    tenantSearchInput.addEventListener('focus', function() {
+        if (this.value.trim().length > 0) {
+            tenantDropdown.style.display = 'block';
+        }
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!tenantSearchInput.contains(e.target) && !tenantDropdown.contains(e.target)) {
+            tenantDropdown.style.display = 'none';
+        }
+    });
+
+    // Pilihan Item Diklik
+    tenantDropdown.querySelectorAll('.tenant-dropdown-item').forEach(item => {
+        item.addEventListener('click', function() {
+            const id = this.getAttribute('data-id');
+            const name = this.getAttribute('data-name');
+            const kode = this.getAttribute('data-kode');
+
+            selectTenant(id, name, kode);
+            tenantDropdown.style.display = 'none';
+            tenantSearchInput.value = '';
+        });
+    });
+
+    btnChangeTenant.addEventListener('click', () => {
+        selectedTenantBox.classList.add('d-none');
+        uploadFotoTenantSection.classList.add('d-none');
+        tenantSearchInput.closest('.search-tenant-wrapper').classList.remove('d-none');
+        tenantSearchInput.focus();
+        tenantIdHidden.value = '';
+        menusContainer.innerHTML = '<div class="text-center py-5 text-muted"><i class="bi bi-arrow-up-circle fs-3 d-block mb-2"></i>Ketik nama tenant di atas untuk memilih.</div>';
+    });
+
+    function selectTenant(id, name, kode) {
+        tenantIdHidden.value = id;
+        selectedTenantName.textContent = name + ' (' + kode + ')';
+        selectedTenantBox.classList.remove('d-none');
+        tenantSearchInput.closest('.search-tenant-wrapper').classList.add('d-none');
+        uploadFotoTenantSection.classList.remove('d-none');
+
+        menusContainer.innerHTML = '<div class="text-center py-5 text-muted"><span class="spinner-border spinner-border-sm me-2 text-success"></span>Memuat daftar menu...</div>';
+
+        fetch(`/pengajuan-menu/data-tenant/${id}`)
             .then(res => res.json())
             .then(data => {
-                loadingSpinner.classList.add('d-none');
                 if (data.success) {
-                    // Update preview tenant
-                    tenantPreviewBox.classList.remove('d-none');
-                    document.getElementById('preview-nama-tenant').textContent = data.tenant.nama_tenant + ' (' + data.tenant.kode_tenant + ')';
-                    document.getElementById('preview-pemilik').textContent = 'Pemilik: ' + (data.tenant.nama_pemilik || '-');
+                    selectedTenantOwner.textContent = 'Pemilik: ' + (data.tenant.nama_pemilik || '-');
                     
-                    const fotoContainer = document.getElementById('tenant-foto-preview');
+                    // Cek apakah tenant sudah punya foto
                     if (data.tenant.foto_tenant_url) {
-                        fotoContainer.innerHTML = `<img src="${data.tenant.foto_tenant_url}" style="width:100%;height:100%;object-fit:cover">`;
+                        tenantFotoDisplay.innerHTML = `<img src="${data.tenant.foto_tenant_url}" style="width:100%;height:100%;object-fit:cover">`;
+                        fotoTenantInput.removeAttribute('required');
+                        fotoTenantRequiredLabel.textContent = '(Opsional, ganti jika perlu)';
+                        fotoTenantRequiredLabel.className = 'text-muted';
+                        fotoStatusNote.textContent = 'Foto Gerai Sudah Ada';
+                        fotoStatusNote.className = 'badge bg-success bg-opacity-25 text-success';
                     } else {
-                        fotoContainer.innerHTML = `<i class="bi bi-shop text-muted fs-4"></i>`;
+                        tenantFotoDisplay.innerHTML = `<i class="bi bi-camera text-warning fs-3"></i>`;
+                        fotoTenantInput.setAttribute('required', 'required');
+                        fotoTenantRequiredLabel.textContent = '(Wajib)';
+                        fotoTenantRequiredLabel.className = 'text-danger fw-bold';
+                        fotoStatusNote.textContent = 'Belum Ada Foto (Wajib Upload)';
+                        fotoStatusNote.className = 'badge bg-danger bg-opacity-25 text-danger';
                     }
 
                     // Render menu
@@ -325,18 +577,16 @@
                             renderMenuCard(m);
                         });
                     } else {
-                        // Jika belum ada menu sama sekali, sediakan 1 card kosong
+                        // Jika belum ada menu sama sekali
                         renderMenuCard();
                     }
                 }
             })
             .catch(err => {
-                loadingSpinner.classList.add('d-none');
-                menusContainer.innerHTML = '<div class="text-center py-4 text-danger">Gagal memuat menu. Silakan coba lagi.</div>';
+                menusContainer.innerHTML = '<div class="text-center py-4 text-danger">Gagal memuat menu tenant. Silakan coba lagi.</div>';
             });
-    });
+    }
 
-    // Tambah menu baru
     document.getElementById('btn-add-menu').addEventListener('click', () => {
         renderMenuCard();
     });
@@ -344,7 +594,7 @@
     function renderMenuCard(initialData = null) {
         const mIdx = menuIndexCounter++;
         const card = document.createElement('div');
-        card.className = 'menu-item-box';
+        card.className = 'menu-card-3d';
         card.id = `menu-card-${mIdx}`;
 
         const namaVal = initialData ? (initialData.nama_menu || '') : '';
@@ -363,69 +613,68 @@
         card.innerHTML = `
             <div class="d-flex justify-content-between align-items-center mb-3 pb-2" style="border-bottom: 1px solid rgba(255,255,255,0.08);">
                 <div class="d-flex align-items-center gap-2">
-                    <span class="badge bg-success bg-opacity-25 text-success font-monospace">#${mIdx + 1}</span>
+                    <span class="badge" style="background:linear-gradient(135deg,#6c47ff,#00d8ff);color:#fff;font-family:monospace;font-size:0.8rem;padding:4px 10px;border-radius:8px">#${mIdx + 1}</span>
                     <span class="fw-bold text-white fs-6">Data Menu</span>
                 </div>
-                <button type="button" onclick="this.closest('.menu-item-box').remove()" class="btn-action-remove" title="Hapus menu ini dari daftar">
+                <button type="button" onclick="this.closest('.menu-card-3d').remove()" class="btn-delete-menu-3d" title="Hapus menu ini">
                     <i class="bi bi-trash3-fill"></i> Hapus Menu Ini
                 </button>
             </div>
 
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label class="form-label-custom">Nama Menu Utama <span class="text-danger">*</span></label>
-                    <input type="text" name="nama_menu[${mIdx}]" value="${namaVal}" class="form-control-custom" placeholder="Contoh: Mie Yamin, Roti Bakar, Es Teh" required>
+                    <label class="form-label-3d">Nama Menu Utama <span class="text-danger">*</span></label>
+                    <input type="text" name="nama_menu[${mIdx}]" value="${namaVal}" class="input-3d-glow" placeholder="Contoh: Nasi Goreng Spesial, Roti Bakar, Jus Alpukat" required>
                 </div>
                 <div class="col-md-3 col-6">
-                    <label class="form-label-custom">Harga Dasar (Rp)</label>
-                    <input type="number" name="harga_menu[${mIdx}]" value="${hargaVal}" class="form-control-custom" placeholder="0 jika ada varian">
+                    <label class="form-label-3d">Harga Dasar (Rp) <span class="text-danger">*</span></label>
+                    <input type="number" name="harga_menu[${mIdx}]" value="${hargaVal}" class="input-3d-glow" placeholder="0 jika ada varian" required>
                 </div>
                 <div class="col-md-3 col-6">
-                    <label class="form-label-custom">Jenis Menu</label>
-                    <select name="jenis_menu[${mIdx}]" class="form-select-custom">
+                    <label class="form-label-3d">Jenis Menu</label>
+                    <select name="jenis_menu[${mIdx}]" class="input-3d-glow">
                         ${jenisSelectedOptions}
                     </select>
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label-custom">Kategori / Keterangan Singkat</label>
-                    <input type="text" name="kategori_menu[${mIdx}]" value="${kategoriVal}" class="form-control-custom" placeholder="Misal: Makanan Berat / Minuman Segar">
+                    <label class="form-label-3d">Kategori / Keterangan</label>
+                    <input type="text" name="kategori_menu[${mIdx}]" value="${kategoriVal}" class="input-3d-glow" placeholder="Misal: Makanan Berat / Minuman Dingin">
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label-custom">Foto Menu</label>
-                    <input type="file" name="foto_menu[${mIdx}]" accept="image/*" class="form-control-custom">
+                    <label class="form-label-3d">Foto Makanan / Minuman</label>
+                    <input type="file" name="foto_menu[${mIdx}]" accept="image/*" class="input-3d-glow" style="padding:7px 12px">
                     <input type="hidden" name="existing_foto_menu[${mIdx}]" value="${existingFotoPath}">
                     ${existingFotoUrl ? `
                         <div class="d-flex align-items-center gap-2 mt-2">
-                            <img src="${existingFotoUrl}" style="width:36px;height:36px;border-radius:6px;object-fit:cover">
-                            <span class="text-muted" style="font-size:0.75rem;">Foto sudah ada. Upload baru jika ingin mengganti.</span>
+                            <img src="${existingFotoUrl}" style="width:40px;height:40px;border-radius:8px;object-fit:cover;border:1px solid rgba(255,255,255,0.2)">
+                            <span class="text-muted" style="font-size:0.75rem;">Foto sudah ada. Pilih file baru jika ingin mengganti.</span>
                         </div>
                     ` : ''}
                 </div>
             </div>
 
             {{-- VARIAN RASA / PORSI --}}
-            <div class="mt-3 pt-3" style="border-top: 1px dashed rgba(255,255,255,0.1);">
+            <div class="mt-3 pt-3" style="border-top: 1px dashed rgba(108,71,255,0.25);">
                 <div class="d-flex justify-content-between align-items-center mb-2">
                     <div>
                         <span class="fw-bold text-success" style="font-size: 0.82rem;">
-                            <i class="bi bi-diagram-3-fill me-1"></i> Varian Rasa / Pilihan Porsi (Opsional)
+                            <i class="bi bi-diagram-3-fill me-1"></i> Pilihan Varian Rasa / Porsi (Opsional)
                         </span>
-                        <p class="text-muted mb-0" style="font-size: 0.72rem;">(Misal: Porsi Jumbo, Rasa Keju, Cokelat, Baso, dll)</p>
+                        <p class="text-muted mb-0" style="font-size: 0.72rem;">(Misal: Rasa Keju, Cokelat, Baso, Porsi Jumbo, dll)</p>
                     </div>
-                    <button type="button" onclick="addVariantToMenu(${mIdx})" class="btn-action-add" style="padding: 4px 10px; font-size: 0.75rem;">
+                    <button type="button" onclick="addVariantToMenu(${mIdx})" class="btn-add-menu-3d" style="padding: 4px 12px; font-size: 0.75rem;">
                         <i class="bi bi-plus-circle"></i> Tambah Varian
                     </button>
                 </div>
 
                 <div id="variant-wrapper-${mIdx}">
-                    <!-- Baris Varian Append di sini -->
+                    <!-- Baris Varian -->
                 </div>
             </div>
         `;
 
         menusContainer.appendChild(card);
 
-        // Jika initial data ada variants, render variannya
         if (initialData && initialData.variants && initialData.variants.length > 0) {
             initialData.variants.forEach(v => {
                 addVariantToMenu(mIdx, v.nama_varian, v.harga);
@@ -438,21 +687,20 @@
         if (!wrapper) return;
 
         const vRow = document.createElement('div');
-        vRow.className = 'variant-item-box';
+        vRow.className = 'variant-row-3d';
         vRow.innerHTML = `
             <div>
-                <input type="text" name="varian_nama[${mIdx}][]" value="${defaultNama}" class="form-control-custom" style="padding: 6px 10px; font-size: 0.82rem;" placeholder="Pilihan (Cokelat, Keju, Baso, Pangsit)" required>
+                <input type="text" name="varian_nama[${mIdx}][]" value="${defaultNama}" class="input-3d-glow" style="padding: 6px 12px; font-size: 0.82rem;" placeholder="Pilihan Rasa/Porsi (Cokelat, Keju, Baso, dll)" required>
             </div>
             <div style="position: relative;">
-                <span style="position: absolute; left: 8px; top: 7px; font-size: 0.75rem; color: #94a3b8;">Rp</span>
-                <input type="number" name="varian_harga[${mIdx}][]" value="${defaultHarga}" class="form-control-custom" style="padding: 6px 6px 6px 28px; font-size: 0.82rem;" placeholder="Harga" required>
+                <span style="position: absolute; left: 10px; top: 7px; font-size: 0.75rem; color: #818cf8;">Rp</span>
+                <input type="number" name="varian_harga[${mIdx}][]" value="${defaultHarga}" class="input-3d-glow" style="padding: 6px 6px 6px 30px; font-size: 0.82rem;" placeholder="Harga" required>
             </div>
-            <button type="button" onclick="this.closest('.variant-item-box').remove()" class="btn-action-remove" style="padding: 4px 8px; height: 32px;" title="Hapus varian">&times;</button>
+            <button type="button" onclick="this.closest('.variant-row-3d').remove()" class="btn-delete-menu-3d" style="padding: 4px 10px; height: 32px;" title="Hapus varian">&times;</button>
         `;
         wrapper.appendChild(vRow);
     };
 
-    // State awal: Tampilkan pesan default
-    menusContainer.innerHTML = '<div class="text-center py-5 text-muted"><i class="bi bi-arrow-up-circle fs-3 d-block mb-2"></i>Silakan pilih nama tenant di atas untuk memuat menu.</div>';
+    menusContainer.innerHTML = '<div class="text-center py-5 text-muted"><i class="bi bi-arrow-up-circle fs-3 d-block mb-2 text-success"></i>Ketik nama gerai Anda di kolom pencarian atas untuk memuat menu.</div>';
 </script>
 @endsection
