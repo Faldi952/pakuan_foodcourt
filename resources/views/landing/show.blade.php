@@ -432,12 +432,12 @@
                                                 </div>
                                                 @if ($isOpen)
                                                     @if($hasVariants)
-                                                        <button type="button" onclick="openVariantModal({{ json_encode($menu) }})" class="btn-pilih-opsi-mobile">
+                                                        <button type="button" onclick="event.stopPropagation(); openVariantModal({{ json_encode($menu) }})" class="btn-pilih-opsi-mobile">
                                                             <i class="bi bi-sliders"></i>
                                                             <span>Pilih Opsi & Pesan</span>
                                                         </button>
                                                     @else
-                                                        <a href="{{ $linkWa }}" target="_blank" class="btn btn-sm btn-success rounded-pill px-3 py-1.5 fw-bold d-flex align-items-center gap-1.5 shadow-sm" style="font-size: 0.85rem; background: linear-gradient(135deg, #25d366, #128c7e); border: none;">
+                                                        <a href="{{ $linkWa }}" target="_blank" onclick="event.stopPropagation();" class="btn btn-sm btn-success rounded-pill px-3 py-1.5 fw-bold d-flex align-items-center gap-1.5 shadow-sm" style="font-size: 0.85rem; background: linear-gradient(135deg, #25d366, #128c7e); border: none;">
                                                             <i class="bi bi-whatsapp"></i> Pesan
                                                         </a>
                                                     @endif
@@ -1430,20 +1430,23 @@
         left: 0;
         right: 0;
         bottom: 0;
-        background: rgba(15, 23, 42, 0.65);
+        background: rgba(15, 23, 42, 0.68);
         backdrop-filter: blur(6px);
         -webkit-backdrop-filter: blur(6px);
         z-index: 99999;
-        display: none;
+        display: flex;
         align-items: center;
         justify-content: center;
         padding: 16px;
         opacity: 0;
-        transition: opacity 0.25s ease;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.22s ease, visibility 0.22s ease;
     }
     .variant-modal-overlay.active {
-        display: flex;
         opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
     }
     .variant-modal-content {
         background: #ffffff;
@@ -1456,11 +1459,11 @@
         border: 1px solid rgba(255,255,255,0.8);
         display: flex;
         flex-direction: column;
-        animation: modalScaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        transform: scale(0.95);
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    @keyframes modalScaleUp {
-        from { transform: scale(0.92); opacity: 0; }
-        to { transform: scale(1); opacity: 1; }
+    .variant-modal-overlay.active .variant-modal-content {
+        transform: scale(1);
     }
     .variant-modal-header {
         padding: 20px 24px 14px;
@@ -1732,7 +1735,9 @@
         updateModalTotalPrice();
 
         const overlay = document.getElementById('variantModalOverlay');
-        overlay.classList.add('active');
+        requestAnimationFrame(() => {
+            overlay.classList.add('active');
+        });
         document.body.style.overflow = 'hidden';
     }
 
