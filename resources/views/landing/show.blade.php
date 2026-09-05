@@ -151,8 +151,22 @@
                     @forelse($tenant->menus as $menu)
                         @php
                             $hasVariants = $menu->variants && $menu->variants->isNotEmpty();
-                            $minHarga = $hasVariants ? $menu->variants->min('harga') : ($menu->harga_menu ?? 0);
-                            $maxHarga = $hasVariants ? $menu->variants->max('harga') : ($menu->harga_menu ?? 0);
+                            
+                            // Hitung harga valid: anak ukuran (parent_id tidak null), atau varian mandiri (tanpa anak dan harga > 0), atau harga_menu
+                            if ($hasVariants) {
+                                $childPrices = $menu->variants->where('tipe', '===', 'ukuran')->whereNotNull('parent_id')->pluck('harga');
+                                if ($childPrices->isEmpty()) {
+                                    $standalonePrices = $menu->variants->filter(fn($v) => $v->tipe !== 'addon' && $v->harga > 0)->pluck('harga');
+                                    $validPrices = $standalonePrices->isNotEmpty() ? $standalonePrices : collect([$menu->harga_menu ?? 0]);
+                                } else {
+                                    $validPrices = $childPrices;
+                                }
+                                $minHarga = $validPrices->min() ?? ($menu->harga_menu ?? 0);
+                                $maxHarga = $validPrices->max() ?? ($menu->harga_menu ?? 0);
+                            } else {
+                                $minHarga = $menu->harga_menu ?? 0;
+                                $maxHarga = $menu->harga_menu ?? 0;
+                            }
 
                             $pesan = 'Halo ' . $tenant->nama_tenant . ', saya ingin pesan menu: *' . $menu->nama_menu . '*';
                             $linkWa = 'https://wa.me/' . $phone . '?text=' . rawurlencode($pesan);
@@ -270,7 +284,14 @@
                                                 <div class="mobile-menu-sub">
                                                     <span class="badge-mobile-type">{{ $menu->jenis_menu ?? 'Menu' }}</span>
                                                     @if($hasVariants)
-                                                        <span class="text-info" style="font-size: 0.72rem; font-weight:600">&bull; {{ $menu->variants->count() }} Pilihan</span>
+                                                        @php
+                                                            $countRasa = $menu->variants->filter(fn($v) => ($v->tipe === 'varian' || (!$v->tipe && $v->tipe !== 'addon' && $v->tipe !== 'ukuran')) && empty($v->parent_id))->count();
+                                                        @endphp
+                                                        @if($countRasa > 0)
+                                                            <span class="badge-mobile-variant">&bull; {{ $countRasa }} Pilihan Rasa</span>
+                                                        @else
+                                                            <span class="badge-mobile-variant">&bull; {{ $menu->variants->count() }} Pilihan</span>
+                                                        @endif
                                                     @elseif($menu->kategori_menu && $menu->kategori_menu != '-')
                                                         <span class="text-muted" style="font-size: 0.72rem;">&bull; {{ $menu->kategori_menu }}</span>
                                                     @endif
@@ -321,29 +342,39 @@
                                                     $mTopping = $menu->variants->where('tipe', '===', 'addon');
                                                     $mAllUkuran = $menu->variants->where('tipe', '===', 'ukuran');
                                                 @endphp
-                                                <div class="mb-3 p-2.5 rounded-3 d-flex flex-column gap-2" style="background: rgba(108,71,255,0.04); border: 1px solid rgba(108,71,255,0.12)">
+                                                <div class="mb-3 p-3 rounded-3" style="background: #ffffff; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
                                                     @if($mRasa->isNotEmpty())
                                                         <div>
-                                                            <span class="d-block small fw-bold mb-1" style="font-size: 0.73rem; color: #a855f7;">
-                                                                <i class="bi bi-palette-fill me-1"></i> Varian Rasa & Ukuran:
-                                                            </span>
-                                                            <div class="d-flex flex-column gap-1.5">
+                                                            <div class="d-flex align-items-center justify-content-between mb-2 pb-1 border-bottom">
+                                                                <span class="small fw-bold" style="font-size: 0.76rem; color: #7c3aed;">
+                                                                    <i class="bi bi-palette-fill me-1"></i> Pilihan Rasa & Ukuran:
+                                                                </span>
+                                                                <span class="text-muted" style="font-size: 0.68rem;">{{ $mRasa->count() }} Varian</span>
+                                                            </div>
+                                                            <div class="d-flex flex-column gap-2">
                                                                 @foreach($mRasa as $r)
                                                                     @php
                                                                         $rUkurans = $menu->variants->where('parent_id', '===', $r->id);
                                                                     @endphp
-                                                                    <div class="p-1.5 rounded-2 bg-white border" style="font-size: 0.73rem;">
-                                                                        <div class="fw-bold text-dark">{{ $r->nama_varian }}</div>
+                                                                    <div class="p-2 rounded-3" style="background: #f8fafc; border: 1px solid #f1f5f9;">
+                                                                        <div class="d-flex align-items-center justify-content-between mb-1.5">
+                                                                            <span class="fw-bold text-dark" style="font-size: 0.82rem;">
+                                                                                <i class="bi bi-check2-circle text-primary me-1" style="font-size: 0.78rem;"></i>{{ $r->nama_varian }}
+                                                                            </span>
+                                                                            @if($rUkurans->isEmpty() && $r->harga > 0)
+                                                                                <span class="fw-bold text-success" style="font-size: 0.78rem;">Rp {{ number_format($r->harga, 0, ',', '.') }}</span>
+                                                                            @endif
+                                                                        </div>
                                                                         @if($rUkurans->isNotEmpty())
-                                                                            <div class="d-flex flex-wrap gap-1 mt-1">
+                                                                            <div class="d-flex flex-wrap gap-1.5">
                                                                                 @foreach($rUkurans as $u)
-                                                                                    <span class="badge bg-light text-primary border px-1.5 py-0.5" style="font-size: 0.68rem; font-weight: 600;">
-                                                                                        {{ $u->nama_varian }} (Rp {{ number_format($u->harga, 0, ',', '.') }})
+                                                                                    <span class="d-inline-flex align-items-center gap-1 px-2 py-1 rounded-pill" style="font-size: 0.7rem; font-weight: 600; background: #ffffff; border: 1px solid #cbd5e1; color: #1e293b;">
+                                                                                        <span class="badge rounded-circle p-0 d-inline-flex align-items-center justify-content-center" style="width: 14px; height: 14px; background: rgba(6,182,212,0.15); color: #0891b2; font-size: 0.6rem;">{{ substr($u->nama_varian, 0, 1) }}</span>
+                                                                                        <span>{{ $u->nama_varian }}</span>
+                                                                                        <span class="fw-bold" style="color: #059669;">Rp {{ number_format($u->harga, 0, ',', '.') }}</span>
                                                                                     </span>
                                                                                 @endforeach
                                                                             </div>
-                                                                        @elseif($r->harga > 0)
-                                                                            <span class="text-muted small">Rp {{ number_format($r->harga, 0, ',', '.') }}</span>
                                                                         @endif
                                                                     </div>
                                                                 @endforeach
@@ -351,13 +382,16 @@
                                                         </div>
                                                     @elseif($mAllUkuran->isNotEmpty())
                                                         <div>
-                                                            <span class="d-block small fw-bold text-info mb-1" style="font-size: 0.73rem;">
-                                                                <i class="bi bi-aspect-ratio me-1"></i> Pilihan Ukuran:
-                                                            </span>
-                                                            <div class="d-flex flex-wrap gap-1">
+                                                            <div class="d-flex align-items-center justify-content-between mb-2 pb-1 border-bottom">
+                                                                <span class="small fw-bold text-info" style="font-size: 0.76rem;">
+                                                                    <i class="bi bi-aspect-ratio me-1"></i> Pilihan Ukuran:
+                                                                </span>
+                                                            </div>
+                                                            <div class="d-flex flex-wrap gap-1.5">
                                                                 @foreach($mAllUkuran as $v)
-                                                                    <span class="badge bg-white text-dark border px-2 py-0.5" style="font-size: 0.72rem; font-weight: 600;">
-                                                                        {{ $v->nama_varian }} (Rp {{ number_format($v->harga, 0, ',', '.') }})
+                                                                    <span class="d-inline-flex align-items-center gap-1 px-2.5 py-1 rounded-pill" style="font-size: 0.72rem; font-weight: 600; background: #f8fafc; border: 1px solid #cbd5e1; color: #1e293b;">
+                                                                        <span>{{ $v->nama_varian }}</span>
+                                                                        <span class="fw-bold" style="color: #059669;">Rp {{ number_format($v->harga, 0, ',', '.') }}</span>
                                                                     </span>
                                                                 @endforeach
                                                             </div>
@@ -365,14 +399,14 @@
                                                     @endif
 
                                                     @if($mTopping->isNotEmpty())
-                                                        <div>
-                                                            <span class="d-block small fw-bold text-success mb-1" style="font-size: 0.73rem;">
-                                                                <i class="bi bi-plus-square-dotted me-1"></i> Topping Ekstra:
+                                                        <div class="mt-2.5 pt-2 border-top">
+                                                            <span class="d-block small fw-bold text-success mb-1.5" style="font-size: 0.74rem;">
+                                                                <i class="bi bi-plus-square-dotted me-1"></i> Pilihan Topping Ekstra:
                                                             </span>
-                                                            <div class="d-flex flex-wrap gap-1">
+                                                            <div class="d-flex flex-wrap gap-1.5">
                                                                 @foreach($mTopping as $v)
-                                                                    <span class="badge bg-white text-dark border px-2 py-0.5" style="font-size: 0.72rem; font-weight: 600;">
-                                                                        +{{ $v->nama_varian }} (Rp {{ number_format($v->harga, 0, ',', '.') }})
+                                                                    <span class="d-inline-flex align-items-center gap-1 px-2 py-0.5 rounded-pill" style="font-size: 0.7rem; font-weight: 600; background: rgba(16,185,129,0.08); color: #065f46; border: 1px solid rgba(16,185,129,0.2);">
+                                                                        +{{ $v->nama_varian }} <span class="fw-bold">Rp {{ number_format($v->harga, 0, ',', '.') }}</span>
                                                                     </span>
                                                                 @endforeach
                                                             </div>
@@ -383,8 +417,8 @@
 
                                             <div class="d-flex justify-content-between align-items-center pt-2 border-top">
                                                 <div>
-                                                    <span class="text-muted small">{{ $hasVariants ? 'Harga:' : 'Harga Satuan:' }}</span>
-                                                    <div class="fw-bold" style="color: var(--primary); font-size: 1.05rem;">
+                                                    <span class="text-muted small" style="font-size: 0.72rem;">{{ $hasVariants ? 'Rentang Harga:' : 'Harga Satuan:' }}</span>
+                                                    <div class="fw-bold" style="color: #059669; font-size: 1.05rem;">
                                                         @if($hasVariants)
                                                             @if($minHarga == $maxHarga)
                                                                 Rp {{ number_format($minHarga, 0, ',', '.') }}
@@ -398,16 +432,17 @@
                                                 </div>
                                                 @if ($isOpen)
                                                     @if($hasVariants)
-                                                        <button type="button" onclick="openVariantModal({{ json_encode($menu) }})" class="btn btn-sm btn-primary rounded-pill px-3 py-1.5 fw-bold d-flex align-items-center gap-1.5 shadow-sm" style="font-size: 0.85rem; background: linear-gradient(135deg, #6c47ff, #00d8ff); border: none;">
-                                                            <i class="bi bi-sliders"></i> Pilih Varian
+                                                        <button type="button" onclick="openVariantModal({{ json_encode($menu) }})" class="btn-pilih-opsi-mobile">
+                                                            <i class="bi bi-sliders"></i>
+                                                            <span>Pilih Opsi & Pesan</span>
                                                         </button>
                                                     @else
-                                                        <a href="{{ $linkWa }}" target="_blank" class="btn btn-sm btn-success rounded-pill px-3 py-1.5 fw-bold d-flex align-items-center gap-1.5 shadow-sm" style="font-size: 0.85rem;">
-                                                            <i class="bi bi-whatsapp"></i> Pesan via WA
+                                                        <a href="{{ $linkWa }}" target="_blank" class="btn btn-sm btn-success rounded-pill px-3 py-1.5 fw-bold d-flex align-items-center gap-1.5 shadow-sm" style="font-size: 0.85rem; background: linear-gradient(135deg, #25d366, #128c7e); border: none;">
+                                                            <i class="bi bi-whatsapp"></i> Pesan
                                                         </a>
                                                     @endif
                                                 @else
-                                                    <span class="badge bg-secondary px-3 py-2 rounded-pill">Toko Tutup</span>
+                                                    <span class="badge bg-secondary rounded-pill px-3 py-1.5">Tenant Tutup</span>
                                                 @endif
                                             </div>
                                         </div>
@@ -1170,6 +1205,34 @@
         background: rgba(81, 22, 208, 0.08);
         padding: 2px 8px;
         border-radius: 6px;
+    }
+
+    .badge-mobile-variant {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: #7c3aed;
+        background: rgba(124, 58, 237, 0.1);
+        padding: 2px 8px;
+        border-radius: 6px;
+    }
+
+    .btn-pilih-opsi-mobile {
+        background: linear-gradient(135deg, #6c47ff, #00d8ff);
+        color: #ffffff;
+        border: none;
+        padding: 7px 14px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 4px 12px rgba(108, 71, 255, 0.28);
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .btn-pilih-opsi-mobile:active {
+        transform: scale(0.96);
     }
 
     .mobile-menu-price {
