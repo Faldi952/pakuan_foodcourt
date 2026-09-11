@@ -459,12 +459,12 @@
         outline: none;
         padding: 1rem 1rem 1rem 3.5rem;
         font-size: 1rem;
-        color: var(--text-primary);
+        color: #ffffff !important;
         background: transparent;
     }
 
     .search-input-3d::placeholder {
-        color: rgba(148, 163, 184, 0.5);
+        color: rgba(255, 255, 255, 0.65);
     }
 
     .search-btn-3d {
