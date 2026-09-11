@@ -100,17 +100,17 @@
                                             {{ $slot['status'] }}
                                         </div>
 
-                                        <!-- FITUR BUKA / TUTUP -->
+                                        <!-- FITUR BUKA / TUTUP & WHATSAPP -->
                                         <!-- Gunakan stopPropagation agar saat klik switch tidak membuka modal -->
                                         <div class="w-full pt-3 border-t border-red-200" onclick="event.stopPropagation()">
                                             <div class="flex items-center justify-between bg-white bg-opacity-60 rounded-lg p-2 border border-red-100">
                                                 <span class="text-[9px] font-bold text-gray-500 uppercase">Status Toko</span>
 
-                                                <!-- Asumsi: $slot['data'] memiliki field 'is_open' (boolean) atau 'status_toko' -->
-                                                <!-- Ubah 'is_open' sesuai nama kolom di database Anda -->
                                                 @php
                                                     $isOpen = $slot['data']['is_open'] ?? false;
+                                                    $isWaActive = $slot['data']['is_wa_active'] ?? true;
                                                     $tenantId = $slot['data']['id'] ?? 0;
+                                                    $tenantWaNum = $slot['data']['no_whatsapp'] ?? '-';
                                                 @endphp
 
                                                 <label class="relative inline-flex items-center cursor-pointer">
@@ -125,6 +125,30 @@
                                             <p id="status-text-{{ $tenantId }}" class="text-[9px] font-black uppercase mt-1 {{ $isOpen ? 'text-green-600' : 'text-gray-400' }}">
                                                 {{ $isOpen ? 'BUKA' : 'TUTUP' }}
                                             </p>
+
+                                            <!-- TOGGLE STATUS WHATSAPP -->
+                                            <div class="mt-2 pt-2 border-t border-red-100">
+                                                <div class="flex items-center justify-between bg-white bg-opacity-60 rounded-lg p-2 border border-red-100">
+                                                    <div class="flex items-center gap-1">
+                                                        <i class="bi bi-whatsapp text-[11px] text-emerald-600"></i>
+                                                        <span class="text-[9px] font-bold text-gray-500 uppercase">Nomor WA</span>
+                                                    </div>
+
+                                                    <label class="relative inline-flex items-center cursor-pointer" title="Aktifkan atau Nonaktifkan tombol WA di menu & katalog publik">
+                                                        <input type="checkbox"
+                                                               class="sr-only peer"
+                                                               onchange="toggleTenantWa(this, {{ $tenantId }})"
+                                                               {{ $isWaActive ? 'checked' : '' }}>
+                                                        <div class="w-9 h-5 bg-gray-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-emerald-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+                                                    </label>
+                                                </div>
+                                                <div class="flex items-center justify-between mt-1 px-1">
+                                                    <span id="wa-text-{{ $tenantId }}" class="text-[9px] font-black uppercase {{ $isWaActive ? 'text-emerald-600' : 'text-gray-400' }}">
+                                                        {{ $isWaActive ? 'WA AKTIF' : 'WA NONAKTIF' }}
+                                                    </span>
+                                                    <span class="text-[8px] text-gray-400 font-mono truncate max-w-[80px]" title="{{ $tenantWaNum }}">{{ $tenantWaNum }}</span>
+                                                </div>
+                                            </div>
 
                                             <!-- INPUT PRIORITAS -->
                                             <div class="mt-2 pt-2 border-t border-red-100 flex items-center justify-between">
@@ -463,6 +487,66 @@
                     statusText.innerText = 'BUKA';
                     statusText.classList.remove('text-gray-400');
                     statusText.classList.add('text-green-600');
+                }
+            });
+        }
+
+        // --- 2b. Fungsi Toggle WhatsApp ---
+        function toggleTenantWa(checkbox, tenantId) {
+            const isChecked = checkbox.checked;
+            const waText = document.getElementById(`wa-text-${tenantId}`);
+
+            // Ubah teks UI sementara (optimistic update)
+            if (isChecked) {
+                waText.innerText = 'WA AKTIF';
+                waText.classList.remove('text-gray-400');
+                waText.classList.add('text-emerald-600');
+            } else {
+                waText.innerText = 'WA NONAKTIF';
+                waText.classList.remove('text-emerald-600');
+                waText.classList.add('text-gray-400');
+            }
+
+            const csrfToken = document.querySelector('meta[name="csrf-token"]');
+            if (!csrfToken) {
+                console.error('CSRF token meta tag tidak ditemukan!');
+                alert('Gagal mengubah status WA: CSRF token tidak tersedia.');
+                checkbox.checked = !isChecked;
+                return;
+            }
+
+            fetch(`/admin/tenant/${tenantId}/toggle-wa`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken.getAttribute('content')
+                },
+                body: JSON.stringify({ is_wa_active: isChecked })
+            })
+            .then(response => {
+                return response.json().then(data => {
+                    if (!response.ok) {
+                        throw new Error(data.message || `Server error: ${response.status}`);
+                    }
+                    return data;
+                });
+            })
+            .then(data => {
+                console.log('Status WhatsApp berhasil diperbarui:', data);
+            })
+            .catch((error) => {
+                console.error('Error toggle WA:', error);
+                alert('Gagal mengubah status WhatsApp.\n\n' + error.message);
+                checkbox.checked = !isChecked;
+                if (isChecked) {
+                    waText.innerText = 'WA NONAKTIF';
+                    waText.classList.remove('text-emerald-600');
+                    waText.classList.add('text-gray-400');
+                } else {
+                    waText.innerText = 'WA AKTIF';
+                    waText.classList.remove('text-gray-400');
+                    waText.classList.add('text-emerald-600');
                 }
             });
         }

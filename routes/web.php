@@ -866,6 +866,9 @@ Route::get('/occupancy-monitoring', [OccupancyMonitoringController::class, 'inde
 Route::post('/admin/tenant/{id}/toggle-status', [OccupancyMonitoringController::class, 'toggleStatus'])
     ->middleware(['auth', 'admin.or.mo.or.gm'])
     ->name('tenant.toggle-status');
+Route::post('/admin/tenant/{id}/toggle-wa', [OccupancyMonitoringController::class, 'toggleWa'])
+    ->middleware(['auth', 'admin.or.mo.or.gm'])
+    ->name('tenant.toggle-wa');
 Route::post('/admin/tenant/{id}/update-priority', [OccupancyMonitoringController::class, 'updatePriority'])
     ->middleware(['auth', 'admin.or.mo.or.gm'])
     ->name('tenant.update-priority');

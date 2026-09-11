@@ -14,6 +14,7 @@
             $phone = '62' . substr($rawPhone, 1);
         }
         $isOpen = $tenant->is_open ?? false;
+        $isWaActive = $tenant->is_wa_active ?? true;
     @endphp
 
     <div class="tenant-detail-page-3d">
@@ -96,11 +97,13 @@
                                 <i class="bi bi-arrow-left"></i>
                                 <span>Kembali</span>
                             </a>
-                            <a href="https://wa.me/{{ $phone }}?text=Halo,%20apakah%20toko%20sudah%20buka?"
-                                target="_blank" class="btn-contact-3d">
-                                <i class="bi bi-whatsapp"></i>
-                                <span>Hubungi Penjual</span>
-                            </a>
+                            @if($rawPhone && $isWaActive)
+                                <a href="https://wa.me/{{ $phone }}?text=Halo,%20apakah%20toko%20sudah%20buka?"
+                                    target="_blank" class="btn-contact-3d">
+                                    <i class="bi bi-whatsapp"></i>
+                                    <span>Hubungi Penjual</span>
+                                </a>
+                            @endif
                         </div>
                     </div>
 
@@ -251,16 +254,22 @@
                                             </span>
 
                                             @if ($isOpen)
-                                                @if($hasVariants)
-                                                    <button type="button" class="btn-order-3d" onclick="openVariantModal({{ json_encode($menu) }})">
-                                                        <i class="bi bi-sliders"></i>
-                                                        <span>Pilih Opsi</span>
-                                                    </button>
+                                                @if($rawPhone && $isWaActive)
+                                                    @if($hasVariants)
+                                                        <button type="button" class="btn-order-3d" onclick="openVariantModal({{ json_encode($menu) }})">
+                                                            <i class="bi bi-sliders"></i>
+                                                            <span>Pilih Opsi</span>
+                                                        </button>
+                                                    @else
+                                                        <a href="{{ $linkWa }}" target="_blank" class="btn-order-3d">
+                                                            <i class="bi bi-whatsapp"></i>
+                                                            <span>Pesan</span>
+                                                        </a>
+                                                    @endif
                                                 @else
-                                                    <a href="{{ $linkWa }}" target="_blank" class="btn-order-3d">
-                                                        <i class="bi bi-whatsapp"></i>
-                                                        <span>Pesan</span>
-                                                    </a>
+                                                    <span class="badge bg-secondary rounded-pill px-3 py-1.5" style="font-size: 0.75rem;">
+                                                        <i class="bi bi-slash-circle me-1"></i> WA Nonaktif
+                                                    </span>
                                                 @endif
                                             @else
                                                 <button disabled class="btn-closed-3d">
@@ -431,15 +440,21 @@
                                                     </div>
                                                 </div>
                                                 @if ($isOpen)
-                                                    @if($hasVariants)
-                                                        <button type="button" onclick="event.stopPropagation(); openVariantModal({{ json_encode($menu) }})" class="btn-pilih-opsi-mobile">
-                                                            <i class="bi bi-sliders"></i>
-                                                            <span>Pilih Opsi & Pesan</span>
-                                                        </button>
+                                                    @if($rawPhone && $isWaActive)
+                                                        @if($hasVariants)
+                                                            <button type="button" onclick="event.stopPropagation(); openVariantModal({{ json_encode($menu) }})" class="btn-pilih-opsi-mobile">
+                                                                <i class="bi bi-sliders"></i>
+                                                                <span>Pilih Opsi & Pesan</span>
+                                                            </button>
+                                                        @else
+                                                            <a href="{{ $linkWa }}" target="_blank" onclick="event.stopPropagation();" class="btn btn-sm btn-success rounded-pill px-3 py-1.5 fw-bold d-flex align-items-center gap-1.5 shadow-sm" style="font-size: 0.85rem; background: linear-gradient(135deg, #25d366, #128c7e); border: none;">
+                                                                <i class="bi bi-whatsapp"></i> Pesan
+                                                            </a>
+                                                        @endif
                                                     @else
-                                                        <a href="{{ $linkWa }}" target="_blank" onclick="event.stopPropagation();" class="btn btn-sm btn-success rounded-pill px-3 py-1.5 fw-bold d-flex align-items-center gap-1.5 shadow-sm" style="font-size: 0.85rem; background: linear-gradient(135deg, #25d366, #128c7e); border: none;">
-                                                            <i class="bi bi-whatsapp"></i> Pesan
-                                                        </a>
+                                                        <span class="badge bg-secondary rounded-pill px-3 py-1.5" style="font-size: 0.72rem;">
+                                                            <i class="bi bi-slash-circle me-1"></i> WA Nonaktif
+                                                        </span>
                                                     @endif
                                                 @else
                                                     <span class="badge bg-secondary rounded-pill px-3 py-1.5">Tenant Tutup</span>
@@ -1416,9 +1431,15 @@
                 <span class="text-muted small d-block" style="font-size: 0.75rem; line-height: 1;">Total Harga:</span>
                 <span id="vmTotalPrice" class="fw-bold" style="font-size: 1.25rem; color: #059669; line-height: 1.2;">Rp 0</span>
             </div>
-            <button type="button" id="vmBtnPesan" onclick="submitVariantOrder()" class="btn-pesan-variant">
-                <i class="bi bi-whatsapp"></i> Pesan Sekarang
-            </button>
+            @if($rawPhone && $isWaActive)
+                <button type="button" id="vmBtnPesan" onclick="submitVariantOrder()" class="btn-pesan-variant">
+                    <i class="bi bi-whatsapp"></i> Pesan Sekarang
+                </button>
+            @else
+                <button type="button" disabled class="btn-pesan-variant" style="background: #94a3b8; cursor: not-allowed; opacity: 0.7;">
+                    <i class="bi bi-slash-circle"></i> WA Nonaktif
+                </button>
+            @endif
         </div>
     </div>
 </div>
@@ -1622,6 +1643,7 @@
     let standaloneUkuranList = [];
     let toppingList = [];
     const tenantWhatsApp = "{{ $phone }}";
+    const tenantWaActive = {{ ($rawPhone && $isWaActive) ? 'true' : 'false' }};
     const tenantName = "{{ $tenant->nama_tenant }}";
 
     function openVariantModal(menu) {
@@ -1893,6 +1915,11 @@
 
     function submitVariantOrder() {
         if (!currentModalMenu) return;
+
+        if (!tenantWaActive || !tenantWhatsApp) {
+            alert('Layanan pemesanan via WhatsApp untuk tenant ini sedang tidak aktif.');
+            return;
+        }
 
         const notes = document.getElementById('vmNotes').value.trim();
         let basePrice = 0;

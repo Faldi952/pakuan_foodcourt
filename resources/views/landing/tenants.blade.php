@@ -76,6 +76,7 @@
                             $phone = '62' . substr($rawPhone, 1);
                         }
                         $isOpen = $tenant->is_open ?? false;
+                        $isWaActive = $tenant->is_wa_active ?? true;
                     @endphp
 
                     <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 tenant-item reveal"
@@ -132,14 +133,16 @@
                                     </div>
 
                                     <div class="tenant-footer-3d">
-                                        <object class="wa-object">
-                                            <a href="https://wa.me/{{ $phone }}?text={{ $isOpen ? 'Halo,%20saya%20ingin%20memesan' : 'Halo,%20apakah%20toko%20sudah%20buka?' }}"
-                                                class="btn-wa-3d wa-dynamic-link {{ !$isOpen ? 'disabled-wa-3d' : '' }}"
-                                                target="_blank"
-                                                title="{{ $isOpen ? 'Pesan via WhatsApp' : 'Toko Sedang Tutup' }}">
-                                                <i class="bi bi-whatsapp"></i>
-                                            </a>
-                                        </object>
+                                        @if($phone && $isWaActive)
+                                            <object class="wa-object">
+                                                <a href="https://wa.me/{{ $phone }}?text={{ $isOpen ? 'Halo,%20saya%20ingin%20memesan' : 'Halo,%20apakah%20toko%20sudah%20buka?' }}"
+                                                    class="btn-wa-3d wa-dynamic-link {{ !$isOpen ? 'disabled-wa-3d' : '' }}"
+                                                    target="_blank"
+                                                    title="{{ $isOpen ? 'Pesan via WhatsApp' : 'Toko Sedang Tutup' }}">
+                                                    <i class="bi bi-whatsapp"></i>
+                                                </a>
+                                            </object>
+                                        @endif
 
                                         <div class="footer-stats-3d">
                                             <span class="stat-item-3d {{ $isOpen ? 'text-emerald' : 'text-rose' }} fw-bold"

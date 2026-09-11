@@ -19,12 +19,14 @@ class TenantMasuk extends Model
         'tanggal_sewa',
         'foto_tenant_path',
         'is_open',
+        'is_wa_active',
         'priority',
     ];
 
     protected $casts = [
         'tanggal_sewa' => 'date',
         'is_open'      => 'boolean',
+        'is_wa_active' => 'boolean',
     ];
 
     // --- LOGIKA OTOMATIS TUTUP JAM 18:00 ---

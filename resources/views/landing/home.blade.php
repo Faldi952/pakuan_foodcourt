@@ -113,6 +113,7 @@
                             $phone = '62' . substr($rawPhone, 1);
                         }
                         $isOpen = $tenant->is_open ?? false;
+                        $isWaActive = $tenant->is_wa_active ?? true;
                     @endphp
 
                     <div class="col-xl-4 col-md-6 reveal-3d">
@@ -189,7 +190,7 @@
                                     <a href="{{ route('tenant.show', $tenant->id) }}" class="btn btn-sm w-100 fw-bold py-2 rounded-3" style="background: linear-gradient(135deg, #5116d0, #4e0ccc); color: #ffffff; font-size: 0.85rem;">
                                         Lihat Menu Lengkap <i class="bi bi-arrow-right ms-1"></i>
                                     </a>
-                                    @if($rawPhone)
+                                    @if($rawPhone && $isWaActive)
                                         <a href="https://wa.me/{{ $phone }}?text=Halo%20{{ urlencode($tenant->nama_tenant) }},%20saya%20ingin%20tanya%20menu" target="_blank" class="btn btn-sm btn-outline-success px-3 rounded-3 d-flex align-items-center justify-content-center" title="Hubungi Penjual via WhatsApp">
                                             <i class="bi bi-whatsapp"></i>
                                         </a>
