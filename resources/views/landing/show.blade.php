@@ -408,24 +408,15 @@
                                                     @endif
 
                                                     @if($mTopping->isNotEmpty())
-                                                        <div class="mt-3 pt-2.5 border-top" style="border-color: #e2e8f0 !important;">
-                                                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                                                <span class="small fw-bold d-inline-flex align-items-center gap-1" style="font-size: 0.76rem; color: #059669;">
-                                                                    <i class="bi bi-plus-circle-fill"></i> Pilihan Topping Tambahan
-                                                                </span>
-                                                                <span class="badge rounded-pill" style="font-size: 0.65rem; background: rgba(16,185,129,0.12); color: #047857; font-weight: 700;">
-                                                                    {{ $mTopping->count() }} Pilihan
-                                                                </span>
-                                                            </div>
-                                                            <div class="d-flex flex-wrap gap-2">
+                                                        <div class="mt-2.5 pt-2 border-top">
+                                                            <span class="d-block small fw-bold text-success mb-1.5" style="font-size: 0.74rem;">
+                                                                <i class="bi bi-plus-square-dotted me-1"></i> Pilihan Topping Ekstra:
+                                                            </span>
+                                                            <div class="d-flex flex-wrap gap-1.5">
                                                                 @foreach($mTopping as $v)
-                                                                    <div class="d-inline-flex align-items-center justify-content-between gap-2 px-2.5 py-1.5 rounded-3 shadow-2xs" 
-                                                                         style="font-size: 0.74rem; background: #ffffff; border: 1px solid #d1fae5; color: #1e293b; box-shadow: 0 1px 3px rgba(16,185,129,0.06);">
-                                                                        <span class="fw-semibold text-truncate max-w-[130px]">{{ $v->nama_varian }}</span>
-                                                                        <span class="fw-bold px-1.5 py-0.5 rounded-pill" style="color: #047857; background: #ecfdf5; font-size: 0.7rem; letter-spacing: -0.2px;">
-                                                                            +Rp {{ number_format($v->harga, 0, ',', '.') }}
-                                                                        </span>
-                                                                    </div>
+                                                                    <span class="d-inline-flex align-items-center gap-1 px-2 py-0.5 rounded-pill" style="font-size: 0.7rem; font-weight: 600; background: rgba(16,185,129,0.08); color: #065f46; border: 1px solid rgba(16,185,129,0.2);">
+                                                                        +{{ $v->nama_varian }} <span class="fw-bold">Rp {{ number_format($v->harga, 0, ',', '.') }}</span>
+                                                                    </span>
                                                                 @endforeach
                                                             </div>
                                                         </div>
@@ -1574,47 +1565,30 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 12px 14px;
-        border-radius: 14px;
+        padding: 10px 14px;
+        border-radius: 12px;
         border: 1.5px solid #e2e8f0;
         background: #ffffff;
         cursor: pointer;
         transition: all 0.2s ease;
-        -webkit-tap-highlight-color: transparent;
     }
     .topping-option-card:hover {
         border-color: #10b981;
-        background: rgba(16,185,129,0.02);
+        background: rgba(16,185,129,0.03);
     }
     .topping-option-card.checked {
         border-color: #10b981;
-        background: #f0fdf4;
-        box-shadow: 0 2px 8px rgba(16,185,129,0.12);
-    }
-    .topping-price-badge {
-        font-weight: 700;
-        color: #047857;
-        font-size: 0.82rem;
-        background: #ecfdf5;
-        border: 1px solid #d1fae5;
-        padding: 3px 9px;
-        border-radius: 50px;
-        white-space: nowrap;
-        flex-shrink: 0;
-    }
-    .topping-option-card.checked .topping-price-badge {
-        background: #10b981;
-        color: #ffffff;
-        border-color: #10b981;
+        background: rgba(16,185,129,0.08);
+        box-shadow: 0 0 0 1px #10b981;
     }
     .btn-qty {
-        width: 34px;
-        height: 34px;
+        width: 32px;
+        height: 32px;
         border-radius: 50%;
         border: 1px solid #cbd5e1;
         background: #ffffff;
         font-weight: 700;
-        font-size: 1.15rem;
+        font-size: 1.1rem;
         color: #334155;
         cursor: pointer;
         display: flex;
@@ -1640,7 +1614,7 @@
         background: linear-gradient(135deg, #25D366, #128C7E);
         color: #ffffff;
         border: none;
-        padding: 11px 24px;
+        padding: 10px 22px;
         border-radius: 50px;
         font-weight: 700;
         font-size: 0.9rem;
@@ -1655,37 +1629,6 @@
         transform: translateY(-2px);
         box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
         filter: brightness(1.05);
-    }
-
-    @media (max-width: 576px) {
-        .variant-modal-overlay {
-            padding: 0;
-            align-items: flex-end;
-        }
-        .variant-modal-content {
-            max-width: 100%;
-            max-height: 85vh;
-            border-radius: 24px 24px 0 0;
-            margin: 0;
-            transform: translateY(100%);
-            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .variant-modal-overlay.active .variant-modal-content {
-            transform: translateY(0);
-        }
-        .variant-modal-header {
-            padding: 16px 20px 12px;
-        }
-        .variant-modal-body {
-            padding: 14px 20px;
-        }
-        .variant-modal-footer {
-            padding: 14px 20px 20px;
-            border-radius: 0;
-        }
-        .topping-option-card {
-            padding: 11px 12px;
-        }
     }
 </style>
 
@@ -1797,11 +1740,11 @@
                 opt.id = `t-opt-${t.id}`;
                 opt.onclick = (e) => toggleToppingOption(t, e);
                 opt.innerHTML = `
-                    <div class="d-flex align-items-center gap-2.5" style="min-width: 0;">
-                        <input type="checkbox" id="chk-top-${t.id}" value="${t.id}" style="accent-color: #10b981; width: 18px; height: 18px; flex-shrink: 0; cursor: pointer;">
-                        <span class="fw-bold text-dark text-truncate" style="font-size: 0.88rem;">${t.nama_varian}</span>
+                    <div class="d-flex align-items-center gap-2.5">
+                        <input type="checkbox" id="chk-top-${t.id}" value="${t.id}" style="accent-color: #10b981; width: 16px; height: 16px;">
+                        <span class="fw-bold text-dark" style="font-size: 0.9rem;">${t.nama_varian}</span>
                     </div>
-                    <span class="topping-price-badge">
+                    <span class="fw-bold" style="color: #059669; font-size: 0.9rem;">
                         +Rp ${new Intl.NumberFormat('id-ID').format(t.harga)}
                     </span>
                 `;
