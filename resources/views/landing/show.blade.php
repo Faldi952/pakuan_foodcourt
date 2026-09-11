@@ -254,18 +254,16 @@
                                             </span>
 
                                             @if ($isOpen)
-                                                @if($rawPhone && $isWaActive)
-                                                    @if($hasVariants)
-                                                        <button type="button" class="btn-order-3d" onclick="openVariantModal({{ json_encode($menu) }})">
-                                                            <i class="bi bi-sliders"></i>
-                                                            <span>Pilih Opsi</span>
-                                                        </button>
-                                                    @else
-                                                        <a href="{{ $linkWa }}" target="_blank" class="btn-order-3d">
-                                                            <i class="bi bi-whatsapp"></i>
-                                                            <span>Pesan</span>
-                                                        </a>
-                                                    @endif
+                                                @if($hasVariants)
+                                                    <button type="button" class="btn-order-3d" onclick="openVariantModal({{ json_encode($menu) }})">
+                                                        <i class="bi bi-sliders"></i>
+                                                        <span>Pilih Opsi</span>
+                                                    </button>
+                                                @elseif($rawPhone && $isWaActive)
+                                                    <a href="{{ $linkWa }}" target="_blank" class="btn-order-3d">
+                                                        <i class="bi bi-whatsapp"></i>
+                                                        <span>Pesan</span>
+                                                    </a>
                                                 @else
                                                     <span class="badge bg-secondary rounded-pill px-3 py-1.5" style="font-size: 0.75rem;">
                                                         <i class="bi bi-slash-circle me-1"></i> WA Nonaktif
@@ -440,17 +438,15 @@
                                                     </div>
                                                 </div>
                                                 @if ($isOpen)
-                                                    @if($rawPhone && $isWaActive)
-                                                        @if($hasVariants)
-                                                            <button type="button" onclick="event.stopPropagation(); openVariantModal({{ json_encode($menu) }})" class="btn-pilih-opsi-mobile">
-                                                                <i class="bi bi-sliders"></i>
-                                                                <span>Pilih Opsi & Pesan</span>
-                                                            </button>
-                                                        @else
-                                                            <a href="{{ $linkWa }}" target="_blank" onclick="event.stopPropagation();" class="btn btn-sm btn-success rounded-pill px-3 py-1.5 fw-bold d-flex align-items-center gap-1.5 shadow-sm" style="font-size: 0.85rem; background: linear-gradient(135deg, #25d366, #128c7e); border: none;">
-                                                                <i class="bi bi-whatsapp"></i> Pesan
-                                                            </a>
-                                                        @endif
+                                                    @if($hasVariants)
+                                                        <button type="button" onclick="event.stopPropagation(); openVariantModal({{ json_encode($menu) }})" class="btn-pilih-opsi-mobile">
+                                                            <i class="bi bi-sliders"></i>
+                                                            <span>{{ ($rawPhone && $isWaActive) ? 'Pilih Opsi & Pesan' : 'Pilih Opsi' }}</span>
+                                                        </button>
+                                                    @elseif($rawPhone && $isWaActive)
+                                                        <a href="{{ $linkWa }}" target="_blank" onclick="event.stopPropagation();" class="btn btn-sm btn-success rounded-pill px-3 py-1.5 fw-bold d-flex align-items-center gap-1.5 shadow-sm" style="font-size: 0.85rem; background: linear-gradient(135deg, #25d366, #128c7e); border: none;">
+                                                            <i class="bi bi-whatsapp"></i> Pesan
+                                                        </a>
                                                     @else
                                                         <span class="badge bg-secondary rounded-pill px-3 py-1.5" style="font-size: 0.72rem;">
                                                             <i class="bi bi-slash-circle me-1"></i> WA Nonaktif
