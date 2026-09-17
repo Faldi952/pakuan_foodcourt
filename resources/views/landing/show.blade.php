@@ -38,9 +38,10 @@
                 <div class="card-bg-3d"></div>
 
                 {{-- Mobile App Quick Header Action (Back Button & WhatsApp Icon) --}}
-                <div class="d-flex d-md-none justify-content-between align-items-center mb-3">
-                    <a href="{{ route('daftar.tenant') }}" class="mobile-app-circle-btn" title="Kembali ke Daftar Tenant">
+                <div class="d-flex d-md-none justify-content-between align-items-center mb-3 mobile-top-nav-bar">
+                    <a href="{{ route('daftar.tenant') }}" class="mobile-app-circle-btn" onclick="if (document.referrer && document.referrer.includes(window.location.host)) { history.back(); return false; }" title="Kembali ke Daftar Tenant">
                         <i class="bi bi-chevron-left"></i>
+                        <span>Kembali</span>
                     </a>
                     <span class="status-pill-3d {{ $isOpen ? 'pill-open-3d' : 'pill-closed-3d' }} m-0">
                         <i class="bi {{ $isOpen ? 'bi-shop' : 'bi-lock-fill' }}"></i>
@@ -119,7 +120,7 @@
                         </p>
 
                         <div class="d-flex gap-2 flex-wrap justify-content-center justify-content-md-start">
-                            <a href="{{ route('daftar.tenant') }}" class="btn-back-3d d-none d-md-inline-flex">
+                            <a href="{{ route('daftar.tenant') }}" class="btn-back-3d" onclick="if (document.referrer && document.referrer.includes(window.location.host)) { history.back(); return false; }">
                                 <i class="bi bi-arrow-left"></i>
                                 <span>Kembali</span>
                             </a>
@@ -605,6 +606,8 @@
         height: 100%;
         background: radial-gradient(ellipse at 100% 50%, rgba(var(--primary-rgb), 0.05) 0%, transparent 70%);
         border-radius: 0 24px 24px 0;
+        pointer-events: none;
+        z-index: 0;
     }
 
     /* Logo */
@@ -2178,6 +2181,56 @@
             padding: 7px 14px;
             font-size: 0.78rem;
         }
+    }
+    /* Mobile App Circle & Action Buttons */
+    .mobile-top-nav-bar {
+        position: relative;
+        z-index: 10;
+    }
+    .mobile-app-circle-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50px;
+        background: #ffffff;
+        color: #1e293b !important;
+        border: 1px solid #e2e8f0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 0 14px;
+        width: auto;
+        min-width: 40px;
+        text-decoration: none !important;
+        font-size: 0.82rem;
+        font-weight: 700;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        position: relative;
+        z-index: 20;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .mobile-app-circle-btn i {
+        font-size: 1rem;
+    }
+    .mobile-app-circle-btn:active,
+    .mobile-app-circle-btn:hover {
+        background: #f1f5f9;
+        color: #0f172a !important;
+        transform: scale(0.96);
+    }
+    .mobile-app-circle-btn.whatsapp {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border-radius: 50%;
+        background: #22c55e;
+        color: #ffffff !important;
+        border-color: #16a34a;
+        box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
+    }
+    .mobile-app-circle-btn.whatsapp i {
+        font-size: 1.15rem;
     }
 </style>
 
