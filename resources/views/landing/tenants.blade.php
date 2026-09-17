@@ -26,31 +26,33 @@
                         <div class="search-wrapper-3d">
                             <i class="bi bi-search search-icon-3d"></i>
                             <input type="text" class="search-input-3d"
-                                placeholder="Cari tenant atau menu (misal: Nasi Goreng)..." id="searchInput">
+                                placeholder="Cari tenant atau menu favorit..." id="searchInput">
                             <button class="search-btn-3d" type="button" id="searchBtn">
                                 <span>Cari</span>
-                                <i class="bi bi-arrow-right ms-2"></i>
+                                <i class="bi bi-arrow-right ms-1"></i>
                             </button>
                         </div>
                     </div>
 
-                    {{-- Quick Category Filter Pills --}}
-                    <div class="category-filter-pills d-flex justify-content-center flex-wrap gap-2 mt-4 reveal" style="transition-delay: 0.3s;">
-                        <button type="button" class="btn-filter-pill active" onclick="setFilterCategory('all', this)">
-                            <i class="bi bi-grid-fill me-1"></i> Semua Tenant
-                        </button>
-                        <button type="button" class="btn-filter-pill" onclick="setFilterCategory('minuman', this)">
-                            <i class="bi bi-cup-straw me-1"></i> Minuman
-                        </button>
-                        <button type="button" class="btn-filter-pill" onclick="setFilterCategory('makanan berat', this)">
-                            <i class="bi bi-egg-fried me-1"></i> Makanan Berat
-                        </button>
-                        <button type="button" class="btn-filter-pill" onclick="setFilterCategory('makanan ringan', this)">
-                            <i class="bi bi-cookie me-1"></i> Makanan Ringan
-                        </button>
-                        <button type="button" class="btn-filter-pill" onclick="setFilterCategory('buka', this)">
-                            <i class="bi bi-shop me-1"></i> Sedang Buka
-                        </button>
+                    {{-- Quick Category Filter Pills (App-Style Horizontal Scroll) --}}
+                    <div class="tenant-category-scroll-wrapper mt-3 mt-md-4 reveal" style="transition-delay: 0.3s;">
+                        <div class="category-filter-pills d-flex flex-nowrap align-items-center gap-2">
+                            <button type="button" class="btn-filter-pill active" onclick="setFilterCategory('all', this)">
+                                <i class="bi bi-grid-fill me-1"></i> Semua
+                            </button>
+                            <button type="button" class="btn-filter-pill" onclick="setFilterCategory('minuman', this)">
+                                <i class="bi bi-cup-straw me-1"></i> Minuman
+                            </button>
+                            <button type="button" class="btn-filter-pill" onclick="setFilterCategory('makanan berat', this)">
+                                <i class="bi bi-egg-fried me-1"></i> Makanan Berat
+                            </button>
+                            <button type="button" class="btn-filter-pill" onclick="setFilterCategory('makanan ringan', this)">
+                                <i class="bi bi-cookie me-1"></i> Makanan Ringan
+                            </button>
+                            <button type="button" class="btn-filter-pill" onclick="setFilterCategory('buka', this)">
+                                <i class="bi bi-shop me-1"></i> Sedang Buka
+                            </button>
+                        </div>
                     </div>
 
                 </div>
@@ -836,72 +838,189 @@
         margin: 0 auto;
     }
 
-    /* ========== RESPONSIVE ========== */
+    /* ========== RESPONSIVE MOBILE APP POLISH ========== */
+    .tenant-category-scroll-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 6px;
+    }
+    .tenant-category-scroll-wrapper::-webkit-scrollbar {
+        display: none;
+    }
+    .category-filter-pills {
+        justify-content: center;
+    }
+
     @media (max-width: 991.98px) {
         .tenant-header-3d {
-            padding: 3rem 0 2.5rem;
+            padding: 2.5rem 0 2rem;
         }
 
-        .tenant-title-3d {
-            font-size: 2rem;
+        .tenant-title-script {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
         }
 
-        .search-wrapper-3d {
-            flex-direction: column;
-            align-items: stretch;
-            padding: 1rem;
-        }
-
-        .search-input-3d {
-            padding: 1rem;
-            text-align: center;
-        }
-
-        .search-icon-3d {
-            position: static;
-            margin: 0 auto 0.5rem;
-        }
-
-        .search-btn-3d {
-            width: 100%;
-            justify-content: center;
-            margin-top: 0.5rem;
+        .tenant-subtitle-3d {
+            font-size: 0.92rem;
+            margin-bottom: 1.5rem;
         }
     }
 
     @media (max-width: 767.98px) {
-        .tenant-section-3d {
-            padding: 3rem 0 4rem;
+        .tenant-header-3d {
+            padding: 1.75rem 0 1.5rem;
         }
 
-        .tenant-name-3d {
-            font-size: 1rem;
-        }
-
-        .tenant-footer-3d {
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 0.75rem;
-        }
-
-        .view-menu-3d {
-            align-self: flex-end;
-        }
-    }
-
-    @media (max-width: 575.98px) {
         .tenant-badge-3d {
-            font-size: 0.8rem;
-            padding: 0.5rem 1rem;
+            font-size: 0.75rem;
+            padding: 5px 14px;
+            margin-bottom: 10px;
+        }
+
+        .tenant-title-script {
+            font-size: 1.9rem;
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+
+        .tenant-subtitle-3d {
+            font-size: 0.85rem;
+            line-height: 1.45;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Mobile App Search Input Bar (One Row, Floating) */
+        .search-wrapper-3d {
+            flex-direction: row;
+            padding: 5px 6px 5px 14px;
+            border-radius: 50px;
+            background: #ffffff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            border: 1px solid rgba(81, 22, 208, 0.15);
+        }
+
+        .search-icon-3d {
+            position: static;
+            font-size: 1.05rem;
+            color: #5116d0;
+            margin: 0;
         }
 
         .search-input-3d {
-            font-size: 0.938rem;
+            padding: 0.5rem 0.75rem;
+            color: #0f172a !important;
+            font-size: 0.88rem;
+            text-align: left;
+        }
+
+        .search-input-3d::placeholder {
+            color: #94a3b8;
+            font-size: 0.82rem;
         }
 
         .search-btn-3d {
-            padding: 0.875rem 1.5rem;
-            font-size: 0.875rem;
+            width: auto;
+            margin-top: 0;
+            padding: 0.5rem 1.1rem;
+            font-size: 0.82rem;
+            border-radius: 50px;
+            box-shadow: 0 3px 10px rgba(81, 22, 208, 0.25);
+        }
+
+        /* Swipeable Pills on Mobile */
+        .category-filter-pills {
+            justify-content: flex-start;
+            padding: 2px 4px;
+        }
+
+        .btn-filter-pill {
+            white-space: nowrap;
+            flex-shrink: 0;
+            padding: 6px 14px;
+            font-size: 0.78rem;
+            border-radius: 50px;
+        }
+
+        /* Section grid */
+        .tenant-section-3d {
+            padding: 1.5rem 0 3.5rem;
+        }
+
+        /* Mobile App Tenant Card */
+        .tenant-card-3d {
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(81, 22, 208, 0.06);
+        }
+
+        .tenant-image-3d {
+            padding-top: 52%;
+        }
+
+        .status-badge-tenant {
+            top: 0.65rem;
+            left: 0.65rem;
+            padding: 0.28rem 0.65rem;
+            font-size: 0.65rem;
+        }
+
+        .rating-badge-3d {
+            top: 0.65rem;
+            right: 0.65rem;
+            padding: 0.28rem 0.6rem;
+            font-size: 0.72rem;
+        }
+
+        .tenant-content-3d {
+            padding: 1rem;
+        }
+
+        .tenant-name-3d {
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .tenant-meta-3d {
+            gap: 0.4rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .category-badge-3d {
+            padding: 0.25rem 0.65rem;
+            font-size: 0.72rem;
+        }
+
+        .tenant-code-3d {
+            font-size: 0.72rem;
+        }
+
+        .tenant-footer-3d {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        .btn-wa-3d {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+        }
+
+        .btn-wa-3d i {
+            font-size: 0.95rem;
+        }
+
+        .stat-item-3d {
+            font-size: 0.72rem;
+        }
+
+        .view-menu-3d {
+            font-size: 0.78rem;
+            align-self: center;
         }
     }
 </style>
