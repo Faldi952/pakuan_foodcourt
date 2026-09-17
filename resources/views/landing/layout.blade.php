@@ -1027,6 +1027,82 @@
                 -webkit-overflow-scrolling: touch;
             }
         }
+
+        /* ========== APP-LIKE MOBILE BOTTOM NAVIGATION BAR ========== */
+        .app-bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(81, 22, 208, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 0 8px;
+            z-index: 1040;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .bottom-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #64748b;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 6px 4px;
+            border-radius: 14px;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .bottom-nav-item .nav-icon-wrap {
+            width: 38px;
+            height: 28px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2px;
+            transition: all 0.25s ease;
+        }
+
+        .bottom-nav-item i {
+            font-size: 1.25rem;
+            transition: transform 0.25s ease;
+        }
+
+        .bottom-nav-item:hover, .bottom-nav-item:active {
+            color: var(--primary);
+        }
+
+        .bottom-nav-item.active {
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .bottom-nav-item.active .nav-icon-wrap {
+            background: linear-gradient(135deg, rgba(81, 22, 208, 0.14) 0%, rgba(0, 109, 55, 0.12) 100%);
+            transform: translateY(-2px);
+        }
+
+        .bottom-nav-item.active i {
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 767.98px) {
+            body {
+                padding-bottom: 80px !important;
+            }
+        }
     </style>
 </head>
 
@@ -1107,6 +1183,34 @@
     <main class="flex-grow-1">
         @yield('content')
     </main>
+
+    {{-- APP-LIKE BOTTOM NAVIGATION BAR (Mobile Only) --}}
+    <nav class="app-bottom-nav d-md-none" id="appBottomNav">
+        <a href="{{ route('home') }}" class="bottom-nav-item {{ request()->routeIs('home') ? 'active' : '' }}">
+            <div class="nav-icon-wrap">
+                <i class="bi bi-house{{ request()->routeIs('home') ? '-fill' : '' }}"></i>
+            </div>
+            <span>Home</span>
+        </a>
+        <a href="{{ route('daftar.tenant') }}" class="bottom-nav-item {{ (request()->routeIs('daftar.tenant') || request()->routeIs('tenant.show')) ? 'active' : '' }}">
+            <div class="nav-icon-wrap">
+                <i class="bi bi-shop{{ (request()->routeIs('daftar.tenant') || request()->routeIs('tenant.show')) ? '-window' : '' }}"></i>
+            </div>
+            <span>Tenant</span>
+        </a>
+        <a href="{{ route('info.sewa') }}" class="bottom-nav-item {{ request()->routeIs('info.sewa') ? 'active' : '' }}">
+            <div class="nav-icon-wrap">
+                <i class="bi bi-geo-alt{{ request()->routeIs('info.sewa') ? '-fill' : '' }}"></i>
+            </div>
+            <span>Lokasi/Sewa</span>
+        </a>
+        <a href="{{ route('saran.index') }}" class="bottom-nav-item {{ request()->routeIs('saran.index') ? 'active' : '' }}">
+            <div class="nav-icon-wrap">
+                <i class="bi bi-chat-heart{{ request()->routeIs('saran.index') ? '-fill' : '' }}"></i>
+            </div>
+            <span>Saran</span>
+        </a>
+    </nav>
 
 
 

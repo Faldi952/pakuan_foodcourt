@@ -33,10 +33,29 @@
                 </ol>
             </nav>
 
-            <!-- Tenant Header Card 3D -->
+            <!-- Tenant Header Card Modern Mobile & Desktop -->
             <div class="tenant-header-card-3d {{ !$isOpen ? 'closed-mode-header-3d' : '' }} reveal-3d">
                 <div class="card-bg-3d"></div>
-                <div class="row g-4 align-items-center position-relative">
+
+                {{-- Mobile App Quick Header Action (Back Button & WhatsApp Icon) --}}
+                <div class="d-flex d-md-none justify-content-between align-items-center mb-3">
+                    <a href="{{ route('daftar.tenant') }}" class="mobile-app-circle-btn" title="Kembali ke Daftar Tenant">
+                        <i class="bi bi-chevron-left"></i>
+                    </a>
+                    <span class="status-pill-3d {{ $isOpen ? 'pill-open-3d' : 'pill-closed-3d' }} m-0">
+                        <i class="bi {{ $isOpen ? 'bi-shop' : 'bi-lock-fill' }}"></i>
+                        {{ $isOpen ? 'BUKA' : 'TUTUP' }}
+                    </span>
+                    @if($rawPhone && $isWaActive)
+                        <a href="https://wa.me/{{ $phone }}?text=Halo,%20apakah%20toko%20sudah%20buka?" target="_blank" class="mobile-app-circle-btn whatsapp" title="Chat WhatsApp">
+                            <i class="bi bi-whatsapp"></i>
+                        </a>
+                    @else
+                        <div style="width: 38px;"></div>
+                    @endif
+                </div>
+
+                <div class="row g-3 g-md-4 align-items-center position-relative">
 
                     <!-- Tenant Logo -->
                     <div class="col-md-3 text-center">
@@ -59,8 +78,8 @@
                     </div>
 
                     <!-- Tenant Info -->
-                    <div class="col-md-9">
-                        <div class="d-flex align-items-center gap-3 mb-2 flex-wrap">
+                    <div class="col-md-9 text-center text-md-start">
+                        <div class="d-none d-md-flex align-items-center gap-3 mb-2 flex-wrap">
                             <h1 class="tenant-title-detail-3d mb-0">{{ $tenant->nama_tenant }}</h1>
                             <span class="status-pill-3d {{ $isOpen ? 'pill-open-3d' : 'pill-closed-3d' }}">
                                 <i class="bi {{ $isOpen ? 'bi-shop' : 'bi-lock-fill' }}"></i>
@@ -68,22 +87,29 @@
                             </span>
                         </div>
 
-                        <div class="tenant-badges-3d mt-3">
+                        {{-- Mobile Title --}}
+                        <div class="d-md-none mb-1">
+                            <h1 class="tenant-title-detail-3d mb-1">{{ $tenant->nama_tenant }}</h1>
+                        </div>
+
+                        <div class="tenant-badges-3d mt-2 mt-md-3 justify-content-center justify-content-md-start">
                             <span class="info-badge-3d badge-indigo">
                                 <i class="bi bi-tag-fill"></i>
                                 <span>{{ $tenant->kode_tenant }}</span>
                             </span>
-                            <span class="info-badge-3d badge-emerald">
-                                <i class="bi bi-person-fill"></i>
-                                <span>{{ $tenant->nama_pemilik }}</span>
-                            </span>
+                            @if($tenant->nama_pemilik)
+                                <span class="info-badge-3d badge-emerald">
+                                    <i class="bi bi-person-fill"></i>
+                                    <span>{{ $tenant->nama_pemilik }}</span>
+                                </span>
+                            @endif
                             <span class="info-badge-3d badge-amber">
                                 <i class="bi bi-star-fill"></i>
                                 <span>4.8 Rating</span>
                             </span>
                         </div>
 
-                        <p class="tenant-description-3d">
+                        <p class="tenant-description-3d mx-auto mx-md-0">
                             @if ($isOpen)
                                 Menyajikan berbagai menu andalan dengan bahan-bahan segar. Pesan sekarang!
                             @else
@@ -92,14 +118,14 @@
                             @endif
                         </p>
 
-                        <div class="d-flex gap-2 flex-wrap">
-                            <a href="{{ route('daftar.tenant') }}" class="btn-back-3d">
+                        <div class="d-flex gap-2 flex-wrap justify-content-center justify-content-md-start">
+                            <a href="{{ route('daftar.tenant') }}" class="btn-back-3d d-none d-md-inline-flex">
                                 <i class="bi bi-arrow-left"></i>
                                 <span>Kembali</span>
                             </a>
                             @if($rawPhone && $isWaActive)
                                 <a href="https://wa.me/{{ $phone }}?text=Halo,%20apakah%20toko%20sudah%20buka?"
-                                    target="_blank" class="btn-contact-3d">
+                                    target="_blank" class="btn-contact-3d flex-grow-1 flex-md-grow-0">
                                     <i class="bi bi-whatsapp"></i>
                                     <span>Hubungi Penjual</span>
                                 </a>
@@ -129,7 +155,7 @@
                 @endphp
 
                 @if($tenantJenisList->count() > 1)
-                    <div class="d-flex justify-content-center flex-wrap gap-2 mb-4">
+                    <div class="category-filter-scroll-container mb-4">
                         <button type="button" class="btn-menu-filter-pill active" onclick="filterMenuByJenis('all', this)">
                             <i class="bi bi-grid-fill me-1"></i> Semua Menu
                         </button>
@@ -283,9 +309,23 @@
                                 <div class="menu-card-mobile-accordion d-md-none {{ !$isOpen ? 'menu-disabled-3d' : '' }}">
                                     <div class="mobile-menu-header" onclick="toggleMobileMenu({{ $menu->id }})">
                                         <div class="d-flex align-items-center gap-2.5 flex-grow-1" style="min-width: 0;">
-                                            <div class="mobile-menu-icon">
-                                                <i class="bi bi-cup-hot-fill"></i>
-                                            </div>
+                                            @if($menu->foto_menu_path)
+                                                <div class="mobile-menu-thumb">
+                                                    <img src="{{ asset('storage/' . $menu->foto_menu_path) }}" alt="{{ $menu->nama_menu }}" loading="lazy">
+                                                </div>
+                                            @else
+                                                <div class="mobile-menu-icon">
+                                                    @if(stripos($menu->jenis_menu ?? '', 'minum') !== false)
+                                                        <i class="bi bi-cup-straw"></i>
+                                                    @elseif(stripos($menu->jenis_menu ?? '', 'berat') !== false)
+                                                        <i class="bi bi-egg-fried"></i>
+                                                    @elseif(stripos($menu->jenis_menu ?? '', 'snack') !== false || stripos($menu->jenis_menu ?? '', 'ringan') !== false)
+                                                        <i class="bi bi-cookie"></i>
+                                                    @else
+                                                        <i class="bi bi-cup-hot-fill"></i>
+                                                    @endif
+                                                </div>
+                                            @endif
                                             <div class="text-truncate">
                                                 <div class="mobile-menu-title text-truncate">{{ $menu->nama_menu }}</div>
                                                 <div class="mobile-menu-sub">
@@ -1096,33 +1136,59 @@
 
     @media (max-width: 767.98px) {
         .tenant-detail-page-3d {
-            padding: 1.5rem 0 4rem;
+            padding: 1rem 0 3rem;
+        }
+
+        .breadcrumb-3d {
+            display: none !important;
         }
 
         .tenant-header-card-3d {
-            padding: 1.5rem;
-            margin-bottom: 2rem;
+            padding: 1.25rem 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(81, 22, 208, 0.06);
         }
 
         .logo-wrapper-3d {
-            width: 110px;
-            height: 110px;
+            width: 96px;
+            height: 96px;
         }
 
         .logo-ring-3d,
         .logo-ring-closed-3d {
-            width: 130px;
-            height: 130px;
+            width: 114px;
+            height: 114px;
+        }
+
+        .tenant-title-detail-3d {
+            font-size: 1.35rem;
+            font-weight: 800;
         }
 
         .tenant-badges-3d {
-            gap: 0.5rem;
+            gap: 0.4rem;
         }
 
-        .section-title-group-3d {
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 0.75rem;
+        .tenant-description-3d {
+            font-size: 0.88rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .section-header-3d {
+            margin-bottom: 1.25rem;
+        }
+
+        .section-icon-3d {
+            width: 38px;
+            height: 38px;
+            font-size: 1.1rem;
+            border-radius: 12px;
+        }
+
+        .section-title-text-3d {
+            font-size: 1.25rem;
         }
 
         .menu-card-inner-3d {
@@ -1140,11 +1206,12 @@
     }
 
     @media (max-width: 575.98px) {
-
-        .btn-back-3d,
         .btn-contact-3d {
             width: 100%;
             justify-content: center;
+            padding: 0.75rem 1.2rem;
+            font-size: 0.9rem;
+            border-radius: 50px;
         }
 
         .tenant-badges-3d {
@@ -1626,6 +1693,89 @@
         box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
         filter: brightness(1.05);
     }
+
+    /* Mobile App-like Circle Button */
+    .mobile-app-circle-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 1px solid rgba(81, 22, 208, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #0f172a;
+        font-size: 1.1rem;
+        text-decoration: none;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        transition: all 0.2s ease;
+    }
+    .mobile-app-circle-btn:active {
+        transform: scale(0.92);
+        background: #f1f5f9;
+    }
+    .mobile-app-circle-btn.whatsapp {
+        background: #25D366;
+        color: #ffffff;
+        border: none;
+        box-shadow: 0 3px 12px rgba(37, 211, 102, 0.4);
+    }
+
+    /* Mobile Menu Thumbnail */
+    .mobile-menu-thumb {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        overflow: hidden;
+        flex-shrink: 0;
+        background: #f1f5f9;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .mobile-menu-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Mobile App-like Modal Bottom Sheet on screens <= 576px */
+    @media (max-width: 575.98px) {
+        .variant-modal-overlay {
+            padding: 0;
+            align-items: flex-end;
+        }
+        .variant-modal-content {
+            border-radius: 24px 24px 0 0;
+            max-height: 85vh;
+            max-width: 100%;
+            transform: translateY(100%);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .variant-modal-overlay.active .variant-modal-content {
+            transform: translateY(0);
+        }
+        .variant-modal-header {
+            padding: 16px 20px 12px;
+            position: relative;
+        }
+        .variant-modal-header::before {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 36px;
+            height: 4px;
+            border-radius: 4px;
+            background: #cbd5e1;
+        }
+        .variant-modal-body {
+            padding: 16px 20px;
+        }
+        .variant-modal-footer {
+            padding: 14px 20px;
+            border-radius: 0;
+        }
+    }
 </style>
 
 <script>
@@ -2002,6 +2152,32 @@
         border-color: transparent;
         box-shadow: 0 4px 14px rgba(108,71,255,0.35);
         transform: translateY(-1px);
+    }
+    .category-filter-scroll-container {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px;
+        scrollbar-width: none; /* Firefox */
+        justify-content: center;
+    }
+    .category-filter-scroll-container::-webkit-scrollbar {
+        display: none; /* Safari and Chrome */
+    }
+    @media (max-width: 767.98px) {
+        .category-filter-scroll-container {
+            justify-content: flex-start;
+            padding-left: 2px;
+            padding-right: 2px;
+        }
+        .btn-menu-filter-pill {
+            white-space: nowrap;
+            flex-shrink: 0;
+            padding: 7px 14px;
+            font-size: 0.78rem;
+        }
     }
 </style>
 
