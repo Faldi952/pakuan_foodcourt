@@ -104,6 +104,265 @@
         </div>
     </div>
 
+    {{-- ========================================================================= --}}
+    {{-- 🗺️ 3. PETA DENAH 3D INTERAKTIF PAKUAN FOOD COURT                        --}}
+    {{-- ========================================================================= --}}
+    @php
+        // Mapping koordinat titik booth (%) di atas gambar denah
+        $slotCoordinates = [
+            // Tenant Kecil (TK 01 - 18)
+            'TK 01' => ['x' => 66.8, 'y' => 15.2, 'type' => 'kecil', 'size' => '2 x 2 m'],
+            'TK 02' => ['x' => 66.8, 'y' => 20.6, 'type' => 'kecil', 'size' => '2 x 2 m'],
+            'TK 03' => ['x' => 66.8, 'y' => 26.0, 'type' => 'kecil', 'size' => '2 x 2 m'],
+            'TK 04' => ['x' => 66.8, 'y' => 31.4, 'type' => 'kecil', 'size' => '2 x 2 m'],
+            'TK 05' => ['x' => 66.8, 'y' => 36.8, 'type' => 'kecil', 'size' => '2 x 2 m'],
+            'TK 06' => ['x' => 66.8, 'y' => 42.2, 'type' => 'kecil', 'size' => '2 x 2 m'],
+            'TK 07' => ['x' => 66.8, 'y' => 47.6, 'type' => 'kecil', 'size' => '2 x 2 m'],
+            'TK 08' => ['x' => 66.8, 'y' => 53.0, 'type' => 'kecil', 'size' => '2 x 2 m'],
+            'TK 09' => ['x' => 66.8, 'y' => 58.4, 'type' => 'kecil', 'size' => '2 x 2 m'],
+            'TK 10' => ['x' => 66.8, 'y' => 63.8, 'type' => 'kecil', 'size' => '2 x 2 m'],
+            'TK 11' => ['x' => 66.8, 'y' => 69.2, 'type' => 'kecil', 'size' => '2 x 2 m'],
+            'TK 12' => ['x' => 66.8, 'y' => 74.6, 'type' => 'kecil', 'size' => '2 x 2 m'],
+            'TK 13' => ['x' => 66.8, 'y' => 75.2, 'type' => 'kecil', 'size' => '2 x 2 m'],
+            'TK 14' => ['x' => 66.8, 'y' => 80.6, 'type' => 'kecil', 'size' => '2 x 2 m'],
+            'TK 15' => ['x' => 8.5,  'y' => 67.5, 'type' => 'kecil', 'size' => '2 x 2 m'],
+            'TK 16' => ['x' => 8.5,  'y' => 58.5, 'type' => 'kecil', 'size' => '2 x 2 m'],
+            'TK 17' => ['x' => 8.5,  'y' => 35.5, 'type' => 'kecil', 'size' => '2 x 2 m'],
+            'TK 18' => ['x' => 8.5,  'y' => 26.5, 'type' => 'kecil', 'size' => '2 x 2 m'],
+
+            // Tenant Sedang (TS 01 - 14)
+            'TS 01' => ['x' => 50.0, 'y' => 18.5, 'type' => 'sedang', 'size' => '2.5 x 2.5 m'],
+            'TS 02' => ['x' => 44.6, 'y' => 18.5, 'type' => 'sedang', 'size' => '2.5 x 2.5 m'],
+            'TS 03' => ['x' => 39.2, 'y' => 18.5, 'type' => 'sedang', 'size' => '2.5 x 2.5 m'],
+            'TS 04' => ['x' => 33.8, 'y' => 18.5, 'type' => 'sedang', 'size' => '2.5 x 2.5 m'],
+            'TS 05' => ['x' => 28.4, 'y' => 18.5, 'type' => 'sedang', 'size' => '2.5 x 2.5 m'],
+            'TS 06' => ['x' => 23.0, 'y' => 18.5, 'type' => 'sedang', 'size' => '2.5 x 2.5 m'],
+            'TS 07' => ['x' => 55.5, 'y' => 77.2, 'type' => 'sedang', 'size' => '2.5 x 2.5 m'],
+            'TS 08' => ['x' => 50.5, 'y' => 77.2, 'type' => 'sedang', 'size' => '2.5 x 2.5 m'],
+            'TS 09' => ['x' => 42.6, 'y' => 67.2, 'type' => 'sedang', 'size' => '2.5 x 2.5 m'],
+            'TS 10' => ['x' => 36.8, 'y' => 67.2, 'type' => 'sedang', 'size' => '2.5 x 2.5 m'],
+            'TS 11' => ['x' => 31.0, 'y' => 67.2, 'type' => 'sedang', 'size' => '2.5 x 2.5 m'],
+            'TS 12' => ['x' => 25.2, 'y' => 67.2, 'type' => 'sedang', 'size' => '2.5 x 2.5 m'],
+            'TS 13' => ['x' => 18.5, 'y' => 77.2, 'type' => 'sedang', 'size' => '2.5 x 2.5 m'],
+            'TS 14' => ['x' => 12.8, 'y' => 77.2, 'type' => 'sedang', 'size' => '2.5 x 2.5 m'],
+
+            // Tenant Besar (TB 01 - 08)
+            'TB 01' => ['x' => 19.8, 'y' => 46.5, 'type' => 'besar', 'size' => '3 x 3 m'],
+            'TB 02' => ['x' => 19.8, 'y' => 54.5, 'type' => 'besar', 'size' => '3 x 3 m'],
+            'TB 03' => ['x' => 19.8, 'y' => 61.5, 'type' => 'besar', 'size' => '3 x 3 m'],
+            'TB 04' => ['x' => 51.5, 'y' => 64.5, 'type' => 'besar', 'size' => '3 x 3 m'],
+            'TB 05' => ['x' => 51.5, 'y' => 26.5, 'type' => 'besar', 'size' => '3 x 3 m'],
+            'TB 06' => ['x' => 55.5, 'y' => 77.2, 'type' => 'besar', 'size' => '3 x 3 m'],
+            'TB 07' => ['x' => 51.5, 'y' => 58.0, 'type' => 'besar', 'size' => '3 x 3 m'],
+            'TB 08' => ['x' => 51.5, 'y' => 35.8, 'type' => 'besar', 'size' => '3 x 3 m'],
+        ];
+
+        // Sinkronisasi data real-time dari database ke map
+        $mapSlotsData = [];
+        foreach ($occupancyData as $area) {
+            foreach ($area['slots'] as $s) {
+                $code = trim($s['kode_slot']);
+                $coords = $slotCoordinates[$code] ?? null;
+                $mapSlotsData[$code] = [
+                    'kode'      => $code,
+                    'status'    => $s['status'], // 'Kosong' atau 'Terisi'
+                    'nama_area' => $area['nama_area'],
+                    'harga'     => $area['harga'] ?? 0,
+                    'tenant'    => $s['tenant'] ?? null,
+                    'x'         => $coords ? $coords['x'] : 50,
+                    'y'         => $coords ? $coords['y'] : 50,
+                    'type'      => $coords ? $coords['type'] : 'sedang',
+                    'size'      => $coords ? $coords['size'] : '2.5 x 2.5 m',
+                ];
+            }
+        }
+    @endphp
+
+    <div class="interactive-map-section py-5 position-relative" id="denah-3d-section">
+        <div class="container">
+            <div class="text-center mb-4 reveal">
+                <span class="sewa-badge">
+                    <i class="bi bi-box-fill me-2"></i>Full 3D Real-Time World
+                </span>
+                <h2 class="fw-bold text-dark-bold mb-2">Denah 3D Interaktif Pakuan Food Court</h2>
+                <p class="text-muted" style="max-width: 680px; margin: 0 auto;">
+                    Eksplorasi miniatur 3D Pakuan Food Court secara bebas <strong>360 derajat</strong>. Anda bisa <strong>memutar kamera</strong>, <strong>zoom dekat</strong>, dan <strong>klik kios yang menyala hijau</strong> untuk informasi sewa.
+                </p>
+            </div>
+
+            <!-- Toolbar Kontrol Peta -->
+            <div class="map-toolbar-card mb-3 p-3 reveal-3d">
+                <div class="row g-3 align-items-center justify-content-between">
+                    <!-- Filter Status & Kategori -->
+                    <div class="col-lg-7">
+                        <div class="d-flex flex-wrap gap-2 align-items-center">
+                            <span class="small fw-bold text-muted me-1"><i class="bi bi-funnel-fill me-1"></i>Filter:</span>
+                            <button type="button" class="map-filter-btn active" onclick="set3DFilter('all', this)">
+                                Semua Booth
+                            </button>
+                            <button type="button" class="map-filter-btn filter-avail-btn" onclick="set3DFilter('kosong', this)">
+                                <span class="avail-pulse-dot"></span> Hanya Yang Kosong
+                            </button>
+                            <button type="button" class="map-filter-btn" onclick="set3DFilter('kecil', this)">
+                                TK (Kecil)
+                            </button>
+                            <button type="button" class="map-filter-btn" onclick="set3DFilter('sedang', this)">
+                                TS (Sedang)
+                            </button>
+                            <button type="button" class="map-filter-btn" onclick="set3DFilter('besar', this)">
+                                TB (Besar)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Search Slot -->
+                    <div class="col-lg-5">
+                        <div class="d-flex gap-2">
+                            <div class="input-group input-group-sm map-search-box">
+                                <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-search"></i></span>
+                                <input type="text" id="slotSearchInput" class="form-control border-start-0" placeholder="Cari kode slot (misal: TK 05)..." onkeyup="handleSlotSearch(event)">
+                                <button class="btn btn-primary btn-sm px-3" type="button" onclick="executeSlotSearch()">Cari</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3D WebGL Canvas Container -->
+            <div class="map-viewer-wrapper reveal-3d" id="mapViewerContainer">
+                
+                <!-- Floating 3D Preset Camera & Navigation Controls -->
+                <div class="map-floating-controls">
+                    <!-- Camera Angle Presets -->
+                    <div class="control-group-3d">
+                        <button type="button" class="ctrl-btn active" id="btnViewIso" title="Sudut Isometrik 3D" onclick="setCameraView('iso', this)">
+                            <i class="bi bi-box"></i> <span>3D</span>
+                        </button>
+                        <button type="button" class="ctrl-btn" id="btnViewTop" title="Sudut Atas (Top-Down)" onclick="setCameraView('top', this)">
+                            <i class="bi bi-grid-3x3"></i> <span>TOP</span>
+                        </button>
+                        <button type="button" class="ctrl-btn" id="btnViewFront" title="Sudut Pintu Masuk" onclick="setCameraView('front', this)">
+                            <i class="bi bi-door-open"></i> <span>DOOR</span>
+                        </button>
+                    </div>
+
+                    <!-- Rotate & Auto-Tour -->
+                    <div class="control-group-3d">
+                        <button type="button" class="ctrl-btn" id="btnAutoRotate" title="Putar Otomatis 360°" onclick="toggleAutoRotate(this)">
+                            <i class="bi bi-arrow-repeat"></i>
+                        </button>
+                        <button type="button" class="ctrl-btn" title="Reset Pandangan" onclick="reset3DCamera()">
+                            <i class="bi bi-arrows-fullscreen"></i>
+                        </button>
+                    </div>
+
+                    <!-- Zoom Controls -->
+                    <div class="control-group-3d">
+                        <button type="button" class="ctrl-btn" title="Perbesar (Zoom In)" onclick="zoom3D(-8)">
+                            <i class="bi bi-plus-lg"></i>
+                        </button>
+                        <button type="button" class="ctrl-btn" title="Perkecil (Zoom Out)" onclick="zoom3D(8)">
+                            <i class="bi bi-dash-lg"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Petunjuk Gesture -->
+                <div class="map-gesture-hint">
+                    <i class="bi bi-mouse me-1"></i> Klik & seret mouse untuk putar 360° • Scroll untuk zoom • Klik booth untuk detail sewa
+                </div>
+
+                <!-- 3D Canvas Element -->
+                <div class="webgl-canvas-container" id="webglContainer">
+                    <canvas id="threeDCanvas"></canvas>
+                    <div class="webgl-loading-overlay" id="webglLoading">
+                        <div class="spinner-border text-primary mb-2" role="status"></div>
+                        <div class="small fw-bold text-white">Memuat Dunia 3D Pakuan Food Court...</div>
+                    </div>
+                </div>
+
+                <!-- Bottom Legend On Map -->
+                <div class="map-overlay-legend">
+                    <div class="d-flex flex-wrap align-items-center gap-3">
+                        <div class="d-flex align-items-center gap-1">
+                            <span class="legend-indicator legend-green"></span>
+                            <span class="small fw-semibold text-white">Menyala Hijau = KOSONG (Siap Disewa)</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-1">
+                            <span class="legend-indicator legend-gray"></span>
+                            <span class="small fw-semibold text-white">Kayu / Gelap = TERISI</span>
+                        </div>
+                        <div class="ms-auto d-none d-md-block text-white-50 small">
+                            <i class="bi bi-cursor me-1"></i>Klik booth mana saja untuk inspeksi dekat
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DETAIL BOOTH DARI DENAH 3D -->
+    <div class="modal fade" id="slotDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-3d border-0 overflow-hidden shadow-2xl">
+                <div class="modal-header border-0 text-white p-4" id="slotModalHeader" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%);">
+                    <div>
+                        <span class="badge bg-white text-success fw-bold px-3 py-1 rounded-pill mb-2" id="slotModalBadge">
+                            <i class="bi bi-check-circle-fill me-1"></i>SLOT TERSEDIA
+                        </span>
+                        <h3 class="modal-title fw-black m-0" id="slotModalCode">TK 01</h3>
+                        <p class="m-0 small text-white-50" id="slotModalArea">Tenant Kecil - Pakuan Food Court</p>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <!-- Foto Preview Kategori -->
+                    <div class="slot-preview-img-box mb-3 rounded-3 overflow-hidden position-relative" style="height: 180px; background: #0f172a;">
+                        <img id="slotModalImg" src="{{ asset('images/tk/tk1.jpeg') }}" alt="Preview Tenant" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="slot-preview-overlay">
+                            <span class="badge bg-dark bg-opacity-75 text-white" id="slotModalSize">Ukuran 2 x 2 m</span>
+                        </div>
+                    </div>
+
+                    <!-- Pricing Box -->
+                    <div class="p-3 rounded-3 mb-3" style="background: rgba(16, 185, 129, 0.08); border: 1px dashed rgba(16, 185, 129, 0.3);">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-muted d-block">Harga Sewa Bulanan</small>
+                                <span class="h4 fw-bold text-success m-0" id="slotModalPrice">Rp 2.000.000</span>
+                                <small class="text-muted"> / bulan</small>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge bg-success bg-opacity-25 text-success px-2 py-1 rounded">Termasuk Listrik & Air</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fasilitas List -->
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-2 text-dark-bold small"><i class="bi bi-stars text-warning me-1"></i> Fasilitas Termasuk:</h6>
+                        <div class="row g-2 small" id="slotModalFacilities">
+                            <div class="col-6"><i class="bi bi-check2 text-success me-1"></i> Listrik & Air Bersih</div>
+                            <div class="col-6"><i class="bi bi-check2 text-success me-1"></i> Meja & Wastafel</div>
+                            <div class="col-6"><i class="bi bi-check2 text-success me-1"></i> Kebersihan & Sampah</div>
+                            <div class="col-6"><i class="bi bi-check2 text-success me-1"></i> Fasilitas WiFi Gratis</div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-grid gap-2" id="slotModalActions">
+                        <a href="#" id="slotModalWaBtn" target="_blank" class="btn btn-success py-2 fw-bold d-flex align-items-center justify-content-center gap-2 rounded-pill shadow">
+                            <i class="bi bi-whatsapp"></i> Ajukan Sewa via WhatsApp
+                        </a>
+                        <a href="{{ route('home') }}#form-proposal" class="btn btn-outline-primary py-2 fw-semibold rounded-pill">
+                            <i class="bi bi-file-earmark-text me-1"></i> Isi Formulir Proposal
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- 5. GALERI FOTO TENANT 3D (Kategori Tenant) -->
     <div class="gallery-section-3d">
         <div class="container">
@@ -532,21 +791,26 @@
     {{-- SCRIPTS --}}
     <script>
         function scrollToFirstAvailable() {
-            const firstSlot = document.querySelector('.target-slot-available');
-            if (firstSlot) {
-                firstSlot.scrollIntoView({
+            const mapSection = document.getElementById('denah-3d-section');
+            if (mapSection) {
+                mapSection.scrollIntoView({
                     behavior: 'smooth',
-                    block: 'center'
+                    block: 'start'
                 });
-                firstSlot.style.transition = "transform 0.3s, box-shadow 0.3s";
-                firstSlot.style.transform = "scale(1.05)";
-                firstSlot.style.boxShadow = "0 0 30px rgba(74, 222, 128, 0.5)";
-                setTimeout(() => {
-                    firstSlot.style.transform = "";
-                    firstSlot.style.boxShadow = "";
-                }, 1000);
+                const filterKosongBtn = document.querySelector('.filter-avail-btn');
+                if (filterKosongBtn) {
+                    set3DFilter('kosong', filterKosongBtn);
+                }
             } else {
-                alert("Maaf, saat ini semua slot sedang penuh.");
+                const firstSlot = document.querySelector('.target-slot-available');
+                if (firstSlot) {
+                    firstSlot.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                } else {
+                    alert("Maaf, saat ini semua slot sedang penuh.");
+                }
             }
         }
 
@@ -626,6 +890,847 @@
             const myModal = new bootstrap.Modal(document.getElementById('tenantGalleryModal'));
             myModal.show();
         }
+
+    {{-- THREE.JS & TWEEN HIGH PERFORMANCE BUNDLE --}}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tween.js/18.6.4/tween.umd.js"></script>
+
+    <script>
+        // =========================================================================
+        // 🗺️ ULTRA-FAST 3D WEBGL ENGINE - PAKUAN FOOD COURT
+        // =========================================================================
+        const mapData = @json($mapSlotsData);
+
+        let scene, camera, renderer, controls;
+        let boothMeshes = {};
+        let floatingDiamonds = [];
+        let raycaster, mouse;
+        let hoveredBooth = null;
+        let isAutoRotating = false;
+
+        const container = document.getElementById('webglContainer');
+        const canvas = document.getElementById('threeDCanvas');
+        const loadingEl = document.getElementById('webglLoading');
+
+        function initThreeDWorld() {
+            if (!container || !canvas || typeof THREE === 'undefined') return;
+
+            const width = container.clientWidth || 900;
+            const height = container.clientHeight || 640;
+
+            // 1. Scene
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x0a0f1d);
+
+            // 2. Camera
+            camera = new THREE.PerspectiveCamera(40, width / height, 1, 800);
+            camera.position.set(45, 55, 60);
+
+            // 3. Fast High-FPS Renderer (Optimized for Mobile & PC)
+            renderer = new THREE.WebGLRenderer({
+                canvas: canvas,
+                antialias: window.devicePixelRatio < 2,
+                alpha: false,
+                powerPreference: "high-performance"
+            });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+
+            // 4. OrbitControls
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.08;
+            controls.maxPolarAngle = Math.PI / 2 - 0.05;
+            controls.minDistance = 15;
+            controls.maxDistance = 140;
+            controls.target.set(0, 0, 0);
+
+            // 5. Lightweight Performance Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+            scene.add(ambientLight);
+
+            const mainLight = new THREE.DirectionalLight(0xfff7ed, 1.1);
+            mainLight.position.set(35, 60, 35);
+            scene.add(mainLight);
+
+            const fillLight = new THREE.DirectionalLight(0x6366f1, 0.4);
+            fillLight.position.set(-35, 40, -35);
+            scene.add(fillLight);
+
+            // 6. Raycaster & Mouse
+            raycaster = new THREE.Raycaster();
+            mouse = new THREE.Vector2();
+
+            // 7. Instant Procedural World Generation
+            buildFloorAndZones();
+            buildWarehouseBuilding();
+            buildOfficeAndMart();
+            buildEscalatorsAndLift();
+            buildEntranceGate();
+            buildDiningFurniture();
+            buildPlantersAndTrees();
+            buildTenantBooths();
+
+            // 8. Event Listeners
+            container.addEventListener('mousemove', onPointerMove, false);
+            container.addEventListener('click', onPointerClick, false);
+            container.addEventListener('touchstart', onTouchStart, { passive: true });
+            window.addEventListener('resize', onWindowResize, false);
+
+            // 9. Instant Hide Loading
+            if (loadingEl) {
+                loadingEl.style.display = 'none';
+            }
+
+            animate();
+        }
+
+        // --- 3D Architecture Helpers ---
+
+        function buildFloorAndZones() {
+            // Main Floor
+            const floorGeo = new THREE.PlaneGeometry(110, 80);
+            const floorMat = new THREE.MeshStandardMaterial({
+                color: 0x131a2a,
+                roughness: 0.6,
+                metalness: 0.2
+            });
+            const floor = new THREE.Mesh(floorGeo, floorMat);
+            floor.rotation.x = -Math.PI / 2;
+            floor.receiveShadow = true;
+            scene.add(floor);
+
+            // Grid Lines on Floor
+            const grid = new THREE.GridHelper(110, 36, 0x5116d0, 0x1e293b);
+            grid.position.y = 0.02;
+            scene.add(grid);
+
+            // Smoking Area 1 (Left Terrace)
+            const smokeLGeo = new THREE.PlaneGeometry(16, 50);
+            const smokeLMat = new THREE.MeshStandardMaterial({ color: 0x064e3b, roughness: 0.8 });
+            const smokeL = new THREE.Mesh(smokeLGeo, smokeLMat);
+            smokeL.rotation.x = -Math.PI / 2;
+            smokeL.position.set(-42, 0.03, 2);
+            smokeL.receiveShadow = true;
+            scene.add(smokeL);
+
+            // Smoking Area 2 (Right Terrace)
+            const smokeRGeo = new THREE.PlaneGeometry(14, 55);
+            const smokeRMat = new THREE.MeshStandardMaterial({ color: 0x064e3b, roughness: 0.8 });
+            const smokeR = new THREE.Mesh(smokeRGeo, smokeRMat);
+            smokeR.rotation.x = -Math.PI / 2;
+            smokeR.position.set(22, 0.03, -2);
+            smokeR.receiveShadow = true;
+            scene.add(smokeR);
+
+            // Non-Smoking Main Hall Outline
+            const nonSmokeGeo = new THREE.PlaneGeometry(45, 45);
+            const nonSmokeMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4 });
+            const nonSmoke = new THREE.Mesh(nonSmokeGeo, nonSmokeMat);
+            nonSmoke.rotation.x = -Math.PI / 2;
+            nonSmoke.position.set(-10, 0.03, -2);
+            nonSmoke.receiveShadow = true;
+            scene.add(nonSmoke);
+
+            // Surrounding Walls / Borders
+            const wallMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 });
+            
+            // Back Wall
+            const backWall = new THREE.Mesh(new THREE.BoxGeometry(110, 6, 2), wallMat);
+            backWall.position.set(0, 3, -40);
+            backWall.castShadow = true;
+            backWall.receiveShadow = true;
+            scene.add(backWall);
+
+            // Left Wall
+            const leftWall = new THREE.Mesh(new THREE.BoxGeometry(2, 6, 80), wallMat);
+            leftWall.position.set(-55, 3, 0);
+            leftWall.castShadow = true;
+            scene.add(leftWall);
+
+            // Right Wall
+            const rightWall = new THREE.Mesh(new THREE.BoxGeometry(2, 6, 80), wallMat);
+            rightWall.position.set(55, 3, 0);
+            rightWall.castShadow = true;
+            scene.add(rightWall);
+        }
+
+        function buildWarehouseBuilding() {
+            const group = new THREE.Group();
+            
+            // Main Body
+            const bodyMat = new THREE.MeshStandardMaterial({ color: 0x1e40af, roughness: 0.5 });
+            const body = new THREE.Mesh(new THREE.BoxGeometry(22, 6, 12), bodyMat);
+            body.position.set(0, 3, 0);
+            body.castShadow = true;
+            body.receiveShadow = true;
+            group.add(body);
+
+            // Pitched Roof
+            const roofMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.4 });
+            const roofGeo = new THREE.ConeGeometry(15, 4, 4);
+            const roof = new THREE.Mesh(roofGeo, roofMat);
+            roof.rotation.y = Math.PI / 4;
+            roof.position.set(0, 7.5, 0);
+            roof.scale.set(1.1, 0.8, 0.7);
+            roof.castShadow = true;
+            group.add(roof);
+
+            // Double Door
+            const doorMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.6 });
+            const door = new THREE.Mesh(new THREE.BoxGeometry(6, 4.5, 0.5), doorMat);
+            door.position.set(0, 2.25, -6.1);
+            group.add(door);
+
+            // Text Banner
+            const banner = createTextSprite("WAREHOUSE", "#ffffff", "#1e3a8a");
+            banner.position.set(0, 5.5, -6.2);
+            banner.scale.set(8, 2, 1);
+            group.add(banner);
+
+            group.position.set(-15, 0, 32);
+            scene.add(group);
+        }
+
+        function buildOfficeAndMart() {
+            const group = new THREE.Group();
+            
+            // Office Structure (Glass aesthetic)
+            const officeMat = new THREE.MeshPhysicalMaterial({
+                color: 0x0284c7,
+                transmission: 0.6,
+                opacity: 0.85,
+                transparent: true,
+                roughness: 0.1,
+                ior: 1.5
+            });
+            const office = new THREE.Mesh(new THREE.BoxGeometry(14, 4.5, 8), officeMat);
+            office.position.set(-8, 2.25, 0);
+            office.castShadow = true;
+            group.add(office);
+
+            const officeSign = createTextSprite("OFFICE", "#ffffff", "#0369a1");
+            officeSign.position.set(-8, 4.8, 0);
+            officeSign.scale.set(6, 1.8, 1);
+            group.add(officeSign);
+
+            // Pakuan Mart Booth
+            const martMat = new THREE.MeshStandardMaterial({ color: 0x059669, roughness: 0.4 });
+            const mart = new THREE.Mesh(new THREE.BoxGeometry(12, 4.5, 8), martMat);
+            mart.position.set(7, 2.25, 0);
+            mart.castShadow = true;
+            group.add(mart);
+
+            const martSign = createTextSprite("PAKUAN MART", "#ffffff", "#047857");
+            martSign.position.set(7, 4.8, 0);
+            martSign.scale.set(8, 1.8, 1);
+            group.add(martSign);
+
+            group.position.set(-15, 0, 4);
+            scene.add(group);
+        }
+
+        function buildEscalatorsAndLift() {
+            const group = new THREE.Group();
+
+            // Lift Shaft (Glass & Steel)
+            const liftMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.8, roughness: 0.3 });
+            const lift = new THREE.Mesh(new THREE.BoxGeometry(18, 9, 7), liftMat);
+            lift.position.set(0, 4.5, 0);
+            lift.castShadow = true;
+            group.add(lift);
+
+            const liftSign = createTextSprite("LIFT & ESCALATOR", "#ffffff", "#4338ca");
+            liftSign.position.set(0, 9.5, 0);
+            liftSign.scale.set(10, 2, 1);
+            group.add(liftSign);
+
+            // Escalator Steps Slanted
+            const escMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.9, roughness: 0.2 });
+            const esc1 = new THREE.Mesh(new THREE.BoxGeometry(4, 1, 10), escMat);
+            esc1.rotation.x = Math.PI / 6;
+            esc1.position.set(-4, 3, 5);
+            esc1.castShadow = true;
+            group.add(esc1);
+
+            const esc2 = new THREE.Mesh(new THREE.BoxGeometry(4, 1, 10), escMat);
+            esc2.rotation.x = -Math.PI / 6;
+            esc2.position.set(4, 3, 5);
+            esc2.castShadow = true;
+            group.add(esc2);
+
+            group.position.set(-15, 0, -22);
+            scene.add(group);
+        }
+
+        function buildEntranceGate() {
+            const group = new THREE.Group();
+            
+            // Archway Pillars
+            const pillarMat = new THREE.MeshStandardMaterial({ color: 0x5116d0, roughness: 0.3 });
+            const p1 = new THREE.Mesh(new THREE.BoxGeometry(1.2, 7, 1.2), pillarMat);
+            p1.position.set(-4, 3.5, 0);
+            p1.castShadow = true;
+            group.add(p1);
+
+            const p2 = new THREE.Mesh(new THREE.BoxGeometry(1.2, 7, 1.2), pillarMat);
+            p2.position.set(4, 3.5, 0);
+            p2.castShadow = true;
+            group.add(p2);
+
+            // Archway Top
+            const top = new THREE.Mesh(new THREE.BoxGeometry(9.2, 1.5, 1.5), pillarMat);
+            top.position.set(0, 7.25, 0);
+            top.castShadow = true;
+            group.add(top);
+
+            const sign = createTextSprite("PINTU MASUK", "#ffffff", "#5116d0");
+            sign.position.set(0, 8.5, 0);
+            sign.scale.set(7, 1.8, 1);
+            group.add(sign);
+
+            // Anda Disini 3D Red Pin
+            const pinMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x991b1b, roughness: 0.2 });
+            const pinCone = new THREE.Mesh(new THREE.ConeGeometry(0.8, 2, 16), pinMat);
+            pinCone.rotation.x = Math.PI;
+            pinCone.position.set(0, 2.5, 0);
+            group.add(pinCone);
+
+            const pinSphere = new THREE.Mesh(new THREE.SphereGeometry(0.8, 16, 16), pinMat);
+            pinSphere.position.set(0, 3.3, 0);
+            group.add(pinSphere);
+
+            group.position.set(5, 0, 0);
+            scene.add(group);
+        }
+
+        function buildDiningFurniture() {
+            const tableGeo = new THREE.CylinderGeometry(1.6, 1.6, 0.15, 16);
+            const legGeo = new THREE.CylinderGeometry(0.15, 0.15, 1.4, 8);
+            const chairGeo = new THREE.CylinderGeometry(0.6, 0.6, 0.8, 12);
+
+            const tableMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.6 });
+            const legMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.8 });
+            const chairMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.7 });
+
+            const tablePositions = [
+                // Right aisle dining
+                { x: 12, z: -25 }, { x: 12, z: -17 }, { x: 12, z: -9 }, { x: 12, z: -1 },
+                { x: 12, z: 7 }, { x: 12, z: 15 }, { x: 12, z: 23 },
+                // Left terrace dining
+                { x: -42, z: -12 }, { x: -42, z: 8 }, { x: -42, z: 24 },
+                // Center corridor dining
+                { x: -3, z: -22 }, { x: -3, z: 20 }, { x: -28, z: 20 }, { x: -28, z: -22 }
+            ];
+
+            tablePositions.forEach(pos => {
+                const group = new THREE.Group();
+                const top = new THREE.Mesh(tableGeo, tableMat);
+                top.position.y = 1.4;
+                top.castShadow = true;
+                group.add(top);
+
+                const leg = new THREE.Mesh(legGeo, legMat);
+                leg.position.y = 0.7;
+                group.add(leg);
+
+                // 4 chairs
+                const offsets = [
+                    { x: 1.8, z: 0 }, { x: -1.8, z: 0 },
+                    { x: 0, z: 1.8 }, { x: 0, z: -1.8 }
+                ];
+                offsets.forEach(off => {
+                    const ch = new THREE.Mesh(chairGeo, chairMat);
+                    ch.position.set(off.x, 0.4, off.z);
+                    ch.castShadow = true;
+                    group.add(ch);
+                });
+
+                group.position.set(pos.x, 0, pos.z);
+                scene.add(group);
+            });
+        }
+
+        function buildPlantersAndTrees() {
+            const potGeo = new THREE.BoxGeometry(1.6, 1.4, 1.6);
+            const potMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.8 });
+
+            const foliageGeo = new THREE.DodecahedronGeometry(1.2, 1);
+            const foliageMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.9, flatShading: true });
+
+            const plantPositions = [
+                // Along right column
+                { x: 30, z: -28 }, { x: 30, z: -20 }, { x: 30, z: -12 }, { x: 30, z: -4 },
+                { x: 30, z: 4 }, { x: 30, z: 12 }, { x: 30, z: 20 }, { x: 30, z: 28 },
+                // Along left terrace
+                { x: -50, z: -28 }, { x: -50, z: -15 }, { x: -50, z: 0 }, { x: -50, z: 15 }, { x: -50, z: 28 },
+                // Near entrance
+                { x: 2, z: 6 }, { x: 8, z: 6 }, { x: 2, z: -6 }, { x: 8, z: -6 }
+            ];
+
+            plantPositions.forEach(p => {
+                const group = new THREE.Group();
+                const pot = new THREE.Mesh(potGeo, potMat);
+                pot.position.y = 0.7;
+                pot.castShadow = true;
+                group.add(pot);
+
+                const tree = new THREE.Mesh(foliageGeo, foliageMat);
+                tree.position.y = 2.2;
+                tree.castShadow = true;
+                group.add(tree);
+
+                group.position.set(p.x, 0, p.z);
+                scene.add(group);
+            });
+        }
+
+        // --- Build Tenant Booths (TK, TS, TB) ---
+
+        function buildTenantBooths() {
+            Object.keys(mapData).forEach(code => {
+                const slot = mapData[code];
+                const isAvail = (slot.status === 'Kosong');
+
+                // Map 2D percentage coordinate (0-100) to 3D World (X: -50 to +50, Z: -35 to +35)
+                const worldX = (slot.x / 100 - 0.5) * 96;
+                const worldZ = (slot.y / 100 - 0.5) * 68;
+
+                let sizeX = 4.2, sizeZ = 4.2;
+                if (slot.type === 'kecil') {
+                    sizeX = 3.6; sizeZ = 3.6;
+                } else if (slot.type === 'besar') {
+                    sizeX = 5.2; sizeZ = 5.2;
+                }
+
+                const boothGroup = new THREE.Group();
+                boothGroup.userData = {
+                    code: code,
+                    type: slot.type,
+                    status: slot.status,
+                    origY: 0
+                };
+
+                // 1. Counter Base Table
+                const baseColor = isAvail ? 0x065f46 : 0x1e293b;
+                const baseMat = new THREE.MeshStandardMaterial({
+                    color: baseColor,
+                    roughness: 0.5,
+                    metalness: 0.2
+                });
+                const base = new THREE.Mesh(new THREE.BoxGeometry(sizeX, 1.6, sizeZ * 0.7), baseMat);
+                base.position.set(0, 0.8, 0);
+                base.castShadow = true;
+                base.receiveShadow = true;
+                boothGroup.add(base);
+
+                // 2. Marble Counter Top
+                const topMat = new THREE.MeshStandardMaterial({
+                    color: isAvail ? 0x34d399 : 0xf1f5f9,
+                    roughness: 0.2,
+                    metalness: 0.1
+                });
+                const counterTop = new THREE.Mesh(new THREE.BoxGeometry(sizeX * 1.05, 0.2, sizeZ * 0.75), topMat);
+                counterTop.position.set(0, 1.65, 0);
+                counterTop.castShadow = true;
+                boothGroup.add(counterTop);
+
+                // 3. Back Wall
+                const wallColor = isAvail ? 0x047857 : 0x334155;
+                const wallMat = new THREE.MeshStandardMaterial({ color: wallColor, roughness: 0.6 });
+                const backWall = new THREE.Mesh(new THREE.BoxGeometry(sizeX, 4.2, 0.4), wallMat);
+                backWall.position.set(0, 2.1, sizeZ * 0.35);
+                backWall.castShadow = true;
+                boothGroup.add(backWall);
+
+                // 4. Canopy Roof (Striped & Illuminated)
+                const canopyColor = isAvail ? 0x10b981 : (slot.type === 'besar' ? 0xd97706 : 0x4338ca);
+                const canopyMat = new THREE.MeshStandardMaterial({
+                    color: canopyColor,
+                    emissive: isAvail ? 0x059669 : 0x000000,
+                    emissiveIntensity: isAvail ? 0.6 : 0,
+                    roughness: 0.3
+                });
+                const canopy = new THREE.Mesh(new THREE.BoxGeometry(sizeX * 1.1, 0.6, sizeZ * 1.0), canopyMat);
+                canopy.position.set(0, 4.4, 0);
+                canopy.castShadow = true;
+                boothGroup.add(canopy);
+
+                // 5. Overhead Illuminated Text Badge
+                const badgeBg = isAvail ? "#059669" : "#1e293b";
+                const badgeBorder = isAvail ? "#34d399" : "#475569";
+                const sign = createTextSprite(code + (isAvail ? " • KOSONG" : ""), "#ffffff", badgeBg, badgeBorder);
+                sign.position.set(0, 5.4, 0);
+                sign.scale.set(sizeX * 1.4, 1.5, 1);
+                boothGroup.add(sign);
+
+                // 6. IF AVAILABLE (KOSONG): Add Glowing Rotating 3D Crystal & PointLight!
+                if (isAvail) {
+                    // Floating Diamond Crystal
+                    const crystalGeo = new THREE.OctahedronGeometry(0.7, 0);
+                    const crystalMat = new THREE.MeshStandardMaterial({
+                        color: 0x34d399,
+                        emissive: 0x10b981,
+                        emissiveIntensity: 1.0,
+                        roughness: 0.1,
+                        metalness: 0.8
+                    });
+                    const crystal = new THREE.Mesh(crystalGeo, crystalMat);
+                    crystal.position.set(0, 6.8, 0);
+                    boothGroup.add(crystal);
+                    floatingDiamonds.push(crystal);
+
+                    // Green Glowing PointLight
+                    const boothLight = new THREE.PointLight(0x10b981, 0.9, 8);
+                    boothLight.position.set(0, 4.5, 0);
+                    boothGroup.add(boothLight);
+                }
+
+                boothGroup.position.set(worldX, 0, worldZ);
+                scene.add(boothGroup);
+
+                boothMeshes[code] = boothGroup;
+            });
+        }
+
+        // Helper to generate fast text sprites for 3D signs
+        const textSpriteCache = {};
+        function createTextSprite(text, textColor, bgColor, borderColor) {
+            const cacheKey = `${text}_${textColor}_${bgColor}_${borderColor}`;
+            if (textSpriteCache[cacheKey]) {
+                return new THREE.Sprite(textSpriteCache[cacheKey].clone());
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 256;
+            canvas.height = 64;
+            const ctx = canvas.getContext('2d', { alpha: true });
+
+            ctx.fillStyle = bgColor || '#1e293b';
+            ctx.beginPath();
+            if (ctx.roundRect) {
+                ctx.roundRect(4, 4, 248, 56, 12);
+            } else {
+                ctx.rect(4, 4, 248, 56);
+            }
+            ctx.fill();
+
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = borderColor || '#ffffff';
+            ctx.stroke();
+
+            ctx.fillStyle = textColor || '#ffffff';
+            ctx.font = 'bold 22px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, 128, 32);
+
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.minFilter = THREE.LinearFilter;
+            const spriteMat = new THREE.SpriteMaterial({ map: texture, transparent: true });
+            textSpriteCache[cacheKey] = spriteMat;
+            return new THREE.Sprite(spriteMat);
+        }
+
+        // --- Interaction & Raycasting ---
+
+        function onPointerMove(e) {
+            const rect = container.getBoundingClientRect();
+            mouse.x = ((e.clientX - rect.left) / container.clientWidth) * 2 - 1;
+            mouse.y = -((e.clientY - rect.top) / container.clientHeight) * 2 + 1;
+
+            raycaster.setFromCamera(mouse, camera);
+
+            // Raycast against all booth children meshes
+            const allMeshes = [];
+            Object.values(boothMeshes).forEach(group => {
+                group.traverse(child => {
+                    if (child.isMesh) {
+                        child.userData.parentGroup = group;
+                        allMeshes.push(child);
+                    }
+                });
+            });
+
+            const intersects = raycaster.intersectObjects(allMeshes);
+
+            if (intersects.length > 0) {
+                const group = intersects[0].object.userData.parentGroup;
+                if (group && group !== hoveredBooth) {
+                    if (hoveredBooth) resetBoothHover(hoveredBooth);
+                    hoveredBooth = group;
+                    applyBoothHover(hoveredBooth);
+                    container.style.cursor = 'pointer';
+                }
+            } else {
+                if (hoveredBooth) {
+                    resetBoothHover(hoveredBooth);
+                    hoveredBooth = null;
+                }
+                container.style.cursor = 'grab';
+            }
+        }
+
+        function onPointerClick(e) {
+            if (hoveredBooth) {
+                const code = hoveredBooth.userData.code;
+                focusOnBooth(code);
+                openSlotDetail(code);
+            }
+        }
+
+        function onTouchStart(e) {
+            if (e.touches.length === 1) {
+                const touch = e.touches[0];
+                const rect = container.getBoundingClientRect();
+                mouse.x = ((touch.clientX - rect.left) / container.clientWidth) * 2 - 1;
+                mouse.y = -((touch.clientY - rect.top) / container.clientHeight) * 2 + 1;
+
+                raycaster.setFromCamera(mouse, camera);
+                const allMeshes = [];
+                Object.values(boothMeshes).forEach(group => {
+                    group.traverse(child => {
+                        if (child.isMesh) {
+                            child.userData.parentGroup = group;
+                            allMeshes.push(child);
+                        }
+                    });
+                });
+
+                const intersects = raycaster.intersectObjects(allMeshes);
+                if (intersects.length > 0) {
+                    const group = intersects[0].object.userData.parentGroup;
+                    if (group) {
+                        const code = group.userData.code;
+                        focusOnBooth(code);
+                        openSlotDetail(code);
+                    }
+                }
+            }
+        }
+
+        function applyBoothHover(group) {
+            new TWEEN.Tween(group.position)
+                .to({ y: 0.8 }, 200)
+                .easing(TWEEN.Easing.Quadratic.Out)
+                .start();
+        }
+
+        function resetBoothHover(group) {
+            new TWEEN.Tween(group.position)
+                .to({ y: group.userData.origY || 0 }, 200)
+                .easing(TWEEN.Easing.Quadratic.Out)
+                .start();
+        }
+
+        // Camera smoothly glides to focus on selected booth
+        function focusOnBooth(code) {
+            const group = boothMeshes[code];
+            if (!group) return;
+
+            const targetPos = new THREE.Vector3(group.position.x, 2, group.position.z);
+            const cameraOffset = new THREE.Vector3(group.position.x + 10, 16, group.position.z + 18);
+
+            new TWEEN.Tween(camera.position)
+                .to({ x: cameraOffset.x, y: cameraOffset.y, z: cameraOffset.z }, 800)
+                .easing(TWEEN.Easing.Cubic.Out)
+                .start();
+
+            new TWEEN.Tween(controls.target)
+                .to({ x: targetPos.x, y: targetPos.y, z: targetPos.z }, 800)
+                .easing(TWEEN.Easing.Cubic.Out)
+                .start();
+        }
+
+        // --- Camera View Presets ---
+
+        function setCameraView(type, btn) {
+            document.querySelectorAll('.ctrl-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            let targetCam = { x: 45, y: 55, z: 60 };
+            let targetLook = { x: 0, y: 0, z: 0 };
+
+            if (type === 'iso') {
+                targetCam = { x: 45, y: 55, z: 60 };
+                targetLook = { x: 0, y: 0, z: 0 };
+            } else if (type === 'top') {
+                targetCam = { x: 0, y: 85, z: 0.1 };
+                targetLook = { x: 0, y: 0, z: 0 };
+            } else if (type === 'front') {
+                targetCam = { x: 6, y: 14, z: 28 };
+                targetLook = { x: 0, y: 2, z: -5 };
+            }
+
+            new TWEEN.Tween(camera.position)
+                .to(targetCam, 900)
+                .easing(TWEEN.Easing.Cubic.InOut)
+                .start();
+
+            new TWEEN.Tween(controls.target)
+                .to(targetLook, 900)
+                .easing(TWEEN.Easing.Cubic.InOut)
+                .start();
+        }
+
+        function toggleAutoRotate(btn) {
+            isAutoRotating = !isAutoRotating;
+            controls.autoRotate = isAutoRotating;
+            controls.autoRotateSpeed = 2.0;
+            if (btn) btn.classList.toggle('active', isAutoRotating);
+        }
+
+        function reset3DCamera() {
+            setCameraView('iso', document.getElementById('btnViewIso'));
+            if (isAutoRotating) toggleAutoRotate(document.getElementById('btnAutoRotate'));
+        }
+
+        function zoom3D(delta) {
+            const dir = new THREE.Vector3();
+            camera.getWorldDirection(dir);
+            camera.position.addScaledVector(dir, -delta * 0.5);
+        }
+
+        // --- Filter Function ---
+
+        function set3DFilter(category, btn) {
+            document.querySelectorAll('.map-filter-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            Object.keys(boothMeshes).forEach(code => {
+                const group = boothMeshes[code];
+                const status = group.userData.status;
+                const type = group.userData.type;
+
+                let show = false;
+                if (category === 'all') {
+                    show = true;
+                } else if (category === 'kosong') {
+                    show = (status === 'Kosong');
+                } else if (category === 'kecil' && type === 'kecil') {
+                    show = true;
+                } else if (category === 'sedang' && type === 'sedang') {
+                    show = true;
+                } else if (category === 'besar' && type === 'besar') {
+                    show = true;
+                }
+
+                // Smooth opacity/scale transition
+                group.traverse(child => {
+                    if (child.isMesh) {
+                        child.material.transparent = true;
+                        new TWEEN.Tween(child.material)
+                            .to({ opacity: show ? 1.0 : 0.15 }, 300)
+                            .start();
+                    } else if (child.isSprite) {
+                        new TWEEN.Tween(child.material)
+                            .to({ opacity: show ? 1.0 : 0.1 }, 300)
+                            .start();
+                    }
+                });
+            });
+        }
+
+        // --- Search Function ---
+
+        function handleSlotSearch(e) {
+            if (e.key === 'Enter') executeSlotSearch();
+        }
+
+        function executeSlotSearch() {
+            const query = (document.getElementById('slotSearchInput').value || '').trim().toUpperCase();
+            if (!query) return;
+
+            // Normalize search query
+            const matchedKey = Object.keys(boothMeshes).find(k => k.replace(/\s+/g, '') === query.replace(/\s+/g, ''));
+
+            if (matchedKey) {
+                focusOnBooth(matchedKey);
+                openSlotDetail(matchedKey);
+            } else {
+                alert('Kode slot "' + query + '" tidak ditemukan di denah 3D.');
+            }
+        }
+
+        // --- Detail Modal ---
+
+        function openSlotDetail(code) {
+            const slot = mapData[code];
+            if (!slot) return;
+
+            const isAvail = (slot.status === 'Kosong');
+            
+            document.getElementById('slotModalCode').innerText = slot.kode;
+            document.getElementById('slotModalArea').innerText = slot.nama_area + ' - Pakuan Food Court';
+            document.getElementById('slotModalSize').innerText = 'Ukuran: ' + slot.size;
+            
+            const formattedPrice = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(slot.harga);
+            document.getElementById('slotModalPrice').innerText = formattedPrice;
+
+            const imgElem = document.getElementById('slotModalImg');
+            if (slot.type === 'kecil') {
+                imgElem.src = "{{ asset('images/tk/tk1.jpeg') }}";
+            } else if (slot.type === 'sedang') {
+                imgElem.src = "{{ asset('images/ts/ts7.jpg') }}";
+            } else {
+                imgElem.src = "{{ asset('images/tb/tb9.jpg') }}";
+            }
+
+            const badgeElem = document.getElementById('slotModalBadge');
+            const headerElem = document.getElementById('slotModalHeader');
+            const waBtn = document.getElementById('slotModalWaBtn');
+
+            if (isAvail) {
+                badgeElem.className = 'badge bg-white text-success fw-bold px-3 py-1 rounded-pill mb-2';
+                badgeElem.innerHTML = '<i class="bi bi-check-circle-fill me-1"></i>SLOT TERSEDIA (SIAP DISEWA)';
+                headerElem.style.background = 'linear-gradient(135deg, #059669 0%, #10b981 100%)';
+                
+                const waMessage = encodeURIComponent(`Halo Admin Pakuan Food Court, saya tertarik untuk menyewa Slot ${slot.kode} (${slot.nama_area}). Apakah slot ini masih tersedia?`);
+                waBtn.href = `https://wa.me/6281398082771?text=${waMessage}`;
+                waBtn.style.display = 'flex';
+            } else {
+                badgeElem.className = 'badge bg-secondary text-white fw-bold px-3 py-1 rounded-pill mb-2';
+                badgeElem.innerHTML = '<i class="bi bi-lock-fill me-1"></i>SLOT SUDAH TERISI';
+                headerElem.style.background = 'linear-gradient(135deg, #475569 0%, #334155 100%)';
+                waBtn.style.display = 'none';
+            }
+
+            const modal = new bootstrap.Modal(document.getElementById('slotDetailModal'));
+            modal.show();
+        }
+
+        // --- Render Loop & Resize ---
+
+        function onWindowResize() {
+            if (!container || !renderer || !camera) return;
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+            renderer.setSize(width, height);
+        }
+
+        function animate(time) {
+            requestAnimationFrame(animate);
+
+            TWEEN.update();
+            controls.update();
+
+            // Animate floating crystal beacons (rotate & bob up and down)
+            const elapsedTime = (time || 0) * 0.003;
+            floatingDiamonds.forEach((crystal, idx) => {
+                crystal.rotation.y = elapsedTime + idx;
+                crystal.rotation.x = Math.sin(elapsedTime + idx) * 0.2;
+                crystal.position.y = 6.8 + Math.sin(elapsedTime * 2 + idx) * 0.3;
+            });
+
+            renderer.render(scene, camera);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initThreeDWorld();
+        });
     </script>
 
 @endsection
@@ -1720,6 +2825,352 @@
     html[data-theme='light'] .gallery-image-blur { opacity: 0.4; }
     html[data-theme='light'] .area-header-3d { background: var(--bg-surface); }
     html[data-theme='light'] .slot-card-3d { background: var(--bg-surface); border: 1px solid var(--border-light); }
+
+    /* ========================================================= */
+    /* 🗺️ PETA DENAH 3D INTERAKTIF STYLES                       */
+    /* ========================================================= */
+    .interactive-map-section {
+        background: radial-gradient(ellipse at 50% 20%, rgba(81, 22, 208, 0.08) 0%, transparent 60%), var(--bg-dark);
+        border-top: 1px solid rgba(81, 22, 208, 0.1);
+        border-bottom: 1px solid rgba(81, 22, 208, 0.1);
+        overflow: hidden;
+    }
+
+    .map-toolbar-card {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(81, 22, 208, 0.15);
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    html[data-theme='dark'] .map-toolbar-card, html[data-theme='dim'] .map-toolbar-card {
+        background: rgba(30, 41, 59, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .map-filter-btn {
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        color: #475569;
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    html[data-theme='dark'] .map-filter-btn, html[data-theme='dim'] .map-filter-btn {
+        background: #1e293b;
+        border-color: #334155;
+        color: #cbd5e1;
+    }
+
+    .map-filter-btn:hover {
+        background: #e2e8f0;
+        color: #1e293b;
+        transform: translateY(-1px);
+    }
+
+    .map-filter-btn.active {
+        background: #5116d0;
+        color: #ffffff;
+        border-color: #5116d0;
+        box-shadow: 0 4px 14px rgba(81, 22, 208, 0.3);
+    }
+
+    .filter-avail-btn.active {
+        background: #059669;
+        border-color: #059669;
+        box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35);
+    }
+
+    .avail-pulse-dot {
+        width: 8px;
+        height: 8px;
+        background-color: #10b981;
+        border-radius: 50%;
+        display: inline-block;
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+        animation: dotPulse 1.5s infinite;
+    }
+
+    @keyframes dotPulse {
+        0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+        70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+        100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .map-search-box {
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 50px;
+        overflow: hidden;
+        padding-left: 8px;
+    }
+
+    html[data-theme='dark'] .map-search-box, html[data-theme='dim'] .map-search-box {
+        background: #0f172a;
+        border-color: #334155;
+    }
+
+    .map-search-box input {
+        box-shadow: none !important;
+        background: transparent;
+        font-size: 0.85rem;
+    }
+
+    /* 3D Map Container */
+    .map-viewer-wrapper {
+        position: relative;
+        width: 100%;
+        height: 640px;
+        background: radial-gradient(ellipse at center, #1e293b 0%, #090d16 100%);
+        border-radius: 28px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3), inset 0 0 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .webgl-canvas-container {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        cursor: grab;
+    }
+
+    .webgl-canvas-container:active {
+        cursor: grabbing;
+    }
+
+    #threeDCanvas {
+        width: 100% !important;
+        height: 100% !important;
+        display: block;
+        outline: none;
+    }
+
+    .webgl-loading-overlay {
+        position: absolute;
+        inset: 0;
+        background: #0a0f1d;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+        transition: opacity 0.4s ease;
+    }
+
+    /* Hotspot Pins */
+    .slot-hotspot {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        cursor: pointer;
+        z-index: 10;
+        transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .slot-hotspot:hover {
+        transform: translate(-50%, -50%) scale(1.25);
+        z-index: 20;
+    }
+
+    /* Available Pin (Green Glowing) */
+    .hotspot-available .hotspot-pin-badge {
+        background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        color: #ffffff;
+        font-size: 0.65rem;
+        font-weight: 800;
+        padding: 3px 8px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        box-shadow: 0 4px 15px rgba(16, 185, 129, 0.7), 0 0 10px rgba(16, 185, 129, 0.5);
+        border: 1.5px solid #ffffff;
+        white-space: nowrap;
+        animation: floatBadge 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatBadge {
+        0% { transform: translateY(0px); }
+        100% { transform: translateY(-3px); }
+    }
+
+    .hotspot-pin-radar {
+        position: absolute;
+        width: 32px;
+        height: 32px;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(16, 185, 129, 0.4);
+        border-radius: 50%;
+        z-index: -1;
+        animation: radarPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes radarPing {
+        0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
+        75%, 100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+    }
+
+    .badge-status-dot {
+        width: 6px;
+        height: 6px;
+        background: #34d399;
+        border-radius: 50%;
+        box-shadow: 0 0 6px #ffffff;
+    }
+
+    /* Occupied Pin (Subtle) */
+    .hotspot-occupied .hotspot-pin-badge {
+        background: rgba(30, 41, 59, 0.85);
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 0.58rem;
+        font-weight: 700;
+        padding: 2px 6px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        white-space: nowrap;
+        backdrop-filter: blur(4px);
+    }
+
+    .slot-hotspot.highlight-pulse .hotspot-pin-badge {
+        animation: pulseHighlight 0.6s ease-in-out infinite alternate;
+        background: #f59e0b !important;
+        color: #000000 !important;
+        border-color: #ffffff;
+        font-size: 0.85rem !important;
+        padding: 6px 12px !important;
+        z-index: 30;
+    }
+
+    @keyframes pulseHighlight {
+        0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.8); }
+        100% { transform: scale(1.3); box-shadow: 0 0 25px rgba(245, 158, 11, 1); }
+    }
+
+    /* Floating On-Screen Controls */
+    .map-floating-controls {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .control-group-3d {
+        background: rgba(15, 23, 42, 0.8);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 16px;
+        padding: 4px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .ctrl-btn {
+        background: transparent;
+        border: none;
+        color: #ffffff;
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+        background: rgba(255, 255, 255, 0.15);
+        color: #38bdf8;
+    }
+
+    .ctrl-btn.active {
+        background: #5116d0;
+        color: #ffffff;
+        box-shadow: 0 0 12px rgba(81, 22, 208, 0.6);
+    }
+
+    /* Gesture Hint */
+    .map-gesture-hint {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        background: rgba(15, 23, 42, 0.75);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.8);
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        pointer-events: none;
+        z-index: 40;
+    }
+
+    /* Overlay Legend */
+    .map-overlay-legend {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0) 100%);
+        padding: 24px 20px 14px;
+        z-index: 40;
+        pointer-events: none;
+    }
+
+    .legend-indicator {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+    .legend-green { background: #10b981; box-shadow: 0 0 8px #10b981; }
+    .legend-gray { background: #64748b; }
+
+    /* Modal Styling */
+    .slot-preview-overlay {
+        position: absolute;
+        bottom: 8px;
+        left: 8px;
+    }
+
+    @media (max-width: 768px) {
+        .map-viewer-wrapper {
+            height: 480px;
+            border-radius: 20px;
+        }
+        .map-base-image {
+            max-width: 650px;
+        }
+        .ctrl-btn {
+            width: 34px;
+            height: 34px;
+            font-size: 0.75rem;
+        }
+        .map-gesture-hint {
+            font-size: 0.68rem;
+            padding: 4px 10px;
+        }
+    }
 
 </style>
 
