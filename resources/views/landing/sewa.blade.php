@@ -275,10 +275,6 @@
                 <!-- 3D Canvas Element -->
                 <div class="webgl-canvas-container" id="webglContainer">
                     <canvas id="threeDCanvas"></canvas>
-                    <div class="webgl-loading-overlay" id="webglLoading">
-                        <div class="spinner-border text-primary mb-2" role="status"></div>
-                        <div class="small fw-bold text-white">Memuat Dunia 3D Pakuan Food Court...</div>
-                    </div>
                 </div>
 
                 <!-- Bottom Legend On Map -->
@@ -891,12 +887,187 @@
             myModal.show();
         }
 
-    {{-- THREE.JS & TWEEN HIGH PERFORMANCE BUNDLE --}}
+    {{-- THREE.JS HIGH PERFORMANCE BUNDLE --}}
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tween.js/18.6.4/tween.umd.js"></script>
 
     <script>
+        // =========================================================================
+        // 🚀 ZERO-DEPENDENCY SMOOTH ORBIT CONTROLLER & TWEEN ENGINE
+        // =========================================================================
+        const activeTweens = [];
+        function smoothTween(obj, targetProps, duration = 400, onComplete = null) {
+            const startProps = {};
+            for (let k in targetProps) {
+                startProps[k] = (obj[k] !== undefined) ? obj[k] : 0;
+            }
+            const startTime = performance.now();
+            const tween = {
+                update(now) {
+                    const elapsed = now - startTime;
+                    const t = Math.min(elapsed / Math.max(duration, 1), 1.0);
+                    const ease = 1 - Math.pow(1 - t, 3); // Smooth Ease Out Cubic
+                    for (let k in targetProps) {
+                        obj[k] = startProps[k] + (targetProps[k] - startProps[k]) * ease;
+                    }
+                    if (t >= 1.0) {
+                        if (onComplete) onComplete();
+                        return true;
+                    }
+                    return false;
+                }
+            };
+            activeTweens.push(tween);
+            return tween;
+        }
+
+        function updateActiveTweens() {
+            const now = performance.now();
+            for (let i = activeTweens.length - 1; i >= 0; i--) {
+                if (activeTweens[i].update(now)) {
+                    activeTweens.splice(i, 1);
+                }
+            }
+        }
+
+        class SmoothOrbitControls {
+            constructor(camera, domElement) {
+                this.camera = camera;
+                this.domElement = domElement;
+                this.target = new THREE.Vector3(0, 0, 0);
+                this.targetTarget = new THREE.Vector3(0, 0, 0);
+                
+                const offset = new THREE.Vector3().copy(this.camera.position).sub(this.target);
+                this.radius = offset.length() || 85;
+                this.theta = Math.atan2(offset.x, offset.z) || 0.7;
+                this.phi = Math.acos(Math.max(-1, Math.min(1, (offset.y || 50) / this.radius))) || 0.8;
+
+                this.targetRadius = this.radius;
+                this.targetTheta = this.theta;
+                this.targetPhi = this.phi;
+
+                this.minDistance = 12;
+                this.maxDistance = 150;
+                this.minPolarAngle = 0.08;
+                this.maxPolarAngle = Math.PI / 2 - 0.04;
+
+                this.autoRotate = false;
+                this.autoRotateSpeed = 1.0;
+                this.damping = 0.12;
+
+                this.isPointerDown = false;
+                this.dragMode = 'rotate';
+                this.prevMouse = { x: 0, y: 0 };
+                this.pinchDist = null;
+
+                this.initEvents();
+            }
+
+            initEvents() {
+                const el = this.domElement;
+                el.style.touchAction = 'none';
+
+                el.addEventListener('mousedown', (e) => {
+                    this.isPointerDown = true;
+                    this.dragMode = (e.button === 2 || e.shiftKey) ? 'pan' : 'rotate';
+                    this.prevMouse = { x: e.clientX, y: e.clientY };
+                });
+
+                window.addEventListener('mousemove', (e) => {
+                    if (!this.isPointerDown) return;
+                    const dx = e.clientX - this.prevMouse.x;
+                    const dy = e.clientY - this.prevMouse.y;
+                    this.prevMouse = { x: e.clientX, y: e.clientY };
+
+                    if (this.dragMode === 'rotate') {
+                        this.targetTheta -= dx * 0.007;
+                        this.targetPhi = Math.max(this.minPolarAngle, Math.min(this.maxPolarAngle, this.targetPhi - dy * 0.007));
+                    } else {
+                        const right = new THREE.Vector3(1, 0, 0).applyQuaternion(this.camera.quaternion);
+                        const up = new THREE.Vector3(0, 1, 0).applyQuaternion(this.camera.quaternion);
+                        const factor = this.radius * 0.0018;
+                        this.targetTarget.addScaledVector(right, -dx * factor);
+                        this.targetTarget.addScaledVector(up, dy * factor);
+                    }
+                });
+
+                window.addEventListener('mouseup', () => {
+                    this.isPointerDown = false;
+                });
+
+                el.addEventListener('contextmenu', (e) => e.preventDefault());
+
+                el.addEventListener('wheel', (e) => {
+                    e.preventDefault();
+                    const factor = e.deltaY > 0 ? 1.08 : 0.92;
+                    this.targetRadius = Math.max(this.minDistance, Math.min(this.maxDistance, this.targetRadius * factor));
+                }, { passive: false });
+
+                // Touch support
+                el.addEventListener('touchstart', (e) => {
+                    if (e.touches.length === 1) {
+                        this.isPointerDown = true;
+                        this.dragMode = 'rotate';
+                        this.prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                    } else if (e.touches.length === 2) {
+                        this.isPointerDown = false;
+                        const dx = e.touches[0].clientX - e.touches[1].clientX;
+                        const dy = e.touches[0].clientY - e.touches[1].clientY;
+                        this.pinchDist = Math.hypot(dx, dy);
+                    }
+                }, { passive: true });
+
+                el.addEventListener('touchmove', (e) => {
+                    if (e.touches.length === 1 && this.isPointerDown) {
+                        const dx = e.touches[0].clientX - this.prevMouse.x;
+                        const dy = e.touches[0].clientY - this.prevMouse.y;
+                        this.prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                        this.targetTheta -= dx * 0.008;
+                        this.targetPhi = Math.max(this.minPolarAngle, Math.min(this.maxPolarAngle, this.targetPhi - dy * 0.008));
+                    } else if (e.touches.length === 2 && this.pinchDist) {
+                        const dx = e.touches[0].clientX - e.touches[1].clientX;
+                        const dy = e.touches[0].clientY - e.touches[1].clientY;
+                        const currentDist = Math.hypot(dx, dy);
+                        const diff = this.pinchDist - currentDist;
+                        this.pinchDist = currentDist;
+                        this.targetRadius = Math.max(this.minDistance, Math.min(this.maxDistance, this.targetRadius + diff * 0.15));
+                    }
+                }, { passive: true });
+
+                el.addEventListener('touchend', () => {
+                    this.isPointerDown = false;
+                    this.pinchDist = null;
+                });
+            }
+
+            setLookAt(eye, target, duration = 800) {
+                const offset = new THREE.Vector3().copy(eye).sub(target);
+                const rad = offset.length();
+                const th = Math.atan2(offset.x, offset.z);
+                const ph = Math.acos(Math.max(-1, Math.min(1, offset.y / rad)));
+
+                smoothTween(this.targetTarget, { x: target.x, y: target.y, z: target.z }, duration);
+                smoothTween(this, { targetRadius: rad, targetTheta: th, targetPhi: ph }, duration);
+            }
+
+            update() {
+                if (this.autoRotate && !this.isPointerDown) {
+                    this.targetTheta += 0.005 * this.autoRotateSpeed;
+                }
+
+                this.radius += (this.targetRadius - this.radius) * this.damping;
+                this.theta += (this.targetTheta - this.theta) * this.damping;
+                this.phi += (this.targetPhi - this.phi) * this.damping;
+                this.target.lerp(this.targetTarget, this.damping);
+
+                const sinPhi = Math.sin(this.phi);
+                this.camera.position.x = this.target.x + this.radius * sinPhi * Math.sin(this.theta);
+                this.camera.position.y = this.target.y + this.radius * Math.cos(this.phi);
+                this.camera.position.z = this.target.z + this.radius * sinPhi * Math.cos(this.theta);
+
+                this.camera.lookAt(this.target);
+            }
+        }
+
         // =========================================================================
         // 🗺️ ULTRA-FAST 3D WEBGL ENGINE - PAKUAN FOOD COURT
         // =========================================================================
@@ -937,24 +1108,18 @@
             renderer.setSize(width, height);
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 
-            // 4. OrbitControls
-            controls = new THREE.OrbitControls(camera, renderer.domElement);
-            controls.enableDamping = true;
-            controls.dampingFactor = 0.08;
-            controls.maxPolarAngle = Math.PI / 2 - 0.05;
-            controls.minDistance = 15;
-            controls.maxDistance = 140;
-            controls.target.set(0, 0, 0);
+            // 4. Built-in Smooth Orbit Controller
+            controls = new SmoothOrbitControls(camera, renderer.domElement);
 
             // 5. Lightweight Performance Lighting
-            const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
             scene.add(ambientLight);
 
-            const mainLight = new THREE.DirectionalLight(0xfff7ed, 1.1);
+            const mainLight = new THREE.DirectionalLight(0xfff7ed, 1.15);
             mainLight.position.set(35, 60, 35);
             scene.add(mainLight);
 
-            const fillLight = new THREE.DirectionalLight(0x6366f1, 0.4);
+            const fillLight = new THREE.DirectionalLight(0x6366f1, 0.45);
             fillLight.position.set(-35, 40, -35);
             scene.add(fillLight);
 
@@ -1511,36 +1676,22 @@
         }
 
         function applyBoothHover(group) {
-            new TWEEN.Tween(group.position)
-                .to({ y: 0.8 }, 200)
-                .easing(TWEEN.Easing.Quadratic.Out)
-                .start();
+            smoothTween(group.position, { y: 0.8 }, 200);
         }
 
         function resetBoothHover(group) {
-            new TWEEN.Tween(group.position)
-                .to({ y: group.userData.origY || 0 }, 200)
-                .easing(TWEEN.Easing.Quadratic.Out)
-                .start();
+            smoothTween(group.position, { y: group.userData.origY || 0 }, 200);
         }
 
         // Camera smoothly glides to focus on selected booth
         function focusOnBooth(code) {
             const group = boothMeshes[code];
-            if (!group) return;
+            if (!group || !controls) return;
 
             const targetPos = new THREE.Vector3(group.position.x, 2, group.position.z);
-            const cameraOffset = new THREE.Vector3(group.position.x + 10, 16, group.position.z + 18);
+            const cameraOffset = new THREE.Vector3(group.position.x + 12, 18, group.position.z + 18);
 
-            new TWEEN.Tween(camera.position)
-                .to({ x: cameraOffset.x, y: cameraOffset.y, z: cameraOffset.z }, 800)
-                .easing(TWEEN.Easing.Cubic.Out)
-                .start();
-
-            new TWEEN.Tween(controls.target)
-                .to({ x: targetPos.x, y: targetPos.y, z: targetPos.z }, 800)
-                .easing(TWEEN.Easing.Cubic.Out)
-                .start();
+            controls.setLookAt(cameraOffset, targetPos, 800);
         }
 
         // --- Camera View Presets ---
@@ -1548,36 +1699,29 @@
         function setCameraView(type, btn) {
             document.querySelectorAll('.ctrl-btn').forEach(b => b.classList.remove('active'));
             if (btn) btn.classList.add('active');
+            if (!controls) return;
 
-            let targetCam = { x: 45, y: 55, z: 60 };
-            let targetLook = { x: 0, y: 0, z: 0 };
+            let targetCam = new THREE.Vector3(45, 55, 60);
+            let targetLook = new THREE.Vector3(0, 0, 0);
 
             if (type === 'iso') {
-                targetCam = { x: 45, y: 55, z: 60 };
-                targetLook = { x: 0, y: 0, z: 0 };
+                targetCam = new THREE.Vector3(45, 55, 60);
+                targetLook = new THREE.Vector3(0, 0, 0);
             } else if (type === 'top') {
-                targetCam = { x: 0, y: 85, z: 0.1 };
-                targetLook = { x: 0, y: 0, z: 0 };
+                targetCam = new THREE.Vector3(0.01, 85, 0.01);
+                targetLook = new THREE.Vector3(0, 0, 0);
             } else if (type === 'front') {
-                targetCam = { x: 6, y: 14, z: 28 };
-                targetLook = { x: 0, y: 2, z: -5 };
+                targetCam = new THREE.Vector3(6, 14, 28);
+                targetLook = new THREE.Vector3(0, 2, -5);
             }
 
-            new TWEEN.Tween(camera.position)
-                .to(targetCam, 900)
-                .easing(TWEEN.Easing.Cubic.InOut)
-                .start();
-
-            new TWEEN.Tween(controls.target)
-                .to(targetLook, 900)
-                .easing(TWEEN.Easing.Cubic.InOut)
-                .start();
+            controls.setLookAt(targetCam, targetLook, 800);
         }
 
         function toggleAutoRotate(btn) {
+            if (!controls) return;
             isAutoRotating = !isAutoRotating;
             controls.autoRotate = isAutoRotating;
-            controls.autoRotateSpeed = 2.0;
             if (btn) btn.classList.toggle('active', isAutoRotating);
         }
 
@@ -1587,9 +1731,8 @@
         }
 
         function zoom3D(delta) {
-            const dir = new THREE.Vector3();
-            camera.getWorldDirection(dir);
-            camera.position.addScaledVector(dir, -delta * 0.5);
+            if (!controls) return;
+            controls.targetRadius = Math.max(controls.minDistance, Math.min(controls.maxDistance, controls.targetRadius + delta));
         }
 
         // --- Filter Function ---
@@ -1616,17 +1759,11 @@
                     show = true;
                 }
 
-                // Smooth opacity/scale transition
+                // Smooth opacity transition
                 group.traverse(child => {
-                    if (child.isMesh) {
+                    if (child.isMesh || child.isSprite) {
                         child.material.transparent = true;
-                        new TWEEN.Tween(child.material)
-                            .to({ opacity: show ? 1.0 : 0.15 }, 300)
-                            .start();
-                    } else if (child.isSprite) {
-                        new TWEEN.Tween(child.material)
-                            .to({ opacity: show ? 1.0 : 0.1 }, 300)
-                            .start();
+                        smoothTween(child.material, { opacity: show ? 1.0 : 0.12 }, 300);
                     }
                 });
             });
@@ -1714,8 +1851,8 @@
         function animate(time) {
             requestAnimationFrame(animate);
 
-            TWEEN.update();
-            controls.update();
+            updateActiveTweens();
+            if (controls) controls.update();
 
             // Animate floating crystal beacons (rotate & bob up and down)
             const elapsedTime = (time || 0) * 0.003;
@@ -1725,12 +1862,25 @@
                 crystal.position.y = 6.8 + Math.sin(elapsedTime * 2 + idx) * 0.3;
             });
 
-            renderer.render(scene, camera);
+            if (renderer && scene && camera) {
+                renderer.render(scene, camera);
+            }
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            initThreeDWorld();
-        });
+        // Auto-bootstrap: Check immediately and loop until THREE is loaded
+        function startThreeEngine() {
+            if (typeof THREE !== 'undefined' && document.getElementById('threeDCanvas')) {
+                initThreeDWorld();
+            } else {
+                setTimeout(startThreeEngine, 30);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', startThreeEngine);
+        } else {
+            startThreeEngine();
+        }
     </script>
 
 @endsection
