@@ -3,6 +3,890 @@
 
 @section('content')
 
+<style>
+    /* ========== HEADER 3D WITH VIBRANT GRADIENT ========== */
+    .sewa-header-3d {
+        padding: 4.5rem 0 5rem;
+        background: linear-gradient(135deg, #5116d0 0%, #4e0ccc 45%, #006d37 100%);
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .header-grid-bg {
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+        background-size: 50px 50px;
+        mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+        -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+    }
+
+    .header-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        pointer-events: none;
+    }
+
+    .orb-s1 {
+        width: 400px;
+        height: 400px;
+        background: rgba(255, 255, 255, 0.15);
+        top: -200px;
+        right: -100px;
+    }
+
+    .orb-s2 {
+        width: 300px;
+        height: 300px;
+        background: rgba(245, 158, 11, 0.2);
+        bottom: -150px;
+        left: -100px;
+    }
+
+    .sewa-badge {
+        display: inline-flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        color: #ffffff;
+        padding: 8px 20px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        margin-bottom: 16px;
+        backdrop-filter: blur(10px);
+    }
+
+    .sewa-title-script {
+        color: #ffffff;
+        text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        margin-bottom: 1rem;
+    }
+
+    .sewa-subtitle {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    /* 3D Glass Stats */
+    .stats-section-3d {
+        margin-top: -40px;
+        position: relative;
+        z-index: 10;
+        margin-bottom: 3rem;
+    }
+
+    .stat-card-3d {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(81, 22, 208, 0.12);
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .stat-card-3d:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 25px 50px rgba(81, 22, 208, 0.15);
+    }
+
+    .highlight-card-3d {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: #ffffff;
+    }
+
+    .highlight-card-3d h3 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1;
+        margin-bottom: 4px;
+        color: #ffffff;
+    }
+
+    .highlight-card-3d p {
+        font-size: 1rem;
+        font-weight: 600;
+        opacity: 0.9;
+        margin: 0;
+        color: #ffffff;
+    }
+
+    .stat-bg-icon {
+        position: absolute;
+        right: -10px;
+        bottom: -10px;
+        font-size: 6rem;
+        opacity: 0.15;
+        pointer-events: none;
+    }
+
+    .progress-bar-3d {
+        background: rgba(255, 255, 255, 0.25);
+        height: 8px;
+        border-radius: 10px;
+        margin-top: 15px;
+        overflow: hidden;
+    }
+
+    .progress-fill-3d {
+        background: #ffffff;
+        height: 100%;
+        border-radius: 10px;
+    }
+
+    .click-hint-3d {
+        font-size: 0.75rem;
+        opacity: 0.8;
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        color: #ffffff;
+    }
+
+    .detail-card-3d {
+        background: rgba(255, 255, 255, 0.95);
+    }
+
+    .area-mini-stat-3d {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 16px;
+        border-radius: 14px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        transition: all 0.2s ease;
+    }
+
+    .area-mini-stat-3d:hover {
+        background: #ffffff;
+        border-color: #5116d0;
+        transform: scale(1.02);
+        box-shadow: 0 4px 12px rgba(81, 22, 208, 0.1);
+    }
+
+    .area-count-badge {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+    }
+
+    .count-avail {
+        background: rgba(16, 185, 129, 0.15);
+        color: #059669;
+    }
+
+    .count-full {
+        background: rgba(100, 116, 139, 0.15);
+        color: #64748b;
+    }
+
+    /* 3D Map Section & Toolbar */
+    .map-toolbar-card {
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(81, 22, 208, 0.15);
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .map-filter-btn {
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        color: #334155;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+
+    .map-filter-btn:hover {
+        background: #e2e8f0;
+        color: #0f172a;
+        transform: translateY(-1px);
+    }
+
+    .map-filter-btn.active {
+        background: #5116d0;
+        color: #ffffff;
+        border-color: #5116d0;
+        box-shadow: 0 4px 14px rgba(81, 22, 208, 0.35);
+    }
+
+    .filter-avail-btn {
+        background: rgba(16, 185, 129, 0.12);
+        color: #059669;
+        border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .filter-avail-btn.active {
+        background: #10b981;
+        color: #ffffff;
+        border-color: #10b981;
+        box-shadow: 0 4px 14px rgba(16, 185, 129, 0.45);
+    }
+
+    .avail-pulse-dot {
+        width: 8px;
+        height: 8px;
+        background: #10b981;
+        border-radius: 50%;
+        display: inline-block;
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+        animation: dotPulse 1.5s infinite;
+        margin-right: 4px;
+    }
+
+    @keyframes dotPulse {
+        0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+        70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+        100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .map-search-box {
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 50px;
+        overflow: hidden;
+        padding-left: 10px;
+    }
+
+    .map-search-box input {
+        box-shadow: none !important;
+        background: transparent;
+        font-size: 0.85rem;
+    }
+
+    /* 3D WebGL Canvas Container */
+    .map-viewer-wrapper {
+        position: relative;
+        width: 100%;
+        height: 640px;
+        background: radial-gradient(ellipse at center, #1e293b 0%, #090d16 100%);
+        border-radius: 28px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3), inset 0 0 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .webgl-canvas-container {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        cursor: grab;
+    }
+
+    .webgl-canvas-container:active {
+        cursor: grabbing;
+    }
+
+    #threeDCanvas {
+        width: 100% !important;
+        height: 100% !important;
+        display: block;
+        outline: none;
+    }
+
+    /* Floating On-Screen Controls */
+    .map-floating-controls {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .control-group-3d {
+        background: rgba(15, 23, 42, 0.85);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 16px;
+        padding: 4px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .ctrl-btn {
+        background: transparent;
+        border: none;
+        color: #ffffff;
+        min-width: 40px;
+        height: 38px;
+        padding: 0 8px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+        background: rgba(255, 255, 255, 0.18);
+        color: #38bdf8;
+    }
+
+    .ctrl-btn.active {
+        background: #5116d0;
+        color: #ffffff;
+        box-shadow: 0 0 12px rgba(81, 22, 208, 0.6);
+    }
+
+    /* Gesture Hint */
+    .map-gesture-hint {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        background: rgba(15, 23, 42, 0.8);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: rgba(255, 255, 255, 0.9);
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        pointer-events: none;
+        z-index: 40;
+    }
+
+    /* Overlay Legend */
+    .map-overlay-legend {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0) 100%);
+        padding: 24px 20px 14px;
+        z-index: 40;
+        pointer-events: none;
+    }
+
+    .legend-indicator {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+    .legend-green { background: #10b981; box-shadow: 0 0 8px #10b981; }
+    .legend-gray { background: #64748b; }
+
+    /* Gallery Cards */
+    .gallery-section-3d {
+        padding: 4rem 0;
+    }
+
+    .gallery-card-3d {
+        background: #ffffff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+        border: 1px solid rgba(81, 22, 208, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .gallery-card-3d:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 25px 50px rgba(81, 22, 208, 0.15);
+    }
+
+    .gallery-img-3d {
+        position: relative;
+        height: 220px;
+        overflow: hidden;
+    }
+
+    .gallery-img-3d img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .gallery-card-3d:hover .gallery-img-3d img {
+        transform: scale(1.08);
+    }
+
+    .gallery-size-badge {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        color: #ffffff;
+        padding: 5px 12px;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .gallery-overlay-3d {
+        position: absolute;
+        inset: 0;
+        background: rgba(81, 22, 208, 0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 0.95rem;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .gallery-card-3d:hover .gallery-overlay-3d {
+        opacity: 1;
+    }
+
+    .gallery-info-3d {
+        padding: 20px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Rules & Promo */
+    .rules-section-3d {
+        padding: 3rem 0;
+    }
+
+    .rules-card-3d {
+        background: #ffffff;
+        border-radius: 24px;
+        padding: 32px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+        border: 1px solid rgba(81, 22, 208, 0.08);
+    }
+
+    .rules-title-3d {
+        font-weight: 800;
+        color: #1e1b4b;
+        margin-bottom: 24px;
+    }
+
+    .rules-list-3d {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 28px;
+    }
+
+    .rules-list-3d li {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 18px;
+    }
+
+    .rule-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: rgba(81, 22, 208, 0.1);
+        color: #5116d0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+    }
+
+    .rules-list-3d strong {
+        display: block;
+        color: #1e293b;
+        font-size: 0.95rem;
+    }
+
+    .rules-list-3d p {
+        margin: 0;
+        color: #64748b;
+        font-size: 0.85rem;
+    }
+
+    .btn-rules-3d {
+        display: inline-flex;
+        align-items: center;
+        background: #5116d0;
+        color: #ffffff;
+        padding: 12px 28px;
+        border-radius: 50px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 20px rgba(81, 22, 208, 0.3);
+    }
+
+    .btn-rules-3d:hover {
+        background: #4338ca;
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 12px 25px rgba(81, 22, 208, 0.4);
+    }
+
+    .promo-card-3d {
+        background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+        border-radius: 24px;
+        padding: 36px;
+        color: #ffffff;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 20px 45px rgba(30, 27, 75, 0.3);
+    }
+
+    .promo-badge-3d {
+        background: #f59e0b;
+        color: #000;
+        font-weight: 900;
+        font-size: 0.75rem;
+        padding: 4px 12px;
+        border-radius: 50px;
+        display: inline-block;
+        margin-bottom: 16px;
+    }
+
+    .promo-title-3d {
+        font-size: 2.8rem;
+        font-weight: 900;
+        color: #fef08a;
+        line-height: 1;
+        margin-bottom: 8px;
+    }
+
+    .promo-desc-3d {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 1rem;
+        margin-bottom: 16px;
+    }
+
+    .promo-features-3d {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 0.9rem;
+    }
+
+    /* Menu Explorers */
+    .explorer-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(81, 22, 208, 0.08);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .explorer-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 25px 50px rgba(81, 22, 208, 0.12);
+    }
+
+    .explorer-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+    }
+
+    .explorer-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: rgba(81, 22, 208, 0.1);
+        color: #5116d0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+
+    .explorer-count-badge {
+        background: #f1f5f9;
+        color: #475569;
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.8rem;
+    }
+
+    .explorer-body h3 {
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: #1e1b4b;
+        margin-bottom: 8px;
+    }
+
+    .explorer-body p {
+        color: #64748b;
+        font-size: 0.88rem;
+        line-height: 1.5;
+        margin-bottom: 20px;
+    }
+
+    .explorer-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-weight: 700;
+        color: #5116d0;
+        font-size: 0.88rem;
+    }
+
+    .menu-grid-reference {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        max-height: 380px;
+        overflow-y: auto;
+        padding-right: 4px;
+    }
+
+    .reference-chip {
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 0.82rem;
+        font-weight: 600;
+    }
+
+    .active-chip {
+        background: #f1f5f9;
+        color: #334155;
+        border: 1px solid #e2e8f0;
+    }
+
+    .recommended-chip {
+        background: rgba(245, 158, 11, 0.1);
+        color: #b45309;
+        border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .search-wrapper-3d {
+        position: relative;
+        width: 100%;
+    }
+
+    .search-icon-3d {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+    }
+
+    .search-input-3d {
+        width: 100%;
+        padding: 10px 14px 10px 40px;
+        border-radius: 50px;
+        border: 1px solid #e2e8f0;
+        font-size: 0.88rem;
+        outline: none;
+    }
+
+    /* Slot Section 3D */
+    .slot-section-3d {
+        padding: 4rem 0;
+    }
+
+    .area-group-3d {
+        margin-bottom: 4rem;
+    }
+
+    .area-header-3d {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid rgba(81, 22, 208, 0.1);
+    }
+
+    .area-info-3d {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .area-icon-3d {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        background: #5116d0;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+    }
+
+    .area-title-3d {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #1e1b4b;
+        margin: 0;
+    }
+
+    .area-subtitle-3d {
+        color: #059669;
+        font-weight: 700;
+        font-size: 0.85rem;
+        margin: 0;
+    }
+
+    .area-price-tag-3d {
+        text-align: right;
+    }
+
+    .area-price-tag-3d small {
+        display: block;
+        color: #64748b;
+        font-size: 0.75rem;
+    }
+
+    .price-amount-3d {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: #059669;
+    }
+
+    .slot-card-3d {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 24px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(81, 22, 208, 0.08);
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .slot-card-3d:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 25px 50px rgba(81, 22, 208, 0.15);
+    }
+
+    .available-icon-wrapper-3d {
+        position: relative;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .available-icon-3d {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6rem;
+        box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+    }
+
+    .price-bubble-3d {
+        background: rgba(16, 185, 129, 0.1);
+        color: #059669;
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-weight: 800;
+        font-size: 0.85rem;
+    }
+
+    .available-title-3d {
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #1e1b4b;
+        margin-bottom: 4px;
+    }
+
+    .available-code-3d {
+        font-size: 0.9rem;
+        color: #64748b;
+        margin-bottom: 12px;
+    }
+
+    .code-highlight-3d {
+        font-weight: 800;
+        color: #5116d0;
+        background: rgba(81, 22, 208, 0.1);
+        padding: 2px 8px;
+        border-radius: 6px;
+    }
+
+    .available-text-3d {
+        font-size: 0.85rem;
+        color: #64748b;
+        line-height: 1.5;
+        margin-bottom: 20px;
+    }
+
+    .btn-wa-3d {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: #25d366;
+        color: #ffffff;
+        padding: 10px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-decoration: none;
+        box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3);
+        transition: all 0.2s ease;
+    }
+
+    .btn-wa-3d:hover {
+        background: #1eb956;
+        color: #ffffff;
+        transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+        .map-viewer-wrapper {
+            height: 480px;
+            border-radius: 20px;
+        }
+        .ctrl-btn {
+            min-width: 34px;
+            height: 34px;
+            font-size: 0.72rem;
+            padding: 0 4px;
+        }
+        .map-gesture-hint {
+            font-size: 0.68rem;
+            padding: 4px 10px;
+        }
+    }
+</style>
+
     {{-- 1. LOGIC PENGHITUNG --}}
     @php
         $totalAllSlots = 0;
@@ -1017,10 +1901,132 @@
             animate();
         }
 
+        function getDefaultBlueprintTiles() {
+            const tiles = [];
+            // 1. Entrance / Pintu Masuk
+            tiles.push({ x: 11, y: 15, type: 'entrance', label: 'Pintu Masuk Utama' });
+            tiles.push({ x: 12, y: 15, type: 'entrance', label: 'Pintu Masuk Utama' });
+
+            // 2. Jalur Jalan Utama Tengah (Walkways)
+            for (let y = 1; y <= 14; y++) {
+                tiles.push({ x: 11, y: y, type: 'road' });
+                tiles.push({ x: 12, y: y, type: 'road' });
+            }
+            // Koridor Melintang
+            for (let x = 2; x <= 21; x++) {
+                if (x !== 11 && x !== 12) {
+                    tiles.push({ x: x, y: 2, type: 'road' });
+                    tiles.push({ x: x, y: 13, type: 'road' });
+                }
+            }
+            // Koridor Sisi Kiri & Kanan
+            for (let y = 3; y <= 12; y++) {
+                tiles.push({ x: 2, y: y, type: 'road' });
+                tiles.push({ x: 21, y: y, type: 'road' });
+            }
+
+            // 3. TK 01 - 14 di Sisi Kanan Luar
+            for (let y = 1; y <= 14; y++) {
+                const code = 'TK ' + String(y).padStart(2, '0');
+                const slot = mapData[code] || {};
+                tiles.push({
+                    x: 22, y: y, type: 'booth', booth_type: 'small',
+                    code: code, label: code,
+                    status: slot.status || 'Kosong',
+                    size: '2 x 2 m', price: slot.harga || 2000000
+                });
+            }
+            // TK 15 - 18 di Sisi Kiri
+            const leftTK = [
+                { x: 1, y: 1, code: 'TK 15' },
+                { x: 1, y: 3, code: 'TK 16' },
+                { x: 1, y: 11, code: 'TK 17' },
+                { x: 1, y: 13, code: 'TK 18' }
+            ];
+            leftTK.forEach(t => {
+                const slot = mapData[t.code] || {};
+                tiles.push({
+                    x: t.x, y: t.y, type: 'booth', booth_type: 'small',
+                    code: t.code, label: t.code,
+                    status: slot.status || 'Kosong',
+                    size: '2 x 2 m', price: slot.harga || 2000000
+                });
+            });
+
+            // 4. TS 01 - 12 di Deretan Atas
+            let tsIdx = 1;
+            for (let x = 4; x <= 9; x++) {
+                const code = 'TS ' + String(tsIdx++).padStart(2, '0');
+                const slot = mapData[code] || {};
+                tiles.push({
+                    x: x, y: 1, type: 'booth', booth_type: 'medium',
+                    code: code, label: code,
+                    status: slot.status || 'Kosong',
+                    size: '2.5 x 2.5 m', price: slot.harga || 2500000
+                });
+            }
+            for (let x = 14; x <= 19; x++) {
+                const code = 'TS ' + String(tsIdx++).padStart(2, '0');
+                const slot = mapData[code] || {};
+                tiles.push({
+                    x: x, y: 1, type: 'booth', booth_type: 'medium',
+                    code: code, label: code,
+                    status: slot.status || 'Kosong',
+                    size: '2.5 x 2.5 m', price: slot.harga || 2500000
+                });
+            }
+            // TS 13 - 14 di Deretan Bawah
+            [ {x: 4, y: 14, code: 'TS 13'}, {x: 5, y: 14, code: 'TS 14'} ].forEach(t => {
+                const slot = mapData[t.code] || {};
+                tiles.push({
+                    x: t.x, y: t.y, type: 'booth', booth_type: 'medium',
+                    code: t.code, label: t.code,
+                    status: slot.status || 'Kosong',
+                    size: '2.5 x 2.5 m', price: slot.harga || 2500000
+                });
+            });
+
+            // 5. TB 01 - 08 (Tenant Besar Island)
+            const tbCoords = [
+                { x: 5, y: 5, code: 'TB 01' }, { x: 5, y: 7, code: 'TB 02' },
+                { x: 5, y: 9, code: 'TB 03' }, { x: 5, y: 11, code: 'TB 04' },
+                { x: 18, y: 5, code: 'TB 05' }, { x: 18, y: 7, code: 'TB 06' },
+                { x: 18, y: 9, code: 'TB 07' }, { x: 18, y: 11, code: 'TB 08' }
+            ];
+            tbCoords.forEach(t => {
+                const slot = mapData[t.code] || {};
+                tiles.push({
+                    x: t.x, y: t.y, type: 'booth', booth_type: 'large',
+                    code: t.code, label: t.code,
+                    status: slot.status || 'Kosong',
+                    size: '3 x 3 m', price: slot.harga || 3500000
+                });
+            });
+
+            // 6. Area Meja Makan Bersama
+            const dCoords = [
+                {x: 8, y: 5}, {x: 9, y: 5}, {x: 14, y: 5}, {x: 15, y: 5},
+                {x: 8, y: 7}, {x: 9, y: 7}, {x: 14, y: 7}, {x: 15, y: 7},
+                {x: 8, y: 9}, {x: 9, y: 9}, {x: 14, y: 9}, {x: 15, y: 9},
+                {x: 8, y: 11}, {x: 9, y: 11}, {x: 14, y: 11}, {x: 15, y: 11}
+            ];
+            dCoords.forEach(d => tiles.push({ x: d.x, y: d.y, type: 'dining_table' }));
+
+            // 7. Fasilitas Pendukung
+            tiles.push({ x: 11, y: 0, type: 'stage' }, { x: 12, y: 0, type: 'stage' });
+            tiles.push({ x: 0, y: 6, type: 'toilet' }, { x: 0, y: 7, type: 'toilet' }, { x: 0, y: 8, type: 'wastafel' });
+            tiles.push({ x: 9, y: 14, type: 'cashier' });
+
+            return tiles;
+        }
+
         function buildDynamicFoodCourt3D() {
+            let tiles = (floorPlanConfig && Array.isArray(floorPlanConfig.tiles) && floorPlanConfig.tiles.length > 0)
+                        ? floorPlanConfig.tiles
+                        : getDefaultBlueprintTiles();
+
             const gridWidth = (floorPlanConfig && floorPlanConfig.grid_width) ? floorPlanConfig.grid_width : 24;
             const gridHeight = (floorPlanConfig && floorPlanConfig.grid_height) ? floorPlanConfig.grid_height : 16;
-            const tiles = (floorPlanConfig && Array.isArray(floorPlanConfig.tiles)) ? floorPlanConfig.tiles : [];
 
             const tileSize = 2.4;
             const offsetX = (gridWidth * tileSize) / 2;

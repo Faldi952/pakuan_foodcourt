@@ -724,6 +724,14 @@
             </a>
             @endif
 
+            <!-- Denah 3D Builder (Prominent Direct Link) -->
+            <a href="{{ route('admin.denah.index') }}" class="nav-link {{ request()->routeIs('admin.denah.*') ? 'active' : '' }}" style="background: rgba(108, 71, 255, 0.15); border: 1px solid rgba(108, 71, 255, 0.35); margin: 6px 0; border-radius: 12px;">
+                <svg style="width:18px;height:18px;margin-right:12px;color:#00ff94" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                </svg>
+                <span style="font-weight:700;color:#ffffff">🗺️ Denah 3D Builder</span>
+            </a>
+
             @php
                 $showMasterData = \App\Models\AppFeature::isActive('md-jenis-tenant') || 
                                  \App\Models\AppFeature::isActive('md-jenis-menu') || 
