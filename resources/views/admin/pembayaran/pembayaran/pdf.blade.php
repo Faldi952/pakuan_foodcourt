@@ -364,7 +364,7 @@
         <div class="footer-section">
             <div class="signature-box">
                 <div style="font-size: 12px; color: #64748b;">Bogor, {{ date('d F Y') }}</div>
-                <div style="font-weight: bold; color: #1e293b; margin-top: 5px;">Bagian Keuangan</div>
+                <div style="font-weight: bold; color: #1e293b; margin-top: 5px;">Spv FC&PM</div>
 
                 <div style="height: 60px;"></div>
 

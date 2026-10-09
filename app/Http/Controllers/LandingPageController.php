@@ -144,11 +144,69 @@ class LandingPageController extends Controller
             })->pluck('nama_menu')->unique()->sort()->values();
         });
 
-        $recommendedMenus = Cache::remember('landing.recommended_menus_list', 300, function () {
-            return MenuRekomendasi::pluck('nama_menu')->unique()->sort()->values();
+        // Fetch Floor Plan Layout from Admin Map Builder
+        $floorPlanData = Cache::remember('landing.floor_plan', 120, function () {
+            $layout = null;
+            $width = 24;
+            $height = 16;
+
+            try {
+                $plan = \App\Models\FloorPlan::first();
+                if ($plan && !empty($plan->layout_data)) {
+                    $layout = $plan->layout_data;
+                    $width = $plan->grid_width ?? 24;
+                    $height = $plan->grid_height ?? 16;
+                }
+            } catch (\Throwable $e) {
+                // Ignore DB error
+            }
+
+            if (!$layout) {
+                $filePath = storage_path('app/floor_plan_layout.json');
+                if (file_exists($filePath)) {
+                    $json = json_decode(file_get_contents($filePath), true);
+                    if (is_array($json) && !empty($json['layout_data'])) {
+                        $layout = $json['layout_data'];
+                        $width = $json['grid_width'] ?? 24;
+                        $height = $json['grid_height'] ?? 16;
+                    }
+                }
+            }
+
+            return [
+                'grid_width' => $width,
+                'grid_height' => $height,
+                'tiles' => $layout,
+            ];
         });
 
-        return view('landing.sewa', compact('occupancyData', 'activeMenus', 'recommendedMenus'));
+        // Sync tenant realtime state to floor plan tiles
+        if (!empty($floorPlanData['tiles']) && is_array($floorPlanData['tiles'])) {
+            $allActiveTenants = TenantMasuk::whereDoesntHave('tenantKeluar')
+                ->get()
+                ->keyBy('kode_tenant');
+
+            foreach ($floorPlanData['tiles'] as &$tile) {
+                if (isset($tile['type']) && in_array($tile['type'], ['booth', 'booth_small', 'booth_medium', 'booth_large']) && !empty($tile['code'])) {
+                    $code = trim($tile['code']);
+                    $isOccupied = $allActiveTenants->has($code);
+                    $tenant = $isOccupied ? $allActiveTenants->get($code) : null;
+
+                    $tile['status'] = $isOccupied ? 'Terisi' : 'Kosong';
+                    if ($tenant) {
+                        $tile['tenant_name'] = $tenant->nama_tenant;
+                        $tile['tenant_photo'] = $tenant->foto_tenant_path;
+                        $tile['owner_name'] = $tenant->nama_pemilik;
+                        $tile['is_open'] = (bool) $tenant->getRawOriginal('is_open');
+                    } else {
+                        $tile['tenant_name'] = null;
+                        $tile['tenant_photo'] = null;
+                    }
+                }
+            }
+        }
+
+        return view('landing.sewa', compact('occupancyData', 'activeMenus', 'recommendedMenus', 'floorPlanData'));
     }
 
     // 5. Halaman Proposal (cache 2 menit, bust saat ada filter)

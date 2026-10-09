@@ -886,14 +886,30 @@
             const myModal = new bootstrap.Modal(document.getElementById('tenantGalleryModal'));
             myModal.show();
         }
+    </script>
 
-    {{-- THREE.JS HIGH PERFORMANCE BUNDLE --}}
+    {{-- THREE.JS & CONTROLS BUNDLE --}}
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 
     <script>
         // =========================================================================
-        // 🚀 ZERO-DEPENDENCY SMOOTH ORBIT CONTROLLER & TWEEN ENGINE
+        // 🚀 DYNAMIC 3D WEBGL ENGINE - PAKUAN FOOD COURT (ADMIN MAP SYNC)
         // =========================================================================
+        const mapData = @json($mapSlotsData);
+        const floorPlanConfig = @json($floorPlanData ?? []);
+
+        let scene, camera, renderer, controls;
+        let boothMeshes = {};
+        let floatingDiamonds = [];
+        let raycaster, mouse;
+        let hoveredBooth = null;
+        let isAutoRotating = false;
+
+        const container = document.getElementById('webglContainer');
+        const canvas = document.getElementById('threeDCanvas');
+
+        // Smooth tween engine
         const activeTweens = [];
         function smoothTween(obj, targetProps, duration = 400, onComplete = null) {
             const startProps = {};
@@ -905,7 +921,7 @@
                 update(now) {
                     const elapsed = now - startTime;
                     const t = Math.min(elapsed / Math.max(duration, 1), 1.0);
-                    const ease = 1 - Math.pow(1 - t, 3); // Smooth Ease Out Cubic
+                    const ease = 1 - Math.pow(1 - t, 3);
                     for (let k in targetProps) {
                         obj[k] = startProps[k] + (targetProps[k] - startProps[k]) * ease;
                     }
@@ -929,161 +945,6 @@
             }
         }
 
-        class SmoothOrbitControls {
-            constructor(camera, domElement) {
-                this.camera = camera;
-                this.domElement = domElement;
-                this.target = new THREE.Vector3(0, 0, 0);
-                this.targetTarget = new THREE.Vector3(0, 0, 0);
-                
-                const offset = new THREE.Vector3().copy(this.camera.position).sub(this.target);
-                this.radius = offset.length() || 85;
-                this.theta = Math.atan2(offset.x, offset.z) || 0.7;
-                this.phi = Math.acos(Math.max(-1, Math.min(1, (offset.y || 50) / this.radius))) || 0.8;
-
-                this.targetRadius = this.radius;
-                this.targetTheta = this.theta;
-                this.targetPhi = this.phi;
-
-                this.minDistance = 12;
-                this.maxDistance = 150;
-                this.minPolarAngle = 0.08;
-                this.maxPolarAngle = Math.PI / 2 - 0.04;
-
-                this.autoRotate = false;
-                this.autoRotateSpeed = 1.0;
-                this.damping = 0.12;
-
-                this.isPointerDown = false;
-                this.dragMode = 'rotate';
-                this.prevMouse = { x: 0, y: 0 };
-                this.pinchDist = null;
-
-                this.initEvents();
-            }
-
-            initEvents() {
-                const el = this.domElement;
-                el.style.touchAction = 'none';
-
-                el.addEventListener('mousedown', (e) => {
-                    this.isPointerDown = true;
-                    this.dragMode = (e.button === 2 || e.shiftKey) ? 'pan' : 'rotate';
-                    this.prevMouse = { x: e.clientX, y: e.clientY };
-                });
-
-                window.addEventListener('mousemove', (e) => {
-                    if (!this.isPointerDown) return;
-                    const dx = e.clientX - this.prevMouse.x;
-                    const dy = e.clientY - this.prevMouse.y;
-                    this.prevMouse = { x: e.clientX, y: e.clientY };
-
-                    if (this.dragMode === 'rotate') {
-                        this.targetTheta -= dx * 0.007;
-                        this.targetPhi = Math.max(this.minPolarAngle, Math.min(this.maxPolarAngle, this.targetPhi - dy * 0.007));
-                    } else {
-                        const right = new THREE.Vector3(1, 0, 0).applyQuaternion(this.camera.quaternion);
-                        const up = new THREE.Vector3(0, 1, 0).applyQuaternion(this.camera.quaternion);
-                        const factor = this.radius * 0.0018;
-                        this.targetTarget.addScaledVector(right, -dx * factor);
-                        this.targetTarget.addScaledVector(up, dy * factor);
-                    }
-                });
-
-                window.addEventListener('mouseup', () => {
-                    this.isPointerDown = false;
-                });
-
-                el.addEventListener('contextmenu', (e) => e.preventDefault());
-
-                el.addEventListener('wheel', (e) => {
-                    e.preventDefault();
-                    const factor = e.deltaY > 0 ? 1.08 : 0.92;
-                    this.targetRadius = Math.max(this.minDistance, Math.min(this.maxDistance, this.targetRadius * factor));
-                }, { passive: false });
-
-                // Touch support
-                el.addEventListener('touchstart', (e) => {
-                    if (e.touches.length === 1) {
-                        this.isPointerDown = true;
-                        this.dragMode = 'rotate';
-                        this.prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-                    } else if (e.touches.length === 2) {
-                        this.isPointerDown = false;
-                        const dx = e.touches[0].clientX - e.touches[1].clientX;
-                        const dy = e.touches[0].clientY - e.touches[1].clientY;
-                        this.pinchDist = Math.hypot(dx, dy);
-                    }
-                }, { passive: true });
-
-                el.addEventListener('touchmove', (e) => {
-                    if (e.touches.length === 1 && this.isPointerDown) {
-                        const dx = e.touches[0].clientX - this.prevMouse.x;
-                        const dy = e.touches[0].clientY - this.prevMouse.y;
-                        this.prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-                        this.targetTheta -= dx * 0.008;
-                        this.targetPhi = Math.max(this.minPolarAngle, Math.min(this.maxPolarAngle, this.targetPhi - dy * 0.008));
-                    } else if (e.touches.length === 2 && this.pinchDist) {
-                        const dx = e.touches[0].clientX - e.touches[1].clientX;
-                        const dy = e.touches[0].clientY - e.touches[1].clientY;
-                        const currentDist = Math.hypot(dx, dy);
-                        const diff = this.pinchDist - currentDist;
-                        this.pinchDist = currentDist;
-                        this.targetRadius = Math.max(this.minDistance, Math.min(this.maxDistance, this.targetRadius + diff * 0.15));
-                    }
-                }, { passive: true });
-
-                el.addEventListener('touchend', () => {
-                    this.isPointerDown = false;
-                    this.pinchDist = null;
-                });
-            }
-
-            setLookAt(eye, target, duration = 800) {
-                const offset = new THREE.Vector3().copy(eye).sub(target);
-                const rad = offset.length();
-                const th = Math.atan2(offset.x, offset.z);
-                const ph = Math.acos(Math.max(-1, Math.min(1, offset.y / rad)));
-
-                smoothTween(this.targetTarget, { x: target.x, y: target.y, z: target.z }, duration);
-                smoothTween(this, { targetRadius: rad, targetTheta: th, targetPhi: ph }, duration);
-            }
-
-            update() {
-                if (this.autoRotate && !this.isPointerDown) {
-                    this.targetTheta += 0.005 * this.autoRotateSpeed;
-                }
-
-                this.radius += (this.targetRadius - this.radius) * this.damping;
-                this.theta += (this.targetTheta - this.theta) * this.damping;
-                this.phi += (this.targetPhi - this.phi) * this.damping;
-                this.target.lerp(this.targetTarget, this.damping);
-
-                const sinPhi = Math.sin(this.phi);
-                this.camera.position.x = this.target.x + this.radius * sinPhi * Math.sin(this.theta);
-                this.camera.position.y = this.target.y + this.radius * Math.cos(this.phi);
-                this.camera.position.z = this.target.z + this.radius * sinPhi * Math.cos(this.theta);
-
-                this.camera.lookAt(this.target);
-            }
-        }
-
-        // =========================================================================
-        // 🗺️ ULTRA-FAST 3D WEBGL ENGINE - PAKUAN FOOD COURT
-        // =========================================================================
-        const mapData = @json($mapSlotsData);
-
-        let scene, camera, renderer, controls;
-        let boothMeshes = {};
-        let floatingDiamonds = [];
-        let raycaster, mouse;
-        let hoveredBooth = null;
-        let isAutoRotating = false;
-
-        const container = document.getElementById('webglContainer');
-        const canvas = document.getElementById('threeDCanvas');
-        const loadingEl = document.getElementById('webglLoading');
-
         function initThreeDWorld() {
             if (!container || !canvas || typeof THREE === 'undefined') return;
 
@@ -1093,473 +954,302 @@
             // 1. Scene
             scene = new THREE.Scene();
             scene.background = new THREE.Color(0x0a0f1d);
+            scene.fog = new THREE.FogExp2(0x0a0f1d, 0.012);
 
             // 2. Camera
-            camera = new THREE.PerspectiveCamera(40, width / height, 1, 800);
-            camera.position.set(45, 55, 60);
+            camera = new THREE.PerspectiveCamera(40, width / height, 0.5, 600);
+            camera.position.set(0, 38, 48);
 
-            // 3. Fast High-FPS Renderer (Optimized for Mobile & PC)
+            // 3. High-Performance Renderer
             renderer = new THREE.WebGLRenderer({
                 canvas: canvas,
-                antialias: window.devicePixelRatio < 2,
+                antialias: true,
                 alpha: false,
                 powerPreference: "high-performance"
             });
             renderer.setSize(width, height);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-            // 4. Built-in Smooth Orbit Controller
-            controls = new SmoothOrbitControls(camera, renderer.domElement);
+            // 4. OrbitControls
+            if (typeof THREE.OrbitControls !== 'undefined') {
+                controls = new THREE.OrbitControls(camera, renderer.domElement);
+                controls.enableDamping = true;
+                controls.dampingFactor = 0.08;
+                controls.maxPolarAngle = Math.PI / 2.05;
+                controls.minDistance = 10;
+                controls.maxDistance = 140;
+                controls.target.set(0, 0, 0);
+            }
 
-            // 5. Lightweight Performance Lighting
-            const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
+            // 5. Lighting Setup
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
             scene.add(ambientLight);
 
-            const mainLight = new THREE.DirectionalLight(0xfff7ed, 1.15);
-            mainLight.position.set(35, 60, 35);
-            scene.add(mainLight);
+            const sunLight = new THREE.DirectionalLight(0xffffff, 1.2);
+            sunLight.position.set(25, 45, 25);
+            sunLight.castShadow = true;
+            sunLight.shadow.mapSize.width = 1024;
+            sunLight.shadow.mapSize.height = 1024;
+            scene.add(sunLight);
 
-            const fillLight = new THREE.DirectionalLight(0x6366f1, 0.45);
-            fillLight.position.set(-35, 40, -35);
-            scene.add(fillLight);
+            const purpleLight = new THREE.PointLight(0x6c47ff, 2, 70);
+            purpleLight.position.set(-20, 15, -15);
+            scene.add(purpleLight);
 
-            // 6. Raycaster & Mouse
+            const cyanLight = new THREE.PointLight(0x00d8ff, 1.8, 70);
+            cyanLight.position.set(20, 15, 15);
+            scene.add(cyanLight);
+
+            // 6. Raycaster
             raycaster = new THREE.Raycaster();
             mouse = new THREE.Vector2();
 
-            // 7. Instant Procedural World Generation
-            buildFloorAndZones();
-            buildWarehouseBuilding();
-            buildOfficeAndMart();
-            buildEscalatorsAndLift();
-            buildEntranceGate();
-            buildDiningFurniture();
-            buildPlantersAndTrees();
-            buildTenantBooths();
+            // 7. Build Dynamic World from Admin Floor Plan Layout
+            buildDynamicFoodCourt3D();
 
-            // 8. Event Listeners
+            // 8. Listeners
             container.addEventListener('mousemove', onPointerMove, false);
             container.addEventListener('click', onPointerClick, false);
-            container.addEventListener('touchstart', onTouchStart, { passive: true });
             window.addEventListener('resize', onWindowResize, false);
-
-            // 9. Instant Hide Loading
-            if (loadingEl) {
-                loadingEl.style.display = 'none';
-            }
 
             animate();
         }
 
-        // --- 3D Architecture Helpers ---
+        function buildDynamicFoodCourt3D() {
+            const gridWidth = (floorPlanConfig && floorPlanConfig.grid_width) ? floorPlanConfig.grid_width : 24;
+            const gridHeight = (floorPlanConfig && floorPlanConfig.grid_height) ? floorPlanConfig.grid_height : 16;
+            const tiles = (floorPlanConfig && Array.isArray(floorPlanConfig.tiles)) ? floorPlanConfig.tiles : [];
 
-        function buildFloorAndZones() {
-            // Main Floor
-            const floorGeo = new THREE.PlaneGeometry(110, 80);
+            const tileSize = 2.4;
+            const offsetX = (gridWidth * tileSize) / 2;
+            const offsetZ = (gridHeight * tileSize) / 2;
+
+            // 1. Base Ground Floor & Border
+            const floorGeo = new THREE.PlaneGeometry(gridWidth * tileSize + 10, gridHeight * tileSize + 10);
             const floorMat = new THREE.MeshStandardMaterial({
-                color: 0x131a2a,
-                roughness: 0.6,
+                color: 0x0f172a,
+                roughness: 0.7,
                 metalness: 0.2
             });
             const floor = new THREE.Mesh(floorGeo, floorMat);
             floor.rotation.x = -Math.PI / 2;
+            floor.position.y = -0.02;
             floor.receiveShadow = true;
             scene.add(floor);
 
-            // Grid Lines on Floor
-            const grid = new THREE.GridHelper(110, 36, 0x5116d0, 0x1e293b);
-            grid.position.y = 0.02;
-            scene.add(grid);
+            // Decorative Boundary Frame
+            const frameGeo = new THREE.BoxGeometry(gridWidth * tileSize + 10.5, 0.4, gridHeight * tileSize + 10.5);
+            const frameMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 });
+            const frame = new THREE.Mesh(frameGeo, frameMat);
+            frame.position.y = -0.22;
+            scene.add(frame);
 
-            // Smoking Area 1 (Left Terrace)
-            const smokeLGeo = new THREE.PlaneGeometry(16, 50);
-            const smokeLMat = new THREE.MeshStandardMaterial({ color: 0x064e3b, roughness: 0.8 });
-            const smokeL = new THREE.Mesh(smokeLGeo, smokeLMat);
-            smokeL.rotation.x = -Math.PI / 2;
-            smokeL.position.set(-42, 0.03, 2);
-            smokeL.receiveShadow = true;
-            scene.add(smokeL);
+            // Grid Lines Accent
+            const gridHelper = new THREE.GridHelper(gridWidth * tileSize + 4, gridWidth, 0x5116d0, 0x1e293b);
+            gridHelper.position.y = 0.01;
+            scene.add(gridHelper);
 
-            // Smoking Area 2 (Right Terrace)
-            const smokeRGeo = new THREE.PlaneGeometry(14, 55);
-            const smokeRMat = new THREE.MeshStandardMaterial({ color: 0x064e3b, roughness: 0.8 });
-            const smokeR = new THREE.Mesh(smokeRGeo, smokeRMat);
-            smokeR.rotation.x = -Math.PI / 2;
-            smokeR.position.set(22, 0.03, -2);
-            smokeR.receiveShadow = true;
-            scene.add(smokeR);
+            // 2. Shared Materials & Geometries
+            const roadGeo = new THREE.BoxGeometry(tileSize * 0.96, 0.06, tileSize * 0.96);
+            const roadMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 });
 
-            // Non-Smoking Main Hall Outline
-            const nonSmokeGeo = new THREE.PlaneGeometry(45, 45);
-            const nonSmokeMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4 });
-            const nonSmoke = new THREE.Mesh(nonSmokeGeo, nonSmokeMat);
-            nonSmoke.rotation.x = -Math.PI / 2;
-            nonSmoke.position.set(-10, 0.03, -2);
-            nonSmoke.receiveShadow = true;
-            scene.add(nonSmoke);
+            const boothSmallGeo = new THREE.BoxGeometry(tileSize * 0.92, 1.8, tileSize * 0.92);
+            const boothMedGeo = new THREE.BoxGeometry(tileSize * 0.94, 2.0, tileSize * 0.94);
+            const boothLrgGeo = new THREE.BoxGeometry(tileSize * 0.96, 2.2, tileSize * 0.96);
 
-            // Surrounding Walls / Borders
-            const wallMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 });
-            
-            // Back Wall
-            const backWall = new THREE.Mesh(new THREE.BoxGeometry(110, 6, 2), wallMat);
-            backWall.position.set(0, 3, -40);
-            backWall.castShadow = true;
-            backWall.receiveShadow = true;
-            scene.add(backWall);
+            const tableGeo = new THREE.CylinderGeometry(0.65, 0.65, 0.7, 16);
+            const tableMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.6 });
 
-            // Left Wall
-            const leftWall = new THREE.Mesh(new THREE.BoxGeometry(2, 6, 80), wallMat);
-            leftWall.position.set(-55, 3, 0);
-            leftWall.castShadow = true;
-            scene.add(leftWall);
+            const stageGeo = new THREE.BoxGeometry(tileSize * 0.98, 0.5, tileSize * 0.98);
+            const stageMat = new THREE.MeshStandardMaterial({ color: 0x9d174d, roughness: 0.4 });
 
-            // Right Wall
-            const rightWall = new THREE.Mesh(new THREE.BoxGeometry(2, 6, 80), wallMat);
-            rightWall.position.set(55, 3, 0);
-            rightWall.castShadow = true;
-            scene.add(rightWall);
-        }
+            // 3. Render each tile from Admin Layout
+            tiles.forEach(t => {
+                const posX = (t.x * tileSize) - offsetX + (tileSize / 2);
+                const posZ = (t.y * tileSize) - offsetZ + (tileSize / 2);
 
-        function buildWarehouseBuilding() {
-            const group = new THREE.Group();
-            
-            // Main Body
-            const bodyMat = new THREE.MeshStandardMaterial({ color: 0x1e40af, roughness: 0.5 });
-            const body = new THREE.Mesh(new THREE.BoxGeometry(22, 6, 12), bodyMat);
-            body.position.set(0, 3, 0);
-            body.castShadow = true;
-            body.receiveShadow = true;
-            group.add(body);
+                if (t.type === 'road') {
+                    const road = new THREE.Mesh(roadGeo, roadMat);
+                    road.position.set(posX, 0.03, posZ);
+                    road.receiveShadow = true;
+                    scene.add(road);
+                } else if (t.type === 'entrance') {
+                    // Arch Gate
+                    const gateGeo = new THREE.BoxGeometry(tileSize * 0.96, 2.6, 0.4);
+                    const gateMat = new THREE.MeshStandardMaterial({ color: 0x059669, roughness: 0.3, emissive: 0x059669, emissiveIntensity: 0.2 });
+                    const gate = new THREE.Mesh(gateGeo, gateMat);
+                    gate.position.set(posX, 1.3, posZ);
+                    gate.castShadow = true;
+                    scene.add(gate);
 
-            // Pitched Roof
-            const roofMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.4 });
-            const roofGeo = new THREE.ConeGeometry(15, 4, 4);
-            const roof = new THREE.Mesh(roofGeo, roofMat);
-            roof.rotation.y = Math.PI / 4;
-            roof.position.set(0, 7.5, 0);
-            roof.scale.set(1.1, 0.8, 0.7);
-            roof.castShadow = true;
-            group.add(roof);
+                    const gateSign = createTextSprite("PINTU MASUK", "#ffffff", "#059669", "#34d399");
+                    gateSign.position.set(posX, 2.9, posZ);
+                    gateSign.scale.set(4, 1.2, 1);
+                    scene.add(gateSign);
+                } else if (t.type === 'dining_table') {
+                    const tableGroup = new THREE.Group();
+                    const table = new THREE.Mesh(tableGeo, tableMat);
+                    table.position.y = 0.35;
+                    table.castShadow = true;
+                    tableGroup.add(table);
 
-            // Double Door
-            const doorMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.6 });
-            const door = new THREE.Mesh(new THREE.BoxGeometry(6, 4.5, 0.5), doorMat);
-            door.position.set(0, 2.25, -6.1);
-            group.add(door);
-
-            // Text Banner
-            const banner = createTextSprite("WAREHOUSE", "#ffffff", "#1e3a8a");
-            banner.position.set(0, 5.5, -6.2);
-            banner.scale.set(8, 2, 1);
-            group.add(banner);
-
-            group.position.set(-15, 0, 32);
-            scene.add(group);
-        }
-
-        function buildOfficeAndMart() {
-            const group = new THREE.Group();
-            
-            // Office Structure (Glass aesthetic)
-            const officeMat = new THREE.MeshPhysicalMaterial({
-                color: 0x0284c7,
-                transmission: 0.6,
-                opacity: 0.85,
-                transparent: true,
-                roughness: 0.1,
-                ior: 1.5
-            });
-            const office = new THREE.Mesh(new THREE.BoxGeometry(14, 4.5, 8), officeMat);
-            office.position.set(-8, 2.25, 0);
-            office.castShadow = true;
-            group.add(office);
-
-            const officeSign = createTextSprite("OFFICE", "#ffffff", "#0369a1");
-            officeSign.position.set(-8, 4.8, 0);
-            officeSign.scale.set(6, 1.8, 1);
-            group.add(officeSign);
-
-            // Pakuan Mart Booth
-            const martMat = new THREE.MeshStandardMaterial({ color: 0x059669, roughness: 0.4 });
-            const mart = new THREE.Mesh(new THREE.BoxGeometry(12, 4.5, 8), martMat);
-            mart.position.set(7, 2.25, 0);
-            mart.castShadow = true;
-            group.add(mart);
-
-            const martSign = createTextSprite("PAKUAN MART", "#ffffff", "#047857");
-            martSign.position.set(7, 4.8, 0);
-            martSign.scale.set(8, 1.8, 1);
-            group.add(martSign);
-
-            group.position.set(-15, 0, 4);
-            scene.add(group);
-        }
-
-        function buildEscalatorsAndLift() {
-            const group = new THREE.Group();
-
-            // Lift Shaft (Glass & Steel)
-            const liftMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.8, roughness: 0.3 });
-            const lift = new THREE.Mesh(new THREE.BoxGeometry(18, 9, 7), liftMat);
-            lift.position.set(0, 4.5, 0);
-            lift.castShadow = true;
-            group.add(lift);
-
-            const liftSign = createTextSprite("LIFT & ESCALATOR", "#ffffff", "#4338ca");
-            liftSign.position.set(0, 9.5, 0);
-            liftSign.scale.set(10, 2, 1);
-            group.add(liftSign);
-
-            // Escalator Steps Slanted
-            const escMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.9, roughness: 0.2 });
-            const esc1 = new THREE.Mesh(new THREE.BoxGeometry(4, 1, 10), escMat);
-            esc1.rotation.x = Math.PI / 6;
-            esc1.position.set(-4, 3, 5);
-            esc1.castShadow = true;
-            group.add(esc1);
-
-            const esc2 = new THREE.Mesh(new THREE.BoxGeometry(4, 1, 10), escMat);
-            esc2.rotation.x = -Math.PI / 6;
-            esc2.position.set(4, 3, 5);
-            esc2.castShadow = true;
-            group.add(esc2);
-
-            group.position.set(-15, 0, -22);
-            scene.add(group);
-        }
-
-        function buildEntranceGate() {
-            const group = new THREE.Group();
-            
-            // Archway Pillars
-            const pillarMat = new THREE.MeshStandardMaterial({ color: 0x5116d0, roughness: 0.3 });
-            const p1 = new THREE.Mesh(new THREE.BoxGeometry(1.2, 7, 1.2), pillarMat);
-            p1.position.set(-4, 3.5, 0);
-            p1.castShadow = true;
-            group.add(p1);
-
-            const p2 = new THREE.Mesh(new THREE.BoxGeometry(1.2, 7, 1.2), pillarMat);
-            p2.position.set(4, 3.5, 0);
-            p2.castShadow = true;
-            group.add(p2);
-
-            // Archway Top
-            const top = new THREE.Mesh(new THREE.BoxGeometry(9.2, 1.5, 1.5), pillarMat);
-            top.position.set(0, 7.25, 0);
-            top.castShadow = true;
-            group.add(top);
-
-            const sign = createTextSprite("PINTU MASUK", "#ffffff", "#5116d0");
-            sign.position.set(0, 8.5, 0);
-            sign.scale.set(7, 1.8, 1);
-            group.add(sign);
-
-            // Anda Disini 3D Red Pin
-            const pinMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x991b1b, roughness: 0.2 });
-            const pinCone = new THREE.Mesh(new THREE.ConeGeometry(0.8, 2, 16), pinMat);
-            pinCone.rotation.x = Math.PI;
-            pinCone.position.set(0, 2.5, 0);
-            group.add(pinCone);
-
-            const pinSphere = new THREE.Mesh(new THREE.SphereGeometry(0.8, 16, 16), pinMat);
-            pinSphere.position.set(0, 3.3, 0);
-            group.add(pinSphere);
-
-            group.position.set(5, 0, 0);
-            scene.add(group);
-        }
-
-        function buildDiningFurniture() {
-            const tableGeo = new THREE.CylinderGeometry(1.6, 1.6, 0.15, 16);
-            const legGeo = new THREE.CylinderGeometry(0.15, 0.15, 1.4, 8);
-            const chairGeo = new THREE.CylinderGeometry(0.6, 0.6, 0.8, 12);
-
-            const tableMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.6 });
-            const legMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.8 });
-            const chairMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.7 });
-
-            const tablePositions = [
-                // Right aisle dining
-                { x: 12, z: -25 }, { x: 12, z: -17 }, { x: 12, z: -9 }, { x: 12, z: -1 },
-                { x: 12, z: 7 }, { x: 12, z: 15 }, { x: 12, z: 23 },
-                // Left terrace dining
-                { x: -42, z: -12 }, { x: -42, z: 8 }, { x: -42, z: 24 },
-                // Center corridor dining
-                { x: -3, z: -22 }, { x: -3, z: 20 }, { x: -28, z: 20 }, { x: -28, z: -22 }
-            ];
-
-            tablePositions.forEach(pos => {
-                const group = new THREE.Group();
-                const top = new THREE.Mesh(tableGeo, tableMat);
-                top.position.y = 1.4;
-                top.castShadow = true;
-                group.add(top);
-
-                const leg = new THREE.Mesh(legGeo, legMat);
-                leg.position.y = 0.7;
-                group.add(leg);
-
-                // 4 chairs
-                const offsets = [
-                    { x: 1.8, z: 0 }, { x: -1.8, z: 0 },
-                    { x: 0, z: 1.8 }, { x: 0, z: -1.8 }
-                ];
-                offsets.forEach(off => {
-                    const ch = new THREE.Mesh(chairGeo, chairMat);
-                    ch.position.set(off.x, 0.4, off.z);
-                    ch.castShadow = true;
-                    group.add(ch);
-                });
-
-                group.position.set(pos.x, 0, pos.z);
-                scene.add(group);
-            });
-        }
-
-        function buildPlantersAndTrees() {
-            const potGeo = new THREE.BoxGeometry(1.6, 1.4, 1.6);
-            const potMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.8 });
-
-            const foliageGeo = new THREE.DodecahedronGeometry(1.2, 1);
-            const foliageMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.9, flatShading: true });
-
-            const plantPositions = [
-                // Along right column
-                { x: 30, z: -28 }, { x: 30, z: -20 }, { x: 30, z: -12 }, { x: 30, z: -4 },
-                { x: 30, z: 4 }, { x: 30, z: 12 }, { x: 30, z: 20 }, { x: 30, z: 28 },
-                // Along left terrace
-                { x: -50, z: -28 }, { x: -50, z: -15 }, { x: -50, z: 0 }, { x: -50, z: 15 }, { x: -50, z: 28 },
-                // Near entrance
-                { x: 2, z: 6 }, { x: 8, z: 6 }, { x: 2, z: -6 }, { x: 8, z: -6 }
-            ];
-
-            plantPositions.forEach(p => {
-                const group = new THREE.Group();
-                const pot = new THREE.Mesh(potGeo, potMat);
-                pot.position.y = 0.7;
-                pot.castShadow = true;
-                group.add(pot);
-
-                const tree = new THREE.Mesh(foliageGeo, foliageMat);
-                tree.position.y = 2.2;
-                tree.castShadow = true;
-                group.add(tree);
-
-                group.position.set(p.x, 0, p.z);
-                scene.add(group);
-            });
-        }
-
-        // --- Build Tenant Booths (TK, TS, TB) ---
-
-        function buildTenantBooths() {
-            Object.keys(mapData).forEach(code => {
-                const slot = mapData[code];
-                const isAvail = (slot.status === 'Kosong');
-
-                // Map 2D percentage coordinate (0-100) to 3D World (X: -50 to +50, Z: -35 to +35)
-                const worldX = (slot.x / 100 - 0.5) * 96;
-                const worldZ = (slot.y / 100 - 0.5) * 68;
-
-                let sizeX = 4.2, sizeZ = 4.2;
-                if (slot.type === 'kecil') {
-                    sizeX = 3.6; sizeZ = 3.6;
-                } else if (slot.type === 'besar') {
-                    sizeX = 5.2; sizeZ = 5.2;
-                }
-
-                const boothGroup = new THREE.Group();
-                boothGroup.userData = {
-                    code: code,
-                    type: slot.type,
-                    status: slot.status,
-                    origY: 0
-                };
-
-                // 1. Counter Base Table
-                const baseColor = isAvail ? 0x065f46 : 0x1e293b;
-                const baseMat = new THREE.MeshStandardMaterial({
-                    color: baseColor,
-                    roughness: 0.5,
-                    metalness: 0.2
-                });
-                const base = new THREE.Mesh(new THREE.BoxGeometry(sizeX, 1.6, sizeZ * 0.7), baseMat);
-                base.position.set(0, 0.8, 0);
-                base.castShadow = true;
-                base.receiveShadow = true;
-                boothGroup.add(base);
-
-                // 2. Marble Counter Top
-                const topMat = new THREE.MeshStandardMaterial({
-                    color: isAvail ? 0x34d399 : 0xf1f5f9,
-                    roughness: 0.2,
-                    metalness: 0.1
-                });
-                const counterTop = new THREE.Mesh(new THREE.BoxGeometry(sizeX * 1.05, 0.2, sizeZ * 0.75), topMat);
-                counterTop.position.set(0, 1.65, 0);
-                counterTop.castShadow = true;
-                boothGroup.add(counterTop);
-
-                // 3. Back Wall
-                const wallColor = isAvail ? 0x047857 : 0x334155;
-                const wallMat = new THREE.MeshStandardMaterial({ color: wallColor, roughness: 0.6 });
-                const backWall = new THREE.Mesh(new THREE.BoxGeometry(sizeX, 4.2, 0.4), wallMat);
-                backWall.position.set(0, 2.1, sizeZ * 0.35);
-                backWall.castShadow = true;
-                boothGroup.add(backWall);
-
-                // 4. Canopy Roof (Striped & Illuminated)
-                const canopyColor = isAvail ? 0x10b981 : (slot.type === 'besar' ? 0xd97706 : 0x4338ca);
-                const canopyMat = new THREE.MeshStandardMaterial({
-                    color: canopyColor,
-                    emissive: isAvail ? 0x059669 : 0x000000,
-                    emissiveIntensity: isAvail ? 0.6 : 0,
-                    roughness: 0.3
-                });
-                const canopy = new THREE.Mesh(new THREE.BoxGeometry(sizeX * 1.1, 0.6, sizeZ * 1.0), canopyMat);
-                canopy.position.set(0, 4.4, 0);
-                canopy.castShadow = true;
-                boothGroup.add(canopy);
-
-                // 5. Overhead Illuminated Text Badge
-                const badgeBg = isAvail ? "#059669" : "#1e293b";
-                const badgeBorder = isAvail ? "#34d399" : "#475569";
-                const sign = createTextSprite(code + (isAvail ? " • KOSONG" : ""), "#ffffff", badgeBg, badgeBorder);
-                sign.position.set(0, 5.4, 0);
-                sign.scale.set(sizeX * 1.4, 1.5, 1);
-                boothGroup.add(sign);
-
-                // 6. IF AVAILABLE (KOSONG): Add Glowing Rotating 3D Crystal & PointLight!
-                if (isAvail) {
-                    // Floating Diamond Crystal
-                    const crystalGeo = new THREE.OctahedronGeometry(0.7, 0);
-                    const crystalMat = new THREE.MeshStandardMaterial({
-                        color: 0x34d399,
-                        emissive: 0x10b981,
-                        emissiveIntensity: 1.0,
-                        roughness: 0.1,
-                        metalness: 0.8
+                    // 4 small chair seats
+                    const chairGeo = new THREE.CylinderGeometry(0.22, 0.22, 0.35, 8);
+                    const chairMat = new THREE.MeshStandardMaterial({ color: 0xb45309 });
+                    const chairOffsets = [
+                        { x: 0.7, z: 0 }, { x: -0.7, z: 0 },
+                        { x: 0, z: 0.7 }, { x: 0, z: -0.7 }
+                    ];
+                    chairOffsets.forEach(c => {
+                        const ch = new THREE.Mesh(chairGeo, chairMat);
+                        ch.position.set(c.x, 0.18, c.z);
+                        ch.castShadow = true;
+                        tableGroup.add(ch);
                     });
-                    const crystal = new THREE.Mesh(crystalGeo, crystalMat);
-                    crystal.position.set(0, 6.8, 0);
-                    boothGroup.add(crystal);
-                    floatingDiamonds.push(crystal);
 
-                    // Green Glowing PointLight
-                    const boothLight = new THREE.PointLight(0x10b981, 0.9, 8);
-                    boothLight.position.set(0, 4.5, 0);
-                    boothGroup.add(boothLight);
+                    tableGroup.position.set(posX, 0, posZ);
+                    scene.add(tableGroup);
+                } else if (t.type === 'stage') {
+                    const stage = new THREE.Mesh(stageGeo, stageMat);
+                    stage.position.set(posX, 0.25, posZ);
+                    stage.castShadow = true;
+                    scene.add(stage);
+                } else if (t.type === 'toilet') {
+                    const toiletGeo = new THREE.BoxGeometry(tileSize * 0.94, 2.0, tileSize * 0.94);
+                    const toiletMat = new THREE.MeshStandardMaterial({ color: 0x115e59, roughness: 0.5 });
+                    const toilet = new THREE.Mesh(toiletGeo, toiletMat);
+                    toilet.position.set(posX, 1.0, posZ);
+                    toilet.castShadow = true;
+                    scene.add(toilet);
+
+                    const sign = createTextSprite("TOILET", "#ffffff", "#0f766e");
+                    sign.position.set(posX, 2.3, posZ);
+                    sign.scale.set(3, 1, 1);
+                    scene.add(sign);
+                } else if (t.type === 'wastafel') {
+                    const sinkGeo = new THREE.BoxGeometry(tileSize * 0.8, 1.2, tileSize * 0.8);
+                    const sinkMat = new THREE.MeshStandardMaterial({ color: 0x1e40af, roughness: 0.3 });
+                    const sink = new THREE.Mesh(sinkGeo, sinkMat);
+                    sink.position.set(posX, 0.6, posZ);
+                    sink.castShadow = true;
+                    scene.add(sink);
+                } else if (t.type === 'cashier') {
+                    const csGeo = new THREE.BoxGeometry(tileSize * 0.92, 1.4, tileSize * 0.92);
+                    const csMat = new THREE.MeshStandardMaterial({ color: 0x4338ca, roughness: 0.4 });
+                    const cs = new THREE.Mesh(csGeo, csMat);
+                    cs.position.set(posX, 0.7, posZ);
+                    cs.castShadow = true;
+                    scene.add(cs);
+
+                    const sign = createTextSprite("KASIR / INFO", "#ffffff", "#3730a3");
+                    sign.position.set(posX, 1.8, posZ);
+                    sign.scale.set(3.5, 1, 1);
+                    scene.add(sign);
+                } else if (t.type === 'booth' || t.type.startsWith('booth_')) {
+                    // BOOTH STALL 3D
+                    const code = (t.code || t.label || 'BOOTH').trim();
+                    const isAvail = (t.status === 'Kosong');
+
+                    let boothType = 'kecil';
+                    let geo = boothSmallGeo;
+                    let baseThemeColor = 0x0284c7;
+
+                    if (t.booth_type === 'medium' || t.type === 'booth_medium' || code.startsWith('TS')) {
+                        boothType = 'sedang';
+                        geo = boothMedGeo;
+                        baseThemeColor = 0x6c47ff;
+                    } else if (t.booth_type === 'large' || t.type === 'booth_large' || code.startsWith('TB')) {
+                        boothType = 'besar';
+                        geo = boothLrgGeo;
+                        baseThemeColor = 0xf59e0b;
+                    }
+
+                    const boothGroup = new THREE.Group();
+                    boothGroup.userData = {
+                        code: code,
+                        type: boothType,
+                        status: t.status || 'Kosong',
+                        price: t.price || 0,
+                        size: t.size || '2 x 2 m',
+                        origY: 0
+                    };
+
+                    // Stall Base
+                    const stallMat = new THREE.MeshStandardMaterial({
+                        color: isAvail ? 0x065f46 : 0x1e293b,
+                        emissive: isAvail ? 0x047857 : 0x000000,
+                        emissiveIntensity: isAvail ? 0.35 : 0,
+                        roughness: 0.4
+                    });
+                    const stall = new THREE.Mesh(geo, stallMat);
+                    stall.position.y = geo.parameters.height / 2;
+                    stall.castShadow = true;
+                    stall.receiveShadow = true;
+                    boothGroup.add(stall);
+
+                    // Countertop
+                    const topGeo = new THREE.BoxGeometry(geo.parameters.width * 1.04, 0.12, geo.parameters.depth * 1.04);
+                    const topMat = new THREE.MeshStandardMaterial({
+                        color: isAvail ? 0x34d399 : 0xe2e8f0,
+                        roughness: 0.2
+                    });
+                    const top = new THREE.Mesh(topGeo, topMat);
+                    top.position.y = geo.parameters.height + 0.06;
+                    boothGroup.add(top);
+
+                    // Canopy Roof
+                    const roofGeo = new THREE.ConeGeometry(tileSize * 0.72, 0.65, 4);
+                    const roofMat = new THREE.MeshStandardMaterial({
+                        color: isAvail ? 0x10b981 : baseThemeColor,
+                        emissive: isAvail ? 0x059669 : 0x000000,
+                        emissiveIntensity: isAvail ? 0.45 : 0,
+                        roughness: 0.3
+                    });
+                    const roof = new THREE.Mesh(roofGeo, roofMat);
+                    roof.rotation.y = Math.PI / 4;
+                    roof.position.y = geo.parameters.height + 0.45;
+                    roof.castShadow = true;
+                    boothGroup.add(roof);
+
+                    // Code Badge Sign
+                    const badgeBg = isAvail ? "#059669" : "#1e293b";
+                    const badgeBorder = isAvail ? "#34d399" : "#475569";
+                    const sign = createTextSprite(code + (isAvail ? " • KOSONG" : ""), "#ffffff", badgeBg, badgeBorder);
+                    sign.position.set(0, geo.parameters.height + 1.2, 0);
+                    sign.scale.set(3.8, 1.2, 1);
+                    boothGroup.add(sign);
+
+                    // If Available: Add Glowing Floating Beacon
+                    if (isAvail) {
+                        const crystalGeo = new THREE.OctahedronGeometry(0.55, 0);
+                        const crystalMat = new THREE.MeshStandardMaterial({
+                            color: 0x34d399,
+                            emissive: 0x10b981,
+                            emissiveIntensity: 1.2,
+                            roughness: 0.1,
+                            metalness: 0.9
+                        });
+                        const crystal = new THREE.Mesh(crystalGeo, crystalMat);
+                        crystal.position.set(0, geo.parameters.height + 2.1, 0);
+                        boothGroup.add(crystal);
+                        floatingDiamonds.push(crystal);
+
+                        const pLight = new THREE.PointLight(0x10b981, 1.2, 7);
+                        pLight.position.set(0, geo.parameters.height + 1.0, 0);
+                        boothGroup.add(pLight);
+                    }
+
+                    boothGroup.position.set(posX, 0, posZ);
+                    scene.add(boothGroup);
+
+                    boothMeshes[code] = boothGroup;
                 }
-
-                boothGroup.position.set(worldX, 0, worldZ);
-                scene.add(boothGroup);
-
-                boothMeshes[code] = boothGroup;
             });
         }
 
-        // Helper to generate fast text sprites for 3D signs
+        // Text Sprite Helper
         const textSpriteCache = {};
         function createTextSprite(text, textColor, bgColor, borderColor) {
             const cacheKey = `${text}_${textColor}_${bgColor}_${borderColor}`;
@@ -1567,10 +1257,10 @@
                 return new THREE.Sprite(textSpriteCache[cacheKey].clone());
             }
 
-            const canvas = document.createElement('canvas');
-            canvas.width = 256;
-            canvas.height = 64;
-            const ctx = canvas.getContext('2d', { alpha: true });
+            const cv = document.createElement('canvas');
+            cv.width = 256;
+            cv.height = 64;
+            const ctx = cv.getContext('2d', { alpha: true });
 
             ctx.fillStyle = bgColor || '#1e293b';
             ctx.beginPath();
@@ -1591,15 +1281,14 @@
             ctx.textBaseline = 'middle';
             ctx.fillText(text, 128, 32);
 
-            const texture = new THREE.CanvasTexture(canvas);
+            const texture = new THREE.CanvasTexture(cv);
             texture.minFilter = THREE.LinearFilter;
             const spriteMat = new THREE.SpriteMaterial({ map: texture, transparent: true });
             textSpriteCache[cacheKey] = spriteMat;
             return new THREE.Sprite(spriteMat);
         }
 
-        // --- Interaction & Raycasting ---
-
+        // Interaction & Raycasting
         function onPointerMove(e) {
             const rect = container.getBoundingClientRect();
             mouse.x = ((e.clientX - rect.left) / container.clientWidth) * 2 - 1;
@@ -1607,7 +1296,6 @@
 
             raycaster.setFromCamera(mouse, camera);
 
-            // Raycast against all booth children meshes
             const allMeshes = [];
             Object.values(boothMeshes).forEach(group => {
                 group.traverse(child => {
@@ -1645,83 +1333,53 @@
             }
         }
 
-        function onTouchStart(e) {
-            if (e.touches.length === 1) {
-                const touch = e.touches[0];
-                const rect = container.getBoundingClientRect();
-                mouse.x = ((touch.clientX - rect.left) / container.clientWidth) * 2 - 1;
-                mouse.y = -((touch.clientY - rect.top) / container.clientHeight) * 2 + 1;
-
-                raycaster.setFromCamera(mouse, camera);
-                const allMeshes = [];
-                Object.values(boothMeshes).forEach(group => {
-                    group.traverse(child => {
-                        if (child.isMesh) {
-                            child.userData.parentGroup = group;
-                            allMeshes.push(child);
-                        }
-                    });
-                });
-
-                const intersects = raycaster.intersectObjects(allMeshes);
-                if (intersects.length > 0) {
-                    const group = intersects[0].object.userData.parentGroup;
-                    if (group) {
-                        const code = group.userData.code;
-                        focusOnBooth(code);
-                        openSlotDetail(code);
-                    }
-                }
-            }
-        }
-
         function applyBoothHover(group) {
-            smoothTween(group.position, { y: 0.8 }, 200);
+            smoothTween(group.position, { y: 0.6 }, 180);
         }
 
         function resetBoothHover(group) {
-            smoothTween(group.position, { y: group.userData.origY || 0 }, 200);
+            smoothTween(group.position, { y: group.userData.origY || 0 }, 180);
         }
 
-        // Camera smoothly glides to focus on selected booth
         function focusOnBooth(code) {
             const group = boothMeshes[code];
             if (!group || !controls) return;
 
-            const targetPos = new THREE.Vector3(group.position.x, 2, group.position.z);
-            const cameraOffset = new THREE.Vector3(group.position.x + 12, 18, group.position.z + 18);
+            const targetPos = new THREE.Vector3(group.position.x, 1.5, group.position.z);
+            const cameraOffset = new THREE.Vector3(group.position.x + 8, 14, group.position.z + 14);
 
-            controls.setLookAt(cameraOffset, targetPos, 800);
+            smoothTween(camera.position, { x: cameraOffset.x, y: cameraOffset.y, z: cameraOffset.z }, 700);
+            smoothTween(controls.target, { x: targetPos.x, y: targetPos.y, z: targetPos.z }, 700);
         }
-
-        // --- Camera View Presets ---
 
         function setCameraView(type, btn) {
             document.querySelectorAll('.ctrl-btn').forEach(b => b.classList.remove('active'));
             if (btn) btn.classList.add('active');
             if (!controls) return;
 
-            let targetCam = new THREE.Vector3(45, 55, 60);
-            let targetLook = new THREE.Vector3(0, 0, 0);
+            let targetCam = { x: 0, y: 38, z: 48 };
+            let targetLook = { x: 0, y: 0, z: 0 };
 
             if (type === 'iso') {
-                targetCam = new THREE.Vector3(45, 55, 60);
-                targetLook = new THREE.Vector3(0, 0, 0);
+                targetCam = { x: 0, y: 38, z: 48 };
+                targetLook = { x: 0, y: 0, z: 0 };
             } else if (type === 'top') {
-                targetCam = new THREE.Vector3(0.01, 85, 0.01);
-                targetLook = new THREE.Vector3(0, 0, 0);
+                targetCam = { x: 0.01, y: 65, z: 0.01 };
+                targetLook = { x: 0, y: 0, z: 0 };
             } else if (type === 'front') {
-                targetCam = new THREE.Vector3(6, 14, 28);
-                targetLook = new THREE.Vector3(0, 2, -5);
+                targetCam = { x: 0, y: 10, z: 32 };
+                targetLook = { x: 0, y: 2, z: 0 };
             }
 
-            controls.setLookAt(targetCam, targetLook, 800);
+            smoothTween(camera.position, targetCam, 700);
+            smoothTween(controls.target, targetLook, 700);
         }
 
         function toggleAutoRotate(btn) {
             if (!controls) return;
             isAutoRotating = !isAutoRotating;
             controls.autoRotate = isAutoRotating;
+            controls.autoRotateSpeed = 1.2;
             if (btn) btn.classList.toggle('active', isAutoRotating);
         }
 
@@ -1731,11 +1389,14 @@
         }
 
         function zoom3D(delta) {
-            if (!controls) return;
-            controls.targetRadius = Math.max(controls.minDistance, Math.min(controls.maxDistance, controls.targetRadius + delta));
+            if (!camera) return;
+            const factor = delta > 0 ? 1.15 : 0.85;
+            const dir = new THREE.Vector3().subVectors(camera.position, controls ? controls.target : new THREE.Vector3());
+            dir.multiplyScalar(factor);
+            if (controls) {
+                camera.position.copy(controls.target).add(dir);
+            }
         }
-
-        // --- Filter Function ---
 
         function set3DFilter(category, btn) {
             document.querySelectorAll('.map-filter-btn').forEach(b => b.classList.remove('active'));
@@ -1759,17 +1420,14 @@
                     show = true;
                 }
 
-                // Smooth opacity transition
                 group.traverse(child => {
                     if (child.isMesh || child.isSprite) {
                         child.material.transparent = true;
-                        smoothTween(child.material, { opacity: show ? 1.0 : 0.12 }, 300);
+                        smoothTween(child.material, { opacity: show ? 1.0 : 0.12 }, 250);
                     }
                 });
             });
         }
-
-        // --- Search Function ---
 
         function handleSlotSearch(e) {
             if (e.key === 'Enter') executeSlotSearch();
@@ -1779,7 +1437,6 @@
             const query = (document.getElementById('slotSearchInput').value || '').trim().toUpperCase();
             if (!query) return;
 
-            // Normalize search query
             const matchedKey = Object.keys(boothMeshes).find(k => k.replace(/\s+/g, '') === query.replace(/\s+/g, ''));
 
             if (matchedKey) {
@@ -1790,25 +1447,26 @@
             }
         }
 
-        // --- Detail Modal ---
-
         function openSlotDetail(code) {
-            const slot = mapData[code];
-            if (!slot) return;
+            const slot = mapData[code] || {};
+            const boothGroup = boothMeshes[code];
+            const isAvail = boothGroup ? (boothGroup.userData.status === 'Kosong') : (slot.status === 'Kosong');
+            
+            const areaName = slot.nama_area || (code.startsWith('TK') ? 'Tenant Kecil' : (code.startsWith('TS') ? 'Tenant Sedang' : 'Tenant Besar'));
+            const boothSize = slot.size || (boothGroup ? boothGroup.userData.size : '2 x 2 m');
+            const boothPrice = slot.harga || (boothGroup ? boothGroup.userData.price : 2000000);
 
-            const isAvail = (slot.status === 'Kosong');
+            document.getElementById('slotModalCode').innerText = code;
+            document.getElementById('slotModalArea').innerText = areaName + ' - Pakuan Food Court';
+            document.getElementById('slotModalSize').innerText = 'Ukuran: ' + boothSize;
             
-            document.getElementById('slotModalCode').innerText = slot.kode;
-            document.getElementById('slotModalArea').innerText = slot.nama_area + ' - Pakuan Food Court';
-            document.getElementById('slotModalSize').innerText = 'Ukuran: ' + slot.size;
-            
-            const formattedPrice = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(slot.harga);
+            const formattedPrice = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(boothPrice);
             document.getElementById('slotModalPrice').innerText = formattedPrice;
 
             const imgElem = document.getElementById('slotModalImg');
-            if (slot.type === 'kecil') {
+            if (code.startsWith('TK')) {
                 imgElem.src = "{{ asset('images/tk/tk1.jpeg') }}";
-            } else if (slot.type === 'sedang') {
+            } else if (code.startsWith('TS')) {
                 imgElem.src = "{{ asset('images/ts/ts7.jpg') }}";
             } else {
                 imgElem.src = "{{ asset('images/tb/tb9.jpg') }}";
@@ -1823,7 +1481,7 @@
                 badgeElem.innerHTML = '<i class="bi bi-check-circle-fill me-1"></i>SLOT TERSEDIA (SIAP DISEWA)';
                 headerElem.style.background = 'linear-gradient(135deg, #059669 0%, #10b981 100%)';
                 
-                const waMessage = encodeURIComponent(`Halo Admin Pakuan Food Court, saya tertarik untuk menyewa Slot ${slot.kode} (${slot.nama_area}). Apakah slot ini masih tersedia?`);
+                const waMessage = encodeURIComponent(`Halo Admin Pakuan Food Court, saya tertarik untuk menyewa Slot ${code} (${areaName}). Apakah slot ini masih tersedia?`);
                 waBtn.href = `https://wa.me/6281398082771?text=${waMessage}`;
                 waBtn.style.display = 'flex';
             } else {
@@ -1836,8 +1494,6 @@
             const modal = new bootstrap.Modal(document.getElementById('slotDetailModal'));
             modal.show();
         }
-
-        // --- Render Loop & Resize ---
 
         function onWindowResize() {
             if (!container || !renderer || !camera) return;
@@ -1854,12 +1510,10 @@
             updateActiveTweens();
             if (controls) controls.update();
 
-            // Animate floating crystal beacons (rotate & bob up and down)
             const elapsedTime = (time || 0) * 0.003;
             floatingDiamonds.forEach((crystal, idx) => {
                 crystal.rotation.y = elapsedTime + idx;
-                crystal.rotation.x = Math.sin(elapsedTime + idx) * 0.2;
-                crystal.position.y = 6.8 + Math.sin(elapsedTime * 2 + idx) * 0.3;
+                crystal.position.y = 2.8 + Math.sin(elapsedTime * 2 + idx) * 0.2;
             });
 
             if (renderer && scene && camera) {
@@ -1867,12 +1521,11 @@
             }
         }
 
-        // Auto-bootstrap: Check immediately and loop until THREE is loaded
         function startThreeEngine() {
             if (typeof THREE !== 'undefined' && document.getElementById('threeDCanvas')) {
                 initThreeDWorld();
             } else {
-                setTimeout(startThreeEngine, 30);
+                setTimeout(startThreeEngine, 40);
             }
         }
 
@@ -3324,25 +2977,809 @@
 
 </style>
 
-<script>
-    function filterMenus(input, gridId) {
-        try {
-            const filter = input.value.toLowerCase().trim();
-            const grid = document.getElementById(gridId);
-            if (!grid) return;
-            
-            const chips = grid.querySelectorAll('.reference-chip');
+    <!-- GALLERY MODAL (PREVIEW FOTO KATEGORI) -->
+    <div class="modal fade" id="categoryGalleryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content modal-content-3d border-0 overflow-hidden shadow-2xl">
+                <div class="modal-header border-0 text-white p-4" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);">
+                    <div>
+                        <span class="badge bg-primary px-3 py-1 rounded-pill mb-1" id="catGalleryBadge">Tenant Kecil</span>
+                        <h4 class="modal-title fw-bold text-white m-0" id="catGalleryTitle">Galeri Foto Kategori</h4>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div id="catGalleryCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner rounded-3 overflow-hidden" id="catGalleryItems" style="max-height: 460px; background: #000;">
+                            <!-- Dynamic images injected via JS -->
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#catGalleryCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#catGalleryCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+                    </div>
+                    <div class="mt-3 text-center text-muted small" id="catGalleryDesc">
+                        Foto dokumentasi booth dan fasilitas penunjang.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-            chips.forEach(chip => {
-                const text = chip.textContent.toLowerCase();
-                if (text.includes(filter)) {
-                    chip.classList.remove('hidden-item');
-                } else {
-                    chip.classList.add('hidden-item');
+    <!-- THREE.JS & ORBIT CONTROLS CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <script>
+        // ==========================================
+        // 1. DATA INITIALIZATION & OCCUPANCY
+        // ==========================================
+        const rawFloorPlan = @json($floorPlanData ?? []);
+        const rawOccupancy = @json($occupancyData ?? []);
+        const mapSlotsData = @json($mapSlotsData ?? []);
+
+        // Gallery Photos per Category
+        const categoryGalleries = {
+            'kecil': [
+                { src: "{{ asset('images/tk/tk1.jpeg') }}", title: "Tenant Kecil - Tampak Depan" },
+                { src: "{{ asset('images/tk/tk2.jpeg') }}", title: "Tenant Kecil - Wastafel & Meja" },
+                { src: "{{ asset('images/tk/tk3.jpeg') }}", title: "Tenant Kecil - Penataan Kios" }
+            ],
+            'sedang': [
+                { src: "{{ asset('images/ts/ts7.jpg') }}", title: "Tenant Sedang - Booth Komplit" },
+                { src: "{{ asset('images/ts/ts1.jpg') }}", title: "Tenant Sedang - Ruang Masak & Display" }
+            ],
+            'besar': [
+                { src: "{{ asset('images/tb/tb9.jpg') }}", title: "Tenant Besar - Space Luas" },
+                { src: "{{ asset('images/tb/tb1.jpg') }}", title: "Tenant Besar - Meja Kompor & Sink" }
+            ]
+        };
+
+        function openGallery(category) {
+            const gallery = categoryGalleries[category] || categoryGalleries['kecil'];
+            const container = document.getElementById('catGalleryItems');
+            const badge = document.getElementById('catGalleryBadge');
+            const title = document.getElementById('catGalleryTitle');
+            
+            if (category === 'kecil') {
+                badge.innerText = 'Ukuran 2 x 2 Meter';
+                title.innerText = 'Galeri Foto: Tenant KECIL (TK)';
+            } else if (category === 'sedang') {
+                badge.innerText = 'Ukuran 2.5 x 2.5 Meter';
+                title.innerText = 'Galeri Foto: Tenant SEDANG (TS)';
+            } else {
+                badge.innerText = 'Ukuran 3 x 3 Meter';
+                title.innerText = 'Galeri Foto: Tenant BESAR (TB)';
+            }
+
+            let html = '';
+            gallery.forEach((item, index) => {
+                html += `
+                    <div class="carousel-item ${index === 0 ? 'active' : ''}">
+                        <img src="${item.src}" class="d-block w-100" style="height: 420px; object-fit: contain; background: #090d16;" alt="${item.title}">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded-pill px-3 py-1 mb-2" style="bottom: 10px; width: fit-content; margin: 0 auto;">
+                            <small class="text-white">${item.title}</small>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+
+            const modal = new bootstrap.Modal(document.getElementById('categoryGalleryModal'));
+            modal.show();
+        }
+
+        function filterMenus(input, gridId) {
+            try {
+                const filter = input.value.toLowerCase().trim();
+                const grid = document.getElementById(gridId);
+                if (!grid) return;
+                const chips = grid.querySelectorAll('.reference-chip');
+                chips.forEach(chip => {
+                    if (chip.textContent.toLowerCase().includes(filter)) {
+                        chip.classList.remove('hidden-item');
+                    } else {
+                        chip.classList.add('hidden-item');
+                    }
+                });
+            } catch (e) {
+                console.error('Search error:', e);
+            }
+        }
+
+        // ==========================================
+        // 2. THREE.JS 3D FLOOR PLAN ENGINE
+        // ==========================================
+        let scene, camera, renderer, controls;
+        let interactiveObjects = [];
+        let boothMeshMap = {};
+        let animatedCrystals = [];
+        let raycaster, mouse;
+        let activeFilter = 'all';
+        let isAutoRotating = false;
+        let hoveredMesh = null;
+
+        const GRID_W = rawFloorPlan.grid_width || 24;
+        const GRID_H = rawFloorPlan.grid_height || 16;
+        const CELL_SIZE = 1.8; // World 3D units per grid cell
+
+        function init3DWorld() {
+            const canvas = document.getElementById('threeDCanvas');
+            const container = document.getElementById('webglContainer');
+            if (!canvas || !container) return;
+
+            const width = container.clientWidth || 800;
+            const height = container.clientHeight || 640;
+
+            // SCENE
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x0c1322);
+            scene.fog = new THREE.FogExp2(0x0c1322, 0.015);
+
+            // CAMERA
+            camera = new THREE.PerspectiveCamera(45, width / height, 0.5, 500);
+            camera.position.set(0, 32, 38);
+
+            // RENDERER
+            renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+            // CONTROLS
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.06;
+            controls.maxPolarAngle = Math.PI / 2.05; // Don't allow camera under floor
+            controls.minDistance = 8;
+            controls.maxDistance = 85;
+            controls.target.set(0, 0, 0);
+
+            // LIGHTS
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+            scene.add(ambientLight);
+
+            const sunLight = new THREE.DirectionalLight(0xfff7ed, 1.2);
+            sunLight.position.set(20, 45, 25);
+            sunLight.castShadow = true;
+            sunLight.shadow.mapSize.width = 2048;
+            sunLight.shadow.mapSize.height = 2048;
+            sunLight.shadow.camera.near = 5;
+            sunLight.shadow.camera.far = 120;
+            sunLight.shadow.camera.left = -35;
+            sunLight.shadow.camera.right = 35;
+            sunLight.shadow.camera.top = 35;
+            sunLight.shadow.camera.bottom = -35;
+            scene.add(sunLight);
+
+            const blueFill = new THREE.DirectionalLight(0x60a5fa, 0.5);
+            blueFill.position.set(-25, 20, -25);
+            scene.add(blueFill);
+
+            // RAYCASTER & INTERACTION
+            raycaster = new THREE.Raycaster();
+            mouse = new THREE.Vector2();
+
+            // BUILD GROUND & ENVIRONMENT
+            buildGroundAndBase();
+
+            // BUILD FOOD COURT FROM TILES
+            buildFloorPlanTiles();
+
+            // EVENT LISTENERS
+            window.addEventListener('resize', onWindowResize);
+            canvas.addEventListener('mousemove', onCanvasMouseMove);
+            canvas.addEventListener('click', onCanvasClick);
+            canvas.addEventListener('touchstart', onTouchStart, { passive: true });
+
+            // START ANIMATION LOOP
+            animate();
+        }
+
+        // --- GROUND & AMBIENCE ---
+        function buildGroundAndBase() {
+            const worldW = (GRID_W + 4) * CELL_SIZE;
+            const worldH = (GRID_H + 4) * CELL_SIZE;
+
+            // Outer Floor
+            const outerFloorGeo = new THREE.PlaneGeometry(worldW + 30, worldH + 30);
+            const outerFloorMat = new THREE.MeshStandardMaterial({
+                color: 0x070b14,
+                roughness: 0.9,
+                metalness: 0.1
+            });
+            const outerFloor = new THREE.Mesh(outerFloorGeo, outerFloorMat);
+            outerFloor.rotation.x = -Math.PI / 2;
+            outerFloor.position.y = -0.15;
+            outerFloor.receiveShadow = true;
+            scene.add(outerFloor);
+
+            // Foodcourt Main Platform
+            const baseGeo = new THREE.BoxGeometry(worldW, 0.3, worldH);
+            const baseMat = new THREE.MeshStandardMaterial({
+                color: 0x1e293b,
+                roughness: 0.7,
+                metalness: 0.2
+            });
+            const baseMesh = new THREE.Mesh(baseGeo, baseMat);
+            baseMesh.position.y = -0.15;
+            baseMesh.receiveShadow = true;
+            scene.add(baseMesh);
+
+            // Platform Perimeter LED Glow Strip
+            const glowBorderGeo = new THREE.RingGeometry((worldW / 2) - 0.1, (worldW / 2) + 0.2, 4);
+            const glowBorderMat = new THREE.MeshBasicMaterial({ color: 0x5116d0, side: THREE.DoubleSide });
+            const borderMesh = new THREE.Mesh(glowBorderGeo, glowBorderMat);
+            borderMesh.rotation.x = -Math.PI / 2;
+            borderMesh.position.y = 0.01;
+            scene.add(borderMesh);
+        }
+
+        // --- BUILD 3D WORLD FROM GRID TILES ---
+        function buildFloorPlanTiles() {
+            interactiveObjects = [];
+            boothMeshMap = {};
+            animatedCrystals = [];
+
+            const tiles = rawFloorPlan.tiles || [];
+            const offsetX = ((GRID_W - 1) * CELL_SIZE) / 2;
+            const offsetZ = ((GRID_H - 1) * CELL_SIZE) / 2;
+
+            // Materials Cache
+            const roadMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 });
+            const roadStripeMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
+            const entranceMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.5 });
+            const tableWoodMat = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.6 });
+            const chairMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.7 });
+            const plantMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.9 });
+            const plantPotMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.3 });
+            const toiletMat = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.4 });
+            const stageMat = new THREE.MeshStandardMaterial({ color: 0x7c3aed, roughness: 0.4 });
+            const cashierMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.5 });
+
+            tiles.forEach(tile => {
+                const posX = (tile.x * CELL_SIZE) - offsetX;
+                const posZ = (tile.y * CELL_SIZE) - offsetZ;
+                const type = tile.type || 'empty';
+
+                if (type === 'road') {
+                    // Walkway tile
+                    const roadGeo = new THREE.BoxGeometry(CELL_SIZE * 0.96, 0.05, CELL_SIZE * 0.96);
+                    const roadMesh = new THREE.Mesh(roadGeo, roadMat);
+                    roadMesh.position.set(posX, 0.02, posZ);
+                    roadMesh.receiveShadow = true;
+                    scene.add(roadMesh);
+
+                    // Road center dashed line
+                    const stripeGeo = new THREE.BoxGeometry(CELL_SIZE * 0.4, 0.06, 0.08);
+                    const stripeMesh = new THREE.Mesh(stripeGeo, roadStripeMat);
+                    stripeMesh.position.set(posX, 0.03, posZ);
+                    scene.add(stripeMesh);
+                }
+                else if (type === 'entrance') {
+                    // Entrance Arch & Carpet
+                    const carpetGeo = new THREE.BoxGeometry(CELL_SIZE * 0.96, 0.08, CELL_SIZE * 0.96);
+                    const carpet = new THREE.Mesh(carpetGeo, entranceMat);
+                    carpet.position.set(posX, 0.04, posZ);
+                    scene.add(carpet);
+
+                    // Gate Pillars
+                    const pillarGeo = new THREE.CylinderGeometry(0.12, 0.12, 2.2, 12);
+                    const pillarMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.5, roughness: 0.3 });
+                    
+                    const p1 = new THREE.Mesh(pillarGeo, pillarMat);
+                    p1.position.set(posX - CELL_SIZE * 0.4, 1.1, posZ);
+                    scene.add(p1);
+
+                    const p2 = new THREE.Mesh(pillarGeo, pillarMat);
+                    p2.position.set(posX + CELL_SIZE * 0.4, 1.1, posZ);
+                    scene.add(p2);
+
+                    // Gate Header Sign
+                    const signGeo = new THREE.BoxGeometry(CELL_SIZE * 0.9, 0.4, 0.15);
+                    const signMat = new THREE.MeshStandardMaterial({ color: 0x0369a1, roughness: 0.3 });
+                    const signMesh = new THREE.Mesh(signGeo, signMat);
+                    signMesh.position.set(posX, 2.1, posZ);
+                    scene.add(signMesh);
+                }
+                else if (type === 'table') {
+                    // Dining Table
+                    const tableTopGeo = new THREE.CylinderGeometry(0.55, 0.55, 0.06, 16);
+                    const tableTop = new THREE.Mesh(tableTopGeo, tableWoodMat);
+                    tableTop.position.set(posX, 0.65, posZ);
+                    tableTop.castShadow = true;
+                    tableTop.receiveShadow = true;
+                    scene.add(tableTop);
+
+                    const tableLegGeo = new THREE.CylinderGeometry(0.06, 0.06, 0.65, 8);
+                    const tableLeg = new THREE.Mesh(tableLegGeo, chairMat);
+                    tableLeg.position.set(posX, 0.32, posZ);
+                    scene.add(tableLeg);
+
+                    // 4 Chairs
+                    const chairAngles = [0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2];
+                    chairAngles.forEach(ang => {
+                        const cx = posX + Math.cos(ang) * 0.6;
+                        const cz = posZ + Math.sin(ang) * 0.6;
+                        const chairGeo = new THREE.BoxGeometry(0.25, 0.4, 0.25);
+                        const chair = new THREE.Mesh(chairGeo, chairMat);
+                        chair.position.set(cx, 0.2, cz);
+                        chair.castShadow = true;
+                        scene.add(chair);
+                    });
+                }
+                else if (type === 'toilet') {
+                    const tGeo = new THREE.BoxGeometry(CELL_SIZE * 0.9, 1.4, CELL_SIZE * 0.9);
+                    const tMesh = new THREE.Mesh(tGeo, toiletMat);
+                    tMesh.position.set(posX, 0.7, posZ);
+                    tMesh.castShadow = true;
+                    scene.add(tMesh);
+                }
+                else if (type === 'stage') {
+                    const stGeo = new THREE.BoxGeometry(CELL_SIZE * 0.95, 0.5, CELL_SIZE * 0.95);
+                    const stMesh = new THREE.Mesh(stGeo, stageMat);
+                    stMesh.position.set(posX, 0.25, posZ);
+                    stMesh.castShadow = true;
+                    scene.add(stMesh);
+                }
+                else if (type === 'cashier') {
+                    const cGeo = new THREE.BoxGeometry(CELL_SIZE * 0.85, 1.0, CELL_SIZE * 0.85);
+                    const cMesh = new THREE.Mesh(cGeo, cashierMat);
+                    cMesh.position.set(posX, 0.5, posZ);
+                    cMesh.castShadow = true;
+                    scene.add(cMesh);
+                }
+                else if (['booth', 'booth_small', 'booth_medium', 'booth_large'].includes(type)) {
+                    // RENDER DETAILED 3D KIOSK BOOTH
+                    buildBooth3D(tile, posX, posZ);
                 }
             });
-        } catch (e) {
-            console.error('Search error:', e);
         }
-    }
-</script>
+
+        // --- 3D KIOSK BOOTH BUILDER ---
+        function buildBooth3D(tile, posX, posZ) {
+            const boothGroup = new THREE.Group();
+            boothGroup.position.set(posX, 0, posZ);
+
+            const code = (tile.code || '').trim();
+            const isAvailable = (tile.status === 'Kosong');
+            const boothType = tile.booth_type || (code.startsWith('TK') ? 'kecil' : (code.startsWith('TB') ? 'besar' : 'sedang'));
+            
+            // Dimensions based on type
+            let scaleW = 1.0;
+            let scaleD = 1.0;
+            let sizeLabel = '2.5 x 2.5 m';
+            let priceText = 'Rp 2.500.000';
+
+            if (boothType === 'kecil' || code.startsWith('TK')) {
+                scaleW = 0.85; scaleD = 0.85;
+                sizeLabel = '2 x 2 m';
+                priceText = 'Rp 2.000.000';
+            } else if (boothType === 'besar' || code.startsWith('TB')) {
+                scaleW = 1.15; scaleD = 1.15;
+                sizeLabel = '3 x 3 m';
+                priceText = 'Rp 3.000.000';
+            }
+
+            const w = CELL_SIZE * 0.85 * scaleW;
+            const d = CELL_SIZE * 0.85 * scaleD;
+            const h = 1.6;
+
+            // Booth Kiosk Main Box (Walls & Counter)
+            const bodyGeo = new THREE.BoxGeometry(w, h, d);
+            const bodyMat = new THREE.MeshStandardMaterial({
+                color: isAvailable ? 0x064e3b : 0x475569, // Forest green or slate
+                roughness: 0.5,
+                metalness: 0.2
+            });
+            const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
+            bodyMesh.position.y = h / 2;
+            bodyMesh.castShadow = true;
+            bodyMesh.receiveShadow = true;
+            boothGroup.add(bodyMesh);
+
+            // Counter Front Opening
+            const counterGeo = new THREE.BoxGeometry(w * 0.8, 0.55, 0.15);
+            const counterMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.4 }); // Warm wood counter
+            const counterMesh = new THREE.Mesh(counterGeo, counterMat);
+            counterMesh.position.set(0, 0.5, (d / 2) + 0.05);
+            boothGroup.add(counterMesh);
+
+            // Backlit Canopy / Awning
+            const canopyGeo = new THREE.ConeGeometry(w * 0.72, 0.45, 4);
+            const canopyMat = new THREE.MeshStandardMaterial({
+                color: isAvailable ? 0x10b981 : 0xb45309, // Glowing emerald or warm awning
+                roughness: 0.3,
+                emissive: isAvailable ? 0x059669 : 0x000000,
+                emissiveIntensity: isAvailable ? 0.35 : 0.0
+            });
+            const canopy = new THREE.Mesh(canopyGeo, canopyMat);
+            canopy.rotation.y = Math.PI / 4;
+            canopy.position.y = h + 0.22;
+            canopy.castShadow = true;
+            boothGroup.add(canopy);
+
+            // Neon Signboard Texture (Canvas 2D Texture)
+            const signCanvas = document.createElement('canvas');
+            signCanvas.width = 256;
+            signCanvas.height = 128;
+            const ctx = signCanvas.getContext('2d');
+
+            // Draw Signboard
+            ctx.fillStyle = isAvailable ? '#059669' : '#1e293b';
+            ctx.fillRect(0, 0, 256, 128);
+            ctx.strokeStyle = isAvailable ? '#34d399' : '#94a3b8';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(4, 4, 248, 120);
+
+            // Text: Code
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 44px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(code || 'BOOTH', 128, 55);
+
+            // Text: Status
+            ctx.fillStyle = isAvailable ? '#a7f3d0' : '#cbd5e1';
+            ctx.font = 'bold 26px sans-serif';
+            ctx.fillText(isAvailable ? 'KOSONG (SEWA)' : (tile.tenant_name ? tile.tenant_name.substring(0, 14) : 'TERISI'), 128, 100);
+
+            const signTex = new THREE.CanvasTexture(signCanvas);
+            const signGeo = new THREE.PlaneGeometry(w * 0.85, 0.45);
+            const signMat = new THREE.MeshBasicMaterial({ map: signTex, side: THREE.DoubleSide });
+            const signBoard = new THREE.Mesh(signGeo, signMat);
+            signBoard.position.set(0, h - 0.2, (d / 2) + 0.02);
+            boothGroup.add(signBoard);
+
+            // FLOATING AVAILABLE BEACON / GEM CRYSTAL
+            if (isAvailable) {
+                // Diamond / Octahedron Crystal
+                const crystalGeo = new THREE.OctahedronGeometry(0.28, 0);
+                const crystalMat = new THREE.MeshStandardMaterial({
+                    color: 0x34d399,
+                    emissive: 0x10b981,
+                    emissiveIntensity: 0.9,
+                    roughness: 0.1,
+                    metalness: 0.8,
+                    wireframe: false
+                });
+                const crystal = new THREE.Mesh(crystalGeo, crystalMat);
+                crystal.position.set(0, h + 0.85, 0);
+                boothGroup.add(crystal);
+
+                // Add to animated crystal list
+                animatedCrystals.push({
+                    mesh: crystal,
+                    baseY: h + 0.85,
+                    speed: 2.0 + Math.random() * 0.5,
+                    offset: Math.random() * Math.PI
+                });
+
+                // Subtle Green Point Light on booth
+                const pLight = new THREE.PointLight(0x10b981, 0.8, 4);
+                pLight.position.set(0, h + 0.6, 0);
+                boothGroup.add(pLight);
+            }
+
+            // Clickable Hitbox Mesh for Raycaster
+            const hitboxGeo = new THREE.BoxGeometry(w * 1.1, h + 0.9, d * 1.1);
+            const hitboxMat = new THREE.MeshBasicMaterial({ visible: false });
+            const hitbox = new THREE.Mesh(hitboxGeo, hitboxMat);
+            hitbox.position.y = (h + 0.9) / 2;
+            boothGroup.add(hitbox);
+
+            // Store metadata on hitbox
+            hitbox.userData = {
+                code: code,
+                status: tile.status || (isAvailable ? 'Kosong' : 'Terisi'),
+                tenant_name: tile.tenant_name,
+                owner_name: tile.owner_name,
+                booth_type: boothType,
+                sizeLabel: sizeLabel,
+                priceText: priceText,
+                group: boothGroup,
+                bodyMesh: bodyMesh,
+                originalColor: isAvailable ? 0x064e3b : 0x475569,
+                isAvailable: isAvailable
+            };
+
+            scene.add(boothGroup);
+            interactiveObjects.push(hitbox);
+            if (code) {
+                boothMeshMap[code.toUpperCase()] = hitbox;
+            }
+        }
+
+        // --- ANIMATION LOOP ---
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Auto-Rotate Mode
+            if (isAutoRotating && controls) {
+                scene.rotation.y += 0.003;
+            } else if (scene) {
+                scene.rotation.y = 0;
+            }
+
+            // Animate floating available crystals
+            const time = performance.now() * 0.001;
+            animatedCrystals.forEach(item => {
+                item.mesh.rotation.y += 0.03;
+                item.mesh.rotation.x += 0.015;
+                item.mesh.position.y = item.baseY + Math.sin(time * item.speed + item.offset) * 0.08;
+            });
+
+            if (controls) controls.update();
+            if (renderer && scene && camera) {
+                renderer.render(scene, camera);
+            }
+        }
+
+        // --- MOUSE & RAYCASTING INTERACTION ---
+        function onCanvasMouseMove(e) {
+            const rect = renderer.domElement.getBoundingClientRect();
+            mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+            raycaster.setFromCamera(mouse, camera);
+            const intersects = raycaster.intersectObjects(interactiveObjects);
+
+            const container = document.getElementById('webglContainer');
+
+            if (intersects.length > 0) {
+                const hit = intersects[0].object;
+                container.style.cursor = 'pointer';
+
+                if (hoveredMesh !== hit) {
+                    resetHover();
+                    hoveredMesh = hit;
+                    // Elevate & Highlight
+                    hit.userData.group.position.y = 0.25;
+                    hit.userData.bodyMesh.material.emissive = new THREE.Color(hit.userData.isAvailable ? 0x10b981 : 0x64748b);
+                    hit.userData.bodyMesh.material.emissiveIntensity = 0.5;
+                }
+            } else {
+                container.style.cursor = 'grab';
+                resetHover();
+            }
+        }
+
+        function resetHover() {
+            if (hoveredMesh) {
+                hoveredMesh.userData.group.position.y = 0;
+                hoveredMesh.userData.bodyMesh.material.emissive = new THREE.Color(0x000000);
+                hoveredMesh.userData.bodyMesh.material.emissiveIntensity = 0;
+                hoveredMesh = null;
+            }
+        }
+
+        function onCanvasClick(e) {
+            const rect = renderer.domElement.getBoundingClientRect();
+            mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+            raycaster.setFromCamera(mouse, camera);
+            const intersects = raycaster.intersectObjects(interactiveObjects);
+
+            if (intersects.length > 0) {
+                const hit = intersects[0].object;
+                openSlotModalFrom3D(hit.userData);
+            }
+        }
+
+        function onTouchStart(e) {
+            if (e.touches.length === 1) {
+                const touch = e.touches[0];
+                const rect = renderer.domElement.getBoundingClientRect();
+                mouse.x = ((touch.clientX - rect.left) / rect.width) * 2 - 1;
+                mouse.y = -((touch.clientY - rect.top) / rect.height) * 2 + 1;
+
+                raycaster.setFromCamera(mouse, camera);
+                const intersects = raycaster.intersectObjects(interactiveObjects);
+
+                if (intersects.length > 0) {
+                    const hit = intersects[0].object;
+                    openSlotModalFrom3D(hit.userData);
+                }
+            }
+        }
+
+        // --- OPEN MODAL FROM 3D SELECTION ---
+        function openSlotModalFrom3D(data) {
+            const modalEl = document.getElementById('slotDetailModal');
+            if (!modalEl) return;
+
+            const isAvail = (data.status === 'Kosong' || data.isAvailable);
+
+            // Populate Modal Content
+            document.getElementById('slotModalCode').innerText = data.code || 'BOOTH';
+            document.getElementById('slotModalArea').innerText = `Area: ${data.booth_type ? data.booth_type.toUpperCase() : 'STAND KULINER'} - Pakuan Food Court`;
+            document.getElementById('slotModalSize').innerText = `Ukuran: ${data.sizeLabel || '2.5 x 2.5 m'}`;
+            document.getElementById('slotModalPrice').innerText = data.priceText || 'Rp 2.000.000';
+
+            const badge = document.getElementById('slotModalBadge');
+            const header = document.getElementById('slotModalHeader');
+            const actions = document.getElementById('slotModalActions');
+            const img = document.getElementById('slotModalImg');
+
+            // Image Preview by Type
+            if (data.code.startsWith('TK')) {
+                img.src = "{{ asset('images/tk/tk1.jpeg') }}";
+            } else if (data.code.startsWith('TS')) {
+                img.src = "{{ asset('images/ts/ts7.jpg') }}";
+            } else {
+                img.src = "{{ asset('images/tb/tb9.jpg') }}";
+            }
+
+            if (isAvail) {
+                badge.className = "badge bg-white text-success fw-bold px-3 py-1 rounded-pill mb-2";
+                badge.innerHTML = '<i class="bi bi-check-circle-fill me-1"></i>SLOT TERSEDIA (SIAP DISEWA)';
+                header.style.background = "linear-gradient(135deg, #059669 0%, #10b981 100%)";
+
+                const waMessage = encodeURIComponent(`Halo Admin Pakuan Food Court, saya tertarik untuk menyewa kios/booth *${data.code}* (${data.sizeLabel}). Apakah slot ini masih kosong dan bagaimana prosedur selanjutnya?`);
+                const waUrl = `https://wa.me/6281398082771?text=${waMessage}`;
+
+                actions.innerHTML = `
+                    <a href="${waUrl}" target="_blank" class="btn btn-success py-2 fw-bold d-flex align-items-center justify-content-center gap-2 rounded-pill shadow">
+                        <i class="bi bi-whatsapp"></i> Ajukan Sewa via WhatsApp
+                    </a>
+                    <a href="{{ route('home') }}#form-proposal" class="btn btn-outline-primary py-2 fw-semibold rounded-pill">
+                        <i class="bi bi-file-earmark-text me-1"></i> Isi Formulir Proposal
+                    </a>
+                `;
+            } else {
+                badge.className = "badge bg-white text-secondary fw-bold px-3 py-1 rounded-pill mb-2";
+                badge.innerHTML = '<i class="bi bi-lock-fill me-1"></i>SLOT SEDANG TERISI';
+                header.style.background = "linear-gradient(135deg, #334155 0%, #475569 100%)";
+
+                actions.innerHTML = `
+                    <div class="alert alert-secondary py-2 small mb-2 text-center">
+                        Tenant Aktif: <strong>${data.tenant_name || 'Sudah Beroperasi'}</strong>
+                    </div>
+                    <a href="#denah-3d-section" data-bs-dismiss="modal" class="btn btn-outline-secondary py-2 fw-semibold rounded-pill">
+                        Lihat Slot Lain Yang Kosong
+                    </a>
+                `;
+            }
+
+            const modal = new bootstrap.Modal(modalEl);
+            modal.show();
+        }
+
+        // --- FILTER & SEARCH CONTROLS ---
+        function set3DFilter(category, btn) {
+            activeFilter = category;
+
+            // Button styling
+            document.querySelectorAll('.map-filter-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            // Apply opacity & visibility in 3D scene
+            interactiveObjects.forEach(hit => {
+                const data = hit.userData;
+                let match = true;
+
+                if (category === 'kosong') {
+                    match = data.isAvailable;
+                } else if (category === 'kecil') {
+                    match = data.code.startsWith('TK');
+                } else if (category === 'sedang') {
+                    match = data.code.startsWith('TS');
+                } else if (category === 'besar') {
+                    match = data.code.startsWith('TB');
+                }
+
+                if (match) {
+                    data.group.visible = true;
+                    data.bodyMesh.material.opacity = 1.0;
+                    data.bodyMesh.material.transparent = false;
+                } else {
+                    data.group.visible = true;
+                    data.bodyMesh.material.transparent = true;
+                    data.bodyMesh.material.opacity = 0.2;
+                }
+            });
+        }
+
+        function handleSlotSearch(e) {
+            if (e.key === 'Enter') {
+                executeSlotSearch();
+            }
+        }
+
+        function executeSlotSearch() {
+            const query = (document.getElementById('slotSearchInput').value || '').trim().toUpperCase();
+            if (!query) return;
+
+            const hit = boothMeshMap[query];
+            if (hit) {
+                // Focus camera smoothly
+                const targetPos = hit.userData.group.position;
+                camera.position.set(targetPos.x, targetPos.y + 12, targetPos.z + 14);
+                controls.target.set(targetPos.x, targetPos.y, targetPos.z);
+                controls.update();
+
+                // Open modal directly
+                openSlotModalFrom3D(hit.userData);
+            } else {
+                alert(`Slot "${query}" tidak ditemukan pada denah.`);
+            }
+        }
+
+        // --- CAMERA PRESET VIEWS ---
+        function setCameraView(viewType, btn) {
+            document.querySelectorAll('.map-floating-controls .ctrl-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            if (viewType === 'iso') {
+                camera.position.set(0, 32, 38);
+                controls.target.set(0, 0, 0);
+            } else if (viewType === 'top') {
+                camera.position.set(0, 48, 0.1);
+                controls.target.set(0, 0, 0);
+            } else if (viewType === 'front') {
+                camera.position.set(0, 10, 36);
+                controls.target.set(0, 2, 0);
+            }
+            controls.update();
+        }
+
+        function toggleAutoRotate(btn) {
+            isAutoRotating = !isAutoRotating;
+            if (btn) {
+                if (isAutoRotating) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            }
+        }
+
+        function reset3DCamera() {
+            setCameraView('iso', document.getElementById('btnViewIso'));
+        }
+
+        function zoom3D(delta) {
+            const dir = new THREE.Vector3();
+            camera.getWorldDirection(dir);
+            camera.position.addScaledVector(dir, -delta * 0.5);
+            controls.update();
+        }
+
+        function onWindowResize() {
+            const container = document.getElementById('webglContainer');
+            if (!container || !renderer || !camera) return;
+            const w = container.clientWidth;
+            const h = container.clientHeight;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+        }
+
+        // --- SCROLL HELPERS ---
+        function scrollToFirstAvailable() {
+            const target = document.getElementById('denah-3d-section');
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+                // Filter to available only
+                const availBtn = document.querySelector('.filter-avail-btn');
+                set3DFilter('kosong', availBtn);
+            }
+        }
+
+        function scrollToArea(areaId) {
+            const target = document.getElementById(areaId);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // INITIALIZE ON DOM READY
+        document.addEventListener('DOMContentLoaded', () => {
+            init3DWorld();
+        });
+    </script>
+@endsection
+

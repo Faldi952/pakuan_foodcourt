@@ -739,6 +739,19 @@ Route::middleware(['auth', 'admin.or.mo.or.gm'])->prefix('admin')->name('admin.'
     Route::put('/barang-lelang/{id}', [BarangLelangController::class, 'update'])->name('barang-lelang.update');
     Route::get('/barang-lelang/print-recap', [BarangLelangController::class, 'printRecap'])->name('barang-lelang.print-recap');
 });
+
+// =====================
+// DENAH FOOD COURT 3D BUILDER (ADMIN & PUBLIC API)
+// =====================
+use App\Http\Controllers\Admin\FloorPlanController;
+
+Route::middleware(['auth', 'admin.or.mo.or.gm'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/denah', [FloorPlanController::class, 'index'])->name('denah.index');
+    Route::post('/denah/save', [FloorPlanController::class, 'save'])->name('denah.save');
+    Route::post('/denah/reset', [FloorPlanController::class, 'reset'])->name('denah.reset');
+});
+Route::get('/api/denah-layout', [FloorPlanController::class, 'getLiveLayout'])->name('api.denah.layout');
+
 // Tambahkan baris ini di routes/web.php
 Route::get('/admin/berita-acara/{beritaAcara}', [BeritaAcaraController::class, 'show'])
     ->middleware('auth', 'admin.or.mo.or.gm')

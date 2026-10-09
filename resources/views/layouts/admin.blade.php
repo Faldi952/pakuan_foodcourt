@@ -796,6 +796,7 @@
                     @if(\App\Models\AppFeature::isActive('tenant-occupancy'))
                     <a href="{{ route('admin.occupancy-monitoring.index') }}" class="nav-link submenu-item">Occupancy Monitoring</a>
                     @endif
+                    <a href="{{ route('admin.denah.index') }}" class="nav-link submenu-item" style="color:#00ff94;font-weight:600">🗺️ Denah 3D Builder</a>
                     @if(\App\Models\AppFeature::isActive('tenant-menu'))
                     <a href="{{ route('admin.daftar-menu.index') }}" class="nav-link submenu-item">Daftar Menu</a>
                     @endif
