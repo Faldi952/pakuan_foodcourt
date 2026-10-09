@@ -139,9 +139,21 @@ class LandingPageController extends Controller
 
         // Fetch Menu names for reference (Active and Recommended) - SEPARATED
         $activeMenus = Cache::remember('landing.active_menus_list', 300, function () {
-            return MenuTenant::whereHas('tenant', function($q) {
-                $q->whereDoesntHave('tenantKeluar');
-            })->pluck('nama_menu')->unique()->sort()->values();
+            try {
+                return MenuTenant::whereHas('tenant', function($q) {
+                    $q->whereDoesntHave('tenantKeluar');
+                })->pluck('nama_menu')->unique()->sort()->values();
+            } catch (\Throwable $e) {
+                return collect([]);
+            }
+        });
+
+        $recommendedMenus = Cache::remember('landing.recommended_menus_list', 300, function () {
+            try {
+                return MenuRekomendasi::pluck('nama_menu')->unique()->sort()->values();
+            } catch (\Throwable $e) {
+                return collect([]);
+            }
         });
 
         // Fetch Floor Plan Layout from Admin Map Builder
