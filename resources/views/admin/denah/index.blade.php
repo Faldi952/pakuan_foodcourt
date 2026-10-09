@@ -2,446 +2,866 @@
 @section('title', 'Editor Denah Food Court (2D to 3D Builder)')
 
 @section('content')
-<div class="container-fluid px-0">
+<div class="denah-studio-container">
 
-    <!-- Header Section -->
-    <div class="page-header mb-4">
-        <div>
-            <div class="d-flex align-items-center gap-2 mb-1">
-                <span class="badge badge-success px-3 py-1">Interactive Map Builder</span>
-                <span class="badge badge-purple px-3 py-1">2D Grid & 3D Auto-Sync</span>
+    <!-- ── TOP HEADER SECTION ── -->
+    <div class="studio-header">
+        <div class="studio-header-left">
+            <div class="studio-badges">
+                <span class="badge-glow-green">✨ Interactive 2D to 3D Studio</span>
+                <span class="badge-glow-purple">⚡ Live WebGL Sync</span>
             </div>
-            <h1 class="h3 font-weight-bold text-white mb-1">🗺️ Denah Food Court Builder</h1>
-            <p class="text-muted small mb-0">
-                Tata posisi jalan, slot booth (TK, TS, TB), meja makan, dan fasilitas lainnya. Denah ini akan langsung dirender secara <strong>3D Interaktif 360°</strong> di halaman publik <em>Info Sewa</em>.
+            <h1 class="studio-title">🗺️ Denah Food Court Builder</h1>
+            <p class="studio-subtitle">
+                Rancang dan kelola tata letak koridor, slot booth (TK, TS, TB), area makan, dan fasilitas. Perubahan otomatis disinkronkan ke <strong>3D Interaktif 360°</strong> di halaman publik <em>Info Sewa</em>.
             </p>
         </div>
 
-        <div class="d-flex flex-wrap align-items-center gap-2">
-            <a href="{{ route('info.sewa') }}#denah-3d-section" target="_blank" class="btn btn-secondary text-sm">
+        <div class="studio-header-actions">
+            <a href="{{ route('info.sewa') }}#denah-3d-section" target="_blank" class="btn-studio btn-secondary">
                 <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                Lihat 3D Publik
+                <span>Lihat 3D Publik</span>
             </a>
-            <button type="button" class="btn btn-secondary text-sm" onclick="open3DPreviewModal()">
+            <button type="button" class="btn-studio btn-glow-purple" onclick="open3DPreviewModal()">
                 <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                Preview 3D Live
+                <span>Preview 3D Live</span>
             </button>
-            <button type="button" class="btn btn-danger text-sm" onclick="resetToDefaultLayout()">
+            <button type="button" class="btn-studio btn-danger-subtle" onclick="resetToDefaultLayout()">
                 <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                Reset Default
+                <span>Reset Default</span>
             </button>
-            <button type="button" class="btn btn-primary text-sm shadow-lg" onclick="saveFloorPlan()">
+            <button type="button" class="btn-studio btn-primary-gradient" id="btnSaveDenah" onclick="saveFloorPlan()">
                 <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
-                Simpan Denah
+                <span id="saveBtnText">Simpan Denah</span>
             </button>
         </div>
     </div>
 
-    <!-- Alert Status Notif -->
-    <div id="saveToastAlert" style="display: none;" class="alert alert-success align-items-center justify-content-between mb-3">
-        <div class="d-flex align-items-center gap-2">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+    <!-- ── TOAST NOTIFICATION ── -->
+    <div id="saveToastAlert" class="studio-toast" style="display: none;">
+        <div class="studio-toast-content">
+            <span class="toast-icon">✅</span>
             <span id="toastMessage">Perubahan denah berhasil disimpan!</span>
         </div>
-        <button type="button" class="btn-close btn-close-white" onclick="document.getElementById('saveToastAlert').style.display='none'"></button>
+        <button type="button" class="toast-close" onclick="closeToast()">&times;</button>
     </div>
 
-    <div class="row g-3">
-        <!-- 🛠️ TOOLBAR PALETTE (KIRI) -->
-        <div class="col-xl-3 col-lg-4">
-            <div class="card-3d p-3 mb-3">
-                <h6 class="text-white font-weight-bold mb-3 d-flex align-items-center gap-2">
-                    <span>🖌️ Palet Komponen Denah</span>
-                </h6>
-                <p class="text-muted small mb-3">
-                    Pilih alat di bawah, lalu klik atau drag pada petak grid untuk menaruh objek.
-                </p>
+    <!-- ── MAIN STUDIO GRID WORKSPACE ── -->
+    <div class="studio-body-layout">
 
-                <!-- Alat Jalan & Ruang Publik -->
-                <div class="mb-3">
-                    <span class="text-xs text-muted uppercase font-weight-bold d-block mb-2">Jalur & Sirkulasi</span>
-                    <div class="d-grid gap-2">
-                        <button type="button" class="tool-btn active" data-tool="road" onclick="selectTool('road', this)">
-                            <div class="tool-icon bg-road">🚶</div>
-                            <div class="tool-info">
-                                <span class="tool-title">Jalan / Lorong Pengunjung</span>
-                                <span class="tool-desc">Lantai keramik koridor utama</span>
+        <!-- 🛠️ LEFT SIDEBAR (TOOLBOX PALETTE & STATS) -->
+        <aside class="studio-sidebar">
+            
+            <!-- Active Tool HUD -->
+            <div class="active-tool-hud">
+                <div class="hud-label">ALAT YANG AKTIF:</div>
+                <div class="hud-info" id="activeToolDisplay">
+                    <span class="hud-icon bg-road" id="activeToolIcon">🚶</span>
+                    <div>
+                        <div class="hud-title" id="activeToolTitle">Jalan / Lorong</div>
+                        <div class="hud-desc" id="activeToolDesc">Lantai koridor pengunjung</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toolbox Card -->
+            <div class="card-studio">
+                <div class="card-studio-header">
+                    <span class="card-studio-icon">🖌️</span>
+                    <h3 class="card-studio-title">Palet Komponen</h3>
+                </div>
+                <p class="card-studio-sub">Klik alat, lalu klik atau drag pada petak canvas.</p>
+
+                <!-- Kategori 1: Jalur & Akses -->
+                <div class="tool-section">
+                    <div class="section-title">JALUR & SIRKULASI</div>
+                    <div class="tool-grid-2">
+                        <button type="button" class="tool-card active" data-tool="road" onclick="selectTool('road', this, '🚶', 'Jalan / Lorong', 'Lantai keramik koridor utama')">
+                            <div class="tool-card-icon bg-road">🚶</div>
+                            <div class="tool-card-meta">
+                                <span class="tool-name">Jalan Utama</span>
+                                <span class="tool-tag">Koridor</span>
                             </div>
                         </button>
-                        <button type="button" class="tool-btn" data-tool="entrance" onclick="selectTool('entrance', this)">
-                            <div class="tool-icon bg-entrance">🚪</div>
-                            <div class="tool-info">
-                                <span class="tool-title">Pintu Masuk Utama (Gate)</span>
-                                <span class="tool-desc">Gerbang masuk food court</span>
+                        <button type="button" class="tool-card" data-tool="entrance" onclick="selectTool('entrance', this, '🚪', 'Pintu Masuk (Gate)', 'Gerbang masuk food court')">
+                            <div class="tool-card-icon bg-entrance">🚪</div>
+                            <div class="tool-card-meta">
+                                <span class="tool-name">Gate Masuk</span>
+                                <span class="tool-tag">Pintu Utama</span>
                             </div>
                         </button>
                     </div>
                 </div>
 
-                <!-- Alat Booth Tenant -->
-                <div class="mb-3">
-                    <span class="text-xs text-muted uppercase font-weight-bold d-block mb-2">Kios / Stand Tenant</span>
-                    <div class="d-grid gap-2">
-                        <button type="button" class="tool-btn" data-tool="booth_small" onclick="selectTool('booth_small', this)">
-                            <div class="tool-icon bg-tk">🏪</div>
-                            <div class="tool-info">
-                                <span class="tool-title">Booth Kecil (TK)</span>
-                                <span class="tool-desc">Ukuran 2x2m (Minuman/Snack)</span>
+                <!-- Kategori 2: Stand Booth Tenant -->
+                <div class="tool-section">
+                    <div class="section-title">KIOS / STAND TENANT</div>
+                    <div class="tool-grid-3">
+                        <button type="button" class="tool-card tool-booth-tk" data-tool="booth_small" onclick="selectTool('booth_small', this, '🏪', 'Booth Kecil (TK)', 'Ukuran 2x2m (Minuman/Snack)')">
+                            <div class="tool-card-icon bg-tk">🏪</div>
+                            <div class="tool-card-meta">
+                                <span class="tool-name">Booth TK</span>
+                                <span class="tool-tag">2x2m (Kecil)</span>
                             </div>
                         </button>
-                        <button type="button" class="tool-btn" data-tool="booth_medium" onclick="selectTool('booth_medium', this)">
-                            <div class="tool-icon bg-ts">🏪</div>
-                            <div class="tool-info">
-                                <span class="tool-title">Booth Sedang (TS)</span>
-                                <span class="tool-desc">Ukuran 2.5x2.5m (Makanan)</span>
+                        <button type="button" class="tool-card tool-booth-ts" data-tool="booth_medium" onclick="selectTool('booth_medium', this, '🏪', 'Booth Sedang (TS)', 'Ukuran 2.5x2.5m (Makanan)')">
+                            <div class="tool-card-icon bg-ts">🏪</div>
+                            <div class="tool-card-meta">
+                                <span class="tool-name">Booth TS</span>
+                                <span class="tool-tag">2.5m (Sedang)</span>
                             </div>
                         </button>
-                        <button type="button" class="tool-btn" data-tool="booth_large" onclick="selectTool('booth_large', this)">
-                            <div class="tool-icon bg-tb">🏪</div>
-                            <div class="tool-info">
-                                <span class="tool-title">Booth Besar (TB)</span>
-                                <span class="tool-desc">Ukuran 3x3m (Resto Lengkap)</span>
-                            </div>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Alat Fasilitas & Dining -->
-                <div class="mb-3">
-                    <span class="text-xs text-muted uppercase font-weight-bold d-block mb-2">Fasilitas & Area Makan</span>
-                    <div class="d-grid gap-2">
-                        <button type="button" class="tool-btn" data-tool="dining_table" onclick="selectTool('dining_table', this)">
-                            <div class="tool-icon bg-dining">🪑</div>
-                            <div class="tool-info">
-                                <span class="tool-title">Meja Makan Bersama</span>
-                                <span class="tool-desc">Set meja & kursi pengunjung</span>
-                            </div>
-                        </button>
-                        <button type="button" class="tool-btn" data-tool="stage" onclick="selectTool('stage', this)">
-                            <div class="tool-icon bg-stage">🎤</div>
-                            <div class="tool-info">
-                                <span class="tool-title">Panggung / Live Music</span>
-                                <span class="tool-desc">Stage perform akustik/event</span>
-                            </div>
-                        </button>
-                        <button type="button" class="tool-btn" data-tool="toilet" onclick="selectTool('toilet', this)">
-                            <div class="tool-icon bg-toilet">🚻</div>
-                            <div class="tool-info">
-                                <span class="tool-title">Toilet Umum</span>
-                                <span class="tool-desc">Restroom pria & wanita</span>
-                            </div>
-                        </button>
-                        <button type="button" class="tool-btn" data-tool="wastafel" onclick="selectTool('wastafel', this)">
-                            <div class="tool-icon bg-wastafel">🚰</div>
-                            <div class="tool-info">
-                                <span class="tool-title">Wastafel & Cuci Tangan</span>
-                                <span class="tool-desc">Area higienis</span>
-                            </div>
-                        </button>
-                        <button type="button" class="tool-btn" data-tool="cashier" onclick="selectTool('cashier', this)">
-                            <div class="tool-icon bg-cashier">💳</div>
-                            <div class="tool-info">
-                                <span class="tool-title">Pos Informasi / Kasir</span>
-                                <span class="tool-desc">Customer service / Central</span>
+                        <button type="button" class="tool-card tool-booth-tb" data-tool="booth_large" onclick="selectTool('booth_large', this, '🏪', 'Booth Besar (TB)', 'Ukuran 3x3m (Resto Lengkap)')">
+                            <div class="tool-card-icon bg-tb">🏪</div>
+                            <div class="tool-card-meta">
+                                <span class="tool-name">Booth TB</span>
+                                <span class="tool-tag">3x3m (Besar)</span>
                             </div>
                         </button>
                     </div>
                 </div>
 
-                <!-- Alat Penghapus / Eraser -->
-                <div class="pt-2 border-top border-secondary border-opacity-25">
-                    <button type="button" class="tool-btn btn-eraser" data-tool="empty" onclick="selectTool('empty', this)">
-                        <div class="tool-icon bg-eraser">🧹</div>
-                        <div class="tool-info">
-                            <span class="tool-title">Penghapus (Eraser)</span>
-                            <span class="tool-desc">Kosongkan petak yang dipilih</span>
+                <!-- Kategori 3: Fasilitas & Dining -->
+                <div class="tool-section">
+                    <div class="section-title">FASILITAS & AREA MAKAN</div>
+                    <div class="tool-grid-2">
+                        <button type="button" class="tool-card" data-tool="dining_table" onclick="selectTool('dining_table', this, '🪑', 'Meja Makan', 'Set meja & kursi pengunjung')">
+                            <div class="tool-card-icon bg-dining">🪑</div>
+                            <div class="tool-card-meta">
+                                <span class="tool-name">Meja Makan</span>
+                                <span class="tool-tag">Dining Area</span>
+                            </div>
+                        </button>
+                        <button type="button" class="tool-card" data-tool="stage" onclick="selectTool('stage', this, '🎤', 'Panggung Live', 'Stage event/akustik')">
+                            <div class="tool-card-icon bg-stage">🎤</div>
+                            <div class="tool-card-meta">
+                                <span class="tool-name">Panggung</span>
+                                <span class="tool-tag">Live Music</span>
+                            </div>
+                        </button>
+                        <button type="button" class="tool-card" data-tool="toilet" onclick="selectTool('toilet', this, '🚻', 'Toilet Umum', 'Restroom pengunjung')">
+                            <div class="tool-card-icon bg-toilet">🚻</div>
+                            <div class="tool-card-meta">
+                                <span class="tool-name">Toilet</span>
+                                <span class="tool-tag">Pria / Wanita</span>
+                            </div>
+                        </button>
+                        <button type="button" class="tool-card" data-tool="wastafel" onclick="selectTool('wastafel', this, '🚰', 'Wastafel Cuci', 'Area cuci tangan & higienis')">
+                            <div class="tool-card-icon bg-wastafel">🚰</div>
+                            <div class="tool-card-meta">
+                                <span class="tool-name">Wastafel</span>
+                                <span class="tool-tag">Cuci Tangan</span>
+                            </div>
+                        </button>
+                        <button type="button" class="tool-card" style="grid-column: span 2;" data-tool="cashier" onclick="selectTool('cashier', this, '💳', 'Kasir / Informasi', 'Customer Service & Kasir Pusat')">
+                            <div class="tool-card-icon bg-cashier">💳</div>
+                            <div class="tool-card-meta">
+                                <span class="tool-name">Kasir / Informasi Pusat</span>
+                                <span class="tool-tag">Customer Service & Kasir</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kategori 4: Penghapus -->
+                <div class="tool-section mt-2 pt-2 border-top-studio">
+                    <button type="button" class="tool-card btn-tool-eraser" data-tool="empty" onclick="selectTool('empty', this, '🧹', 'Penghapus (Eraser)', 'Kosongkan petak yang dipilih')">
+                        <div class="tool-card-icon bg-eraser">🧹</div>
+                        <div class="tool-card-meta">
+                            <span class="tool-name text-danger">Penghapus (Eraser)</span>
+                            <span class="tool-tag">Klik / Drag untuk hapus</span>
                         </div>
                     </button>
                 </div>
             </div>
 
-            <!-- Petunjuk Penggunaan -->
-            <div class="card-3d p-3">
-                <h6 class="text-white font-weight-bold mb-2 small"><i class="bi bi-lightbulb-fill text-warning me-1"></i> Tips Penggunaan:</h6>
-                <ul class="text-muted small ps-3 mb-0" style="font-size: 0.78rem; line-height: 1.5;">
-                    <li><strong>Klik</strong> pada petak untuk menaruh objek sesuai alat yang aktif.</li>
-                    <li><strong>Klik & Tahan (Drag)</strong> untuk menggambar jalan atau meja makan beruntun.</li>
-                    <li><strong>Klik Petak Booth</strong> untuk mengatur Kode Slot (misal: TK 01) dan harga sewa.</li>
+            <!-- Stats Mini Card -->
+            <div class="card-studio mt-3">
+                <div class="card-studio-header">
+                    <span class="card-studio-icon">📊</span>
+                    <h3 class="card-studio-title">Ringkasan Denah</h3>
+                </div>
+                <div class="stats-mini-grid">
+                    <div class="stat-mini-box">
+                        <div class="stat-mini-val text-primary" id="statBoothCount">0</div>
+                        <div class="stat-mini-lbl">Total Booth</div>
+                    </div>
+                    <div class="stat-mini-box">
+                        <div class="stat-mini-val text-success" id="statAvailBoothCount">0</div>
+                        <div class="stat-mini-lbl">Booth Kosong</div>
+                    </div>
+                    <div class="stat-mini-box">
+                        <div class="stat-mini-val text-info" id="statTileCount">0</div>
+                        <div class="stat-mini-lbl">Petak Terisi</div>
+                    </div>
+                    <div class="stat-mini-box">
+                        <div class="stat-mini-val text-warning" id="statTableCount">0</div>
+                        <div class="stat-mini-lbl">Meja Makan</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tips Card -->
+            <div class="card-studio-tips mt-3">
+                <div class="tips-header">
+                    <span>💡</span> <strong>Tips & Panduan:</strong>
+                </div>
+                <ul class="tips-list">
+                    <li><strong>Klik & Tahan (Drag)</strong> untuk menggambar jalan atau meja makan secara beruntun.</li>
+                    <li><strong>Klik Petak Booth</strong> untuk mengatur Kode Slot (misal: TK 01), ukuran, harga, dan ketersediaan.</li>
+                    <li><strong>Klik Kanan Petak</strong> untuk membuka panel pengeditan detail.</li>
                 </ul>
             </div>
-        </div>
 
-        <!-- 🗺️ CANVAS GRID 2D (TENGAH) -->
-        <div class="col-xl-9 col-lg-8">
-            <div class="card-3d p-3">
+        </aside>
+
+        <!-- 🗺️ RIGHT MAIN CANVAS WORKSPACE -->
+        <main class="studio-main">
+            <div class="card-studio p-0 overflow-hidden">
                 
-                <!-- Grid Header Controls -->
-                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3 pb-3 border-bottom border-secondary border-opacity-25">
-                    <div class="d-flex align-items-center gap-2">
-                        <span class="text-white font-weight-bold small"><i class="bi bi-grid-3x3 me-1"></i> Ukuran Grid:</span>
-                        <select id="gridSizeSelect" class="input-3d py-1 px-2 text-xs" style="width: 140px;" onchange="changeGridDimensions(this.value)">
-                            <option value="20x15" {{ ($floorPlan->grid_width ?? 24) == 20 ? 'selected' : '' }}>20 x 15 Petak</option>
-                            <option value="24x16" {{ ($floorPlan->grid_width ?? 24) == 24 ? 'selected' : '' }}>24 x 16 Petak (Standar)</option>
-                            <option value="28x18" {{ ($floorPlan->grid_width ?? 24) == 28 ? 'selected' : '' }}>28 x 18 Petak (Luas)</option>
-                        </select>
-                        <span class="badge badge-purple" id="gridTileCountBadge">0 Petak Terisi</span>
-                    </div>
-
-                    <!-- Zoom Controls & Quick Actions -->
-                    <div class="d-flex align-items-center gap-2">
-                        <span class="text-muted small me-1">Zoom Grid:</span>
-                        <button type="button" class="btn btn-secondary px-2 py-1 text-xs" onclick="adjustGridZoom(-0.1)" title="Perkecil Grid">
-                            <i class="bi bi-dash-lg"></i>
-                        </button>
-                        <span id="zoomLabel" class="text-white small fw-bold px-1">100%</span>
-                        <button type="button" class="btn btn-secondary px-2 py-1 text-xs" onclick="adjustGridZoom(0.1)" title="Perbesar Grid">
-                            <i class="bi bi-plus-lg"></i>
-                        </button>
-                        <button type="button" class="btn btn-secondary px-2 py-1 text-xs" onclick="resetGridZoom()" title="Reset Zoom">
-                            <i class="bi bi-arrows-angle-contract"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Grid Visual Workspace (Scrollable) -->
-                <div class="grid-workspace-outer" id="gridOuterWrapper">
-                    <div class="grid-container" id="floorPlanGrid">
-                        <!-- Petak akan digenerate otomatis via JavaScript -->
-                    </div>
-                </div>
-
-                <!-- Legend Bawah -->
-                <div class="mt-3 pt-3 border-top border-secondary border-opacity-25 d-flex flex-wrap align-items-center gap-3 text-xs text-muted">
-                    <div class="d-flex align-items-center gap-1">
-                        <span class="legend-swatch bg-tk"></span> <span>TK (Kecil)</span>
-                    </div>
-                    <div class="d-flex align-items-center gap-1">
-                        <span class="legend-swatch bg-ts"></span> <span>TS (Sedang)</span>
-                    </div>
-                    <div class="d-flex align-items-center gap-1">
-                        <span class="legend-swatch bg-tb"></span> <span>TB (Besar)</span>
-                    </div>
-                    <div class="d-flex align-items-center gap-1">
-                        <span class="legend-swatch bg-road"></span> <span>Jalanan</span>
-                    </div>
-                    <div class="d-flex align-items-center gap-1">
-                        <span class="legend-swatch bg-dining"></span> <span>Meja Makan</span>
-                    </div>
-                    <div class="d-flex align-items-center gap-1">
-                        <span class="legend-swatch bg-entrance"></span> <span>Pintu Masuk</span>
-                    </div>
-                    <div class="d-flex align-items-center gap-1">
-                        <span class="legend-swatch bg-stage"></span> <span>Panggung</span>
-                    </div>
-                    <div class="ms-auto text-white-50">
-                        Total Booth di Denah: <strong id="totalBoothsCount" class="text-white">0</strong>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-</div>
-
-<!-- 🔍 MODAL INSPEKTOR / EDIT PROPERTI BOOTH -->
-<div class="modal fade" id="tileInspectorModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content card-3d border-0 text-white shadow-2xl">
-            <div class="modal-header border-bottom border-secondary border-opacity-25 p-3">
-                <h5 class="modal-title font-weight-bold d-flex align-items-center gap-2">
-                    <span id="modalTileIcon">🏪</span>
-                    <span id="modalTileHeading">Pengaturan Petak Booth</span>
-                </h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body p-4">
-                <form id="tileEditForm" onsubmit="applyTileEdit(event)">
-                    <input type="hidden" id="editTileX">
-                    <input type="hidden" id="editTileY">
-                    <input type="hidden" id="editTileType">
-
-                    <!-- Pilih Slot Resmi -->
-                    <div class="mb-3">
-                        <label class="form-label text-xs uppercase text-muted font-weight-bold">Tautkan ke Slot Resmi Food Court:</label>
-                        <select id="editSlotSelect" class="input-3d" onchange="handleOfficialSlotSelect(this.value)">
-                            <option value="">-- Pilih Slot Resmi (TK, TS, TB) --</option>
-                            @foreach($allOfficialSlots as $slot)
-                                <option value="{{ $slot['code'] }}" 
-                                    data-area="{{ $slot['area_name'] }}" 
-                                    data-size="{{ $slot['size'] }}" 
-                                    data-price="{{ $slot['price'] }}"
-                                    data-type="{{ $slot['type'] }}"
-                                    data-status="{{ $slot['status'] }}"
-                                    data-tenant="{{ $slot['tenant_name'] ?? '' }}">
-                                    {{ $slot['code'] }} - {{ $slot['area_name'] }} ({{ $slot['size'] }}) [{{ $slot['status'] }}]
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <div class="row g-2 mb-3">
-                        <div class="col-6">
-                            <label class="form-label text-xs uppercase text-muted font-weight-bold">Kode Booth / Label:</label>
-                            <input type="text" id="editTileCode" class="input-3d" placeholder="misal: TK 01" required>
-                        </div>
-                        <div class="col-6">
-                            <label class="form-label text-xs uppercase text-muted font-weight-bold">Ukuran (Dimensi):</label>
-                            <input type="text" id="editTileSize" class="input-3d" placeholder="misal: 2 x 2 m">
-                        </div>
-                    </div>
-
-                    <div class="row g-2 mb-3">
-                        <div class="col-6">
-                            <label class="form-label text-xs uppercase text-muted font-weight-bold">Harga Sewa (Rp/bln):</label>
-                            <input type="number" id="editTilePrice" class="input-3d" placeholder="2000000">
-                        </div>
-                        <div class="col-6">
-                            <label class="form-label text-xs uppercase text-muted font-weight-bold">Status Ketersediaan:</label>
-                            <select id="editTileStatus" class="input-3d">
-                                <option value="Kosong">🟢 Kosong (Siap Disewa)</option>
-                                <option value="Terisi">🔴 Terisi (Aktif)</option>
+                <!-- Canvas Studio Top Controls Toolbar -->
+                <div class="canvas-toolbar">
+                    <div class="toolbar-left">
+                        <div class="control-group">
+                            <label class="control-label" for="gridSizeSelect">
+                                <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+                                <span>Ukuran Grid:</span>
+                            </label>
+                            <select id="gridSizeSelect" class="studio-select" onchange="changeGridDimensions(this.value)">
+                                <option value="20x15" {{ ($floorPlan->grid_width ?? 24) == 20 ? 'selected' : '' }}>20 x 15 Petak</option>
+                                <option value="24x16" {{ ($floorPlan->grid_width ?? 24) == 24 ? 'selected' : '' }}>24 x 16 Petak (Standar)</option>
+                                <option value="28x18" {{ ($floorPlan->grid_width ?? 24) == 28 ? 'selected' : '' }}>28 x 18 Petak (Luas)</option>
                             </select>
                         </div>
-                    </div>
 
-                    <div class="mb-3">
-                        <label class="form-label text-xs uppercase text-muted font-weight-bold">Catatan Fasilitas / Posisi:</label>
-                        <input type="text" id="editTileDesc" class="input-3d" placeholder="Termasuk Listrik, Air & Meja Wastafel">
-                    </div>
-
-                    <div class="d-flex justify-content-between align-items-center pt-3 border-top border-secondary border-opacity-25">
-                        <button type="button" class="btn btn-danger btn-sm" onclick="deleteCurrentEditingTile()">
-                            <i class="bi bi-trash me-1"></i> Hapus Petak Ini
-                        </button>
-                        <div class="d-flex gap-2">
-                            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
-                            <button type="submit" class="btn btn-primary btn-sm px-4">Terapkan</button>
+                        <div class="grid-stats-pill">
+                            <span class="pulse-dot"></span>
+                            <span id="gridTileCountBadge">0 Petak Terisi</span>
                         </div>
                     </div>
-                </form>
+
+                    <div class="toolbar-right">
+                        <!-- Zoom Control Pills -->
+                        <div class="zoom-controls">
+                            <button type="button" class="btn-zoom" onclick="adjustGridZoom(-0.1)" title="Perkecil Grid">
+                                <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/></svg>
+                            </button>
+                            <span id="zoomLabel" class="zoom-level">100%</span>
+                            <button type="button" class="btn-zoom" onclick="adjustGridZoom(0.1)" title="Perbesar Grid">
+                                <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                            </button>
+                            <button type="button" class="btn-zoom-reset" onclick="resetGridZoom()" title="Reset Zoom ke 100%">
+                                <span>Reset</span>
+                            </button>
+                        </div>
+
+                        <!-- Quick Clear Button -->
+                        <button type="button" class="btn-studio btn-secondary text-xs py-1 px-2" onclick="clearAllTiles()" title="Kosongkan Semua Petak">
+                            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            <span>Clear Grid</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Canvas Blueprint Area -->
+                <div class="grid-workspace-outer" id="gridOuterWrapper">
+                    
+                    <div class="grid-canvas-board" id="canvasBoardContainer">
+                        
+                        <!-- Top Horizontal Coordinate Ruler -->
+                        <div class="grid-ruler-x" id="gridRulerX"></div>
+
+                        <div class="grid-ruler-body">
+                            <!-- Left Vertical Coordinate Ruler -->
+                            <div class="grid-ruler-y" id="gridRulerY"></div>
+
+                            <!-- Interactive Grid Matrix -->
+                            <div class="grid-container" id="floorPlanGrid">
+                                <!-- Cell tiles are generated here via JavaScript -->
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Bottom Legend & Helper Bar -->
+                <div class="canvas-footer-legend">
+                    <div class="legend-items">
+                        <div class="legend-item" onclick="selectTool('booth_small', document.querySelector('[data-tool=booth_small]'), '🏪', 'Booth Kecil (TK)', 'Ukuran 2x2m')">
+                            <span class="legend-swatch bg-tk"></span>
+                            <span>TK (Kecil)</span>
+                        </div>
+                        <div class="legend-item" onclick="selectTool('booth_medium', document.querySelector('[data-tool=booth_medium]'), '🏪', 'Booth Sedang (TS)', 'Ukuran 2.5x2.5m')">
+                            <span class="legend-swatch bg-ts"></span>
+                            <span>TS (Sedang)</span>
+                        </div>
+                        <div class="legend-item" onclick="selectTool('booth_large', document.querySelector('[data-tool=booth_large]'), '🏪', 'Booth Besar (TB)', 'Ukuran 3x3m')">
+                            <span class="legend-swatch bg-tb"></span>
+                            <span>TB (Besar)</span>
+                        </div>
+                        <div class="legend-item" onclick="selectTool('road', document.querySelector('[data-tool=road]'), '🚶', 'Jalan / Lorong', 'Lantai keramik')">
+                            <span class="legend-swatch bg-road"></span>
+                            <span>Jalanan</span>
+                        </div>
+                        <div class="legend-item" onclick="selectTool('dining_table', document.querySelector('[data-tool=dining_table]'), '🪑', 'Meja Makan', 'Set meja & kursi')">
+                            <span class="legend-swatch bg-dining"></span>
+                            <span>Meja Makan</span>
+                        </div>
+                        <div class="legend-item" onclick="selectTool('entrance', document.querySelector('[data-tool=entrance]'), '🚪', 'Pintu Masuk', 'Gate utama')">
+                            <span class="legend-swatch bg-entrance"></span>
+                            <span>Pintu Masuk</span>
+                        </div>
+                        <div class="legend-item" onclick="selectTool('stage', document.querySelector('[data-tool=stage]'), '🎤', 'Panggung Live', 'Stage event')">
+                            <span class="legend-swatch bg-stage"></span>
+                            <span>Panggung</span>
+                        </div>
+                    </div>
+
+                    <div class="legend-status-info">
+                        <span class="badge-status-avail">● Kosong (Siap Sewa)</span>
+                        <span class="badge-status-occ">● Terisi (Aktif)</span>
+                    </div>
+                </div>
+
             </div>
+        </main>
+
+    </div>
+
+</div>
+
+<!-- 🔍 MODAL INSPEKTOR / EDIT PROPERTI BOOTH (Native Standalone Modal) -->
+<div class="studio-modal-backdrop" id="tileInspectorModal" style="display: none;">
+    <div class="studio-modal-box">
+        <div class="studio-modal-header">
+            <div class="d-flex align-items-center gap-2">
+                <span id="modalTileIcon" class="modal-icon-badge">🏪</span>
+                <div>
+                    <h3 class="studio-modal-title" id="modalTileHeading">Pengaturan Petak Booth</h3>
+                    <p class="studio-modal-sub" id="modalTileCoords">Koordinat Petak (0, 0)</p>
+                </div>
+            </div>
+            <button type="button" class="studio-modal-close" onclick="closeTileInspector()">&times;</button>
+        </div>
+
+        <div class="studio-modal-body">
+            <form id="tileEditForm" onsubmit="applyTileEdit(event)">
+                <input type="hidden" id="editTileX">
+                <input type="hidden" id="editTileY">
+                <input type="hidden" id="editTileType">
+
+                <!-- Pilih Slot Resmi -->
+                <div class="form-group-studio mb-3">
+                    <label class="form-label-studio">Tautkan ke Master Slot Resmi Food Court:</label>
+                    <select id="editSlotSelect" class="studio-input" onchange="handleOfficialSlotSelect(this.value)">
+                        <option value="">-- Pilih / Tautkan Slot Resmi --</option>
+                        @foreach($allOfficialSlots as $slot)
+                            <option value="{{ $slot['code'] }}" 
+                                data-area="{{ $slot['area_name'] }}" 
+                                data-size="{{ $slot['size'] }}" 
+                                data-price="{{ $slot['price'] }}"
+                                data-type="{{ $slot['type'] }}"
+                                data-status="{{ $slot['status'] }}"
+                                data-tenant="{{ $slot['tenant_name'] ?? '' }}">
+                                {{ $slot['code'] }} — {{ $slot['area_name'] }} ({{ $slot['size'] }}) [{{ $slot['status'] }}]
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="form-row-2 mb-3">
+                    <div class="form-group-studio">
+                        <label class="form-label-studio">Kode Booth / Label *</label>
+                        <input type="text" id="editTileCode" class="studio-input" placeholder="misal: TK 01" required>
+                    </div>
+                    <div class="form-group-studio">
+                        <label class="form-label-studio">Dimensi Ukuran</label>
+                        <input type="text" id="editTileSize" class="studio-input" placeholder="misal: 2 x 2 m">
+                    </div>
+                </div>
+
+                <div class="form-row-2 mb-3">
+                    <div class="form-group-studio">
+                        <label class="form-label-studio">Harga Sewa (Rp/bulan)</label>
+                        <input type="number" id="editTilePrice" class="studio-input" placeholder="2000000">
+                    </div>
+                    <div class="form-group-studio">
+                        <label class="form-label-studio">Status Ketersediaan</label>
+                        <select id="editTileStatus" class="studio-input">
+                            <option value="Kosong">🟢 Kosong (Siap Disewa)</option>
+                            <option value="Terisi">🔴 Terisi (Aktif)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group-studio mb-4">
+                    <label class="form-label-studio">Catatan Fasilitas / Posisi</label>
+                    <input type="text" id="editTileDesc" class="studio-input" placeholder="Termasuk Listrik, Air Bersih, & Wastafel">
+                </div>
+
+                <div class="studio-modal-footer">
+                    <button type="button" class="btn-studio btn-danger-subtle" onclick="deleteCurrentEditingTile()">
+                        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                        <span>Hapus Petak</span>
+                    </button>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn-studio btn-secondary" onclick="closeTileInspector()">Batal</button>
+                        <button type="submit" class="btn-studio btn-primary-gradient px-4">Terapkan Perubahan</button>
+                    </div>
+                </div>
+            </form>
         </div>
     </div>
 </div>
 
-<!-- 🌐 MODAL LIVE 3D PREVIEW (THREE.JS) -->
-<div class="modal fade" id="live3DPreviewModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-centered">
-        <div class="modal-content card-3d border-0 overflow-hidden text-white shadow-2xl" style="background: #090d16;">
-            <div class="modal-header border-bottom border-secondary border-opacity-25 p-3">
-                <div class="d-flex align-items-center gap-2">
-                    <span class="badge badge-success px-3 py-1">3D WebGL Engine</span>
-                    <h5 class="modal-title font-weight-bold m-0">👁️ Live Preview 3D Pakuan Food Court</h5>
-                </div>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+<!-- 🌐 MODAL LIVE 3D PREVIEW (THREE.JS WEBGL) -->
+<div class="studio-modal-backdrop" id="live3DPreviewModal" style="display: none;">
+    <div class="studio-modal-box modal-box-3d">
+        <div class="studio-modal-header">
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge-glow-green">3D WebGL Engine</span>
+                <h3 class="studio-modal-title">👁️ Live Preview 3D Pakuan Food Court</h3>
             </div>
-            <div class="modal-body p-0 position-relative" style="height: 580px;">
-                <!-- 3D Canvas Preview -->
-                <div id="admin3DCanvasWrapper" style="width: 100%; height: 100%; position: relative;">
-                    <canvas id="adminPreviewCanvas" style="width: 100%; height: 100%; display: block;"></canvas>
-                </div>
+            <button type="button" class="studio-modal-close" onclick="close3DPreviewModal()">&times;</button>
+        </div>
 
-                <!-- Floating Helper in 3D -->
-                <div style="position: absolute; top: 12px; left: 12px; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(10px); padding: 6px 14px; border-radius: 50px; font-size: 0.75rem; border: 1px solid rgba(255,255,255,0.1); pointer-events: none;">
-                    🖱️ Seret mouse untuk putar 360° • Scroll zoom • Denah dirender langsung dari grid Anda
-                </div>
+        <div class="studio-3d-viewport">
+            <div id="admin3DCanvasWrapper" style="width: 100%; height: 100%; position: relative;">
+                <canvas id="adminPreviewCanvas" style="width: 100%; height: 100%; display: block;"></canvas>
+            </div>
 
-                <!-- Preset Views -->
-                <div style="position: absolute; top: 12px; right: 12px; display: flex; gap: 6px;">
-                    <button type="button" class="btn btn-secondary btn-sm text-xs px-2 py-1" onclick="setAdmin3DCamera('iso')">3D Angle</button>
-                    <button type="button" class="btn btn-secondary btn-sm text-xs px-2 py-1" onclick="setAdmin3DCamera('top')">Top Down</button>
-                    <button type="button" class="btn btn-secondary btn-sm text-xs px-2 py-1" onclick="setAdmin3DCamera('front')">Entrance</button>
-                </div>
+            <!-- Floating Helper Overlay -->
+            <div class="floating-3d-helper">
+                🖱️ Putar 360° (Klik & Drag) • Zoom (Scroll Mouse) • Pan (Klik Kanan & Drag)
             </div>
-            <div class="modal-footer border-top border-secondary border-opacity-25 p-3 d-flex justify-content-between">
-                <span class="small text-muted">Preview ini mencerminkan apa yang dilihat pengunjung pada halaman <strong>Info Sewa</strong>.</span>
-                <button type="button" class="btn btn-primary btn-sm px-4" data-bs-dismiss="modal">Tutup Preview</button>
+
+            <!-- Camera Preset Quick Buttons -->
+            <div class="floating-camera-presets">
+                <button type="button" class="btn-preset active" onclick="setAdmin3DCamera('iso', this)">Perspektif 3D</button>
+                <button type="button" class="btn-preset" onclick="setAdmin3DCamera('top', this)">Top-Down (2D)</button>
+                <button type="button" class="btn-preset" onclick="setAdmin3DCamera('front', this)">Gerbang Masuk</button>
             </div>
+        </div>
+
+        <div class="studio-modal-footer">
+            <span class="text-xs text-muted">Preview 3D ini dirender secara real-time dari data petak grid yang Anda gambar.</span>
+            <button type="button" class="btn-studio btn-primary-gradient px-4" onclick="close3DPreviewModal()">Tutup Preview</button>
         </div>
     </div>
 </div>
 
 <style>
-    /* ========== STYLES FOR 2D GRID BUILDER ========== */
-    .tool-btn {
+    /* =========================================================================
+       🚀 PREMIUM 2D TO 3D DENAH BUILDER STYLES
+       ========================================================================= */
+    .denah-studio-container {
+        width: 100%;
+        color: #f0f0ff;
+    }
+
+    /* ── Header ── */
+    .studio-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+        background: linear-gradient(135deg, rgba(22, 24, 49, 0.75) 0%, rgba(17, 18, 37, 0.9) 100%);
+        border: 1px solid rgba(108, 71, 255, 0.22);
+        border-radius: 20px;
+        padding: 22px 28px;
+        backdrop-filter: blur(16px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        position: relative;
+        overflow: hidden;
+    }
+    .studio-header::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #6c47ff, #00d8ff, #00ff94);
+    }
+    .studio-header-left {
+        max-width: 680px;
+    }
+    .studio-badges {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+    .badge-glow-green {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        background: rgba(16, 185, 129, 0.15);
+        color: #34d399;
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        box-shadow: 0 0 12px rgba(16, 185, 129, 0.2);
+    }
+    .badge-glow-purple {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        background: rgba(108, 71, 255, 0.15);
+        color: #a78bfa;
+        border: 1px solid rgba(108, 71, 255, 0.35);
+        box-shadow: 0 0 12px rgba(108, 71, 255, 0.2);
+    }
+    .studio-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.65rem;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 6px;
+        line-height: 1.2;
+    }
+    .studio-subtitle {
+        font-size: 0.85rem;
+        color: #94a3b8;
+        line-height: 1.5;
+        margin: 0;
+    }
+    .studio-subtitle strong { color: #cbd5e1; }
+    .studio-subtitle em { color: #a78bfa; font-style: normal; }
+
+    .studio-header-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* ── Buttons ── */
+    .btn-studio {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 18px;
+        border-radius: 12px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        text-decoration: none;
+        border: 1px solid transparent;
+        white-space: nowrap;
+    }
+    .btn-studio:hover {
+        transform: translateY(-2px);
+    }
+    .btn-studio:active {
+        transform: scale(0.97);
+    }
+    .btn-secondary {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 255, 255, 0.12);
+        color: #e2e8f0;
+    }
+    .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.25);
+        color: #fff;
+    }
+    .btn-glow-purple {
+        background: rgba(108, 71, 255, 0.15);
+        border-color: rgba(108, 71, 255, 0.4);
+        color: #c4b5fd;
+        box-shadow: 0 4px 16px rgba(108, 71, 255, 0.2);
+    }
+    .btn-glow-purple:hover {
+        background: rgba(108, 71, 255, 0.3);
+        border-color: #8b5cf6;
+        color: #fff;
+        box-shadow: 0 6px 20px rgba(108, 71, 255, 0.35);
+    }
+    .btn-danger-subtle {
+        background: rgba(239, 68, 68, 0.12);
+        border-color: rgba(239, 68, 68, 0.3);
+        color: #fca5a5;
+    }
+    .btn-danger-subtle:hover {
+        background: rgba(239, 68, 68, 0.25);
+        border-color: #ef4444;
+        color: #fff;
+    }
+    .btn-primary-gradient {
+        background: linear-gradient(135deg, #6c47ff, #00d8ff);
+        border: none;
+        color: #fff;
+        font-weight: 700;
+        box-shadow: 0 4px 18px rgba(108, 71, 255, 0.4);
+    }
+    .btn-primary-gradient:hover {
+        box-shadow: 0 6px 24px rgba(0, 216, 255, 0.45);
+        filter: brightness(1.1);
+    }
+
+    /* ── Toast ── */
+    .studio-toast {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(16, 185, 129, 0.18);
+        border: 1px solid rgba(16, 185, 129, 0.4);
+        backdrop-filter: blur(12px);
+        color: #6ee7b7;
+        padding: 12px 20px;
+        border-radius: 14px;
+        margin-bottom: 20px;
+        font-size: 0.88rem;
+        font-weight: 500;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        animation: toast-slide 0.3s ease;
+    }
+    @keyframes toast-slide {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .studio-toast-content {
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 8px 12px;
-        background: rgba(108, 71, 255, 0.05);
-        border: 1px solid rgba(108, 71, 255, 0.15);
+    }
+    .toast-icon { font-size: 1.1rem; }
+    .toast-close {
+        background: transparent;
+        border: none;
+        color: #6ee7b7;
+        font-size: 1.4rem;
+        line-height: 1;
+        cursor: pointer;
+        padding: 0 4px;
+    }
+
+    /* ── Studio 2-Column Grid Layout ── */
+    .studio-body-layout {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 22px;
+        align-items: start;
+    }
+    @media (max-width: 1100px) {
+        .studio-body-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* ── Studio Cards ── */
+    .card-studio {
+        background: var(--bg-card, #161831);
+        border: 1px solid var(--border-main, rgba(108, 71, 255, 0.18));
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        position: relative;
+    }
+    .card-studio-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 4px;
+    }
+    .card-studio-icon { font-size: 1.2rem; }
+    .card-studio-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #fff;
+        margin: 0;
+    }
+    .card-studio-sub {
+        font-size: 0.74rem;
+        color: #7b7ea8;
+        margin-bottom: 16px;
+        line-height: 1.35;
+    }
+
+    /* Active Tool HUD */
+    .active-tool-hud {
+        background: linear-gradient(135deg, rgba(108, 71, 255, 0.18), rgba(0, 216, 255, 0.08));
+        border: 1px solid rgba(108, 71, 255, 0.35);
+        border-radius: 16px;
+        padding: 14px 16px;
+        margin-bottom: 16px;
+        box-shadow: 0 6px 20px rgba(108, 71, 255, 0.15);
+    }
+    .hud-label {
+        font-size: 0.65rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: #a78bfa;
+        margin-bottom: 8px;
+    }
+    .hud-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .hud-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        flex-shrink: 0;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .hud-title {
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.2;
+    }
+    .hud-desc {
+        font-size: 0.72rem;
+        color: #94a3b8;
+        line-height: 1.2;
+        margin-top: 2px;
+    }
+
+    /* ── Tool Sections & Grids ── */
+    .tool-section {
+        margin-bottom: 16px;
+    }
+    .section-title {
+        font-size: 0.68rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: #7b7ea8;
+        margin-bottom: 8px;
+    }
+    .tool-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+    .tool-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+    }
+
+    /* ── Tool Cards (Compact & Elegant) ── */
+    .tool-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 10px 8px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
         border-radius: 12px;
         color: #cbd5e1;
-        text-align: left;
         cursor: pointer;
         transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         width: 100%;
+        position: relative;
+        overflow: hidden;
     }
-
-    .tool-btn:hover {
-        background: rgba(108, 71, 255, 0.15);
-        border-color: rgba(108, 71, 255, 0.4);
-        transform: translateX(3px);
+    .tool-card:hover {
+        background: rgba(108, 71, 255, 0.12);
+        border-color: rgba(108, 71, 255, 0.35);
+        transform: translateY(-2px);
         color: #fff;
     }
-
-    .tool-btn.active {
-        background: linear-gradient(135deg, rgba(108, 71, 255, 0.35), rgba(0, 216, 255, 0.2));
+    .tool-card.active {
+        background: linear-gradient(135deg, rgba(108, 71, 255, 0.35), rgba(0, 216, 255, 0.15));
         border-color: #6c47ff;
         color: #fff;
-        box-shadow: 0 4px 14px rgba(108, 71, 255, 0.3);
+        box-shadow: 0 4px 16px rgba(108, 71, 255, 0.35);
     }
-
-    .tool-icon {
-        width: 34px;
-        height: 34px;
+    .tool-card.active::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 2px;
+        background: #00d8ff;
+    }
+    .tool-card-icon {
+        width: 32px;
+        height: 32px;
         border-radius: 10px;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 1.1rem;
-        flex-shrink: 0;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        margin-bottom: 6px;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.25);
     }
-
-    .tool-info {
+    .tool-card-meta {
         display: flex;
         flex-direction: column;
-        min-width: 0;
+        width: 100%;
     }
-
-    .tool-title {
-        font-size: 0.82rem;
+    .tool-name {
+        font-size: 0.74rem;
         font-weight: 700;
         line-height: 1.2;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
-
-    .tool-desc {
-        font-size: 0.68rem;
-        color: var(--text-muted);
+    .tool-tag {
+        font-size: 0.62rem;
+        color: #7b7ea8;
         line-height: 1.2;
         margin-top: 2px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
     }
+    .tool-card.active .tool-tag {
+        color: #93c5fd;
+    }
 
-    .btn-eraser {
+    /* Eraser Tool */
+    .btn-tool-eraser {
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        text-align: left;
+        background: rgba(239, 68, 68, 0.06);
         border-color: rgba(239, 68, 68, 0.2);
-        background: rgba(239, 68, 68, 0.05);
     }
-    .btn-eraser:hover {
-        border-color: rgba(239, 68, 68, 0.5);
+    .btn-tool-eraser .tool-card-icon {
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+    .btn-tool-eraser:hover {
         background: rgba(239, 68, 68, 0.15);
+        border-color: rgba(239, 68, 68, 0.4);
     }
-    .btn-eraser.active {
+    .btn-tool-eraser.active {
         background: rgba(239, 68, 68, 0.25);
         border-color: #ef4444;
-        box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3);
+        box-shadow: 0 4px 16px rgba(239, 68, 68, 0.35);
     }
 
-    /* Palette Badges & Backgrounds */
+    .border-top-studio {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Palette Color Badges */
     .bg-road { background: #334155; color: #fff; }
     .bg-entrance { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
     .bg-tk { background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff; }
@@ -454,67 +874,281 @@
     .bg-cashier { background: #4338ca; color: #fff; }
     .bg-eraser { background: #ef4444; color: #fff; }
 
-    .legend-swatch {
-        width: 14px;
-        height: 14px;
-        border-radius: 4px;
-        display: inline-block;
+    /* ── Stats Mini Box ── */
+    .stats-mini-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+    .stat-mini-box {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 12px;
+        padding: 10px 12px;
+        text-align: center;
+    }
+    .stat-mini-val {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.25rem;
+        font-weight: 800;
+        line-height: 1.1;
+    }
+    .stat-mini-lbl {
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #7b7ea8;
+        margin-top: 4px;
+    }
+    .text-primary { color: #818cf8 !important; }
+    .text-success { color: #34d399 !important; }
+    .text-info { color: #38bdf8 !important; }
+    .text-warning { color: #fbbf24 !important; }
+    .text-danger { color: #f87171 !important; }
+
+    /* ── Tips Card ── */
+    .card-studio-tips {
+        background: rgba(108, 71, 255, 0.05);
+        border: 1px dashed rgba(108, 71, 255, 0.25);
+        border-radius: 14px;
+        padding: 14px 16px;
+    }
+    .tips-header {
+        font-size: 0.78rem;
+        color: #c4b5fd;
+        margin-bottom: 8px;
+    }
+    .tips-list {
+        padding-left: 18px;
+        margin: 0;
+        font-size: 0.73rem;
+        color: #94a3b8;
+        line-height: 1.45;
+    }
+    .tips-list li { margin-bottom: 4px; }
+    .tips-list strong { color: #e2e8f0; }
+
+    /* ── Canvas Toolbar ── */
+    .canvas-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 20px;
+        background: rgba(17, 18, 37, 0.85);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .toolbar-left, .toolbar-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    .control-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .control-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #cbd5e1;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .studio-select {
+        background: #0f1123;
+        border: 1px solid rgba(108, 71, 255, 0.3);
+        color: #fff;
+        font-size: 0.76rem;
+        font-weight: 600;
+        border-radius: 8px;
+        padding: 5px 10px;
+        outline: none;
+        cursor: pointer;
+        transition: border-color 0.2s;
+    }
+    .studio-select:focus {
+        border-color: #6c47ff;
     }
 
-    /* Grid Workspace Outer */
+    .grid-stats-pill {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(108, 71, 255, 0.12);
+        border: 1px solid rgba(108, 71, 255, 0.25);
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #c4b5fd;
+    }
+    .pulse-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #00ff94;
+        box-shadow: 0 0 8px #00ff94;
+    }
+
+    .zoom-controls {
+        display: flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 2px 4px;
+    }
+    .btn-zoom {
+        background: transparent;
+        border: none;
+        color: #cbd5e1;
+        width: 26px;
+        height: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.15s;
+    }
+    .btn-zoom:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+    }
+    .zoom-level {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #fff;
+        padding: 0 6px;
+        min-width: 44px;
+        text-align: center;
+    }
+    .btn-zoom-reset {
+        background: rgba(108, 71, 255, 0.2);
+        border: none;
+        color: #c4b5fd;
+        font-size: 0.65rem;
+        font-weight: 700;
+        padding: 3px 6px;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-left: 2px;
+    }
+    .btn-zoom-reset:hover {
+        background: rgba(108, 71, 255, 0.4);
+        color: #fff;
+    }
+
+    /* ── Canvas Blueprint Workspace ── */
     .grid-workspace-outer {
         width: 100%;
-        max-height: 620px;
+        min-height: 520px;
+        max-height: 680px;
         overflow: auto;
-        background: #0b0f19;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 16px;
-        padding: 24px;
+        background: radial-gradient(circle at center, #111628 0%, #080c16 100%);
+        padding: 28px;
         position: relative;
-        box-shadow: inset 0 0 40px rgba(0,0,0,0.6);
         display: flex;
         justify-content: center;
         align-items: flex-start;
+        box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+    }
+    .grid-workspace-outer::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+    .grid-workspace-outer::-webkit-scrollbar-thumb {
+        background: rgba(108, 71, 255, 0.35);
+        border-radius: 999px;
+    }
+    .grid-workspace-outer::-webkit-scrollbar-track {
+        background: rgba(0,0,0,0.2);
     }
 
-    /* Grid Container */
+    .grid-canvas-board {
+        display: flex;
+        flex-direction: column;
+        transform-origin: top center;
+        transition: transform 0.15s ease-out;
+        user-select: none;
+        padding: 12px;
+        background: rgba(17, 24, 39, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+    }
+
+    /* Coordinate Rulers */
+    .grid-ruler-x {
+        display: grid;
+        gap: 3px;
+        margin-left: 28px;
+        margin-bottom: 4px;
+    }
+    .ruler-x-item {
+        width: 38px;
+        text-align: center;
+        font-size: 0.58rem;
+        font-weight: 700;
+        color: #475569;
+    }
+    .grid-ruler-body {
+        display: flex;
+        gap: 4px;
+    }
+    .grid-ruler-y {
+        display: grid;
+        gap: 3px;
+        width: 24px;
+    }
+    .ruler-y-item {
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: 4px;
+        font-size: 0.58rem;
+        font-weight: 700;
+        color: #475569;
+    }
+
+    /* ── Grid Container & Cells ── */
     .grid-container {
         display: grid;
         gap: 3px;
-        background: rgba(255, 255, 255, 0.03);
+        background: rgba(0, 0, 0, 0.4);
         padding: 8px;
-        border-radius: 14px;
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        transform-origin: top center;
-        transition: transform 0.2s ease;
-        user-select: none;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
     }
 
-    /* Individual Grid Cell (Tile) */
     .grid-tile {
         width: 38px;
         height: 38px;
         border-radius: 6px;
         background: rgba(255, 255, 255, 0.02);
-        border: 1px dashed rgba(255, 255, 255, 0.1);
+        border: 1px dashed rgba(255, 255, 255, 0.08);
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         cursor: pointer;
         position: relative;
-        transition: all 0.15s ease;
+        transition: all 0.12s ease;
         font-size: 0.62rem;
         font-weight: 800;
         color: #fff;
     }
-
     .grid-tile:hover {
-        border-color: #6c47ff;
-        background: rgba(108, 71, 255, 0.25);
-        transform: scale(1.08);
-        z-index: 10;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        border-color: #00d8ff;
+        background: rgba(0, 216, 255, 0.2);
+        transform: scale(1.1);
+        z-index: 20;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.5);
     }
 
     /* Tile States */
@@ -530,17 +1164,17 @@
     .tile-booth-small {
         background: linear-gradient(135deg, #0369a1, #0284c7);
         border: 1px solid #38bdf8;
-        box-shadow: 0 2px 8px rgba(2, 132, 199, 0.3);
+        box-shadow: 0 2px 8px rgba(2, 132, 199, 0.35);
     }
     .tile-booth-medium {
         background: linear-gradient(135deg, #5b21b6, #7c3aed);
         border: 1px solid #a78bfa;
-        box-shadow: 0 2px 8px rgba(124, 58, 237, 0.3);
+        box-shadow: 0 2px 8px rgba(124, 58, 237, 0.35);
     }
     .tile-booth-large {
         background: linear-gradient(135deg, #b45309, #f59e0b);
         border: 1px solid #fcd34d;
-        box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+        box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
     }
     .tile-dining_table {
         background: #713f12;
@@ -572,13 +1206,12 @@
         overflow: hidden;
         text-overflow: ellipsis;
         text-align: center;
-    }
-
-    .tile-icon-mini {
-        font-size: 0.75rem;
         line-height: 1;
     }
-
+    .tile-icon-mini {
+        font-size: 0.72rem;
+        line-height: 1;
+    }
     .tile-status-dot {
         position: absolute;
         top: 2px;
@@ -587,8 +1220,225 @@
         height: 5px;
         border-radius: 50%;
     }
-    .status-avail-dot { background: #10b981; box-shadow: 0 0 4px #10b981; }
+    .status-avail-dot { background: #10b981; box-shadow: 0 0 5px #10b981; }
     .status-occ-dot { background: #ef4444; }
+
+    /* ── Canvas Footer Legend ── */
+    .canvas-footer-legend {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 20px;
+        background: rgba(17, 18, 37, 0.9);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .legend-items {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        font-size: 0.74rem;
+        color: #94a3b8;
+    }
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        padding: 2px 6px;
+        border-radius: 6px;
+        transition: background 0.15s;
+    }
+    .legend-item:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+    }
+    .legend-swatch {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        display: inline-block;
+    }
+    .legend-status-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.72rem;
+    }
+    .badge-status-avail { color: #34d399; font-weight: 600; }
+    .badge-status-occ { color: #f87171; font-weight: 600; }
+
+    /* ── Standalone Native Modals ── */
+    .studio-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.75);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        animation: modal-fade-in 0.2s ease-out;
+    }
+    @keyframes modal-fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    .studio-modal-box {
+        background: #13172e;
+        border: 1px solid rgba(108, 71, 255, 0.35);
+        border-radius: 20px;
+        width: 100%;
+        max-width: 520px;
+        box-shadow: 0 25px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(108, 71, 255, 0.2);
+        overflow: hidden;
+        animation: modal-scale-up 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes modal-scale-up {
+        from { transform: scale(0.92); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+    .modal-box-3d {
+        max-width: 1050px;
+    }
+    .studio-modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 24px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.02);
+    }
+    .modal-icon-badge {
+        font-size: 1.5rem;
+    }
+    .studio-modal-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #fff;
+        margin: 0;
+    }
+    .studio-modal-sub {
+        font-size: 0.72rem;
+        color: #7b7ea8;
+        margin: 0;
+    }
+    .studio-modal-close {
+        background: transparent;
+        border: none;
+        color: #94a3b8;
+        font-size: 1.6rem;
+        line-height: 1;
+        cursor: pointer;
+        padding: 0 4px;
+        border-radius: 6px;
+        transition: all 0.15s;
+    }
+    .studio-modal-close:hover {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.1);
+    }
+    .studio-modal-body {
+        padding: 24px;
+    }
+    .studio-modal-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Form inputs */
+    .form-group-studio {
+        display: flex;
+        flex-direction: column;
+    }
+    .form-label-studio {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #94a3b8;
+        margin-bottom: 6px;
+    }
+    .form-row-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+    .studio-input {
+        width: 100%;
+        background: #0a0d1c;
+        border: 1px solid rgba(108, 71, 255, 0.25);
+        border-radius: 10px;
+        padding: 9px 12px;
+        font-size: 0.85rem;
+        color: #fff;
+        outline: none;
+        transition: all 0.2s;
+    }
+    .studio-input:focus {
+        border-color: #6c47ff;
+        box-shadow: 0 0 12px rgba(108, 71, 255, 0.35);
+    }
+
+    /* ── 3D Viewport ── */
+    .studio-3d-viewport {
+        position: relative;
+        width: 100%;
+        height: 540px;
+        background: #090d16;
+    }
+    .floating-3d-helper {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        background: rgba(15, 23, 42, 0.85);
+        backdrop-filter: blur(10px);
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        color: #e2e8f0;
+        border: 1px solid rgba(255,255,255,0.1);
+        pointer-events: none;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+    }
+    .floating-camera-presets {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        display: flex;
+        gap: 6px;
+    }
+    .btn-preset {
+        background: rgba(15, 23, 42, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #cbd5e1;
+        font-size: 0.74rem;
+        font-weight: 600;
+        padding: 5px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.15s;
+    }
+    .btn-preset:hover {
+        background: rgba(108, 71, 255, 0.25);
+        border-color: #6c47ff;
+        color: #fff;
+    }
+    .btn-preset.active {
+        background: #6c47ff;
+        border-color: #8b5cf6;
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(108, 71, 255, 0.4);
+    }
 </style>
 
 <!-- Three.js CDN for Admin 3D Live Preview -->
@@ -609,20 +1459,80 @@
 
     // Document Ready
     document.addEventListener('DOMContentLoaded', () => {
+        renderRulers();
         renderGrid();
         updateStats();
 
-        // Mouse drag listeners
-        document.addEventListener('mouseup', () => {
+        // Mouse drag listeners on window
+        window.addEventListener('mouseup', () => {
             isMouseDown = false;
+        });
+
+        // Keyboard shortcuts
+        window.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+            if (e.key === 'r' || e.key === 'R') {
+                const btn = document.querySelector('[data-tool="road"]');
+                if (btn) btn.click();
+            } else if (e.key === 'e' || e.key === 'E') {
+                const btn = document.querySelector('[data-tool="empty"]');
+                if (btn) btn.click();
+            } else if (e.key === 's' && (e.ctrlKey || e.metaKey)) {
+                e.preventDefault();
+                saveFloorPlan();
+            }
         });
     });
 
     // Pilih Alat Aktif
-    function selectTool(toolName, btnElement) {
+    function selectTool(toolName, btnElement, icon, title, desc) {
         currentTool = toolName;
-        document.querySelectorAll('.tool-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tool-card').forEach(btn => btn.classList.remove('active'));
         if (btnElement) btnElement.classList.add('active');
+
+        // Update HUD
+        if (icon) document.getElementById('activeToolIcon').textContent = icon;
+        if (title) document.getElementById('activeToolTitle').textContent = title;
+        if (desc) document.getElementById('activeToolDesc').textContent = desc;
+
+        // Set appropriate class on icon
+        const iconEl = document.getElementById('activeToolIcon');
+        iconEl.className = 'hud-icon';
+        if (toolName === 'road') iconEl.classList.add('bg-road');
+        else if (toolName === 'entrance') iconEl.classList.add('bg-entrance');
+        else if (toolName === 'booth_small') iconEl.classList.add('bg-tk');
+        else if (toolName === 'booth_medium') iconEl.classList.add('bg-ts');
+        else if (toolName === 'booth_large') iconEl.classList.add('bg-tb');
+        else if (toolName === 'dining_table') iconEl.classList.add('bg-dining');
+        else if (toolName === 'stage') iconEl.classList.add('bg-stage');
+        else if (toolName === 'toilet') iconEl.classList.add('bg-toilet');
+        else if (toolName === 'wastafel') iconEl.classList.add('bg-wastafel');
+        else if (toolName === 'cashier') iconEl.classList.add('bg-cashier');
+        else if (toolName === 'empty') iconEl.classList.add('bg-eraser');
+    }
+
+    // Render Coordinate Rulers
+    function renderRulers() {
+        const rulerX = document.getElementById('gridRulerX');
+        const rulerY = document.getElementById('gridRulerY');
+        if (!rulerX || !rulerY) return;
+
+        rulerX.style.gridTemplateColumns = `repeat(${gridCols}, 38px)`;
+        rulerX.innerHTML = '';
+        for (let x = 0; x < gridCols; x++) {
+            const span = document.createElement('div');
+            span.className = 'ruler-x-item';
+            span.textContent = x;
+            rulerX.appendChild(span);
+        }
+
+        rulerY.innerHTML = '';
+        for (let y = 0; y < gridRows; y++) {
+            const span = document.createElement('div');
+            span.className = 'ruler-y-item';
+            span.textContent = y;
+            rulerY.appendChild(span);
+        }
     }
 
     // Render 2D Grid
@@ -650,6 +1560,7 @@
                 cell.className = 'grid-tile';
                 cell.dataset.x = x;
                 cell.dataset.y = y;
+                cell.title = `Petak (${x}, ${y})`;
 
                 if (tile) {
                     applyTileStyle(cell, tile);
@@ -657,6 +1568,7 @@
 
                 // Event Listeners for Painting
                 cell.addEventListener('mousedown', (e) => {
+                    if (e.button !== 0) return; // Only left click
                     e.preventDefault();
                     isMouseDown = true;
                     handleCellAction(cell, x, y);
@@ -682,60 +1594,75 @@
     }
 
     function applyTileStyle(cell, tile) {
-        // Reset classes
         cell.className = 'grid-tile';
         cell.innerHTML = '';
 
-        if (!tile || tile.type === 'empty') return;
+        if (!tile || tile.type === 'empty') {
+            cell.title = `Petak (${cell.dataset.x}, ${cell.dataset.y}) - Kosong`;
+            return;
+        }
 
         let icon = '';
         let label = tile.code || tile.label || '';
+        let typeName = 'Objek';
 
         switch (tile.type) {
             case 'road':
                 cell.classList.add('tile-road');
                 icon = '🚶';
+                typeName = 'Jalan Utama';
                 break;
             case 'entrance':
                 cell.classList.add('tile-entrance');
                 icon = '🚪';
                 label = 'GATE';
+                typeName = 'Pintu Masuk';
                 break;
             case 'booth':
             case 'booth_small':
                 cell.classList.add('tile-booth-small');
                 icon = '🏪';
+                typeName = `Booth TK (${label})`;
                 break;
             case 'booth_medium':
                 cell.classList.add('tile-booth-medium');
                 icon = '🏪';
+                typeName = `Booth TS (${label})`;
                 break;
             case 'booth_large':
                 cell.classList.add('tile-booth-large');
                 icon = '🏪';
+                typeName = `Booth TB (${label})`;
                 break;
             case 'dining_table':
                 cell.classList.add('tile-dining_table');
                 icon = '🪑';
+                typeName = 'Meja Makan';
                 break;
             case 'stage':
                 cell.classList.add('tile-stage');
                 icon = '🎤';
                 label = 'STAGE';
+                typeName = 'Panggung Live';
                 break;
             case 'toilet':
                 cell.classList.add('tile-toilet');
                 icon = '🚻';
+                typeName = 'Toilet';
                 break;
             case 'wastafel':
                 cell.classList.add('tile-wastafel');
                 icon = '🚰';
+                typeName = 'Wastafel';
                 break;
             case 'cashier':
                 cell.classList.add('tile-cashier');
                 icon = '💳';
+                typeName = 'Kasir Pusat';
                 break;
         }
+
+        cell.title = `Petak (${cell.dataset.x}, ${cell.dataset.y}) — ${typeName}`;
 
         if (label) {
             cell.innerHTML = `<span class="tile-icon-mini">${icon}</span><span class="tile-label">${label}</span>`;
@@ -845,7 +1772,7 @@
         return `${prefix} ${tilesData.length + 1}`;
     }
 
-    // Modal Inspector
+    // Modal Inspector (Native Standalone)
     function openTileInspector(x, y) {
         const tile = tilesData.find(t => t.x === x && t.y === y);
         if (!tile) return;
@@ -859,12 +1786,19 @@
         document.getElementById('editTileStatus').value = tile.status || 'Kosong';
         document.getElementById('editTileDesc').value = tile.desc || '';
 
+        document.getElementById('modalTileCoords').textContent = `Koordinat Petak (${x}, ${y})`;
+
         // Match with select
         const select = document.getElementById('editSlotSelect');
         select.value = tile.code || '';
 
-        const modal = new bootstrap.Modal(document.getElementById('tileInspectorModal'));
-        modal.show();
+        const modal = document.getElementById('tileInspectorModal');
+        if (modal) modal.style.display = 'flex';
+    }
+
+    function closeTileInspector() {
+        const modal = document.getElementById('tileInspectorModal');
+        if (modal) modal.style.display = 'none';
     }
 
     function handleOfficialSlotSelect(slotCode) {
@@ -900,10 +1834,7 @@
             }
         }
 
-        const modalEl = document.getElementById('tileInspectorModal');
-        const modal = bootstrap.Modal.getInstance(modalEl);
-        if (modal) modal.hide();
-
+        closeTileInspector();
         updateStats();
     }
 
@@ -920,16 +1851,13 @@
             }
         }
 
-        const modalEl = document.getElementById('tileInspectorModal');
-        const modal = bootstrap.Modal.getInstance(modalEl);
-        if (modal) modal.hide();
-
+        closeTileInspector();
         updateStats();
     }
 
     // Zoom Controls
     function adjustGridZoom(delta) {
-        gridZoom = Math.min(Math.max(0.5, gridZoom + delta), 1.8);
+        gridZoom = Math.min(Math.max(0.5, gridZoom + delta), 1.6);
         applyZoom();
     }
 
@@ -939,9 +1867,9 @@
     }
 
     function applyZoom() {
-        const grid = document.getElementById('floorPlanGrid');
-        if (grid) {
-            grid.style.transform = `scale(${gridZoom})`;
+        const board = document.getElementById('canvasBoardContainer');
+        if (board) {
+            board.style.transform = `scale(${gridZoom})`;
         }
         document.getElementById('zoomLabel').textContent = `${Math.round(gridZoom * 100)}%`;
     }
@@ -951,19 +1879,51 @@
         const parts = dimStr.split('x');
         gridCols = parseInt(parts[0]);
         gridRows = parseInt(parts[1]);
+        renderRulers();
+        renderGrid();
+    }
+
+    function clearAllTiles() {
+        if (!confirm('Apakah Anda yakin ingin mengosongkan semua petak di denah ini?')) return;
+        tilesData = [];
         renderGrid();
     }
 
     function updateStats() {
         const totalTiles = tilesData.length;
         const totalBooths = tilesData.filter(t => t.type && (t.type === 'booth' || t.type.startsWith('booth_'))).length;
+        const totalAvailBooths = tilesData.filter(t => (t.type === 'booth' || t.type.startsWith('booth_')) && t.status === 'Kosong').length;
+        const totalTables = tilesData.filter(t => t.type === 'dining_table').length;
 
         document.getElementById('gridTileCountBadge').textContent = `${totalTiles} Petak Terisi`;
-        document.getElementById('totalBoothsCount').textContent = totalBooths;
+        document.getElementById('statTileCount').textContent = totalTiles;
+        document.getElementById('statBoothCount').textContent = totalBooths;
+        document.getElementById('statAvailBoothCount').textContent = totalAvailBooths;
+        document.getElementById('statTableCount').textContent = totalTables;
+    }
+
+    // Toast helpers
+    function showToast(msg) {
+        const toast = document.getElementById('saveToastAlert');
+        document.getElementById('toastMessage').textContent = msg;
+        toast.style.display = 'flex';
+        setTimeout(() => { closeToast(); }, 4000);
+    }
+
+    function closeToast() {
+        const toast = document.getElementById('saveToastAlert');
+        if (toast) toast.style.display = 'none';
     }
 
     // Save Floor Plan via AJAX
     function saveFloorPlan() {
+        const saveBtn = document.getElementById('btnSaveDenah');
+        const saveTxt = document.getElementById('saveBtnText');
+        const origText = saveTxt.textContent;
+
+        saveTxt.textContent = 'Menyimpan...';
+        saveBtn.style.opacity = '0.7';
+
         const payload = {
             _token: '{{ csrf_token() }}',
             grid_width: gridCols,
@@ -982,14 +1942,15 @@
         })
         .then(res => res.json())
         .then(data => {
+            saveTxt.textContent = origText;
+            saveBtn.style.opacity = '1';
             if (data.success) {
-                const toast = document.getElementById('saveToastAlert');
-                document.getElementById('toastMessage').textContent = data.message || 'Denah berhasil disimpan!';
-                toast.style.display = 'flex';
-                setTimeout(() => { toast.style.display = 'none'; }, 4000);
+                showToast(data.message || 'Denah berhasil disimpan!');
             }
         })
         .catch(err => {
+            saveTxt.textContent = origText;
+            saveBtn.style.opacity = '1';
             console.error('Save error:', err);
             alert('Gagal menyimpan denah: ' + err.message);
         });
@@ -1014,12 +1975,14 @@
                 gridCols = data.floor_plan.grid_width || 24;
                 gridRows = data.floor_plan.grid_height || 16;
                 tilesData = data.floor_plan.layout_data || [];
-                renderGrid();
+                
+                // update select
+                const sel = document.getElementById('gridSizeSelect');
+                if (sel) sel.value = `${gridCols}x${gridRows}`;
 
-                const toast = document.getElementById('saveToastAlert');
-                document.getElementById('toastMessage').textContent = data.message;
-                toast.style.display = 'flex';
-                setTimeout(() => { toast.style.display = 'none'; }, 4000);
+                renderRulers();
+                renderGrid();
+                showToast(data.message || 'Denah berhasil di-reset ke default.');
             }
         })
         .catch(err => {
@@ -1029,18 +1992,24 @@
     }
 
     // =========================================================================
-    // 🌐 ADMIN THREE.JS 3D LIVE PREVIEW
+    // 🌐 ADMIN THREE.JS 3D LIVE PREVIEW (Native Standalone Modal)
     // =========================================================================
     let adminScene, adminCamera, adminRenderer, adminControls;
     let adminAnimationId = null;
 
     function open3DPreviewModal() {
-        const modal = new bootstrap.Modal(document.getElementById('live3DPreviewModal'));
-        modal.show();
+        const modal = document.getElementById('live3DPreviewModal');
+        if (modal) modal.style.display = 'flex';
 
         setTimeout(() => {
             initAdmin3DScene();
-        }, 200);
+        }, 150);
+    }
+
+    function close3DPreviewModal() {
+        const modal = document.getElementById('live3DPreviewModal');
+        if (modal) modal.style.display = 'none';
+        if (adminAnimationId) cancelAnimationFrame(adminAnimationId);
     }
 
     function initAdmin3DScene() {
@@ -1048,8 +2017,8 @@
         const canvas = document.getElementById('adminPreviewCanvas');
         if (!wrapper || !canvas) return;
 
-        const width = wrapper.clientWidth;
-        const height = wrapper.clientHeight;
+        const width = wrapper.clientWidth || 900;
+        const height = wrapper.clientHeight || 540;
 
         if (adminAnimationId) cancelAnimationFrame(adminAnimationId);
 
@@ -1060,7 +2029,7 @@
 
         // 2. Camera
         adminCamera = new THREE.PerspectiveCamera(45, width / height, 0.5, 500);
-        adminCamera.position.set(0, 32, 38);
+        adminCamera.position.set(0, 34, 40);
 
         // 3. Renderer
         adminRenderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
@@ -1205,14 +2174,18 @@
         });
     }
 
-    function setAdmin3DCamera(viewType) {
+    function setAdmin3DCamera(viewType, btnEl) {
+        if (btnEl) {
+            document.querySelectorAll('.btn-preset').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+        }
         if (!adminCamera || !adminControls) return;
         if (viewType === 'iso') {
-            adminCamera.position.set(0, 32, 38);
+            adminCamera.position.set(0, 34, 40);
         } else if (viewType === 'top') {
-            adminCamera.position.set(0, 50, 0.1);
+            adminCamera.position.set(0, 52, 0.1);
         } else if (viewType === 'front') {
-            adminCamera.position.set(0, 8, 32);
+            adminCamera.position.set(0, 8, 34);
         }
         adminControls.target.set(0, 0, 0);
     }
