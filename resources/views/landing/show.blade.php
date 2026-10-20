@@ -15,13 +15,22 @@
         }
         $isOpen = $tenant->is_open ?? false;
         $isWaActive = $tenant->is_wa_active ?? true;
+
+        // Inisial avatar cadangan jika foto tidak ada / gagal load
+        $tenantName = trim($tenant->nama_tenant ?? 'Tenant');
+        $words = preg_split('/\s+/', $tenantName);
+        if (count($words) >= 2) {
+            $initials = strtoupper(mb_substr($words[0], 0, 1) . mb_substr($words[1], 0, 1));
+        } else {
+            $initials = strtoupper(mb_substr($tenantName, 0, 2));
+        }
     @endphp
 
     <div class="tenant-detail-page-3d">
         <div class="container">
 
-            <!-- Breadcrumb Modern -->
-            <nav aria-label="breadcrumb" class="breadcrumb-3d reveal">
+            <!-- Breadcrumb Modern (Desktop) -->
+            <nav aria-label="breadcrumb" class="breadcrumb-3d reveal d-none d-md-block">
                 <ol class="breadcrumb-list-3d">
                     <li class="breadcrumb-item-3d">
                         <a href="{{ route('daftar.tenant') }}">
@@ -33,108 +42,139 @@
                 </ol>
             </nav>
 
-            <!-- Tenant Header Card Modern Mobile & Desktop -->
-            <div class="tenant-header-card-3d {{ !$isOpen ? 'closed-mode-header-3d' : '' }} reveal-3d">
-                <div class="card-bg-3d"></div>
+            <!-- Tenant Hero Showcase Card (Modern Redesign) -->
+            <div class="tenant-hero-card {{ !$isOpen ? 'is-closed' : '' }} reveal-3d">
 
-                {{-- Mobile App Quick Header Action (Back Button & WhatsApp Icon) --}}
-                <div class="d-flex d-md-none justify-content-between align-items-center mb-3 mobile-top-nav-bar">
-                    <a href="{{ route('daftar.tenant') }}" class="mobile-app-circle-btn" onclick="if (document.referrer && document.referrer.includes(window.location.host)) { history.back(); return false; }" title="Kembali ke Daftar Tenant">
-                        <i class="bi bi-chevron-left"></i>
-                        <span>Kembali</span>
-                    </a>
-                    <span class="status-pill-3d {{ $isOpen ? 'pill-open-3d' : 'pill-closed-3d' }} m-0">
-                        <i class="bi {{ $isOpen ? 'bi-shop' : 'bi-lock-fill' }}"></i>
-                        {{ $isOpen ? 'BUKA' : 'TUTUP' }}
-                    </span>
-                    @if($rawPhone && $isWaActive)
-                        <a href="https://wa.me/{{ $phone }}?text=Halo,%20apakah%20toko%20sudah%20buka?" target="_blank" class="mobile-app-circle-btn whatsapp" title="Chat WhatsApp">
-                            <i class="bi bi-whatsapp"></i>
+                <!-- 1. Hero Cover Banner with Mesh Gradient -->
+                <div class="tenant-cover-banner">
+                    <div class="cover-mesh-bg"></div>
+                    <div class="cover-pattern-grid"></div>
+                    <div class="cover-gradient-overlay"></div>
+
+                    <!-- Top Navigation Bar inside Cover -->
+                    <div class="cover-top-bar">
+                        <a href="{{ route('daftar.tenant') }}" class="glass-nav-btn" onclick="if (document.referrer && document.referrer.includes(window.location.host)) { history.back(); return false; }" title="Kembali ke Daftar Tenant">
+                            <i class="bi bi-chevron-left"></i>
+                            <span>Kembali</span>
                         </a>
-                    @else
-                        <div style="width: 38px;"></div>
-                    @endif
-                </div>
 
-                <div class="row g-3 g-md-4 align-items-center position-relative">
-
-                    <!-- Tenant Logo -->
-                    <div class="col-md-3 text-center">
-                        <div class="tenant-logo-3d">
-                            <div class="logo-wrapper-3d">
-                                @if ($tenant->foto_tenant_path)
-                                    <a href="{{ asset('storage/' . $tenant->foto_tenant_path) }}"
-                                        data-lightbox="tenant-gallery" data-title="{{ $tenant->nama_tenant }}">
-                                        <img src="{{ asset('storage/' . $tenant->foto_tenant_path) }}"
-                                            alt="{{ $tenant->nama_tenant }} Logo">
-                                    </a>
-                                @else
-                                    <div class="logo-placeholder-3d">
-                                        <i class="bi bi-shop"></i>
-                                    </div>
-                                @endif
-                            </div>
-                            <div class="{{ $isOpen ? 'logo-ring-3d' : 'logo-ring-closed-3d' }}"></div>
-                        </div>
-                    </div>
-
-                    <!-- Tenant Info -->
-                    <div class="col-md-9 text-center text-md-start">
-                        <div class="d-none d-md-flex align-items-center gap-3 mb-2 flex-wrap">
-                            <h1 class="tenant-title-detail-3d mb-0">{{ $tenant->nama_tenant }}</h1>
-                            <span class="status-pill-3d {{ $isOpen ? 'pill-open-3d' : 'pill-closed-3d' }}">
-                                <i class="bi {{ $isOpen ? 'bi-shop' : 'bi-lock-fill' }}"></i>
-                                {{ $isOpen ? 'BUKA' : 'TUTUP' }}
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="status-badge-glass {{ $isOpen ? 'is-open' : 'is-closed' }}">
+                                <span class="status-pulse-dot"></span>
+                                <span>{{ $isOpen ? 'BUKA' : 'TUTUP' }}</span>
                             </span>
-                        </div>
 
-                        {{-- Mobile Title --}}
-                        <div class="d-md-none mb-1">
-                            <h1 class="tenant-title-detail-3d mb-1">{{ $tenant->nama_tenant }}</h1>
-                        </div>
-
-                        <div class="tenant-badges-3d mt-2 mt-md-3 justify-content-center justify-content-md-start">
-                            <span class="info-badge-3d badge-indigo">
-                                <i class="bi bi-tag-fill"></i>
-                                <span>{{ $tenant->kode_tenant }}</span>
-                            </span>
-                            @if($tenant->nama_pemilik)
-                                <span class="info-badge-3d badge-emerald">
-                                    <i class="bi bi-person-fill"></i>
-                                    <span>{{ $tenant->nama_pemilik }}</span>
-                                </span>
-                            @endif
-                            <span class="info-badge-3d badge-amber">
-                                <i class="bi bi-star-fill"></i>
-                                <span>4.8 Rating</span>
-                            </span>
-                        </div>
-
-                        <p class="tenant-description-3d mx-auto mx-md-0">
-                            @if ($isOpen)
-                                Menyajikan berbagai menu andalan dengan bahan-bahan segar. Pesan sekarang!
-                            @else
-                                <span class="text-rose fw-bold">Saat ini toko sedang tutup.</span> Silakan cek kembali nanti
-                                atau hubungi pemilik untuk info jam buka.
-                            @endif
-                        </p>
-
-                        <div class="d-flex gap-2 flex-wrap justify-content-center justify-content-md-start">
-                            <a href="{{ route('daftar.tenant') }}" class="btn-back-3d" onclick="if (document.referrer && document.referrer.includes(window.location.host)) { history.back(); return false; }">
-                                <i class="bi bi-arrow-left"></i>
-                                <span>Kembali</span>
-                            </a>
                             @if($rawPhone && $isWaActive)
-                                <a href="https://wa.me/{{ $phone }}?text=Halo,%20apakah%20toko%20sudah%20buka?"
-                                    target="_blank" class="btn-contact-3d flex-grow-1 flex-md-grow-0">
+                                <a href="https://wa.me/{{ $phone }}?text=Halo%20{{ urlencode($tenant->nama_tenant) }},%20apakah%20toko%20sudah%20buka?" target="_blank" class="glass-nav-btn wa-glass-btn" title="Chat WhatsApp">
                                     <i class="bi bi-whatsapp"></i>
-                                    <span>Hubungi Penjual</span>
                                 </a>
                             @endif
                         </div>
                     </div>
-
                 </div>
+
+                <!-- 2. Profile Content Area -->
+                <div class="tenant-profile-content">
+                    <div class="row align-items-center">
+
+                        <!-- Left: Avatar Column -->
+                        <div class="col-md-auto text-center">
+                            <div class="tenant-avatar-wrapper">
+                                <div class="tenant-avatar-frame">
+                                    @if ($tenant->foto_tenant_path)
+                                        <a href="{{ asset('storage/' . $tenant->foto_tenant_path) }}"
+                                            data-lightbox="tenant-gallery" data-title="{{ $tenant->nama_tenant }}" class="tenant-avatar-link">
+                                            <img src="{{ asset('storage/' . $tenant->foto_tenant_path) }}"
+                                                alt="{{ $tenant->nama_tenant }}"
+                                                class="tenant-avatar-img"
+                                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                            <div class="tenant-avatar-fallback" style="display: none;">
+                                                <span class="fallback-initials">{{ $initials }}</span>
+                                                <i class="bi bi-shop fallback-subicon"></i>
+                                            </div>
+                                        </a>
+                                    @else
+                                        <div class="tenant-avatar-fallback">
+                                            <span class="fallback-initials">{{ $initials }}</span>
+                                            <i class="bi bi-shop fallback-subicon"></i>
+                                        </div>
+                                    @endif
+                                    <span class="avatar-status-dot {{ $isOpen ? 'online' : 'offline' }}" title="{{ $isOpen ? 'Tenant Sedang Buka' : 'Tenant Sedang Tutup' }}"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Identity & Meta Column -->
+                        <div class="col-md text-center text-md-start">
+                            <div class="tenant-heading-wrap d-flex align-items-center justify-content-center justify-content-md-start gap-2 flex-wrap mb-2">
+                                <h1 class="tenant-name-heading mb-0">{{ $tenant->nama_tenant }}</h1>
+                                <span class="badge-verified" title="Tenant Resmi Pakuan Food Court">
+                                    <i class="bi bi-patch-check-fill text-primary"></i>
+                                    <span class="d-none d-sm-inline">Resmi</span>
+                                </span>
+                                <span class="status-pill-desktop d-none d-md-inline-flex {{ $isOpen ? 'pill-open' : 'pill-closed' }}">
+                                    <i class="bi {{ $isOpen ? 'bi-shop' : 'bi-lock-fill' }}"></i>
+                                    {{ $isOpen ? 'Buka Sekarang' : 'Sedang Tutup' }}
+                                </span>
+                            </div>
+
+                            <!-- Meta Chips Strip -->
+                            <div class="tenant-meta-strip d-flex align-items-center justify-content-center justify-content-md-start flex-wrap gap-2 mb-3">
+                                <span class="meta-chip chip-stand">
+                                    <i class="bi bi-tag-fill"></i>
+                                    <span>Stand <strong>{{ $tenant->kode_tenant }}</strong></span>
+                                </span>
+                                @if($tenant->nama_pemilik)
+                                    <span class="meta-chip chip-owner">
+                                        <i class="bi bi-person-fill"></i>
+                                        <span>{{ $tenant->nama_pemilik }}</span>
+                                    </span>
+                                @endif
+                                <span class="meta-chip chip-rating">
+                                    <i class="bi bi-star-fill text-warning"></i>
+                                    <span>4.8 Rating</span>
+                                </span>
+                                <span class="meta-chip chip-location d-none d-sm-inline-flex">
+                                    <i class="bi bi-geo-alt-fill text-danger"></i>
+                                    <span>Pakuan Food Court</span>
+                                </span>
+                            </div>
+
+                            <!-- Bio Description -->
+                            <p class="tenant-bio-text mx-auto mx-md-0 mb-3">
+                                @if ($isOpen)
+                                    Menyajikan aneka menu andalan berkualitas dengan bahan-bahan segar setiap hari. Pesan sekarang melalui WhatsApp atau nikmati langsung di tempat!
+                                @else
+                                    <span class="text-danger fw-bold"><i class="bi bi-door-closed-fill me-1"></i> Saat ini tenant sedang tutup.</span> Silakan hubungi pemilik untuk info jam operasional atau jadwal buka selanjutnya.
+                                @endif
+                            </p>
+
+                            <!-- CTA Buttons Row -->
+                            <div class="tenant-cta-row d-flex align-items-center justify-content-center justify-content-md-start flex-wrap gap-2 pt-1">
+                                @if($rawPhone && $isWaActive)
+                                    <a href="https://wa.me/{{ $phone }}?text=Halo%20{{ urlencode($tenant->nama_tenant) }},%20saya%20ingin%20tanya%20menu%20dan%20memesan"
+                                        target="_blank" class="btn-cta-wa">
+                                        <i class="bi bi-whatsapp"></i>
+                                        <span>Hubungi Penjual</span>
+                                    </a>
+                                @endif
+
+                                <a href="#menuCardsContainer" class="btn-cta-menu" onclick="event.preventDefault(); document.getElementById('menuCardsContainer').scrollIntoView({ behavior: 'smooth' });">
+                                    <i class="bi bi-book-half"></i>
+                                    <span>Lihat Menu ({{ $tenant->menus->count() }})</span>
+                                </a>
+
+                                <a href="{{ route('daftar.tenant') }}" class="btn-cta-back d-none d-md-inline-flex" onclick="if (document.referrer && document.referrer.includes(window.location.host)) { history.back(); return false; }">
+                                    <i class="bi bi-arrow-left"></i>
+                                    <span>Kembali</span>
+                                </a>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
             </div>
 
             <!-- Menu Section -->
@@ -576,294 +616,447 @@
         opacity: 0.5;
     }
 
-    /* Header Card 3D */
-    .tenant-header-card-3d {
-        background: linear-gradient(145deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%);
-        border: 1px solid var(--border-light);
-        border-radius: 24px;
-        padding: 2.5rem;
+    /* ========================================================
+       MODERN TENANT HERO CARD & PROFILE SECTION (NEW DESIGN)
+       ======================================================== */
+    .tenant-detail-page-3d {
+        padding: 2rem 0 5rem;
+        background: #f8fafc;
+        min-height: 100vh;
+    }
+
+    .tenant-hero-card {
+        background: #ffffff;
+        border-radius: 26px;
+        border: 1px solid rgba(81, 22, 208, 0.12);
+        box-shadow: 0 16px 45px rgba(81, 22, 208, 0.08), 0 4px 16px rgba(0, 0, 0, 0.03);
+        overflow: hidden;
         margin-bottom: 3rem;
         position: relative;
-        overflow: hidden;
-        backdrop-filter: blur(20px);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .tenant-header-card-3d::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(var(--primary-rgb), 0.5), transparent);
+    .tenant-hero-card:hover {
+        box-shadow: 0 22px 55px rgba(81, 22, 208, 0.13), 0 6px 20px rgba(0, 0, 0, 0.04);
     }
 
-    .card-bg-3d {
-        position: absolute;
-        top: 0;
-        right: 0;
-        width: 50%;
-        height: 100%;
-        background: radial-gradient(ellipse at 100% 50%, rgba(var(--primary-rgb), 0.05) 0%, transparent 70%);
-        border-radius: 0 24px 24px 0;
-        pointer-events: none;
-        z-index: 0;
-    }
-
-    /* Logo */
-    .tenant-logo-3d {
+    /* 1. Hero Cover Banner */
+    .tenant-cover-banner {
+        height: 145px;
         position: relative;
+        background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 30%, #5116d0 60%, #059669 100%);
+        overflow: hidden;
+    }
+
+    .cover-mesh-bg {
+        position: absolute;
+        inset: 0;
+        background: 
+            radial-gradient(circle at 15% 25%, rgba(255, 255, 255, 0.18) 0%, transparent 45%),
+            radial-gradient(circle at 85% 75%, rgba(16, 185, 129, 0.35) 0%, transparent 50%),
+            radial-gradient(circle at 60% 20%, rgba(168, 85, 247, 0.35) 0%, transparent 45%);
+        filter: blur(14px);
+        pointer-events: none;
+    }
+
+    .cover-pattern-grid {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+        background-size: 18px 18px;
+        opacity: 0.6;
+        pointer-events: none;
+    }
+
+    .cover-gradient-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0%, transparent 40%, rgba(0, 0, 0, 0.4) 100%);
+        pointer-events: none;
+    }
+
+    /* Floating Top Navigation Bar inside Cover */
+    .cover-top-bar {
+        position: relative;
+        z-index: 5;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .glass-nav-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 16px;
+        border-radius: 50px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        color: #0f172a !important;
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-decoration: none !important;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+        transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .glass-nav-btn:hover {
+        background: #ffffff;
+        color: #5116d0 !important;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .glass-nav-btn:active {
+        transform: scale(0.95);
+    }
+
+    .glass-nav-btn.wa-glass-btn {
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #25D366;
+        color: #ffffff !important;
+        border-color: rgba(255, 255, 255, 0.5);
+        box-shadow: 0 4px 15px rgba(37, 211, 102, 0.45);
+        font-size: 1.15rem;
+    }
+
+    .glass-nav-btn.wa-glass-btn:hover {
+        background: #20ba59;
+        color: #ffffff !important;
+        transform: scale(1.08);
+    }
+
+    .status-badge-glass {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.6px;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+        text-transform: uppercase;
+    }
+
+    .status-badge-glass.is-open {
+        background: rgba(16, 185, 129, 0.95);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .status-badge-glass.is-closed {
+        background: rgba(239, 68, 68, 0.95);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .status-pulse-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow: 0 0 8px #ffffff;
+        animation: statusPulseAnim 1.8s infinite;
+    }
+
+    @keyframes statusPulseAnim {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    /* 2. Profile Content Area */
+    .tenant-profile-content {
+        padding: 0 2rem 2rem;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Avatar Section */
+    .tenant-avatar-wrapper {
+        position: relative;
+        margin-top: -60px;
+        margin-bottom: 0.75rem;
         display: inline-block;
     }
 
-    .logo-wrapper-3d {
-        width: 150px;
-        height: 150px;
+    .tenant-avatar-frame {
+        width: 118px;
+        height: 118px;
+        border-radius: 50%;
+        background: #ffffff;
+        padding: 4px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.05);
+        position: relative;
+        transition: transform 0.3s ease;
+    }
+
+    .tenant-avatar-link {
+        display: block;
+        width: 100%;
+        height: 100%;
         border-radius: 50%;
         overflow: hidden;
-        background: rgba(30, 41, 59, 0.8);
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
-        padding: 6px;
         position: relative;
-        z-index: 2;
-        transition: all 0.4s ease;
-        border: 2px solid var(--border-light);
     }
 
-    .tenant-header-card-3d:hover .logo-wrapper-3d {
-        transform: scale(1.05);
-        box-shadow: 0 12px 40px rgba(var(--primary-rgb), 0.25);
-    }
-
-    .logo-wrapper-3d img {
+    .tenant-avatar-img {
         width: 100%;
         height: 100%;
         border-radius: 50%;
         object-fit: cover;
+        display: block;
+        background: #f1f5f9;
     }
 
-    .logo-placeholder-3d {
+    .tenant-avatar-fallback {
         width: 100%;
         height: 100%;
         border-radius: 50%;
+        background: linear-gradient(135deg, #5116d0 0%, #7c3aed 50%, #006d37 100%);
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
-        font-size: 3rem;
-        color: var(--text-secondary);
-        background: rgba(30, 41, 59, 0.5);
+        color: #ffffff;
+        box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.35);
+        user-select: none;
     }
 
-    .logo-ring-3d {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 170px;
-        height: 170px;
-        border: 2px dashed rgba(var(--primary-rgb), 0.3);
-        border-radius: 50%;
-        z-index: 1;
-        animation: rotate3d 20s linear infinite;
-    }
-
-    .logo-ring-closed-3d {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 170px;
-        height: 170px;
-        border: 3px solid rgba(239, 68, 68, 0.3);
-        border-radius: 50%;
-        z-index: 1;
-        opacity: 0.5;
-    }
-
-    @keyframes rotate3d {
-        from {
-            transform: translate(-50%, -50%) rotate(0deg);
-        }
-
-        to {
-            transform: translate(-50%, -50%) rotate(360deg);
-        }
-    }
-
-    .closed-mode-header-3d .logo-wrapper-3d img {
-        filter: grayscale(100%);
-        opacity: 0.7;
-    }
-
-    /* Status Pill */
-    .status-pill-3d {
-        padding: 6px 16px;
-        border-radius: 50px;
+    .fallback-initials {
+        font-size: 2.2rem;
         font-weight: 800;
-        font-size: 0.85rem;
+        line-height: 1;
         letter-spacing: 0.5px;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+        font-family: 'Plus Jakarta Sans', var(--bs-font-sans-serif);
+    }
+
+    .fallback-subicon {
+        font-size: 0.9rem;
+        opacity: 0.85;
+        margin-top: 2px;
+    }
+
+    .avatar-status-dot {
+        position: absolute;
+        bottom: 5px;
+        right: 5px;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 3px solid #ffffff;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .avatar-status-dot.online {
+        background: #10b981;
+    }
+
+    .avatar-status-dot.offline {
+        background: #ef4444;
+    }
+
+    /* Headings & Badges */
+    .tenant-name-heading {
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: #0f172a;
+        letter-spacing: -0.02em;
+        line-height: 1.25;
+    }
+
+    .badge-verified {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #2563eb;
+        background: rgba(37, 99, 235, 0.08);
+        padding: 3px 9px;
+        border-radius: 50px;
+        border: 1px solid rgba(37, 99, 235, 0.2);
+    }
+
+    .status-pill-desktop {
         display: inline-flex;
         align-items: center;
         gap: 6px;
+        padding: 4px 13px;
+        border-radius: 50px;
+        font-size: 0.78rem;
+        font-weight: 700;
     }
 
-    .pill-open-3d {
-        background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(5, 150, 105, 0.2) 100%);
-        color: #34d399;
-        border: 1px solid rgba(16, 185, 129, 0.3);
-        box-shadow: 0 0 15px rgba(16, 185, 129, 0.1);
-        animation: pulse-3d-green 2s infinite;
+    .status-pill-desktop.pill-open {
+        background: rgba(16, 185, 129, 0.12);
+        color: #059669;
+        border: 1px solid rgba(16, 185, 129, 0.25);
     }
 
-    .pill-closed-3d {
-        background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(220, 38, 38, 0.2) 100%);
-        color: #f87171;
-        border: 1px solid rgba(239, 68, 68, 0.3);
-        box-shadow: 0 0 15px rgba(239, 68, 68, 0.1);
+    .status-pill-desktop.pill-closed {
+        background: rgba(239, 68, 68, 0.12);
+        color: #dc2626;
+        border: 1px solid rgba(239, 68, 68, 0.25);
     }
 
-    @keyframes pulse-3d-green {
-        0% {
-            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
-        }
-
-        70% {
-            box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
-        }
-
-        100% {
-            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
-        }
+    /* Meta Chips */
+    .tenant-meta-strip {
+        gap: 8px;
     }
 
-    .text-rose {
-        color: #f87171 !important;
-    }
-
-    /* Title & Badges */
-    .tenant-title-detail-3d {
-        font-size: clamp(1.5rem, 4vw, 2.2rem);
-        font-weight: 800;
-        color: var(--text-primary);
-        letter-spacing: -0.02em;
-    }
-
-    .tenant-badges-3d {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.75rem;
-        margin-bottom: 1.5rem;
-    }
-
-    .info-badge-3d {
+    .meta-chip {
         display: inline-flex;
         align-items: center;
-        gap: 0.5rem;
-        padding: 0.5rem 1rem;
+        gap: 6px;
+        padding: 6px 14px;
         border-radius: 50px;
-        font-size: 0.85rem;
+        font-size: 0.82rem;
         font-weight: 600;
-        transition: all 0.3s;
+        transition: all 0.2s ease;
     }
 
-    .info-badge-3d:hover {
+    .meta-chip.chip-stand {
+        background: rgba(81, 22, 208, 0.08);
+        color: #5116d0;
+        border: 1px solid rgba(81, 22, 208, 0.18);
+    }
+
+    .meta-chip.chip-owner {
+        background: rgba(16, 185, 129, 0.08);
+        color: #059669;
+        border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .meta-chip.chip-rating {
+        background: rgba(245, 158, 11, 0.1);
+        color: #b45309;
+        border: 1px solid rgba(245, 158, 11, 0.22);
+    }
+
+    .meta-chip.chip-location {
+        background: #f1f5f9;
+        color: #475569;
+        border: 1px solid #e2e8f0;
+    }
+
+    .meta-chip:hover {
         transform: translateY(-2px);
     }
 
-    .badge-indigo {
-        background: rgba(var(--primary-rgb), 0.1);
-        color: var(--primary-light);
-        border: 1px solid rgba(var(--primary-rgb), 0.15);
+    /* Bio Text */
+    .tenant-bio-text {
+        font-size: 0.94rem;
+        line-height: 1.65;
+        color: #475569;
+        max-width: 680px;
     }
 
-    .badge-emerald {
-        background: rgba(16, 185, 129, 0.1);
-        color: #34d399;
-        border: 1px solid rgba(16, 185, 129, 0.15);
+    /* Action CTA Buttons */
+    .tenant-cta-row {
+        gap: 10px;
     }
 
-    .badge-amber {
-        background: rgba(245, 158, 11, 0.1);
-        color: #fbbf24;
-        border: 1px solid rgba(245, 158, 11, 0.15);
-    }
-
-    .tenant-description-3d {
-        font-size: 1rem;
-        line-height: 1.8;
-        color: var(--text-secondary);
-        margin-bottom: 2rem;
-        max-width: 650px;
-    }
-
-    /* Buttons */
-    .btn-back-3d {
+    .btn-cta-wa {
         display: inline-flex;
         align-items: center;
-        gap: 0.5rem;
-        padding: 0.8rem 1.5rem;
-        background: rgba(30, 41, 59, 0.6);
-        border: 1px solid var(--border-light);
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 24px;
+        background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+        color: #ffffff !important;
         border-radius: 14px;
-        color: var(--text-secondary);
-        font-weight: 600;
-        text-decoration: none;
-        transition: all 0.3s;
+        font-weight: 700;
+        font-size: 0.9rem;
+        text-decoration: none !important;
+        box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);
+        transition: all 0.25s ease;
     }
 
-    .btn-back-3d:hover {
-        border-color: rgba(var(--primary-rgb), 0.3);
-        color: var(--primary-light);
-        transform: translateX(-4px);
+    .btn-cta-wa i {
+        font-size: 1.2rem;
     }
 
-    .btn-contact-3d {
+    .btn-cta-wa:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+        filter: brightness(1.05);
+    }
+
+    .btn-cta-wa:active {
+        transform: scale(0.97);
+    }
+
+    .btn-cta-menu {
         display: inline-flex;
         align-items: center;
-        gap: 0.5rem;
-        padding: 0.8rem 1.5rem;
-        background: rgba(37, 211, 102, 0.1);
-        border: 1px solid rgba(37, 211, 102, 0.3);
-        border-radius: 14px;
-        color: #34d399;
-        font-weight: 600;
-        text-decoration: none;
-        transition: all 0.3s;
-    }
-
-    .btn-contact-3d:hover {
-        background: linear-gradient(135deg, #25D366, #128C7E);
-        color: white;
-        transform: translateY(-3px);
-        box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
-    }
-
-    /* Tenant Detail Page 3D */
-    .tenant-detail-page-3d {
-        padding: 3rem 0 5rem;
-        background: #f8fafc;
-    }
-
-    /* Header Card 3D */
-    .tenant-header-card-3d {
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 20px;
         background: #ffffff;
-        border: 1px solid rgba(81, 22, 208, 0.14);
-        border-radius: 28px;
-        padding: 2.5rem;
-        margin-bottom: 3rem;
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 20px 50px rgba(81, 22, 208, 0.08);
+        color: #1e293b !important;
+        border: 1px solid #cbd5e1;
+        border-radius: 14px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        text-decoration: none !important;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        transition: all 0.2s ease;
     }
 
-    .tenant-header-card-3d::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 4px;
-        background: linear-gradient(90deg, #5116d0 0%, #006d37 50%, #735c00 100%);
+    .btn-cta-menu:hover {
+        background: #f8fafc;
+        border-color: #94a3b8;
+        color: #0f172a !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn-cta-menu:active {
+        transform: scale(0.97);
+    }
+
+    .btn-cta-back {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 11px 18px;
+        background: #f1f5f9;
+        color: #475569 !important;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none !important;
+        transition: all 0.2s ease;
+    }
+
+    .btn-cta-back:hover {
+        background: #e2e8f0;
+        color: #0f172a !important;
+        transform: translateY(-2px);
+    }
+
+    /* Closed Mode Modifier */
+    .tenant-hero-card.is-closed .tenant-avatar-img {
+        filter: grayscale(100%);
+        opacity: 0.75;
+    }
+
+    .tenant-hero-card.is-closed .tenant-cover-banner {
+        filter: saturate(0.7);
     }
 
     /* Menu Section */
@@ -1118,20 +1311,44 @@
     }
 
     /* Responsive */
+    @media (min-width: 768px) {
+        .tenant-cover-banner {
+            height: 175px;
+        }
+
+        .cover-top-bar {
+            padding: 18px 24px;
+        }
+
+        .tenant-profile-content {
+            padding: 0 2.5rem 2.25rem;
+        }
+
+        .tenant-avatar-wrapper {
+            margin-top: -70px;
+            margin-bottom: 0;
+        }
+
+        .tenant-avatar-frame {
+            width: 130px;
+            height: 130px;
+            padding: 5px;
+        }
+
+        .fallback-initials {
+            font-size: 2.5rem;
+        }
+
+        .fallback-subicon {
+            font-size: 1rem;
+        }
+
+        .tenant-name-heading {
+            font-size: 2rem;
+        }
+    }
+
     @media (max-width: 991.98px) {
-        .tenant-header-card-3d {
-            padding: 2rem;
-        }
-
-        .card-bg-3d {
-            width: 100%;
-            opacity: 0.3;
-        }
-
-        .tenant-title-detail-3d {
-            font-size: 1.5rem;
-        }
-
         .menu-image-3d {
             width: 40%;
         }
@@ -1142,41 +1359,76 @@
             padding: 1rem 0 3rem;
         }
 
-        .breadcrumb-3d {
-            display: none !important;
-        }
-
-        .tenant-header-card-3d {
-            padding: 1.25rem 1rem;
-            margin-bottom: 1.5rem;
+        .tenant-hero-card {
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(81, 22, 208, 0.06);
+            margin-bottom: 1.5rem;
         }
 
-        .logo-wrapper-3d {
-            width: 96px;
-            height: 96px;
+        .tenant-cover-banner {
+            height: 130px;
         }
 
-        .logo-ring-3d,
-        .logo-ring-closed-3d {
-            width: 114px;
-            height: 114px;
+        .cover-top-bar {
+            padding: 12px 14px;
         }
 
-        .tenant-title-detail-3d {
-            font-size: 1.35rem;
-            font-weight: 800;
+        .glass-nav-btn {
+            padding: 6px 12px;
+            font-size: 0.78rem;
         }
 
-        .tenant-badges-3d {
-            gap: 0.4rem;
+        .glass-nav-btn.wa-glass-btn {
+            width: 34px;
+            height: 34px;
+            font-size: 1rem;
         }
 
-        .tenant-description-3d {
+        .status-badge-glass {
+            padding: 5px 11px;
+            font-size: 0.72rem;
+        }
+
+        .tenant-profile-content {
+            padding: 0 1.25rem 1.5rem;
+        }
+
+        .tenant-avatar-wrapper {
+            margin-top: -50px;
+        }
+
+        .tenant-avatar-frame {
+            width: 100px;
+            height: 100px;
+        }
+
+        .fallback-initials {
+            font-size: 1.85rem;
+        }
+
+        .tenant-name-heading {
+            font-size: 1.45rem;
+        }
+
+        .meta-chip {
+            padding: 5px 11px;
+            font-size: 0.76rem;
+        }
+
+        .tenant-bio-text {
             font-size: 0.88rem;
             line-height: 1.5;
-            margin-bottom: 1rem;
+        }
+
+        .btn-cta-wa {
+            width: 100%;
+            padding: 11px 18px;
+            font-size: 0.88rem;
+        }
+
+        .btn-cta-menu {
+            width: 100%;
+            padding: 10px 18px;
+            font-size: 0.85rem;
         }
 
         .section-header-3d {
@@ -1205,20 +1457,6 @@
 
         .menu-content-3d {
             padding: 1.25rem;
-        }
-    }
-
-    @media (max-width: 575.98px) {
-        .btn-contact-3d {
-            width: 100%;
-            justify-content: center;
-            padding: 0.75rem 1.2rem;
-            font-size: 0.9rem;
-            border-radius: 50px;
-        }
-
-        .tenant-badges-3d {
-            justify-content: center;
         }
     }
 
@@ -2181,56 +2419,6 @@
             padding: 7px 14px;
             font-size: 0.78rem;
         }
-    }
-    /* Mobile App Circle & Action Buttons */
-    .mobile-top-nav-bar {
-        position: relative;
-        z-index: 10;
-    }
-    .mobile-app-circle-btn {
-        width: 40px;
-        height: 40px;
-        border-radius: 50px;
-        background: #ffffff;
-        color: #1e293b !important;
-        border: 1px solid #e2e8f0;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        padding: 0 14px;
-        width: auto;
-        min-width: 40px;
-        text-decoration: none !important;
-        font-size: 0.82rem;
-        font-weight: 700;
-        box-shadow: 0 3px 10px rgba(0,0,0,0.06);
-        position: relative;
-        z-index: 20;
-        cursor: pointer;
-        transition: all 0.2s ease;
-    }
-    .mobile-app-circle-btn i {
-        font-size: 1rem;
-    }
-    .mobile-app-circle-btn:active,
-    .mobile-app-circle-btn:hover {
-        background: #f1f5f9;
-        color: #0f172a !important;
-        transform: scale(0.96);
-    }
-    .mobile-app-circle-btn.whatsapp {
-        width: 40px;
-        height: 40px;
-        padding: 0;
-        border-radius: 50%;
-        background: #22c55e;
-        color: #ffffff !important;
-        border-color: #16a34a;
-        box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
-    }
-    .mobile-app-circle-btn.whatsapp i {
-        font-size: 1.15rem;
     }
 </style>
 

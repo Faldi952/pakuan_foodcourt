@@ -95,8 +95,13 @@
                                 <div class="tenant-image-3d">
                                     @if ($tenant->foto_tenant_path)
                                         <img src="{{ asset('storage/' . $tenant->foto_tenant_path) }}"
-                                            alt="{{ $tenant->nama_tenant }}" loading="lazy" decoding="async">
+                                            alt="{{ $tenant->nama_tenant }}" loading="lazy" decoding="async"
+                                            onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.nextElementSibling.nextElementSibling.style.display='flex';">
                                         <div class="image-overlay-3d"></div>
+                                        <div class="image-placeholder-3d" style="display: none;">
+                                            <i class="bi bi-shop"></i>
+                                            <span>{{ $tenant->nama_tenant }}</span>
+                                        </div>
                                     @else
                                         <div class="image-placeholder-3d">
                                             <i class="bi bi-shop"></i>

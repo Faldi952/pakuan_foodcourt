@@ -122,7 +122,11 @@
                             {{-- Foto Tenant --}}
                             <div style="position: relative; height: 210px; width: 100%; overflow: hidden; background: #e2e8f0;">
                                 @if($tenant->foto_tenant_path)
-                                    <img src="{{ asset('storage/' . $tenant->foto_tenant_path) }}" alt="{{ $tenant->nama_tenant }}" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+                                    <img src="{{ asset('storage/' . $tenant->foto_tenant_path) }}" alt="{{ $tenant->nama_tenant }}" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('d-none'); this.nextElementSibling.classList.add('d-flex');">
+                                    <div class="w-100 h-100 d-none flex-column align-items-center justify-content-center text-muted" style="background: #f1f5f9;">
+                                        <i class="bi bi-shop fs-1 text-secondary opacity-50 mb-1"></i>
+                                        <span style="font-size: 0.8rem;">{{ $tenant->nama_tenant }}</span>
+                                    </div>
                                 @else
                                     <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-muted" style="background: #f1f5f9;">
                                         <i class="bi bi-shop fs-1 text-secondary opacity-50 mb-1"></i>
