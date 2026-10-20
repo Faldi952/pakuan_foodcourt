@@ -1114,7 +1114,7 @@
 
             <!-- 3D WebGL Canvas Container -->
             <div class="map-viewer-wrapper reveal-3d" id="mapViewerContainer">
-                
+
                 <!-- Floating 3D Preset Camera & Navigation Controls -->
                 <div class="map-floating-controls">
                     <!-- Camera Angle Presets -->
@@ -1264,7 +1264,7 @@
                         <div class="gallery-info-3d">
                             <h5 class="fw-bold text-dark-bold">Tenant KECIL</h5>
                             <p class="mb-3 text-muted small">Dikhususkan untuk minuman atau snack ringan.</p>
-                            
+
                             <!-- Spesifikasi -->
                             <div class="tenant-specs text-start mb-3" style="font-size: 0.85rem; border-top: 1px solid rgba(81,22,208,0.1); padding-top: 10px; display: flex; flex-direction: column; gap: 4px;">
                                 <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Tersedia meja tenant</div>
@@ -1298,7 +1298,7 @@
                         <div class="gallery-info-3d">
                             <h5 class="fw-bold text-dark-bold">Tenant Sedang / Booth</h5>
                             <p class="mb-3 text-muted small">Dikhususkan untuk makanan berat.</p>
-                            
+
                             <!-- Spesifikasi -->
                             <div class="tenant-specs text-start mb-3" style="font-size: 0.85rem; border-top: 1px solid rgba(81,22,208,0.1); padding-top: 10px; display: flex; flex-direction: column; gap: 4px;">
                                 <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Tersedia meja tenant</div>
@@ -1333,7 +1333,7 @@
                         <div class="gallery-info-3d">
                             <h5 class="fw-bold text-dark-bold">Tenant Besar / Booth</h5>
                             <p class="mb-3 text-muted small">Space luas untuk operasional penuh.</p>
-                            
+
                             <!-- Spesifikasi -->
                             <div class="tenant-specs text-start mb-3" style="font-size: 0.85rem; border-top: 1px solid rgba(81,22,208,0.1); padding-top: 10px; display: flex; flex-direction: column; gap: 4px;">
                                 <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Tersedia meja tenant</div>
@@ -2021,238 +2021,268 @@
         }
 
         function buildDynamicFoodCourt3D() {
+            // Denah isometrik arsitektural. Data slot dan status tetap berasal
+            // dari $mapSlotsData / floorPlanData seperti implementasi sebelumnya.
             let tiles = (floorPlanConfig && Array.isArray(floorPlanConfig.tiles) && floorPlanConfig.tiles.length > 0)
-                        ? floorPlanConfig.tiles
-                        : getDefaultBlueprintTiles();
+                ? floorPlanConfig.tiles
+                : getDefaultBlueprintTiles();
 
             const gridWidth = (floorPlanConfig && floorPlanConfig.grid_width) ? floorPlanConfig.grid_width : 24;
             const gridHeight = (floorPlanConfig && floorPlanConfig.grid_height) ? floorPlanConfig.grid_height : 16;
-
             const tileSize = 2.4;
             const offsetX = (gridWidth * tileSize) / 2;
             const offsetZ = (gridHeight * tileSize) / 2;
+            const worldW = gridWidth * tileSize;
+            const worldD = gridHeight * tileSize;
 
-            // 1. Base Ground Floor & Border
-            const floorGeo = new THREE.PlaneGeometry(gridWidth * tileSize + 10, gridHeight * tileSize + 10);
-            const floorMat = new THREE.MeshStandardMaterial({
-                color: 0x0f172a,
-                roughness: 0.7,
-                metalness: 0.2
+            // Palet lebih terang agar terasa seperti miniatur food court, bukan grid gelap.
+            scene.background = new THREE.Color(0xf0edf7);
+            scene.fog = new THREE.Fog(0xf0edf7, 95, 190);
+
+            const mat = (color, roughness = 0.78, metalness = 0) =>
+                new THREE.MeshStandardMaterial({ color, roughness, metalness });
+            const addBox = (parent, w, h, d, color, x, y, z, opts = {}) => {
+                const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(color, opts.roughness ?? 0.78, opts.metalness ?? 0));
+                mesh.position.set(x, y, z);
+                mesh.castShadow = opts.castShadow !== false;
+                mesh.receiveShadow = true;
+                parent.add(mesh);
+                return mesh;
+            };
+            const worldPos = (t) => ({
+                x: (t.x * tileSize) - offsetX + (tileSize / 2),
+                z: (t.y * tileSize) - offsetZ + (tileSize / 2)
             });
-            const floor = new THREE.Mesh(floorGeo, floorMat);
-            floor.rotation.x = -Math.PI / 2;
-            floor.position.y = -0.02;
-            floor.receiveShadow = true;
-            scene.add(floor);
 
-            // Decorative Boundary Frame
-            const frameGeo = new THREE.BoxGeometry(gridWidth * tileSize + 10.5, 0.4, gridHeight * tileSize + 10.5);
-            const frameMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 });
-            const frame = new THREE.Mesh(frameGeo, frameMat);
-            frame.position.y = -0.22;
-            scene.add(frame);
+            // Platform, polished tiled floor, and layered base plinth.
+            const base = addBox(scene, worldW + 3.2, 0.65, worldD + 3.2, 0x9da2ad, 0, -0.62, 0);
+            base.material.roughness = 0.65;
+            addBox(scene, worldW + 2.5, 0.18, worldD + 2.5, 0xe0dce8, 0, -0.22, 0);
+            addBox(scene, worldW, 0.12, worldD, 0xf5eddf, 0, -0.08, 0);
 
-            // Grid Lines Accent
-            const gridHelper = new THREE.GridHelper(gridWidth * tileSize + 4, gridWidth, 0x5116d0, 0x1e293b);
-            gridHelper.position.y = 0.01;
-            scene.add(gridHelper);
+            // Subtle floor tile joints: small low-contrast grid instead of the old neon grid.
+            const tileGrid = new THREE.GridHelper(worldW, gridWidth, 0xd4c9b8, 0xe7ddcf);
+            tileGrid.position.y = 0.0;
+            tileGrid.scale.z = worldD / worldW;
+            scene.add(tileGrid);
 
-            // 2. Shared Materials & Geometries
-            const roadGeo = new THREE.BoxGeometry(tileSize * 0.96, 0.06, tileSize * 0.96);
-            const roadMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 });
+            // Cutaway walls around the rear and sides; front remains open as the entrance.
+            const wallH = 3.8;
+            const wallT = 0.32;
+            addBox(scene, worldW, wallH, wallT, 0xd6d4dc, 0, wallH / 2 - 0.02, -worldD / 2, { roughness: 0.9 });
+            addBox(scene, wallT, wallH, worldD, 0xd6d4dc, -worldW / 2, wallH / 2 - 0.02, 0, { roughness: 0.9 });
+            addBox(scene, wallT, wallH, worldD, 0xd6d4dc, worldW / 2, wallH / 2 - 0.02, 0, { roughness: 0.9 });
 
-            const boothSmallGeo = new THREE.BoxGeometry(tileSize * 0.92, 1.8, tileSize * 0.92);
-            const boothMedGeo = new THREE.BoxGeometry(tileSize * 0.94, 2.0, tileSize * 0.94);
-            const boothLrgGeo = new THREE.BoxGeometry(tileSize * 0.96, 2.2, tileSize * 0.96);
+            // Wall caps and glass-like panels on side walls.
+            addBox(scene, worldW + 0.35, 0.18, wallT + 0.12, 0x777b8a, 0, wallH + 0.02, -worldD / 2, { roughness: 0.4 });
+            addBox(scene, wallT + 0.12, 0.18, worldD + 0.35, 0x777b8a, -worldW / 2, wallH + 0.02, 0, { roughness: 0.4 });
+            addBox(scene, wallT + 0.12, 0.18, worldD + 0.35, 0x777b8a, worldW / 2, wallH + 0.02, 0, { roughness: 0.4 });
 
-            const tableGeo = new THREE.CylinderGeometry(0.65, 0.65, 0.7, 16);
-            const tableMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.6 });
+            // Main walking routes: warm stone paving, plus visible directional arrows.
+            const routeMat = mat(0xe8dfd1, 0.9);
+            tiles.filter(t => t.type === 'road').forEach(t => {
+                const p = worldPos(t);
+                const road = new THREE.Mesh(new THREE.BoxGeometry(tileSize * 0.98, 0.035, tileSize * 0.98), routeMat);
+                road.position.set(p.x, 0.015, p.z);
+                road.receiveShadow = true;
+                scene.add(road);
+            });
 
-            const stageGeo = new THREE.BoxGeometry(tileSize * 0.98, 0.5, tileSize * 0.98);
-            const stageMat = new THREE.MeshStandardMaterial({ color: 0x9d174d, roughness: 0.4 });
+            function addArrow(x, z, rotation = 0) {
+                const group = new THREE.Group();
+                const shaft = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.035, 0.75), mat(0x7e6a53));
+                shaft.position.z = 0.13;
+                group.add(shaft);
+                const head = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.42, 3), mat(0x7e6a53));
+                head.rotation.x = Math.PI / 2;
+                head.position.z = -0.35;
+                group.add(head);
+                group.position.set(x, 0.07, z);
+                group.rotation.y = rotation;
+                scene.add(group);
+            }
+            for (let y = 3; y <= 12; y += 3) {
+                const p = worldPos({ x: 11.5, y });
+                addArrow(p.x, p.z, 0);
+            }
+            const crossArrowA = worldPos({ x: 5, y: 2 });
+            addArrow(crossArrowA.x, crossArrowA.z, Math.PI / 2);
+            const crossArrowB = worldPos({ x: 17, y: 13 });
+            addArrow(crossArrowB.x, crossArrowB.z, -Math.PI / 2);
 
-            // 3. Render each tile from Admin Layout
+            // Zones are built as inset coloured floor areas, leaving circulation clear.
+            const zoneTile = (x, y, color) => {
+                const p = worldPos({ x, y });
+                const z = addBox(scene, tileSize * 0.98, 0.045, tileSize * 0.98, color, p.x, 0.045, p.z);
+                z.material.transparent = true;
+                z.material.opacity = 0.9;
+            };
+            // Rear-right smoking zone and front-right no-smoking seating zone.
+            for (let x = 17; x <= 21; x++) for (let y = 1; y <= 2; y++) zoneTile(x, y, 0xb9ddb0);
+            for (let x = 17; x <= 21; x++) for (let y = 13; y <= 15; y++) zoneTile(x, y, 0xb8dcf3);
+
+            const addSign = (text, x, y, z, bg, border = '#ffffff', scaleX = 4.2, scaleY = 1.05) => {
+                const sign = createTextSprite(text, '#ffffff', bg, border);
+                sign.position.set(x, y, z);
+                sign.scale.set(scaleX, scaleY, 1);
+                scene.add(sign);
+                return sign;
+            };
+            const smokeP = worldPos({ x: 19, y: 1.5 });
+            addSign('AREA MEROKOK', smokeP.x, 2.1, smokeP.z, '#28784b', '#b9e8c9', 4.6, 1.1);
+            const noSmokeP = worldPos({ x: 19, y: 14 });
+            addSign('AREA TANPA ROKOK', noSmokeP.x, 2.1, noSmokeP.z, '#245b91', '#b7dcff', 5.0, 1.1);
+
+            // Main entrance: side pillars and a header sign rather than a solid wall.
+            const entranceZ = worldD / 2 + 0.55;
+            [-2.4, 2.4].forEach(x => {
+                addBox(scene, 0.28, 2.6, 0.28, 0x777b8a, x, 1.3, entranceZ);
+            });
+            addBox(scene, 5.0, 0.25, 0.28, 0x5b2bbd, 0, 2.55, entranceZ);
+            addSign('PINTU MASUK UTAMA', 0, 3.35, entranceZ, '#4f25a8', '#c4b5fd', 5.6, 1.15);
+
+            // Build dining tables with wood tops and four chairs.
+            function buildDiningTable(x, z, chairColor = 0x9b795a) {
+                const group = new THREE.Group();
+                addBox(group, 1.45, 0.14, 1.1, 0xb88757, 0, 0.88, 0, { roughness: 0.45 });
+                addBox(group, 0.13, 0.82, 0.13, 0x5b5149, 0, 0.42, 0);
+                const chairPositions = [[-1.0, 0], [1.0, 0], [0, -0.85], [0, 0.85]];
+                chairPositions.forEach(([cx, cz]) => {
+                    addBox(group, 0.52, 0.13, 0.48, chairColor, cx, 0.43, cz);
+                    addBox(group, 0.52, 0.46, 0.10, chairColor, cx, 0.68, cz + (cz >= 0 ? 0.2 : -0.2));
+                });
+                group.position.set(x, 0, z);
+                scene.add(group);
+            }
+
+            // Indoor planters with low square planter and green foliage.
+            function addPlanter(x, z, scale = 1) {
+                addBox(scene, 1.05 * scale, 0.38 * scale, 1.05 * scale, 0xb3a28c, x, 0.19 * scale, z);
+                const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.07 * scale, 0.11 * scale, 0.8 * scale, 8), mat(0x846348));
+                trunk.position.set(x, 0.75 * scale, z);
+                scene.add(trunk);
+                const foliage = new THREE.Mesh(new THREE.SphereGeometry(0.48 * scale, 12, 10), mat(0x3e9867));
+                foliage.position.set(x, 1.18 * scale, z);
+                foliage.scale.y = 1.22;
+                foliage.castShadow = true;
+                scene.add(foliage);
+            }
+
+            // Render the original layout tiles, retaining the existing coordinates and statuses.
             tiles.forEach(t => {
-                const posX = (t.x * tileSize) - offsetX + (tileSize / 2);
-                const posZ = (t.y * tileSize) - offsetZ + (tileSize / 2);
-
-                if (t.type === 'road') {
-                    const road = new THREE.Mesh(roadGeo, roadMat);
-                    road.position.set(posX, 0.03, posZ);
-                    road.receiveShadow = true;
-                    scene.add(road);
-                } else if (t.type === 'entrance') {
-                    // Arch Gate
-                    const gateGeo = new THREE.BoxGeometry(tileSize * 0.96, 2.6, 0.4);
-                    const gateMat = new THREE.MeshStandardMaterial({ color: 0x059669, roughness: 0.3, emissive: 0x059669, emissiveIntensity: 0.2 });
-                    const gate = new THREE.Mesh(gateGeo, gateMat);
-                    gate.position.set(posX, 1.3, posZ);
-                    gate.castShadow = true;
-                    scene.add(gate);
-
-                    const gateSign = createTextSprite("PINTU MASUK", "#ffffff", "#059669", "#34d399");
-                    gateSign.position.set(posX, 2.9, posZ);
-                    gateSign.scale.set(4, 1.2, 1);
-                    scene.add(gateSign);
+                const p = worldPos(t);
+                if (t.type === 'entrance') {
+                    // Entrance tile is handled by the architectural gate above.
                 } else if (t.type === 'dining_table') {
-                    const tableGroup = new THREE.Group();
-                    const table = new THREE.Mesh(tableGeo, tableMat);
-                    table.position.y = 0.35;
-                    table.castShadow = true;
-                    tableGroup.add(table);
-
-                    // 4 small chair seats
-                    const chairGeo = new THREE.CylinderGeometry(0.22, 0.22, 0.35, 8);
-                    const chairMat = new THREE.MeshStandardMaterial({ color: 0xb45309 });
-                    const chairOffsets = [
-                        { x: 0.7, z: 0 }, { x: -0.7, z: 0 },
-                        { x: 0, z: 0.7 }, { x: 0, z: -0.7 }
-                    ];
-                    chairOffsets.forEach(c => {
-                        const ch = new THREE.Mesh(chairGeo, chairMat);
-                        ch.position.set(c.x, 0.18, c.z);
-                        ch.castShadow = true;
-                        tableGroup.add(ch);
-                    });
-
-                    tableGroup.position.set(posX, 0, posZ);
-                    scene.add(tableGroup);
+                    buildDiningTable(p.x, p.z);
                 } else if (t.type === 'stage') {
-                    const stage = new THREE.Mesh(stageGeo, stageMat);
-                    stage.position.set(posX, 0.25, posZ);
-                    stage.castShadow = true;
-                    scene.add(stage);
+                    addBox(scene, tileSize * 1.8, 0.42, tileSize * 0.9, 0xb9a2dc, p.x, 0.21, p.z);
                 } else if (t.type === 'toilet') {
-                    const toiletGeo = new THREE.BoxGeometry(tileSize * 0.94, 2.0, tileSize * 0.94);
-                    const toiletMat = new THREE.MeshStandardMaterial({ color: 0x115e59, roughness: 0.5 });
-                    const toilet = new THREE.Mesh(toiletGeo, toiletMat);
-                    toilet.position.set(posX, 1.0, posZ);
-                    toilet.castShadow = true;
-                    scene.add(toilet);
-
-                    const sign = createTextSprite("TOILET", "#ffffff", "#0f766e");
-                    sign.position.set(posX, 2.3, posZ);
-                    sign.scale.set(3, 1, 1);
-                    scene.add(sign);
+                    addBox(scene, tileSize * 0.92, 2.5, tileSize * 0.92, 0xd6dce6, p.x, 1.25, p.z);
+                    addBox(scene, tileSize * 0.66, 1.55, 0.08, 0x7e8ca1, p.x, 0.78, p.z + tileSize * 0.47);
                 } else if (t.type === 'wastafel') {
-                    const sinkGeo = new THREE.BoxGeometry(tileSize * 0.8, 1.2, tileSize * 0.8);
-                    const sinkMat = new THREE.MeshStandardMaterial({ color: 0x1e40af, roughness: 0.3 });
-                    const sink = new THREE.Mesh(sinkGeo, sinkMat);
-                    sink.position.set(posX, 0.6, posZ);
-                    sink.castShadow = true;
-                    scene.add(sink);
+                    addBox(scene, tileSize * 0.72, 1.0, tileSize * 0.72, 0xa7c6d8, p.x, 0.5, p.z);
+                    addBox(scene, tileSize * 0.8, 0.12, tileSize * 0.8, 0xe8f5fb, p.x, 1.05, p.z);
                 } else if (t.type === 'cashier') {
-                    const csGeo = new THREE.BoxGeometry(tileSize * 0.92, 1.4, tileSize * 0.92);
-                    const csMat = new THREE.MeshStandardMaterial({ color: 0x4338ca, roughness: 0.4 });
-                    const cs = new THREE.Mesh(csGeo, csMat);
-                    cs.position.set(posX, 0.7, posZ);
-                    cs.castShadow = true;
-                    scene.add(cs);
-
-                    const sign = createTextSprite("KASIR / INFO", "#ffffff", "#3730a3");
-                    sign.position.set(posX, 1.8, posZ);
-                    sign.scale.set(3.5, 1, 1);
-                    scene.add(sign);
+                    addBox(scene, tileSize * 0.9, 1.3, tileSize * 0.9, 0x5b2bbd, p.x, 0.65, p.z);
+                    addSign('KASIR / INFO', p.x, 1.65, p.z, '#4f25a8', '#c4b5fd', 3.6, 0.95);
                 } else if (t.type === 'booth' || t.type.startsWith('booth_')) {
-                    // BOOTH STALL 3D
                     const code = (t.code || t.label || 'BOOTH').trim();
-                    const isAvail = (t.status === 'Kosong');
-
+                    const isAvail = t.status === 'Kosong';
                     let boothType = 'kecil';
-                    let geo = boothSmallGeo;
-                    let baseThemeColor = 0x0284c7;
-
+                    let width = tileSize * 0.92, depth = tileSize * 0.92, height = 1.8;
+                    let theme = 0x7041c9;
                     if (t.booth_type === 'medium' || t.type === 'booth_medium' || code.startsWith('TS')) {
-                        boothType = 'sedang';
-                        geo = boothMedGeo;
-                        baseThemeColor = 0x6c47ff;
+                        boothType = 'sedang'; width = tileSize * 0.94; depth = tileSize * 0.94; height = 2.0; theme = 0x6540b5;
                     } else if (t.booth_type === 'large' || t.type === 'booth_large' || code.startsWith('TB')) {
-                        boothType = 'besar';
-                        geo = boothLrgGeo;
-                        baseThemeColor = 0xf59e0b;
+                        boothType = 'besar'; width = tileSize * 0.96; depth = tileSize * 0.96; height = 2.2; theme = 0x9a6a28;
                     }
 
                     const boothGroup = new THREE.Group();
                     boothGroup.userData = {
-                        code: code,
-                        type: boothType,
-                        status: t.status || 'Kosong',
-                        price: t.price || 0,
-                        size: t.size || '2 x 2 m',
-                        origY: 0
+                        code, type: boothType, status: t.status || 'Kosong',
+                        price: t.price || 0, size: t.size || '2 x 2 m', origY: 0
                     };
 
-                    // Stall Base
-                    const stallMat = new THREE.MeshStandardMaterial({
-                        color: isAvail ? 0x065f46 : 0x1e293b,
-                        emissive: isAvail ? 0x047857 : 0x000000,
-                        emissiveIntensity: isAvail ? 0.35 : 0,
-                        roughness: 0.4
-                    });
-                    const stall = new THREE.Mesh(geo, stallMat);
-                    stall.position.y = geo.parameters.height / 2;
-                    stall.castShadow = true;
-                    stall.receiveShadow = true;
-                    boothGroup.add(stall);
+                    // Main counter carcass with lighter front panel and wood service top.
+                    const bodyMat = mat(isAvail ? 0x16835c : theme, 0.55);
+                    const body = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), bodyMat);
+                    body.position.y = height / 2;
+                    body.castShadow = true; body.receiveShadow = true;
+                    boothGroup.add(body);
 
-                    // Countertop
-                    const topGeo = new THREE.BoxGeometry(geo.parameters.width * 1.04, 0.12, geo.parameters.depth * 1.04);
-                    const topMat = new THREE.MeshStandardMaterial({
-                        color: isAvail ? 0x34d399 : 0xe2e8f0,
-                        roughness: 0.2
-                    });
-                    const top = new THREE.Mesh(topGeo, topMat);
-                    top.position.y = geo.parameters.height + 0.06;
+                    const frontPanel = new THREE.Mesh(
+                        new THREE.BoxGeometry(width * 0.78, height * 0.38, 0.07),
+                        mat(isAvail ? 0xc8f5dd : 0xf4e5cc, 0.45)
+                    );
+                    frontPanel.position.set(0, height * 0.38, depth / 2 + 0.04);
+                    boothGroup.add(frontPanel);
+
+                    const top = new THREE.Mesh(
+                        new THREE.BoxGeometry(width * 1.06, 0.15, depth * 1.06),
+                        mat(0x5c4436, 0.32)
+                    );
+                    top.position.y = height + 0.07;
+                    top.castShadow = true;
                     boothGroup.add(top);
 
-                    // Canopy Roof
-                    const roofGeo = new THREE.ConeGeometry(tileSize * 0.72, 0.65, 4);
-                    const roofMat = new THREE.MeshStandardMaterial({
-                        color: isAvail ? 0x10b981 : baseThemeColor,
-                        emissive: isAvail ? 0x059669 : 0x000000,
-                        emissiveIntensity: isAvail ? 0.45 : 0,
-                        roughness: 0.3
-                    });
-                    const roof = new THREE.Mesh(roofGeo, roofMat);
-                    roof.rotation.y = Math.PI / 4;
-                    roof.position.y = geo.parameters.height + 0.45;
-                    roof.castShadow = true;
-                    boothGroup.add(roof);
+                    // Backboard / menu header makes each stall read as a real food counter.
+                    const backboard = new THREE.Mesh(
+                        new THREE.BoxGeometry(width * 0.88, 0.55, 0.12),
+                        mat(isAvail ? 0x128257 : 0x342744, 0.4)
+                    );
+                    backboard.position.set(0, height + 0.52, -depth * 0.34);
+                    boothGroup.add(backboard);
 
-                    // Code Badge Sign
-                    const badgeBg = isAvail ? "#059669" : "#1e293b";
-                    const badgeBorder = isAvail ? "#34d399" : "#475569";
-                    const sign = createTextSprite(code + (isAvail ? " • KOSONG" : ""), "#ffffff", badgeBg, badgeBorder);
-                    sign.position.set(0, geo.parameters.height + 1.2, 0);
-                    sign.scale.set(3.8, 1.2, 1);
+                    const sign = createTextSprite(code + (isAvail ? ' • KOSONG' : ''), '#ffffff',
+                        isAvail ? '#078451' : '#5426a8', isAvail ? '#a7f3d0' : '#d9c8ff');
+                    sign.position.set(0, height + 0.55, depth * 0.34);
+                    sign.scale.set(3.3, 0.9, 1);
                     boothGroup.add(sign);
 
-                    // If Available: Add Glowing Floating Beacon
-                    if (isAvail) {
-                        const crystalGeo = new THREE.OctahedronGeometry(0.55, 0);
-                        const crystalMat = new THREE.MeshStandardMaterial({
-                            color: 0x34d399,
-                            emissive: 0x10b981,
-                            emissiveIntensity: 1.2,
-                            roughness: 0.1,
-                            metalness: 0.9
-                        });
-                        const crystal = new THREE.Mesh(crystalGeo, crystalMat);
-                        crystal.position.set(0, geo.parameters.height + 2.1, 0);
-                        boothGroup.add(crystal);
-                        floatingDiamonds.push(crystal);
+                    // Small warm counter lights.
+                    const trim = new THREE.Mesh(
+                        new THREE.BoxGeometry(width * 1.02, 0.055, 0.06),
+                        mat(isAvail ? 0x43d69a : 0xf0c778, 0.3, 0.1)
+                    );
+                    trim.position.set(0, height * 0.58, depth / 2 + 0.075);
+                    boothGroup.add(trim);
 
-                        const pLight = new THREE.PointLight(0x10b981, 1.2, 7);
-                        pLight.position.set(0, geo.parameters.height + 1.0, 0);
-                        boothGroup.add(pLight);
+                    // Availability marker remains obvious but is less visually noisy than floating crystals.
+                    if (isAvail) {
+                        const beacon = new THREE.Mesh(
+                            new THREE.SphereGeometry(0.22, 12, 10),
+                            new THREE.MeshStandardMaterial({ color: 0x20c783, emissive: 0x0c9f62, emissiveIntensity: 0.65 })
+                        );
+                        beacon.position.set(width * 0.38, height + 0.72, depth * 0.35);
+                        boothGroup.add(beacon);
                     }
 
-                    boothGroup.position.set(posX, 0, posZ);
+                    boothGroup.position.set(p.x, 0, p.z);
                     scene.add(boothGroup);
-
                     boothMeshes[code] = boothGroup;
                 }
             });
+
+            // Extra greenery between dining groups and a defined staircase at the rear-left.
+            [
+                {x: 7, y: 4}, {x: 10, y: 6}, {x: 13, y: 6},
+                {x: 7, y: 10}, {x: 16, y: 10}, {x: 13, y: 12}
+            ].forEach(v => {
+                const p = worldPos(v);
+                addPlanter(p.x, p.z, 0.82);
+            });
+
+            const stairP = worldPos({x: 1.2, y: 0.8});
+            addBox(scene, 3.4, 0.28, 3.0, 0xa7aab4, stairP.x, 0.14, stairP.z);
+            for (let i = 0; i < 7; i++) {
+                addBox(scene, 0.48, 0.18 + i * 0.12, 2.35, 0x858b99,
+                    stairP.x - 1.3 + i * 0.43, 0.18 + i * 0.06, stairP.z);
+            }
+            addSign('TANGGA', stairP.x, 2.25, stairP.z, '#263449', '#d9e3f3', 3.0, 0.85);
+
+            // Title label floating above the center of the model.
+            addSign('PAKUAN FOOD COURT', 0, 5.15, -1.5, '#4f25a8', '#d9c8ff', 5.2, 1.1);
         }
 
         // Text Sprite Helper
@@ -2457,7 +2487,7 @@
             const slot = mapData[code] || {};
             const boothGroup = boothMeshes[code];
             const isAvail = boothGroup ? (boothGroup.userData.status === 'Kosong') : (slot.status === 'Kosong');
-            
+
             const areaName = slot.nama_area || (code.startsWith('TK') ? 'Tenant Kecil' : (code.startsWith('TS') ? 'Tenant Sedang' : 'Tenant Besar'));
             const boothSize = slot.size || (boothGroup ? boothGroup.userData.size : '2 x 2 m');
             const boothPrice = slot.harga || (boothGroup ? boothGroup.userData.price : 2000000);
@@ -2465,7 +2495,7 @@
             document.getElementById('slotModalCode').innerText = code;
             document.getElementById('slotModalArea').innerText = areaName + ' - Pakuan Food Court';
             document.getElementById('slotModalSize').innerText = 'Ukuran: ' + boothSize;
-            
+
             const formattedPrice = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(boothPrice);
             document.getElementById('slotModalPrice').innerText = formattedPrice;
 
@@ -2486,7 +2516,7 @@
                 badgeElem.className = 'badge bg-white text-success fw-bold px-3 py-1 rounded-pill mb-2';
                 badgeElem.innerHTML = '<i class="bi bi-check-circle-fill me-1"></i>SLOT TERSEDIA (SIAP DISEWA)';
                 headerElem.style.background = 'linear-gradient(135deg, #059669 0%, #10b981 100%)';
-                
+
                 const waMessage = encodeURIComponent(`Halo Admin Pakuan Food Court, saya tertarik untuk menyewa Slot ${code} (${areaName}). Apakah slot ini masih tersedia?`);
                 waBtn.href = `https://wa.me/6281398082771?text=${waMessage}`;
                 waBtn.style.display = 'flex';
