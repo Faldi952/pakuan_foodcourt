@@ -4,240 +4,249 @@
 @section('content')
 
 <style>
-    /* ========== HEADER 3D WITH VIBRANT GRADIENT ========== */
-    .sewa-header-3d {
-        padding: 4.5rem 0 5rem;
-        background: linear-gradient(135deg, #5116d0 0%, #4e0ccc 45%, #006d37 100%);
-        position: relative;
-        overflow: hidden;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    /* ========== CLEAN EDITORIAL DESIGN SYSTEM (INFO SEWA & DENAH 3D) ========== */
+    .sewa-page-wrapper {
+        background: #f8fafc;
+        color: #0f172a;
+        padding-bottom: 4rem;
     }
 
-    .header-grid-bg {
-        position: absolute;
-        inset: 0;
-        background-image:
-            linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-        background-size: 50px 50px;
-        mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
-        -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+    /* 1. Editorial Page Header */
+    .sewa-hero {
+        background: #ffffff;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 3rem 0 2.5rem;
     }
 
-    .header-orb {
-        position: absolute;
-        border-radius: 50%;
-        filter: blur(80px);
-        pointer-events: none;
-    }
-
-    .orb-s1 {
-        width: 400px;
-        height: 400px;
-        background: rgba(255, 255, 255, 0.15);
-        top: -200px;
-        right: -100px;
-    }
-
-    .orb-s2 {
-        width: 300px;
-        height: 300px;
-        background: rgba(245, 158, 11, 0.2);
-        bottom: -150px;
-        left: -100px;
-    }
-
-    .sewa-badge {
+    .sewa-eyebrow {
         display: inline-flex;
         align-items: center;
-        background: rgba(255, 255, 255, 0.2);
-        border: 1px solid rgba(255, 255, 255, 0.35);
-        color: #ffffff;
-        padding: 8px 20px;
-        border-radius: 50px;
-        font-size: 0.85rem;
+        gap: 8px;
+        font-size: 0.78rem;
         font-weight: 700;
-        margin-bottom: 16px;
-        backdrop-filter: blur(10px);
-    }
-
-    .sewa-title-script {
-        color: #ffffff;
-        text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #475569;
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        padding: 6px 14px;
+        border-radius: 999px;
         margin-bottom: 1rem;
     }
 
-    .sewa-subtitle {
-        color: rgba(255, 255, 255, 0.9);
-        font-size: 1.1rem;
-        max-width: 600px;
-        margin: 0 auto;
-    }
-
-    /* 3D Glass Stats */
-    .stats-section-3d {
-        margin-top: -40px;
-        position: relative;
-        z-index: 10;
-        margin-bottom: 3rem;
-    }
-
-    .stat-card-3d {
-        background: rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(20px);
-        border: 1px solid rgba(81, 22, 208, 0.12);
-        border-radius: 24px;
-        padding: 24px;
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
-        height: 100%;
-        position: relative;
-        overflow: hidden;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .stat-card-3d:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 25px 50px rgba(81, 22, 208, 0.15);
-    }
-
-    .highlight-card-3d {
-        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-        color: #ffffff;
-    }
-
-    .highlight-card-3d h3 {
-        font-size: 3.5rem;
-        font-weight: 800;
-        line-height: 1;
-        margin-bottom: 4px;
-        color: #ffffff;
-    }
-
-    .highlight-card-3d p {
-        font-size: 1rem;
-        font-weight: 600;
-        opacity: 0.9;
-        margin: 0;
-        color: #ffffff;
-    }
-
-    .stat-bg-icon {
-        position: absolute;
-        right: -10px;
-        bottom: -10px;
-        font-size: 6rem;
-        opacity: 0.15;
-        pointer-events: none;
-    }
-
-    .progress-bar-3d {
-        background: rgba(255, 255, 255, 0.25);
+    .sewa-eyebrow-dot {
+        width: 8px;
         height: 8px;
-        border-radius: 10px;
-        margin-top: 15px;
-        overflow: hidden;
+        border-radius: 50%;
+        background: #10b981;
     }
 
-    .progress-fill-3d {
+    .sewa-headline {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 800;
+        font-size: clamp(2rem, 4vw, 2.85rem);
+        letter-spacing: -0.025em;
+        color: #0f172a;
+        line-height: 1.18;
+        margin-bottom: 0.75rem;
+    }
+
+    .sewa-subheadline {
+        color: #475569;
+        font-size: 1.02rem;
+        line-height: 1.65;
+        max-width: 620px;
+        margin-bottom: 0;
+    }
+
+    /* Summary Metric Cards */
+    .sewa-summary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 14px;
+        margin-top: 2rem;
+    }
+
+    .summary-metric-card {
         background: #ffffff;
-        height: 100%;
-        border-radius: 10px;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        cursor: pointer;
+        text-align: left;
     }
 
-    .click-hint-3d {
-        font-size: 0.75rem;
-        opacity: 0.8;
-        margin-top: 10px;
-        display: flex;
-        align-items: center;
-        gap: 4px;
+    .summary-metric-card:hover {
+        border-color: #cbd5e1;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        transform: translateY(-2px);
+    }
+
+    .summary-metric-card.primary-metric {
+        background: #0f172a;
+        border-color: #0f172a;
         color: #ffffff;
     }
 
-    .detail-card-3d {
-        background: rgba(255, 255, 255, 0.95);
-    }
-
-    .area-mini-stat-3d {
+    .summary-metric-top {
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        padding: 12px 16px;
-        border-radius: 14px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-        transition: all 0.2s ease;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
     }
 
-    .area-mini-stat-3d:hover {
-        background: #ffffff;
-        border-color: #5116d0;
-        transform: scale(1.02);
-        box-shadow: 0 4px 12px rgba(81, 22, 208, 0.1);
-    }
-
-    .area-count-badge {
-        padding: 4px 10px;
-        border-radius: 20px;
-        font-size: 0.75rem;
-        font-weight: 700;
-    }
-
-    .count-avail {
-        background: rgba(16, 185, 129, 0.15);
-        color: #059669;
-    }
-
-    .count-full {
-        background: rgba(100, 116, 139, 0.15);
+    .summary-metric-label {
+        font-size: 0.82rem;
+        font-weight: 600;
         color: #64748b;
     }
 
-    /* 3D Map Section & Toolbar */
-    .map-toolbar-card {
-        background: rgba(255, 255, 255, 0.92);
-        backdrop-filter: blur(16px);
-        border: 1px solid rgba(81, 22, 208, 0.15);
+    .summary-metric-card.primary-metric .summary-metric-label {
+        color: #94a3b8;
+    }
+
+    .summary-metric-value {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 1.85rem;
+        font-weight: 800;
+        line-height: 1.1;
+        color: #0f172a;
+    }
+
+    .summary-metric-card.primary-metric .summary-metric-value {
+        color: #ffffff;
+    }
+
+    .summary-metric-badge {
+        font-size: 0.74rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+    }
+
+    .badge-avail-soft {
+        background: #ecfdf5;
+        color: #047857;
+        border: 1px solid #a7f3d0;
+    }
+
+    .badge-full-soft {
+        background: #f1f5f9;
+        color: #64748b;
+        border: 1px solid #e2e8f0;
+    }
+
+    .summary-metric-sub {
+        font-size: 0.78rem;
+        color: #64748b;
+        margin-top: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .summary-metric-card.primary-metric .summary-metric-sub {
+        color: #cbd5e1;
+    }
+
+    /* Section Headings */
+    .section-block {
+        padding: 3.5rem 0 0;
+    }
+
+    .section-header-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 1.5rem;
+    }
+
+    .section-kicker {
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #4f46e5;
+        margin-bottom: 4px;
+        display: block;
+    }
+
+    .section-title {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+        font-weight: 800;
+        color: #0f172a;
+        letter-spacing: -0.02em;
+        margin: 0;
+    }
+
+    .section-desc {
+        color: #64748b;
+        font-size: 0.92rem;
+        margin: 4px 0 0;
+    }
+
+    /* ========== 2. DENAH 3D INTERAKTIF & FULLSCREEN SYSTEM ========== */
+    .map-card-shell {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
         border-radius: 20px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        padding: 16px;
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.04);
+    }
+
+    .map-toolbar-card {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 12px 14px;
+        margin-bottom: 14px;
     }
 
     .map-filter-btn {
-        background: #f1f5f9;
+        background: #ffffff;
         border: 1px solid #cbd5e1;
         color: #334155;
-        padding: 8px 16px;
-        border-radius: 50px;
-        font-size: 0.82rem;
-        font-weight: 700;
-        transition: all 0.2s ease;
+        padding: 7px 14px;
+        border-radius: 10px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        transition: all 0.15s ease;
         cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
     }
 
     .map-filter-btn:hover {
-        background: #e2e8f0;
+        background: #f1f5f9;
         color: #0f172a;
-        transform: translateY(-1px);
+        border-color: #94a3b8;
     }
 
     .map-filter-btn.active {
-        background: #5116d0;
+        background: #0f172a;
         color: #ffffff;
-        border-color: #5116d0;
-        box-shadow: 0 4px 14px rgba(81, 22, 208, 0.35);
+        border-color: #0f172a;
     }
 
     .filter-avail-btn {
-        background: rgba(16, 185, 129, 0.12);
-        color: #059669;
-        border-color: rgba(16, 185, 129, 0.35);
+        background: #ecfdf5;
+        color: #047857;
+        border-color: #a7f3d0;
     }
 
     .filter-avail-btn.active {
-        background: #10b981;
+        background: #059669;
         color: #ffffff;
-        border-color: #10b981;
-        box-shadow: 0 4px 14px rgba(16, 185, 129, 0.45);
+        border-color: #059669;
     }
 
     .avail-pulse-dot {
@@ -246,41 +255,158 @@
         background: #10b981;
         border-radius: 50%;
         display: inline-block;
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-        animation: dotPulse 1.5s infinite;
-        margin-right: 4px;
     }
 
-    @keyframes dotPulse {
-        0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-        70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-        100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    .filter-avail-btn.active .avail-pulse-dot {
+        background: #ffffff;
     }
 
     .map-search-box {
-        background: #f8fafc;
+        background: #ffffff;
         border: 1px solid #cbd5e1;
-        border-radius: 50px;
+        border-radius: 10px;
         overflow: hidden;
-        padding-left: 10px;
     }
 
     .map-search-box input {
         box-shadow: none !important;
         background: transparent;
-        font-size: 0.85rem;
+        font-size: 0.84rem;
+        border: none;
+    }
+
+    .btn-expand-3d {
+        background: #0f172a;
+        color: #ffffff;
+        border: 1px solid #0f172a;
+        border-radius: 10px;
+        padding: 7px 14px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.15s ease;
+        white-space: nowrap;
+    }
+
+    .btn-expand-3d:hover {
+        background: #1e293b;
+        color: #ffffff;
     }
 
     /* 3D WebGL Canvas Container */
     .map-viewer-wrapper {
         position: relative;
         width: 100%;
-        height: 640px;
-        background: radial-gradient(ellipse at center, #1e293b 0%, #090d16 100%);
-        border-radius: 28px;
+        height: 620px;
+        background: #f0edf7;
+        border-radius: 16px;
         overflow: hidden;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3), inset 0 0 40px rgba(0, 0, 0, 0.5);
+        border: 1px solid #cbd5e1;
+        transition: border-radius 0.2s ease;
+    }
+
+    /* Fullscreen Mode (Works on both Mobile iOS/Android & Desktop) */
+    body.map-fullscreen-open {
+        overflow: hidden !important;
+    }
+
+    .map-viewer-wrapper.is-fullscreen {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        z-index: 2050 !important;
+        border-radius: 0 !important;
+        border: none !important;
+        margin: 0 !important;
+    }
+
+    /* Keep Bootstrap Modals above Fullscreen 3D Map */
+    #slotDetailModal {
+        z-index: 2100 !important;
+    }
+    .modal-backdrop {
+        z-index: 2090 !important;
+    }
+
+    /* Fullscreen Top Bar (Visible when Expanded) */
+    .map-fullscreen-topbar {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        right: 72px;
+        z-index: 60;
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        pointer-events: none;
+    }
+
+    .map-viewer-wrapper.is-fullscreen .map-fullscreen-topbar {
+        display: flex;
+    }
+
+    .map-viewer-wrapper.is-fullscreen .map-gesture-hint {
+        display: none;
+    }
+
+    .fs-bar-card {
+        background: rgba(15, 23, 42, 0.88);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 8px 14px;
+        border-radius: 12px;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        pointer-events: auto;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .fs-filter-chip {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #f8fafc;
+        padding: 5px 11px;
+        border-radius: 8px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+
+    .fs-filter-chip:hover,
+    .fs-filter-chip.active {
+        background: #10b981;
+        border-color: #10b981;
+        color: #ffffff;
+    }
+
+    .btn-exit-fullscreen {
+        background: #ef4444;
+        color: #ffffff;
+        border: none;
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        pointer-events: auto;
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-exit-fullscreen:hover {
+        background: #dc2626;
     }
 
     .webgl-canvas-container {
@@ -289,6 +415,7 @@
         position: relative;
         overflow: hidden;
         cursor: grab;
+        touch-action: none;
     }
 
     .webgl-canvas-container:active {
@@ -305,68 +432,78 @@
     /* Floating On-Screen Controls */
     .map-floating-controls {
         position: absolute;
-        top: 16px;
-        right: 16px;
-        z-index: 50;
+        top: 14px;
+        right: 14px;
+        z-index: 55;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 8px;
     }
 
     .control-group-3d {
-        background: rgba(15, 23, 42, 0.85);
-        backdrop-filter: blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        border-radius: 16px;
+        background: rgba(15, 23, 42, 0.88);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 12px;
         padding: 4px;
         display: flex;
         flex-direction: column;
-        gap: 4px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        gap: 3px;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
     }
 
     .ctrl-btn {
         background: transparent;
         border: none;
-        color: #ffffff;
-        min-width: 40px;
-        height: 38px;
+        color: #f8fafc;
+        min-width: 42px;
+        height: 36px;
         padding: 0 8px;
-        border-radius: 12px;
+        border-radius: 8px;
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 4px;
-        font-size: 0.8rem;
+        font-size: 0.76rem;
         font-weight: 700;
         cursor: pointer;
-        transition: all 0.2s ease;
+        transition: all 0.15s ease;
     }
 
     .ctrl-btn:hover {
-        background: rgba(255, 255, 255, 0.18);
-        color: #38bdf8;
+        background: rgba(255, 255, 255, 0.15);
+        color: #ffffff;
     }
 
     .ctrl-btn.active {
-        background: #5116d0;
+        background: #4f46e5;
         color: #ffffff;
-        box-shadow: 0 0 12px rgba(81, 22, 208, 0.6);
+    }
+
+    .ctrl-btn-fullscreen {
+        background: rgba(16, 185, 129, 0.2);
+        color: #6ee7b7;
+        border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .ctrl-btn-fullscreen:hover {
+        background: #059669;
+        color: #ffffff;
     }
 
     /* Gesture Hint */
     .map-gesture-hint {
         position: absolute;
-        top: 16px;
-        left: 16px;
-        background: rgba(15, 23, 42, 0.8);
+        top: 14px;
+        left: 14px;
+        background: rgba(15, 23, 42, 0.82);
         backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        color: rgba(255, 255, 255, 0.9);
-        padding: 6px 14px;
-        border-radius: 50px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #f8fafc;
+        padding: 6px 12px;
+        border-radius: 8px;
         font-size: 0.75rem;
-        font-weight: 600;
+        font-weight: 500;
         pointer-events: none;
         z-index: 40;
     }
@@ -374,11 +511,14 @@
     /* Overlay Legend */
     .map-overlay-legend {
         position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0) 100%);
-        padding: 24px 20px 14px;
+        bottom: 12px;
+        left: 12px;
+        right: 12px;
+        background: rgba(15, 23, 42, 0.88);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        padding: 10px 16px;
         z-index: 40;
         pointer-events: none;
     }
@@ -386,301 +526,312 @@
     .legend-indicator {
         width: 10px;
         height: 10px;
-        border-radius: 50%;
+        border-radius: 3px;
         display: inline-block;
     }
 
-    .legend-green { background: #10b981; box-shadow: 0 0 8px #10b981; }
-    .legend-gray { background: #64748b; }
+    .legend-green { background: #10b981; }
+    .legend-purple { background: #7041c9; }
 
-    /* Gallery Cards */
-    .gallery-section-3d {
-        padding: 4rem 0;
-    }
-
-    .gallery-card-3d {
+    /* ========== 3. AVAILABLE SLOT CARDS ========== */
+    .area-group-block {
         background: #ffffff;
-        border-radius: 20px;
-        overflow: hidden;
-        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
-        border: 1px solid rgba(81, 22, 208, 0.08);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-        height: 100%;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        padding: 24px;
+        margin-bottom: 24px;
+    }
+
+    .area-header-bar {
         display: flex;
-        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-bottom: 16px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #f1f5f9;
     }
 
-    .gallery-card-3d:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 25px 50px rgba(81, 22, 208, 0.15);
+    .area-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
     }
 
-    .gallery-img-3d {
-        position: relative;
-        height: 220px;
-        overflow: hidden;
-    }
-
-    .gallery-img-3d img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.5s ease;
-    }
-
-    .gallery-card-3d:hover .gallery-img-3d img {
-        transform: scale(1.08);
-    }
-
-    .gallery-size-badge {
-        position: absolute;
-        top: 14px;
-        left: 14px;
-        color: #ffffff;
-        padding: 5px 12px;
-        border-radius: 50px;
-        font-size: 0.75rem;
-        font-weight: 700;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    }
-
-    .gallery-overlay-3d {
-        position: absolute;
-        inset: 0;
-        background: rgba(81, 22, 208, 0.6);
+    .area-badge-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        background: #f1f5f9;
+        color: #0f172a;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #ffffff;
+        font-size: 1.2rem;
+    }
+
+    .slot-item-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 18px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .slot-item-card:hover {
+        border-color: #94a3b8;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+        transform: translateY(-2px);
+    }
+
+    .slot-code-pill {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: #0f172a;
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        padding: 4px 12px;
+        border-radius: 8px;
+    }
+
+    .slot-status-tag {
+        font-size: 0.72rem;
         font-weight: 700;
-        font-size: 0.95rem;
-        opacity: 0;
-        transition: opacity 0.3s ease;
+        color: #047857;
+        background: #ecfdf5;
+        border: 1px solid #a7f3d0;
+        padding: 4px 10px;
+        border-radius: 999px;
     }
 
-    .gallery-card-3d:hover .gallery-overlay-3d {
-        opacity: 1;
+    .slot-price-display {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #0f172a;
     }
 
-    .gallery-info-3d {
+    .btn-slot-wa {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        background: #059669;
+        color: #ffffff;
+        border: 1px solid #059669;
+        padding: 8px 12px;
+        border-radius: 9px;
+        font-weight: 600;
+        font-size: 0.82rem;
+        text-decoration: none;
+        transition: background 0.15s ease;
+    }
+
+    .btn-slot-wa:hover {
+        background: #047857;
+        color: #ffffff;
+    }
+
+    .btn-slot-map {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        background: #f8fafc;
+        color: #334155;
+        border: 1px solid #cbd5e1;
+        padding: 8px 12px;
+        border-radius: 9px;
+        font-weight: 600;
+        font-size: 0.82rem;
+        transition: all 0.15s ease;
+    }
+
+    .btn-slot-map:hover {
+        background: #0f172a;
+        color: #ffffff;
+        border-color: #0f172a;
+    }
+
+    /* ========== 4. KATEGORI KIOS & GALERI ========== */
+    .tier-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        overflow: hidden;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        cursor: pointer;
+    }
+
+    .tier-card:hover {
+        border-color: #94a3b8;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    .tier-img-wrap {
+        position: relative;
+        height: 200px;
+        overflow: hidden;
+        background: #0f172a;
+    }
+
+    .tier-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.35s ease;
+    }
+
+    .tier-card:hover .tier-img-wrap img {
+        transform: scale(1.04);
+    }
+
+    .tier-size-pill {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: rgba(15, 23, 42, 0.85);
+        backdrop-filter: blur(6px);
+        color: #ffffff;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.74rem;
+        font-weight: 700;
+    }
+
+    .tier-photo-btn {
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        background: rgba(255, 255, 255, 0.92);
+        color: #0f172a;
+        padding: 5px 11px;
+        border-radius: 8px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .tier-body {
         padding: 20px;
         flex-grow: 1;
         display: flex;
         flex-direction: column;
     }
 
-    /* Rules & Promo */
-    .rules-section-3d {
-        padding: 3rem 0;
-    }
-
-    .rules-card-3d {
-        background: #ffffff;
-        border-radius: 24px;
-        padding: 32px;
-        box-shadow: 0 20px 40px rgba(0,0,0,0.06);
-        border: 1px solid rgba(81, 22, 208, 0.08);
-    }
-
-    .rules-title-3d {
-        font-weight: 800;
-        color: #1e1b4b;
-        margin-bottom: 24px;
-    }
-
-    .rules-list-3d {
+    .tier-spec-list {
         list-style: none;
-        padding: 0;
-        margin: 0 0 28px;
-    }
-
-    .rules-list-3d li {
-        display: flex;
-        gap: 16px;
-        margin-bottom: 18px;
-    }
-
-    .rule-icon {
-        width: 32px;
-        height: 32px;
-        border-radius: 50%;
-        background: rgba(81, 22, 208, 0.1);
-        color: #5116d0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.1rem;
-        flex-shrink: 0;
-    }
-
-    .rules-list-3d strong {
-        display: block;
-        color: #1e293b;
-        font-size: 0.95rem;
-    }
-
-    .rules-list-3d p {
-        margin: 0;
-        color: #64748b;
-        font-size: 0.85rem;
-    }
-
-    .btn-rules-3d {
-        display: inline-flex;
-        align-items: center;
-        background: #5116d0;
-        color: #ffffff;
-        padding: 12px 28px;
-        border-radius: 50px;
-        font-weight: 700;
-        text-decoration: none;
-        transition: all 0.3s ease;
-        box-shadow: 0 8px 20px rgba(81, 22, 208, 0.3);
-    }
-
-    .btn-rules-3d:hover {
-        background: #4338ca;
-        color: #ffffff;
-        transform: translateY(-2px);
-        box-shadow: 0 12px 25px rgba(81, 22, 208, 0.4);
-    }
-
-    .promo-card-3d {
-        background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
-        border-radius: 24px;
-        padding: 36px;
-        color: #ffffff;
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 20px 45px rgba(30, 27, 75, 0.3);
-    }
-
-    .promo-badge-3d {
-        background: #f59e0b;
-        color: #000;
-        font-weight: 900;
-        font-size: 0.75rem;
-        padding: 4px 12px;
-        border-radius: 50px;
-        display: inline-block;
-        margin-bottom: 16px;
-    }
-
-    .promo-title-3d {
-        font-size: 2.8rem;
-        font-weight: 900;
-        color: #fef08a;
-        line-height: 1;
-        margin-bottom: 8px;
-    }
-
-    .promo-desc-3d {
-        color: rgba(255, 255, 255, 0.8);
-        font-size: 1rem;
-        margin-bottom: 16px;
-    }
-
-    .promo-features-3d {
+        padding: 12px 0;
+        margin: 0 0 12px;
+        border-top: 1px solid #f1f5f9;
+        border-bottom: 1px solid #f1f5f9;
+        font-size: 0.84rem;
+        color: #334155;
         display: flex;
         flex-direction: column;
-        gap: 8px;
-        color: rgba(255, 255, 255, 0.9);
-        font-size: 0.9rem;
+        gap: 6px;
     }
 
-    /* Menu Explorers */
-    .explorer-card {
+    /* ========== 5. KETENTUAN SEWA, DISKON & REFERENSI MENU ========== */
+    .info-panel-card {
         background: #ffffff;
-        border-radius: 20px;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
         padding: 28px;
-        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
-        border: 1px solid rgba(81, 22, 208, 0.08);
-        cursor: pointer;
-        transition: all 0.3s ease;
+        height: 100%;
     }
 
-    .explorer-card:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 25px 50px rgba(81, 22, 208, 0.12);
-    }
-
-    .explorer-header {
+    .rules-clean-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 24px;
         display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 16px;
+        flex-direction: column;
+        gap: 16px;
     }
 
-    .explorer-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 14px;
-        background: rgba(81, 22, 208, 0.1);
-        color: #5116d0;
+    .rules-clean-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .rule-num-badge {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: #f1f5f9;
+        color: #0f172a;
+        font-weight: 800;
+        font-size: 0.82rem;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.5rem;
+        flex-shrink: 0;
+        margin-top: 2px;
     }
 
-    .explorer-count-badge {
-        background: #f1f5f9;
-        color: #475569;
-        padding: 6px 14px;
-        border-radius: 50px;
-        font-weight: 700;
-        font-size: 0.8rem;
-    }
-
-    .explorer-body h3 {
-        font-size: 1.3rem;
-        font-weight: 800;
-        color: #1e1b4b;
-        margin-bottom: 8px;
-    }
-
-    .explorer-body p {
-        color: #64748b;
-        font-size: 0.88rem;
-        line-height: 1.5;
-        margin-bottom: 20px;
-    }
-
-    .explorer-footer {
+    .discount-banner-card {
+        background: #0f172a;
+        color: #ffffff;
+        border-radius: 16px;
+        padding: 28px;
         display: flex;
-        align-items: center;
+        flex-direction: column;
         justify-content: space-between;
-        font-weight: 700;
-        color: #5116d0;
-        font-size: 0.88rem;
+    }
+
+    .catalog-trigger-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 20px;
+        cursor: pointer;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .catalog-trigger-card:hover {
+        border-color: #0f172a;
+        transform: translateY(-2px);
     }
 
     .menu-grid-reference {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
-        max-height: 380px;
+        max-height: 360px;
         overflow-y: auto;
         padding-right: 4px;
     }
 
     .reference-chip {
-        padding: 6px 14px;
-        border-radius: 50px;
+        padding: 6px 12px;
+        border-radius: 8px;
         font-size: 0.82rem;
         font-weight: 600;
     }
 
     .active-chip {
-        background: #f1f5f9;
+        background: #f8fafc;
         color: #334155;
         border: 1px solid #e2e8f0;
     }
 
     .recommended-chip {
-        background: rgba(245, 158, 11, 0.1);
-        color: #b45309;
-        border: 1px solid rgba(245, 158, 11, 0.3);
+        background: #fffbeb;
+        color: #92400e;
+        border: 1px solid #fde68a;
     }
 
     .search-wrapper-3d {
@@ -693,200 +844,85 @@
         left: 14px;
         top: 50%;
         transform: translateY(-50%);
-        color: #94a3b8;
+        color: #64748b;
     }
 
     .search-input-3d {
         width: 100%;
-        padding: 10px 14px 10px 40px;
-        border-radius: 50px;
-        border: 1px solid #e2e8f0;
-        font-size: 0.88rem;
+        padding: 9px 14px 9px 38px;
+        border-radius: 10px;
+        border: 1px solid #cbd5e1;
+        font-size: 0.86rem;
         outline: none;
     }
 
-    /* Slot Section 3D */
-    .slot-section-3d {
-        padding: 4rem 0;
+    .search-input-3d:focus {
+        border-color: #0f172a;
     }
 
-    .area-group-3d {
-        margin-bottom: 4rem;
-    }
-
-    .area-header-3d {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 16px;
-        margin-bottom: 24px;
-        padding-bottom: 16px;
-        border-bottom: 2px solid rgba(81, 22, 208, 0.1);
-    }
-
-    .area-info-3d {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-    }
-
-    .area-icon-3d {
-        width: 46px;
-        height: 46px;
-        border-radius: 14px;
-        background: #5116d0;
-        color: #ffffff;
+    /* Gallery Carousel */
+    .gallery-image-wrapper {
+        position: relative;
+        height: 440px;
+        background: #0f172a;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.3rem;
-    }
-
-    .area-title-3d {
-        font-size: 1.5rem;
-        font-weight: 800;
-        color: #1e1b4b;
-        margin: 0;
-    }
-
-    .area-subtitle-3d {
-        color: #059669;
-        font-weight: 700;
-        font-size: 0.85rem;
-        margin: 0;
-    }
-
-    .area-price-tag-3d {
-        text-align: right;
-    }
-
-    .area-price-tag-3d small {
-        display: block;
-        color: #64748b;
-        font-size: 0.75rem;
-    }
-
-    .price-amount-3d {
-        font-size: 1.4rem;
-        font-weight: 800;
-        color: #059669;
-    }
-
-    .slot-card-3d {
-        background: #ffffff;
-        border-radius: 20px;
-        padding: 24px;
-        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
-        border: 1px solid rgba(81, 22, 208, 0.08);
-        position: relative;
         overflow: hidden;
-        transition: all 0.3s ease;
     }
 
-    .slot-card-3d:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 25px 50px rgba(81, 22, 208, 0.15);
+    .gallery-image-blur {
+        position: absolute;
+        inset: -20px;
+        background-size: cover;
+        background-position: center;
+        filter: blur(22px) brightness(0.45);
     }
 
-    .available-icon-wrapper-3d {
+    .gallery-main-img {
         position: relative;
-        margin-bottom: 20px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
+        z-index: 2;
+        max-height: 100%;
+        max-width: 100%;
+        object-fit: contain;
     }
 
-    .available-icon-3d {
-        width: 52px;
-        height: 52px;
-        border-radius: 16px;
-        background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-        color: #ffffff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.6rem;
-        box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
-    }
-
-    .price-bubble-3d {
-        background: rgba(16, 185, 129, 0.1);
-        color: #059669;
-        padding: 6px 14px;
-        border-radius: 50px;
-        font-weight: 800;
-        font-size: 0.85rem;
-    }
-
-    .available-title-3d {
-        font-size: 1.15rem;
-        font-weight: 800;
-        color: #1e1b4b;
-        margin-bottom: 4px;
-    }
-
-    .available-code-3d {
-        font-size: 0.9rem;
-        color: #64748b;
-        margin-bottom: 12px;
-    }
-
-    .code-highlight-3d {
-        font-weight: 800;
-        color: #5116d0;
-        background: rgba(81, 22, 208, 0.1);
-        padding: 2px 8px;
-        border-radius: 6px;
-    }
-
-    .available-text-3d {
-        font-size: 0.85rem;
-        color: #64748b;
-        line-height: 1.5;
-        margin-bottom: 20px;
-    }
-
-    .btn-wa-3d {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        background: #25d366;
-        color: #ffffff;
-        padding: 10px;
-        border-radius: 50px;
-        font-weight: 700;
-        font-size: 0.85rem;
-        text-decoration: none;
-        box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3);
-        transition: all 0.2s ease;
-    }
-
-    .btn-wa-3d:hover {
-        background: #1eb956;
-        color: #ffffff;
-        transform: translateY(-2px);
-    }
-
-    @media (max-width: 768px) {
+    @media (max-width: 767.98px) {
+        .sewa-hero {
+            padding: 2rem 0 1.75rem;
+        }
+        .map-card-shell {
+            padding: 10px;
+            border-radius: 16px;
+        }
         .map-viewer-wrapper {
-            height: 480px;
-            border-radius: 20px;
+            height: 460px;
+            border-radius: 12px;
         }
         .ctrl-btn {
-            min-width: 34px;
+            min-width: 36px;
             height: 34px;
             font-size: 0.72rem;
-            padding: 0 4px;
+            padding: 0 6px;
         }
         .map-gesture-hint {
             font-size: 0.68rem;
-            padding: 4px 10px;
+            padding: 5px 10px;
+            max-width: calc(100% - 76px);
+        }
+        .map-overlay-legend {
+            padding: 8px 12px;
+            bottom: 8px;
+            left: 8px;
+            right: 8px;
+        }
+        .gallery-image-wrapper {
+            height: 300px;
         }
     }
 </style>
 
+<div class="sewa-page-wrapper">
     {{-- 1. LOGIC PENGHITUNG --}}
     @php
         $totalAllSlots = 0;
@@ -908,9 +944,9 @@
                 'name' => $area['nama_area'],
                 'available' => $availableInArea,
                 'total' => $totalInArea,
+                'harga' => $area['harga'] ?? 0,
             ];
 
-            // Extract price for each tenant type
             $areaNameLower = strtolower($area['nama_area']);
             if (str_contains($areaNameLower, 'kecil')) {
                 $hargaKecil = $area['harga'];
@@ -920,81 +956,9 @@
                 $hargaBesar = $area['harga'];
             }
         }
-    @endphp
 
-    <!-- Header Section 3D -->
-    <div class="sewa-header-3d">
-        <div class="header-grid-bg"></div>
-        <div class="container position-relative" style="z-index: 2;">
-            <div class="header-content text-center reveal">
-                <span class="sewa-badge">
-                    <i class="bi bi-map me-2"></i>Denah Slot Real-Time
-                </span>
-                <h1 class="sewa-title-script" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(3rem, 7vw, 4.8rem);">
-                    Info <span style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; color: #ffe084; text-transform: none;">Sewa</span>
-                </h1>
-                <p class="sewa-subtitle">
-                    Cek status ketersediaan kios dan stand secara real-time. Klik statistik di bawah untuk langsung menuju
-                    lokasi.
-                </p>
-            </div>
-        </div>
-        <div class="header-orb orb-s1"></div>
-        <div class="header-orb orb-s2"></div>
-    </div>
-
-    <!-- 2. STATS SECTION 3D -->
-    <div class="stats-section-3d">
-        <div class="container">
-            <div class="row g-4 justify-content-center">
-
-                <div class="col-md-4 reveal-3d">
-                    <div class="stat-card-3d highlight-card-3d hover-pointer" onclick="scrollToFirstAvailable()">
-                        <div class="stat-bg-icon"><i class="bi bi-shop-window"></i></div>
-                        <div class="stat-info">
-                            <h3>{{ $totalAvailable }}</h3>
-                            <p>Slot Masih Kosong <i class="bi bi-arrow-down-circle ms-2" style="font-size: 0.8em"></i></p>
-                        </div>
-                        <div class="progress-bar-3d">
-                            <div class="progress-fill-3d"
-                                style="width: {{ ($totalAvailable / ($totalAllSlots > 0 ? $totalAllSlots : 1)) * 100 }}%">
-                            </div>
-                        </div>
-                        <div class="click-hint-3d">Klik untuk lihat slot</div>
-                    </div>
-                </div>
-
-                <div class="col-md-8 reveal-3d" style="transition-delay: 0.15s;">
-                    <div class="stat-card-3d detail-card-3d">
-                        <h5 class="mb-3 fw-bold text-dark-bold"><i class="bi bi-geo-alt-fill me-2"
-                                style="color: #5116d0;"></i>Pilih Area:</h5>
-                        <div class="row g-3">
-                            @foreach ($areaStats as $stat)
-                                <div class="col-sm-6">
-                                    <div class="area-mini-stat-3d hover-pointer {{ $stat['available'] > 0 ? 'area-avail' : 'area-full' }}"
-                                        onclick="scrollToArea('area-{{ $stat['index'] }}')">
-                                        <span class="fw-bold text-dark-bold">{{ $stat['name'] }}</span>
-                                        <span
-                                            class="area-count-badge {{ $stat['available'] > 0 ? 'count-avail' : 'count-full' }}">
-                                            {{ $stat['available'] }} Kosong
-                                        </span>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    {{-- ========================================================================= --}}
-    {{-- 🗺️ 3. PETA DENAH 3D INTERAKTIF PAKUAN FOOD COURT                        --}}
-    {{-- ========================================================================= --}}
-    @php
-        // Mapping koordinat titik booth (%) di atas gambar denah
+        // Mapping koordinat titik booth
         $slotCoordinates = [
-            // Tenant Kecil (TK 01 - 18)
             'TK 01' => ['x' => 66.8, 'y' => 15.2, 'type' => 'kecil', 'size' => '2 x 2 m'],
             'TK 02' => ['x' => 66.8, 'y' => 20.6, 'type' => 'kecil', 'size' => '2 x 2 m'],
             'TK 03' => ['x' => 66.8, 'y' => 26.0, 'type' => 'kecil', 'size' => '2 x 2 m'],
@@ -1014,7 +978,6 @@
             'TK 17' => ['x' => 8.5,  'y' => 35.5, 'type' => 'kecil', 'size' => '2 x 2 m'],
             'TK 18' => ['x' => 8.5,  'y' => 26.5, 'type' => 'kecil', 'size' => '2 x 2 m'],
 
-            // Tenant Sedang (TS 01 - 14)
             'TS 01' => ['x' => 50.0, 'y' => 18.5, 'type' => 'sedang', 'size' => '2.5 x 2.5 m'],
             'TS 02' => ['x' => 44.6, 'y' => 18.5, 'type' => 'sedang', 'size' => '2.5 x 2.5 m'],
             'TS 03' => ['x' => 39.2, 'y' => 18.5, 'type' => 'sedang', 'size' => '2.5 x 2.5 m'],
@@ -1030,7 +993,6 @@
             'TS 13' => ['x' => 18.5, 'y' => 77.2, 'type' => 'sedang', 'size' => '2.5 x 2.5 m'],
             'TS 14' => ['x' => 12.8, 'y' => 77.2, 'type' => 'sedang', 'size' => '2.5 x 2.5 m'],
 
-            // Tenant Besar (TB 01 - 08)
             'TB 01' => ['x' => 19.8, 'y' => 46.5, 'type' => 'besar', 'size' => '3 x 3 m'],
             'TB 02' => ['x' => 19.8, 'y' => 54.5, 'type' => 'besar', 'size' => '3 x 3 m'],
             'TB 03' => ['x' => 19.8, 'y' => 61.5, 'type' => 'besar', 'size' => '3 x 3 m'],
@@ -1041,7 +1003,6 @@
             'TB 08' => ['x' => 51.5, 'y' => 35.8, 'type' => 'besar', 'size' => '3 x 3 m'],
         ];
 
-        // Sinkronisasi data real-time dari database & 3D Builder ke map
         $mapSlotsData = [];
         foreach ($occupancyData as $area) {
             foreach ($area['slots'] as $s) {
@@ -1049,7 +1010,7 @@
                 $coords = $slotCoordinates[$code] ?? null;
                 $mapSlotsData[$code] = [
                     'kode'      => $code,
-                    'status'    => $s['status'], // 'Kosong' atau 'Terisi'
+                    'status'    => $s['status'],
                     'nama_area' => $area['nama_area'],
                     'harga'     => $s['harga'] ?? ($area['harga'] ?? 0),
                     'tenant'    => $s['tenant'] ?? null,
@@ -1063,162 +1024,260 @@
         }
     @endphp
 
-    <div class="interactive-map-section py-5 position-relative" id="denah-3d-section">
+    {{-- 1. HERO & RINGKASAN KETERSEDIAAN KIOS --}}
+    <header class="sewa-hero">
         <div class="container">
-            <div class="text-center mb-4 reveal">
-                <div class="d-inline-flex align-items-center gap-2 flex-wrap justify-content-center mb-2">
-                    <span class="sewa-badge m-0">
-                        <i class="bi bi-box-fill me-2"></i>Full 3D Real-Time World
-                    </span>
-                    <span class="badge rounded-pill px-3 py-2 fw-bold" id="liveSyncBadge" style="background: rgba(16, 185, 129, 0.12); color: #059669; border: 1px solid rgba(16, 185, 129, 0.3);">
-                        <span class="avail-pulse-dot me-1"></span> Terhubung Live dengan 3D Builder Admin
-                    </span>
+            <div class="row align-items-end g-4">
+                <div class="col-lg-8">
+                    <div class="sewa-eyebrow">
+                        <span class="sewa-eyebrow-dot"></span>
+                        <span>Informasi Kemitraan & Ketersediaan Kios</span>
+                    </div>
+                    <h1 class="sewa-headline">Sewa Kios & Denah 3D Pakuan Food Court</h1>
+                    <p class="sewa-subheadline">
+                        Pantau posisi booth yang masih kosong lewat denah 3D interaktif, bandingkan ukuran serta harga sewa bulanan, lalu ajukan kemitraan langsung dari halaman ini.
+                    </p>
                 </div>
-                <h2 class="fw-bold text-dark-bold mb-2">Denah 3D Interaktif Pakuan Food Court</h2>
-                <p class="text-muted" style="max-width: 680px; margin: 0 auto;">
-                    Eksplorasi miniatur 3D Pakuan Food Court secara bebas <strong>360 derajat</strong>. Anda bisa <strong>memutar kamera</strong>, <strong>zoom dekat</strong>, dan <strong>klik kios mana saja</strong> untuk melihat detail sewa maupun tenant aktif.
-                </p>
+                <div class="col-lg-4 text-lg-end">
+                    <div class="d-inline-flex flex-wrap gap-2">
+                        <a href="#denah-3d-section" class="btn btn-dark rounded-3 px-3 py-2 fw-bold small">
+                            <i class="bi bi-box me-1"></i> Buka Denah 3D
+                        </a>
+                        <a href="{{ route('home') }}#form-proposal" class="btn btn-outline-secondary rounded-3 px-3 py-2 fw-semibold small">
+                            <i class="bi bi-file-earmark-text me-1"></i> Formulir Proposal
+                        </a>
+                    </div>
+                </div>
             </div>
 
-            <!-- Toolbar Kontrol Peta -->
-            <div class="map-toolbar-card mb-3 p-3 reveal">
-                <div class="row g-3 align-items-center justify-content-between">
-                    <!-- Filter Status & Kategori -->
-                    <div class="col-lg-7">
-                        <div class="d-flex flex-wrap gap-2 align-items-center">
-                            <span class="small fw-bold text-muted me-1"><i class="bi bi-funnel-fill me-1"></i>Filter:</span>
-                            <button type="button" class="map-filter-btn active" onclick="set3DFilter('all', this)">
-                                Semua Booth
-                            </button>
-                            <button type="button" class="map-filter-btn filter-avail-btn" onclick="set3DFilter('kosong', this)">
-                                <span class="avail-pulse-dot"></span> Hanya Yang Kosong
-                            </button>
-                            <button type="button" class="map-filter-btn" onclick="set3DFilter('kecil', this)">
-                                TK (Kecil)
-                            </button>
-                            <button type="button" class="map-filter-btn" onclick="set3DFilter('sedang', this)">
-                                TS (Sedang)
-                            </button>
-                            <button type="button" class="map-filter-btn" onclick="set3DFilter('besar', this)">
-                                TB (Besar)
-                            </button>
+            {{-- Summary Cards --}}
+            <div class="sewa-summary-grid">
+                <div class="summary-metric-card primary-metric" onclick="scrollToFirstAvailable()">
+                    <div class="summary-metric-top">
+                        <span class="summary-metric-label">Total Kios Kosong</span>
+                        <span class="summary-metric-badge badge-avail-soft">Siap Disewa</span>
+                    </div>
+                    <div class="summary-metric-value">{{ $totalAvailable }} <span style="font-size: 0.95rem; font-weight: 500; opacity: 0.75;">/ {{ $totalAllSlots }} Slot</span></div>
+                    <div class="summary-metric-sub">
+                        <span>Filter slot kosong di Denah 3D</span>
+                        <i class="bi bi-arrow-down-right"></i>
+                    </div>
+                </div>
+
+                @foreach ($areaStats as $stat)
+                    <div class="summary-metric-card" onclick="scrollToArea('area-{{ $stat['index'] }}')">
+                        <div class="summary-metric-top">
+                            <span class="summary-metric-label">{{ $stat['name'] }}</span>
+                            <span class="summary-metric-badge {{ $stat['available'] > 0 ? 'badge-avail-soft' : 'badge-full-soft' }}">
+                                {{ $stat['available'] }} Kosong
+                            </span>
+                        </div>
+                        <div class="summary-metric-value">
+                            @if($stat['harga'] > 0)
+                                Rp {{ number_format($stat['harga'] / 1000000, 1, ',', '.') }} Jt
+                            @else
+                                -
+                            @endif
+                        </div>
+                        <div class="summary-metric-sub">
+                            <span>Harga sewa per bulan</span>
+                            <i class="bi bi-chevron-right"></i>
                         </div>
                     </div>
+                @endforeach
+            </div>
+        </div>
+    </header>
 
-                    <!-- Quick Search Slot & Sync -->
-                    <div class="col-lg-5">
-                        <div class="d-flex gap-2">
-                            <div class="input-group input-group-sm map-search-box flex-grow-1">
-                                <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-search"></i></span>
-                                <input type="text" id="slotSearchInput" class="form-control border-start-0" placeholder="Cari kode slot (misal: TK 05)..." onkeyup="handleSlotSearch(event)">
-                                <button class="btn btn-primary btn-sm px-3" type="button" onclick="executeSlotSearch()">Cari</button>
+    {{-- 2. DENAH 3D INTERAKTIF --}}
+    <section class="section-block" id="denah-3d-section">
+        <div class="container">
+            <div class="section-header-bar">
+                <div>
+                    <span class="section-kicker">Visualisasi Tata Letak</span>
+                    <h2 class="section-title">Denah 3D Interaktif</h2>
+                    <p class="section-desc">Putar 360°, perbesar tampilan ke layar penuh (mobile & desktop), dan klik booth untuk melihat detail ketersediaan atau tenant aktif.</p>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge rounded-pill px-3 py-2 fw-semibold" id="liveSyncBadge" style="background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;">
+                        <span class="avail-pulse-dot me-1"></span> Tersinkronisasi dengan 3D Builder Admin
+                    </span>
+                    <button type="button" class="btn-expand-3d" onclick="toggle3DFullscreen()" id="btnHeaderFullscreen">
+                        <i class="bi bi-arrows-fullscreen" id="iconHeaderFullscreen"></i>
+                        <span id="textHeaderFullscreen">Perbesar Layar</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="map-card-shell">
+                <!-- Toolbar Kontrol Peta -->
+                <div class="map-toolbar-card">
+                    <div class="row g-2 align-items-center justify-content-between">
+                        <!-- Filter Status & Kategori -->
+                        <div class="col-lg-7">
+                            <div class="d-flex flex-wrap gap-1 align-items-center">
+                                <span class="small fw-bold text-secondary me-1">Tampilkan:</span>
+                                <button type="button" class="map-filter-btn active" data-filter-cat="all" onclick="set3DFilter('all', this)">
+                                    Semua Booth
+                                </button>
+                                <button type="button" class="map-filter-btn filter-avail-btn" data-filter-cat="kosong" onclick="set3DFilter('kosong', this)">
+                                    <span class="avail-pulse-dot"></span> Hanya Kosong ({{ $totalAvailable }})
+                                </button>
+                                <button type="button" class="map-filter-btn" data-filter-cat="kecil" onclick="set3DFilter('kecil', this)">
+                                    TK (Kecil)
+                                </button>
+                                <button type="button" class="map-filter-btn" data-filter-cat="sedang" onclick="set3DFilter('sedang', this)">
+                                    TS (Sedang)
+                                </button>
+                                <button type="button" class="map-filter-btn" data-filter-cat="besar" onclick="set3DFilter('besar', this)">
+                                    TB (Besar)
+                                </button>
                             </div>
-                            <button class="btn btn-outline-secondary btn-sm px-3 rounded-3 d-flex align-items-center gap-1" type="button" onclick="syncLiveFloorPlan(true)" id="btnRefresh3DMap" title="Sinkronkan ulang dengan Denah 3D Builder Admin">
-                                <i class="bi bi-arrow-clockwise"></i> <span class="d-none d-sm-inline">Sync</span>
+                        </div>
+
+                        <!-- Quick Search Slot & Sync -->
+                        <div class="col-lg-5">
+                            <div class="d-flex gap-2">
+                                <div class="input-group input-group-sm map-search-box flex-grow-1">
+                                    <span class="input-group-text bg-transparent border-0 text-muted"><i class="bi bi-search"></i></span>
+                                    <input type="text" id="slotSearchInput" class="form-control" placeholder="Cari kode booth (contoh: TK 05)..." onkeyup="handleSlotSearch(event)">
+                                    <button class="btn btn-dark btn-sm px-3 fw-semibold" type="button" onclick="executeSlotSearch()">Cari</button>
+                                </div>
+                                <button class="btn btn-outline-secondary btn-sm px-3 rounded-3 d-flex align-items-center gap-1" type="button" onclick="syncLiveFloorPlan(true)" id="btnRefresh3DMap" title="Muat ulang tata letak dari Denah 3D Builder Admin">
+                                    <i class="bi bi-arrow-clockwise"></i> <span class="d-none d-sm-inline">Sync</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3D WebGL Canvas Container -->
+                <div class="map-viewer-wrapper" id="mapViewerContainer">
+
+                    <!-- Top Bar saat Mode Layar Penuh (Fullscreen Mobile & Desktop) -->
+                    <div class="map-fullscreen-topbar">
+                        <div class="fs-bar-card">
+                            <strong class="small d-none d-sm-inline"><i class="bi bi-box me-1"></i>Denah 3D Pakuan Food Court</strong>
+                            <div class="d-flex flex-wrap gap-1">
+                                <button type="button" class="fs-filter-chip active" data-filter-cat="all" onclick="set3DFilter('all', this)">Semua</button>
+                                <button type="button" class="fs-filter-chip" data-filter-cat="kosong" onclick="set3DFilter('kosong', this)">Kosong</button>
+                                <button type="button" class="fs-filter-chip" data-filter-cat="kecil" onclick="set3DFilter('kecil', this)">TK</button>
+                                <button type="button" class="fs-filter-chip" data-filter-cat="sedang" onclick="set3DFilter('sedang', this)">TS</button>
+                                <button type="button" class="fs-filter-chip" data-filter-cat="besar" onclick="set3DFilter('besar', this)">TB</button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-exit-fullscreen" onclick="toggle3DFullscreen()">
+                            <i class="bi bi-fullscreen-exit"></i>
+                            <span>Tutup Layar Penuh</span>
+                        </button>
+                    </div>
+
+                    <!-- Floating 3D Preset Camera & Navigation Controls -->
+                    <div class="map-floating-controls">
+                        <!-- Fullscreen Toggle Button -->
+                        <div class="control-group-3d">
+                            <button type="button" class="ctrl-btn ctrl-btn-fullscreen" id="btnCanvasFullscreen" title="Perbesar / Layar Penuh" onclick="toggle3DFullscreen()">
+                                <i class="bi bi-arrows-fullscreen" id="iconCanvasFullscreen"></i>
+                                <span id="textCanvasFullscreen">FULL</span>
+                            </button>
+                        </div>
+
+                        <!-- Camera Angle Presets -->
+                        <div class="control-group-3d">
+                            <button type="button" class="ctrl-btn active" id="btnViewIso" title="Sudut Isometrik 3D" onclick="setCameraView('iso', this)">
+                                <i class="bi bi-box"></i> <span>3D</span>
+                            </button>
+                            <button type="button" class="ctrl-btn" id="btnViewTop" title="Sudut Atas (Top-Down)" onclick="setCameraView('top', this)">
+                                <i class="bi bi-grid-3x3"></i> <span>ATAS</span>
+                            </button>
+                            <button type="button" class="ctrl-btn" id="btnViewFront" title="Sudut Pintu Masuk" onclick="setCameraView('front', this)">
+                                <i class="bi bi-door-open"></i> <span>DEPAN</span>
+                            </button>
+                        </div>
+
+                        <!-- Rotate & Reset -->
+                        <div class="control-group-3d">
+                            <button type="button" class="ctrl-btn" id="btnAutoRotate" title="Putar Otomatis 360°" onclick="toggleAutoRotate(this)">
+                                <i class="bi bi-arrow-repeat"></i>
+                            </button>
+                            <button type="button" class="ctrl-btn" title="Reset Pandangan Kamera" onclick="reset3DCamera()">
+                                <i class="bi bi-arrow-counterclockwise"></i>
+                            </button>
+                        </div>
+
+                        <!-- Zoom Controls -->
+                        <div class="control-group-3d">
+                            <button type="button" class="ctrl-btn" title="Perbesar (Zoom In)" onclick="zoom3D(-8)">
+                                <i class="bi bi-plus-lg"></i>
+                            </button>
+                            <button type="button" class="ctrl-btn" title="Perkecil (Zoom Out)" onclick="zoom3D(8)">
+                                <i class="bi bi-dash-lg"></i>
                             </button>
                         </div>
                     </div>
-                </div>
-            </div>
 
-            <!-- 3D WebGL Canvas Container -->
-            <div class="map-viewer-wrapper reveal" id="mapViewerContainer">
-
-                <!-- Floating 3D Preset Camera & Navigation Controls -->
-                <div class="map-floating-controls">
-                    <!-- Camera Angle Presets -->
-                    <div class="control-group-3d">
-                        <button type="button" class="ctrl-btn active" id="btnViewIso" title="Sudut Isometrik 3D" onclick="setCameraView('iso', this)">
-                            <i class="bi bi-box"></i> <span>3D</span>
-                        </button>
-                        <button type="button" class="ctrl-btn" id="btnViewTop" title="Sudut Atas (Top-Down)" onclick="setCameraView('top', this)">
-                            <i class="bi bi-grid-3x3"></i> <span>TOP</span>
-                        </button>
-                        <button type="button" class="ctrl-btn" id="btnViewFront" title="Sudut Pintu Masuk" onclick="setCameraView('front', this)">
-                            <i class="bi bi-door-open"></i> <span>DOOR</span>
-                        </button>
+                    <!-- Petunjuk Gesture -->
+                    <div class="map-gesture-hint">
+                        <i class="bi bi-hand-index-thumb me-1"></i> Geser untuk putar 360° • Cubit / scroll untuk zoom • Ketuk booth untuk detail
                     </div>
 
-                    <!-- Rotate & Auto-Tour -->
-                    <div class="control-group-3d">
-                        <button type="button" class="ctrl-btn" id="btnAutoRotate" title="Putar Otomatis 360°" onclick="toggleAutoRotate(this)">
-                            <i class="bi bi-arrow-repeat"></i>
-                        </button>
-                        <button type="button" class="ctrl-btn" title="Reset Pandangan" onclick="reset3DCamera()">
-                            <i class="bi bi-arrows-fullscreen"></i>
-                        </button>
+                    <!-- 3D Canvas Element -->
+                    <div class="webgl-canvas-container" id="webglContainer">
+                        <canvas id="threeDCanvas"></canvas>
                     </div>
 
-                    <!-- Zoom Controls -->
-                    <div class="control-group-3d">
-                        <button type="button" class="ctrl-btn" title="Perbesar (Zoom In)" onclick="zoom3D(-8)">
-                            <i class="bi bi-plus-lg"></i>
-                        </button>
-                        <button type="button" class="ctrl-btn" title="Perkecil (Zoom Out)" onclick="zoom3D(8)">
-                            <i class="bi bi-dash-lg"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Petunjuk Gesture -->
-                <div class="map-gesture-hint">
-                    <i class="bi bi-mouse me-1"></i> Klik & seret mouse untuk putar 360° • Scroll untuk zoom • Klik booth untuk detail sewa
-                </div>
-
-                <!-- 3D Canvas Element -->
-                <div class="webgl-canvas-container" id="webglContainer">
-                    <canvas id="threeDCanvas"></canvas>
-                </div>
-
-                <!-- Bottom Legend On Map -->
-                <div class="map-overlay-legend">
-                    <div class="d-flex flex-wrap align-items-center gap-3">
-                        <div class="d-flex align-items-center gap-1">
-                            <span class="legend-indicator legend-green"></span>
-                            <span class="small fw-semibold text-white">Menyala Hijau = KOSONG (Siap Disewa)</span>
-                        </div>
-                        <div class="d-flex align-items-center gap-1">
-                            <span class="legend-indicator legend-gray"></span>
-                            <span class="small fw-semibold text-white">Kayu / Gelap = TERISI</span>
-                        </div>
-                        <div class="ms-auto d-none d-md-block text-white-50 small">
-                            <i class="bi bi-cursor me-1"></i>Klik booth mana saja untuk inspeksi dekat
+                    <!-- Bottom Legend On Map -->
+                    <div class="map-overlay-legend">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                            <div class="d-flex flex-wrap align-items-center gap-3">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="legend-indicator legend-green"></span>
+                                    <span class="small fw-semibold text-white">Hijau = Kosong (Siap Disewa)</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="legend-indicator legend-purple"></span>
+                                    <span class="small fw-semibold text-white">Ungu / Cokelat = Terisi Tenant</span>
+                                </div>
+                            </div>
+                            <div class="d-none d-md-block text-white-50 small">
+                                Klik tombol <strong>FULL</strong> di kanan atas untuk layar penuh
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
     <!-- MODAL DETAIL BOOTH DARI DENAH 3D -->
     <div class="modal fade" id="slotDetailModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content modal-content-3d border-0 overflow-hidden shadow-2xl">
-                <div class="modal-header border-0 text-white p-4" id="slotModalHeader" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%);">
+            <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+                <div class="modal-header border-0 text-white p-4" id="slotModalHeader" style="background: #059669;">
                     <div>
                         <span class="badge bg-white text-success fw-bold px-3 py-1 rounded-pill mb-2" id="slotModalBadge">
                             <i class="bi bi-check-circle-fill me-1"></i>SLOT TERSEDIA
                         </span>
-                        <h3 class="modal-title fw-black m-0" id="slotModalCode">TK 01</h3>
+                        <h3 class="modal-title fw-bold m-0" id="slotModalCode">TK 01</h3>
                         <p class="m-0 small text-white-50" id="slotModalArea">Tenant Kecil - Pakuan Food Court</p>
                     </div>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body p-4">
+                <div class="modal-body p-4 bg-white">
                     <!-- Foto Preview Kategori -->
                     <div class="slot-preview-img-box mb-3 rounded-3 overflow-hidden position-relative" style="height: 180px; background: #0f172a;">
                         <img id="slotModalImg" src="{{ asset('images/tk/tk1.jpeg') }}" alt="Preview Tenant" style="width: 100%; height: 100%; object-fit: cover;">
-                        <div class="slot-preview-overlay">
+                        <div class="position-absolute bottom-0 start-0 p-2">
                             <span class="badge bg-dark bg-opacity-75 text-white" id="slotModalSize">Ukuran 2 x 2 m</span>
                         </div>
                     </div>
 
                     <!-- Info Tenant Aktif (Jika Terisi) -->
-                    <div id="slotModalTenantBox" class="p-3 rounded-3 mb-3 d-none" style="background: rgba(81, 22, 208, 0.08); border: 1px solid rgba(81, 22, 208, 0.2);">
+                    <div id="slotModalTenantBox" class="p-3 rounded-3 mb-3 d-none" style="background: #f8fafc; border: 1px solid #e2e8f0;">
                         <div class="d-flex align-items-center justify-content-between gap-2">
                             <div>
                                 <small class="text-muted d-block fw-semibold"><i class="bi bi-shop me-1 text-primary"></i>Ditempati Oleh Tenant:</small>
-                                <h6 class="fw-bold m-0 text-dark-bold" id="slotModalTenantName">-</h6>
+                                <h6 class="fw-bold m-0 text-dark" id="slotModalTenantName">-</h6>
                                 <small class="text-muted" id="slotModalOwnerName"></small>
                             </div>
                             <span class="badge rounded-pill px-2 py-1" id="slotModalOpenBadge">Buka</span>
@@ -1226,46 +1285,46 @@
                     </div>
 
                     <!-- Catatan Khusus dari Admin 3D Builder -->
-                    <div id="slotModalDescBox" class="p-3 rounded-3 mb-3 d-none" style="background: rgba(245, 158, 11, 0.08); border-left: 3px solid #f59e0b;">
-                        <small class="fw-bold d-block text-warning mb-1"><i class="bi bi-info-circle-fill me-1"></i>Keterangan Booth:</small>
-                        <p class="m-0 small text-dark-bold" id="slotModalDescText"></p>
+                    <div id="slotModalDescBox" class="p-3 rounded-3 mb-3 d-none" style="background: #fffbeb; border: 1px solid #fde68a;">
+                        <small class="fw-bold d-block text-warning-emphasis mb-1"><i class="bi bi-info-circle-fill me-1"></i>Keterangan Booth:</small>
+                        <p class="m-0 small text-dark" id="slotModalDescText"></p>
                     </div>
 
                     <!-- Pricing Box -->
-                    <div class="p-3 rounded-3 mb-3" style="background: rgba(16, 185, 129, 0.08); border: 1px dashed rgba(16, 185, 129, 0.3);">
+                    <div class="p-3 rounded-3 mb-3" style="background: #f8fafc; border: 1px solid #e2e8f0;">
                         <div class="d-flex justify-content-between align-items-center">
                             <div>
                                 <small class="text-muted d-block">Harga Sewa Bulanan</small>
-                                <span class="h4 fw-bold text-success m-0" id="slotModalPrice">Rp 2.000.000</span>
+                                <span class="h4 fw-bold text-dark m-0" id="slotModalPrice">Rp 2.000.000</span>
                                 <small class="text-muted"> / bulan</small>
                             </div>
                             <div class="text-end">
-                                <span class="badge bg-success bg-opacity-25 text-success px-2 py-1 rounded">Termasuk Listrik & Air</span>
+                                <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-2 py-1 rounded">Termasuk Listrik & Air</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Fasilitas List -->
                     <div class="mb-4">
-                        <h6 class="fw-bold mb-2 text-dark-bold small"><i class="bi bi-stars text-warning me-1"></i> Fasilitas Termasuk:</h6>
-                        <div class="row g-2 small" id="slotModalFacilities">
+                        <h6 class="fw-bold mb-2 text-dark small">Fasilitas Standar:</h6>
+                        <div class="row g-2 small text-secondary" id="slotModalFacilities">
                             <div class="col-6"><i class="bi bi-check2 text-success me-1"></i> Listrik & Air Bersih</div>
                             <div class="col-6"><i class="bi bi-check2 text-success me-1"></i> Meja & Wastafel</div>
                             <div class="col-6"><i class="bi bi-check2 text-success me-1"></i> Kebersihan & Sampah</div>
-                            <div class="col-6"><i class="bi bi-check2 text-success me-1"></i> Fasilitas WiFi Gratis</div>
+                            <div class="col-6"><i class="bi bi-check2 text-success me-1"></i> Wi-Fi Area Food Court</div>
                         </div>
                     </div>
 
                     <!-- Action Buttons -->
                     <div class="d-grid gap-2" id="slotModalActions">
-                        <a href="#" id="slotModalTenantMenuBtn" class="btn btn-primary py-2 fw-bold d-none align-items-center justify-content-center gap-2 rounded-pill shadow">
+                        <a href="#" id="slotModalTenantMenuBtn" class="btn btn-dark py-2 fw-bold d-none align-items-center justify-content-center gap-2 rounded-3">
                             <i class="bi bi-cup-hot-fill"></i> Lihat Menu Tenant Ini
                         </a>
-                        <a href="#" id="slotModalWaBtn" target="_blank" class="btn btn-success py-2 fw-bold d-flex align-items-center justify-content-center gap-2 rounded-pill shadow">
-                            <i class="bi bi-whatsapp"></i> Ajukan Sewa via WhatsApp
+                        <a href="#" id="slotModalWaBtn" target="_blank" class="btn btn-success py-2 fw-bold d-flex align-items-center justify-content-center gap-2 rounded-3">
+                            <i class="bi bi-whatsapp"></i> Tanya & Sewa via WhatsApp
                         </a>
-                        <a href="{{ route('home') }}#form-proposal" id="slotModalProposalBtn" class="btn btn-outline-primary py-2 fw-semibold rounded-pill">
-                            <i class="bi bi-file-earmark-text me-1"></i> Isi Formulir Proposal
+                        <a href="{{ route('home') }}#form-proposal" id="slotModalProposalBtn" class="btn btn-outline-secondary py-2 fw-semibold rounded-3">
+                            <i class="bi bi-file-earmark-text me-1"></i> Ajukan Proposal Kemitraan
                         </a>
                     </div>
                 </div>
@@ -1273,315 +1332,14 @@
         </div>
     </div>
 
-    <!-- 5. GALERI FOTO TENANT 3D (Kategori Tenant) -->
-    <div class="gallery-section-3d">
+    {{-- 3. DAFTAR SLOT KOSONG PER AREA --}}
+    <section class="section-block">
         <div class="container">
-            <div class="text-center mb-5 reveal">
-                <span class="sewa-badge"><i class="bi bi-images me-2"></i>Galeri</span>
-                <h2 class="fw-bold text-dark-bold">Kategori Tenant</h2>
-                <p class="text-muted">Klik pada kategori tenant untuk melihat galeri foto detail.</p>
-            </div>
-            <div class="row g-4">
-                <div class="col-md-4 reveal-3d">
-                    <div class="gallery-card-3d hover-pointer tilt-card" onclick="openGallery('kecil')">
-                        <div class="gallery-img-3d">
-                            <img src="{{ asset('images/tk/tk1.jpeg') }}" alt="Tenant Kecil">
-                            <div class="gallery-size-badge bg-info">Kecil (2x2m)</div>
-                            <div class="gallery-overlay-3d">
-                                <i class="bi bi-images"></i> Lihat Galeri
-                            </div>
-                        </div>
-                        <div class="gallery-info-3d">
-                            <h5 class="fw-bold text-dark-bold">Tenant KECIL</h5>
-                            <p class="mb-3 text-muted small">Dikhususkan untuk minuman atau snack ringan.</p>
-
-                            <!-- Spesifikasi -->
-                            <div class="tenant-specs text-start mb-3" style="font-size: 0.85rem; border-top: 1px solid rgba(81,22,208,0.1); padding-top: 10px; display: flex; flex-direction: column; gap: 4px;">
-                                <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Tersedia meja tenant</div>
-                                <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Wastafel pencuci piring</div>
-                                <div class="spec-item fw-bold" style="color: #5116d0 !important;"><i class="bi bi-plus-circle-fill me-1" style="color: #5116d0 !important;"></i> Include: Air, listrik, wifi, sampah</div>
-                            </div>
-
-                            <div class="mt-2 pt-2" style="border-top: 1px solid rgba(81, 22, 208, 0.1);">
-                                <span class="d-block text-muted small uppercase tracking-wider mb-1" style="font-size: 0.75rem; font-weight: 700;">Harga Sewa</span>
-                                <span class="fw-bold" style="font-size: 1.25rem; color: #059669; font-family: 'Space Grotesk', sans-serif;">
-                                    @if($hargaKecil)
-                                        Rp {{ number_format($hargaKecil, 0, ',', '.') }}<span style="font-size: 0.75rem; color: #475569; font-weight: normal;"> / bln</span>
-                                    @else
-                                        -
-                                    @endif
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-4 reveal-3d" style="transition-delay: 0.15s;">
-                    <div class="gallery-card-3d hover-pointer tilt-card" onclick="openGallery('sedang')">
-                        <div class="gallery-img-3d">
-                            <img src="{{ asset('images/ts/ts7.jpg') }}" alt="Tenant Sedang">
-                            <div class="gallery-size-badge" style="background: #5116d0;">Sedang (2.5x2.5m)</div>
-                            <div class="gallery-overlay-3d">
-                                <i class="bi bi-images"></i> Lihat Galeri
-                            </div>
-                        </div>
-                        <div class="gallery-info-3d">
-                            <h5 class="fw-bold text-dark-bold">Tenant Sedang / Booth</h5>
-                            <p class="mb-3 text-muted small">Dikhususkan untuk makanan berat.</p>
-
-                            <!-- Spesifikasi -->
-                            <div class="tenant-specs text-start mb-3" style="font-size: 0.85rem; border-top: 1px solid rgba(81,22,208,0.1); padding-top: 10px; display: flex; flex-direction: column; gap: 4px;">
-                                <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Tersedia meja tenant</div>
-                                <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Wastafel pencuci piring</div>
-                                <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Meja kompor</div>
-                                <div class="spec-item fw-bold" style="color: #5116d0 !important;"><i class="bi bi-plus-circle-fill me-1" style="color: #5116d0 !important;"></i> Include: Air, listrik, wifi, sampah</div>
-                            </div>
-
-                            <div class="mt-2 pt-2" style="border-top: 1px solid rgba(81, 22, 208, 0.1);">
-                                <span class="d-block text-muted small uppercase tracking-wider mb-1" style="font-size: 0.75rem; font-weight: 700;">Harga Sewa</span>
-                                <span class="fw-bold" style="font-size: 1.25rem; color: #059669; font-family: 'Space Grotesk', sans-serif;">
-                                    @if($hargaSedang)
-                                        Rp {{ number_format($hargaSedang, 0, ',', '.') }}<span style="font-size: 0.75rem; color: #475569; font-weight: normal;"> / bln</span>
-                                    @else
-                                        -
-                                    @endif
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-4 reveal-3d" style="transition-delay: 0.3s;">
-                    <div class="gallery-card-3d hover-pointer tilt-card" onclick="openGallery('besar')">
-                        <div class="gallery-img-3d">
-                            <img src="{{ asset('images/tb/tb9.jpg') }}" alt="Tenant Besar">
-                            <div class="gallery-size-badge" style="background: #f59e0b;">Besar (3x3m)</div>
-                            <div class="gallery-overlay-3d">
-                                <i class="bi bi-images"></i> Lihat Galeri
-                            </div>
-                        </div>
-                        <div class="gallery-info-3d">
-                            <h5 class="fw-bold text-dark-bold">Tenant Besar / Booth</h5>
-                            <p class="mb-3 text-muted small">Space luas untuk operasional penuh.</p>
-
-                            <!-- Spesifikasi -->
-                            <div class="tenant-specs text-start mb-3" style="font-size: 0.85rem; border-top: 1px solid rgba(81,22,208,0.1); padding-top: 10px; display: flex; flex-direction: column; gap: 4px;">
-                                <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Tersedia meja tenant</div>
-                                <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Wastafel pencuci piring</div>
-                                <div class="spec-item text-dark-bold"><i class="bi bi-check2-circle text-success me-1"></i> Meja kompor</div>
-                                <div class="spec-item fw-bold" style="color: #5116d0 !important;"><i class="bi bi-plus-circle-fill me-1" style="color: #5116d0 !important;"></i> Include: Air, listrik, wifi, sampah</div>
-                            </div>
-
-                            <div class="mt-2 pt-2" style="border-top: 1px solid rgba(81, 22, 208, 0.1);">
-                                <span class="d-block text-muted small uppercase tracking-wider mb-1" style="font-size: 0.75rem; font-weight: 700;">Harga Sewa</span>
-                                <span class="fw-bold" style="font-size: 1.25rem; color: #059669; font-family: 'Space Grotesk', sans-serif;">
-                                    @if($hargaBesar)
-                                        Rp {{ number_format($hargaBesar, 0, ',', '.') }}<span style="font-size: 0.75rem; color: #475569; font-weight: normal;"> / bln</span>
-                                    @else
-                                        -
-                                    @endif
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 3. RULES & PROMO 3D -->
-    <div class="rules-section-3d">
-        <div class="container">
-            <div class="row g-4 align-items-center">
-                <div class="col-lg-7 reveal-3d">
-                    <div class="rules-card-3d">
-                        <h3 class="rules-title-3d"><i class="bi bi-clipboard-check me-2"
-                                style="color: var(--primary-light);"></i>Syarat & Ketentuan Sewa</h3>
-                        <ul class="rules-list-3d">
-                            <li>
-                                <div class="rule-icon"><i class="bi bi-1-circle-fill"></i></div>
-                                <div><strong>Mengisi Formulir Proposal</strong>
-                                    <p>Calon penyewa wajib mengisi formulir proposal secara lengkap dan benar.</p>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="rule-icon"><i class="bi bi-2-circle-fill"></i></div>
-                                <div><strong>Menu Unik & Berbeda</strong>
-                                    <p>Menu tidak boleh sama dengan yang sudah ada di Pakuan Food Court.</p>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="rule-icon"><i class="bi bi-3-circle-fill"></i></div>
-                                <div><strong>Pemisahan Menu</strong>
-                                    <p>Dalam satu tenant, makanan dan minuman wajib terjual terpisah.</p>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="rule-icon"><i class="bi bi-4-circle-fill"></i></div>
-                                <div><strong>Pembayaran Deposit</strong>
-                                    <p>Pembayaran deposit wajib sebesar 2 kali harga sewa di awal sewa.</p>
-                                </div>
-                            </li>
-                        </ul>
-                        <a href="{{ route('home') }}#form-proposal" class="btn-rules-3d">
-                            <i class="bi bi-file-earmark-text me-2"></i>Kirim Proposal Sekarang
-                        </a>
-                    </div>
-                </div>
-                <div class="col-lg-5 reveal-3d" style="transition-delay: 0.15s;">
-                    <div class="promo-card-3d tilt-card">
-                        <div class="promo-badge-3d">HOT DEAL</div>
-                        <div class="promo-content-3d">
-                            <h2 class="promo-title-3d">Diskon 25%</h2>
-                            <p class="promo-desc-3d">Libur mahasiswa & Bulan Puasa</p>
-                            <hr class="promo-divider-3d">
-                            <div class="promo-features-3d">
-                                <span><i class="bi bi-check-lg"></i> Hemat Operasional</span>
-                                <span><i class="bi bi-check-lg"></i> Modal Ringan</span>
-                            </div>
-                        </div>
-                        <div class="promo-glow"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- TRIGGER SECTION: DUAL EXPLORERS -->
-    <div class="menu-dual-explorers py-5">
-        <div class="container">
-            <div class="row g-4 justify-content-center">
-                <!-- EXPLORER 1: ACTIVE MENUS -->
-                <div class="col-md-6 reveal-3d">
-                    <div class="explorer-card explorer-active" data-bs-toggle="modal" data-bs-target="#activeMenuModal">
-                        <div class="explorer-header">
-                            <div class="explorer-icon"><i class="bi bi-shop"></i></div>
-                            <div class="explorer-count-badge">{{ count($activeMenus) }} Menu</div>
-                        </div>
-                        <div class="explorer-body">
-                            <h3>Menu Tenant Aktif</h3>
-                            <p>Data inventori kuliner yang saat ini mengisi slot di Pakuan Food Court. Cek kesini agar menu Anda tidak bentrok dengan tenant lain.</p>
-                        </div>
-                        <div class="explorer-footer">
-                            <span class="explorer-btn-text">Eksplorasi Katalog</span>
-                            <i class="bi bi-arrow-right-short text-main"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- EXPLORER 2: RECOMMENDED MENUS -->
-                <div class="col-md-6 reveal-3d" style="transition-delay: 0.15s;">
-                    <div class="explorer-card explorer-recommended" data-bs-toggle="modal" data-bs-target="#recommendedMenuModal">
-                        <div class="explorer-header">
-                            <div class="explorer-icon"><i class="bi bi-lightning-charge"></i></div>
-                            <div class="explorer-count-badge">{{ count($recommendedMenus) }} Menu</div>
-                        </div>
-                        <div class="explorer-body">
-                            <h3>Menu Rekomendasi</h3>
-                            <p>Kumpulan menu legendaris dari mantan tenant yang sukses. Referensi tepat untuk Anda yang ingin menghidupkan kembali menu favorit pelanggan.</p>
-                        </div>
-                        <div class="explorer-footer">
-                            <span class="explorer-btn-text">Lihat Pilihan</span>
-                            <i class="bi bi-arrow-right-short text-main"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="text-center mt-5">
-                <div class="d-inline-block p-3 rounded-pill glass-card border-none px-4">
-                    <p class="mb-0 text-muted small"><i class="bi bi-info-circle me-2 text-primary"></i> <strong>Tips:</strong> Proposal dengan menu unik memiliki peluang persetujuan 90% lebih tinggi.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL 1: ACTIVE MENUS -->
-    <div class="modal fade" id="activeMenuModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-            <div class="modal-content modal-content-3d border-0 overflow-hidden border-active">
-                <div class="modal-header border-0 p-4">
-                    <div class="flex-grow-1">
-                        <h4 class="modal-title fw-black text-white uppercase tracking-tighter">Menu Saat Ini</h4>
-                        <p class="text-muted small mb-0">Total {{ count($activeMenus) }} menu dipegang oleh tenant aktif</p>
-                    </div>
-                    <div class="d-flex align-items-center gap-2">
-                        <a href="{{ route('download.menu.aktif') }}" class="btn btn-outline-light btn-sm rounded-pill px-3 py-2" style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">
-                            <i class="bi bi-download me-1"></i> PDF
-                        </a>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                </div>
-                <div class="px-4 mb-3">
-                    <div class="search-wrapper-3d">
-                        <i class="bi bi-search search-icon-3d"></i>
-                        <input type="text" class="search-input-3d" placeholder="Cari nama menu aktif..." onkeyup="filterMenus(this, 'active-list')">
-                    </div>
-                </div>
-                <div class="modal-body p-4 pt-0">
-                    <div class="menu-grid-reference" id="active-list">
-                        @forelse($activeMenus as $name)
-                            <div class="reference-chip active-chip">
-                                {{ $name }}
-                            </div>
-                        @empty
-                            <div class="text-center py-5 text-muted italic">Tidak ada menu aktif yang terekam.</div>
-                        @endforelse
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL 2: RECOMMENDED MENUS -->
-    <div class="modal fade" id="recommendedMenuModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-            <div class="modal-content modal-content-3d border-0 overflow-hidden border-recommended">
-                <div class="modal-header border-0 p-4">
-                    <div class="flex-grow-1">
-                        <h4 class="modal-title fw-black text-warning uppercase tracking-tighter">Ide Menu Rekomendasi</h4>
-                        <p class="text-muted small mb-0">Referensi {{ count($recommendedMenus) }} menu potensial</p>
-                    </div>
-                    <div class="d-flex align-items-center gap-2">
-                        <a href="{{ route('download.menu.rekomendasi') }}" class="btn btn-outline-warning btn-sm rounded-pill px-3 py-2" style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">
-                            <i class="bi bi-download me-1"></i> PDF
-                        </a>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                </div>
-                <div class="px-4 mb-3">
-                    <div class="search-wrapper-3d search-amber">
-                        <i class="bi bi-search search-icon-3d"></i>
-                        <input type="text" class="search-input-3d" placeholder="Cari ide menu rekomendasi..." onkeyup="filterMenus(this, 'recommended-list')">
-                    </div>
-                </div>
-                <div class="modal-body p-4 pt-0">
-                    <div class="alert alert-warning bg-warning bg-opacity-10 border-warning border-opacity-20 text-warning-light small mb-4">
-                        <i class="bi bi-star-fill me-2"></i> <strong>Peluang Emas:</strong> Daftar ini berisi menu yang pernah sukses namun tenantnya sudah keluar. Sangat disarankan untuk diajukan kembali dalam proposal Anda!
-                    </div>
-                    <div class="menu-grid-reference" id="recommended-list">
-                        @forelse($recommendedMenus as $name)
-                            <div class="reference-chip recommended-chip">
-                                {{ $name }}
-                            </div>
-                        @empty
-                            <div class="text-center py-5 text-muted italic">Belum ada menu rekomendasi.</div>
-                        @endforelse
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-    <!-- 4. SLOT GRID SECTION 3D -->
-    <div class="slot-section-3d">
-        <div class="container">
-            <div class="d-flex justify-content-center mb-5 reveal">
-                <div class="legend-container-3d">
-                    <div class="legend-item-3d">
-                        <div class="legend-dot legend-dot-avail"></div>
-                        <span>Tersedia</span>
-                    </div>
+            <div class="section-header-bar">
+                <div>
+                    <span class="section-kicker">Unit Siap Pakai</span>
+                    <h2 class="section-title">Daftar Kios yang Tersedia</h2>
+                    <p class="section-desc">Pilih nomor slot yang diinginkan untuk melihat posisinya di denah 3D atau langsung menghubungi pengelola.</p>
                 </div>
             </div>
 
@@ -1591,72 +1349,56 @@
                 @endphp
 
                 @if ($currentAreaStat['available'] > 0)
-                    <div class="area-group-3d scroll-target reveal" id="area-{{ $index }}">
-                        <div class="area-header-3d">
-                            <div class="area-info-3d">
-                                <div class="area-icon-3d">
-                                    <i class="bi bi-building"></i>
+                    <div class="area-group-block" id="area-{{ $index }}">
+                        <div class="area-header-bar">
+                            <div class="area-title-wrap">
+                                <div class="area-badge-icon">
+                                    <i class="bi bi-shop"></i>
                                 </div>
                                 <div>
-                                    <h3 class="area-title-3d">{{ $area['nama_area'] }}</h3>
-                                    <p class="area-subtitle-3d">{{ $currentAreaStat['available'] }} Slot Siap Disewa</p>
+                                    <h3 class="h5 fw-bold text-dark m-0">{{ $area['nama_area'] }}</h3>
+                                    <span class="small text-success fw-semibold">{{ $currentAreaStat['available'] }} dari {{ $currentAreaStat['total'] }} slot tersedia</span>
                                 </div>
                             </div>
-                            <div class="area-price-tag-3d">
-                                <small>Harga Sewa</small>
-                                <span class="price-amount-3d">Rp
-                                    {{ number_format($area['harga'] ?? 0, 0, ',', '.') }}</span>
-                                <small>/ Bulan</small>
+                            <div class="text-md-end">
+                                <small class="text-muted d-block">Tarif Sewa Dasar</small>
+                                <span class="fw-bold text-dark fs-5">Rp {{ number_format($area['harga'] ?? 0, 0, ',', '.') }}</span>
+                                <small class="text-muted">/ bulan</small>
                             </div>
                         </div>
 
-                        <div class="row g-4">
+                        <div class="row g-3">
                             @foreach ($area['slots'] as $slotIndex => $slot)
                                 @if ($slot['status'] != 'Terisi')
                                     @php
                                         $slotHarga = $slot['harga'] ?? ($area['harga'] ?? 0);
+                                        $noHp = '6281398082771';
+                                        $pesan = 'Halo Admin, saya tertarik menyewa slot ' . $slot['kode_slot'] . ' di area ' . $area['nama_area'] . '. Mohon informasinya.';
+                                        $linkWa = 'https://wa.me/' . $noHp . '?text=' . urlencode($pesan);
                                     @endphp
                                     <div class="col-xl-3 col-lg-4 col-md-6">
-                                        <div class="slot-card-3d target-slot-available tilt-card">
-                                            <div class="available-icon-wrapper-3d">
-                                                <div class="available-icon-3d"><i class="bi bi-shop-window"></i></div>
-                                                <div class="icon-pulse-3d"></div>
-                                                <div class="price-bubble-3d">
-                                                    Rp {{ number_format($slotHarga / 1000, 0) }}rb
+                                        <div class="slot-item-card target-slot-available">
+                                            <div>
+                                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                                    <span class="slot-code-pill">{{ $slot['kode_slot'] }}</span>
+                                                    <span class="slot-status-tag">Kosong</span>
+                                                </div>
+                                                <p class="small text-secondary mb-1">{{ $area['nama_area'] }} • Ukuran {{ $slot['size'] ?? 'Standar' }}</p>
+                                                <div class="slot-price-display mb-3">
+                                                    Rp {{ number_format($slotHarga, 0, ',', '.') }}
+                                                    <span class="small fw-normal text-muted">/ bln</span>
                                                 </div>
                                             </div>
 
-                                            <div class="slot-content-3d">
-                                                <h5 class="available-title-3d">Siap Disewa</h5>
-                                                <p class="available-code-3d">
-                                                    Kode: <span class="code-highlight-3d">{{ $slot['kode_slot'] }}</span>
-                                                </p>
-                                                <p class="available-text-3d">
-                                                    Posisi strategis di {{ $area['nama_area'] }}<br>
-                                                    <span class="text-success fw-bold">Rp
-                                                        {{ number_format($slotHarga, 0, ',', '.') }} /bln</span>
-                                                </p>
-
-                                                @php
-                                                    $noHp = '6281398082771';
-                                                    $pesan =
-                                                        'Halo Admin, saya tertarik sewa slot ' .
-                                                        $slot['kode_slot'] .
-                                                        ' di area ' .
-                                                        $area['nama_area'] .
-                                                        '. Mohon infonya.';
-                                                    $linkWa = 'https://wa.me/' . $noHp . '?text=' . urlencode($pesan);
-                                                @endphp
-
-                                                <div class="d-grid gap-2">
-                                                    <button type="button" class="btn btn-outline-primary btn-sm rounded-pill fw-bold py-2" onclick="locateBoothOn3DMap('{{ $slot['kode_slot'] }}')">
-                                                        <i class="bi bi-box-fill me-1"></i> Lihat di Denah 3D
-                                                    </button>
-                                                    <a href="{{ $linkWa }}" target="_blank" class="btn-slot-3d">
-                                                        <i class="bi bi-whatsapp"></i>
-                                                        <span>Pilih Area</span>
-                                                    </a>
-                                                </div>
+                                            <div class="d-grid gap-2">
+                                                <button type="button" class="btn-slot-map" onclick="locateBoothOn3DMap('{{ $slot['kode_slot'] }}')">
+                                                    <i class="bi bi-box"></i>
+                                                    <span>Lihat Posisi di 3D</span>
+                                                </button>
+                                                <a href="{{ $linkWa }}" target="_blank" class="btn-slot-wa">
+                                                    <i class="bi bi-whatsapp"></i>
+                                                    <span>Hubungi via WhatsApp</span>
+                                                </a>
                                             </div>
                                         </div>
                                     </div>
@@ -1668,23 +1410,288 @@
             @endforeach
 
             @if ($totalAvailable == 0)
-                <div class="text-center py-5 reveal">
-                    <i class="bi bi-calendar-x" style="font-size: 4rem; color: var(--text-secondary);"></i>
-                    <h3 class="mt-3 text-muted">Mohon Maaf</h3>
-                    <p class="text-muted">Saat ini seluruh slot tenant sedang penuh.</p>
+                <div class="area-group-block text-center py-5">
+                    <i class="bi bi-calendar-x fs-1 text-secondary"></i>
+                    <h4 class="mt-3 fw-bold text-dark">Seluruh Slot Sedang Terisi</h4>
+                    <p class="text-muted mb-0">Saat ini seluruh kios tenant telah terisi. Anda tetap dapat memantau posisi tenant melalui Denah 3D di atas.</p>
                 </div>
             @endif
+        </div>
+    </section>
+
+    {{-- 4. SPESIFIKASI & GALERI KATEGORI KIOS --}}
+    <section class="section-block">
+        <div class="container">
+            <div class="section-header-bar">
+                <div>
+                    <span class="section-kicker">Spesifikasi Unit</span>
+                    <h2 class="section-title">Tipe & Ukuran Kios</h2>
+                    <p class="section-desc">Klik pada kartu tipe kios untuk melihat dokumentasi foto unit secara lengkap.</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="tier-card" onclick="openGallery('kecil')">
+                        <div class="tier-img-wrap">
+                            <img src="{{ asset('images/tk/tk1.jpeg') }}" alt="Tenant Kecil">
+                            <span class="tier-size-pill">Kode TK • 2 x 2 m</span>
+                            <span class="tier-photo-btn"><i class="bi bi-images"></i> 5 Foto</span>
+                        </div>
+                        <div class="tier-body">
+                            <h5 class="fw-bold text-dark mb-1">Tenant Kecil (TK)</h5>
+                            <p class="text-secondary small mb-2">Ideal untuk usaha minuman, kopi, dessert, dan jajanan ringan.</p>
+                            <ul class="tier-spec-list">
+                                <li><i class="bi bi-check2 text-success me-2"></i>Meja saji & kabinet bawah</li>
+                                <li><i class="bi bi-check2 text-success me-2"></i>Wastafel pencuci piring</li>
+                                <li><i class="bi bi-check2 text-success me-2"></i>Termasuk air, listrik, Wi-Fi & kebersihan</li>
+                            </ul>
+                            <div class="mt-auto pt-2 d-flex align-items-baseline justify-content-between">
+                                <span class="text-muted small">Harga Sewa</span>
+                                <span class="fw-bold fs-5 text-dark">
+                                    @if($hargaKecil)
+                                        Rp {{ number_format($hargaKecil, 0, ',', '.') }}<small class="text-muted fw-normal"> /bln</small>
+                                    @else
+                                        -
+                                    @endif
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="tier-card" onclick="openGallery('sedang')">
+                        <div class="tier-img-wrap">
+                            <img src="{{ asset('images/ts/ts7.jpg') }}" alt="Tenant Sedang">
+                            <span class="tier-size-pill">Kode TS • 2.5 x 2.5 m</span>
+                            <span class="tier-photo-btn"><i class="bi bi-images"></i> 7 Foto</span>
+                        </div>
+                        <div class="tier-body">
+                            <h5 class="fw-bold text-dark mb-1">Tenant Sedang (TS)</h5>
+                            <p class="text-secondary small mb-2">Dirancang untuk hidangan utama dan masakan dengan kompor.</p>
+                            <ul class="tier-spec-list">
+                                <li><i class="bi bi-check2 text-success me-2"></i>Meja tenant & meja kompor</li>
+                                <li><i class="bi bi-check2 text-success me-2"></i>Wastafel pencuci piring</li>
+                                <li><i class="bi bi-check2 text-success me-2"></i>Termasuk air, listrik, Wi-Fi & kebersihan</li>
+                            </ul>
+                            <div class="mt-auto pt-2 d-flex align-items-baseline justify-content-between">
+                                <span class="text-muted small">Harga Sewa</span>
+                                <span class="fw-bold fs-5 text-dark">
+                                    @if($hargaSedang)
+                                        Rp {{ number_format($hargaSedang, 0, ',', '.') }}<small class="text-muted fw-normal"> /bln</small>
+                                    @else
+                                        -
+                                    @endif
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="tier-card" onclick="openGallery('besar')">
+                        <div class="tier-img-wrap">
+                            <img src="{{ asset('images/tb/tb9.jpg') }}" alt="Tenant Besar">
+                            <span class="tier-size-pill">Kode TB • 3 x 3 m</span>
+                            <span class="tier-photo-btn"><i class="bi bi-images"></i> 9 Foto</span>
+                        </div>
+                        <div class="tier-body">
+                            <h5 class="fw-bold text-dark mb-1">Tenant Besar (TB)</h5>
+                            <p class="text-secondary small mb-2">Kapasitas ruang produksi maksimal di area tengah (island).</p>
+                            <ul class="tier-spec-list">
+                                <li><i class="bi bi-check2 text-success me-2"></i>Area persiapan & meja kompor luas</li>
+                                <li><i class="bi bi-check2 text-success me-2"></i>Wastafel pencuci piring</li>
+                                <li><i class="bi bi-check2 text-success me-2"></i>Termasuk air, listrik, Wi-Fi & kebersihan</li>
+                            </ul>
+                            <div class="mt-auto pt-2 d-flex align-items-baseline justify-content-between">
+                                <span class="text-muted small">Harga Sewa</span>
+                                <span class="fw-bold fs-5 text-dark">
+                                    @if($hargaBesar)
+                                        Rp {{ number_format($hargaBesar, 0, ',', '.') }}<small class="text-muted fw-normal"> /bln</small>
+                                    @else
+                                        -
+                                    @endif
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 5. SYARAT KETENTUAN & REFERENSI MENU --}}
+    <section class="section-block">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="info-panel-card">
+                        <span class="section-kicker">Prosedur Kemitraan</span>
+                        <h3 class="h4 fw-bold text-dark mb-4">Syarat & Ketentuan Penyewaan</h3>
+                        <ul class="rules-clean-list">
+                            <li>
+                                <span class="rule-num-badge">1</span>
+                                <div>
+                                    <strong class="d-block text-dark">Mengisi Formulir Proposal</strong>
+                                    <span class="small text-secondary">Calon mitra wajib melengkapi formulir pengajuan beserta profil konsep kuliner yang ditawarkan.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="rule-num-badge">2</span>
+                                <div>
+                                    <strong class="d-block text-dark">Menu Tidak Bentrok dengan Tenant Aktif</strong>
+                                    <span class="small text-secondary">Untuk menjaga persaingan sehat, menu utama yang diajukan tidak boleh sama dengan tenant yang sedang beroperasi.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="rule-num-badge">3</span>
+                                <div>
+                                    <strong class="d-block text-dark">Pemisahan Kategori Makanan & Minuman</strong>
+                                    <span class="small text-secondary">Setiap kios difokuskan pada satu kategori (khusus makanan atau khusus minuman).</span>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="rule-num-badge">4</span>
+                                <div>
+                                    <strong class="d-block text-dark">Ketentuan Deposit Awal</strong>
+                                    <span class="small text-secondary">Pembayaran deposit di awal masa sewa sebesar 2 kali tarif sewa bulanan.</span>
+                                </div>
+                            </li>
+                        </ul>
+                        <a href="{{ route('home') }}#form-proposal" class="btn btn-dark rounded-3 px-4 py-2 fw-semibold">
+                            <i class="bi bi-file-earmark-text me-2"></i>Isi Formulir Pengajuan
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-5 d-flex flex-column gap-4">
+                    <div class="discount-banner-card">
+                        <div>
+                            <span class="badge bg-warning text-dark fw-bold mb-2">Keringanan Tarif</span>
+                            <h3 class="h4 fw-bold text-white mb-2">Potongan Sewa 25%</h3>
+                            <p class="small text-white-50 mb-3">
+                                Berlaku khusus selama periode libur semester mahasiswa dan bulan Ramadhan untuk membantu efisiensi biaya operasional mitra.
+                            </p>
+                        </div>
+                        <div class="d-flex flex-wrap gap-3 pt-2 border-top border-secondary border-opacity-25 small text-light">
+                            <span><i class="bi bi-check2-circle text-success me-1"></i> Beban Operasional Ringan</span>
+                            <span><i class="bi bi-check2-circle text-success me-1"></i> Kontrak Transparan</span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <div class="catalog-trigger-card h-100" data-bs-toggle="modal" data-bs-target="#activeMenuModal">
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <span class="badge bg-light text-dark border">{{ count($activeMenus) }} Menu</span>
+                                    <i class="bi bi-arrow-up-right text-secondary"></i>
+                                </div>
+                                <h6 class="fw-bold text-dark mb-1">Menu Tenant Aktif</h6>
+                                <p class="small text-secondary mb-0">Cek daftar menu yang sudah ada agar proposal Anda tidak bentrok.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="catalog-trigger-card h-100" data-bs-toggle="modal" data-bs-target="#recommendedMenuModal">
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <span class="badge bg-warning bg-opacity-15 text-dark border border-warning">{{ count($recommendedMenus) }} Ide</span>
+                                    <i class="bi bi-arrow-up-right text-secondary"></i>
+                                </div>
+                                <h6 class="fw-bold text-dark mb-1">Menu Rekomendasi</h6>
+                                <p class="small text-secondary mb-0">Referensi menu yang diminati pengunjung dan belum terisi kembali.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+    <!-- MODAL 1: ACTIVE MENUS -->
+    <div class="modal fade" id="activeMenuModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+                <div class="modal-header border-bottom p-4 bg-white">
+                    <div class="flex-grow-1">
+                        <h5 class="modal-title fw-bold text-dark mb-0">Daftar Menu Tenant Aktif</h5>
+                        <p class="text-muted small mb-0">Total {{ count($activeMenus) }} menu yang saat ini dijual oleh tenant aktif</p>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <a href="{{ route('download.menu.aktif') }}" class="btn btn-outline-dark btn-sm rounded-3 px-3">
+                            <i class="bi bi-download me-1"></i> Unduh PDF
+                        </a>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                </div>
+                <div class="px-4 pt-3 pb-2 bg-white">
+                    <div class="search-wrapper-3d">
+                        <i class="bi bi-search search-icon-3d"></i>
+                        <input type="text" class="search-input-3d" placeholder="Cari nama menu aktif..." onkeyup="filterMenus(this, 'active-list')">
+                    </div>
+                </div>
+                <div class="modal-body p-4 bg-white">
+                    <div class="menu-grid-reference" id="active-list">
+                        @forelse($activeMenus as $name)
+                            <div class="reference-chip active-chip">
+                                {{ $name }}
+                            </div>
+                        @empty
+                            <div class="text-center py-5 text-muted">Tidak ada menu aktif yang terekam.</div>
+                        @endforelse
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: RECOMMENDED MENUS -->
+    <div class="modal fade" id="recommendedMenuModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+                <div class="modal-header border-bottom p-4 bg-white">
+                    <div class="flex-grow-1">
+                        <h5 class="modal-title fw-bold text-dark mb-0">Referensi Menu Rekomendasi</h5>
+                        <p class="text-muted small mb-0">Daftar {{ count($recommendedMenus) }} menu potensial untuk pengajuan proposal baru</p>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <a href="{{ route('download.menu.rekomendasi') }}" class="btn btn-outline-dark btn-sm rounded-3 px-3">
+                            <i class="bi bi-download me-1"></i> Unduh PDF
+                        </a>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                </div>
+                <div class="px-4 pt-3 pb-2 bg-white">
+                    <div class="search-wrapper-3d">
+                        <i class="bi bi-search search-icon-3d"></i>
+                        <input type="text" class="search-input-3d" placeholder="Cari menu rekomendasi..." onkeyup="filterMenus(this, 'recommended-list')">
+                    </div>
+                </div>
+                <div class="modal-body p-4 bg-white">
+                    <div class="alert alert-warning border-0 small mb-3">
+                        <i class="bi bi-info-circle-fill me-1"></i> Daftar ini berisi menu yang banyak dicari pelanggan namun saat ini belum ada tenant yang menjualnya.
+                    </div>
+                    <div class="menu-grid-reference" id="recommended-list">
+                        @forelse($recommendedMenus as $name)
+                            <div class="reference-chip recommended-chip">
+                                {{ $name }}
+                            </div>
+                        @empty
+                            <div class="text-center py-5 text-muted">Belum ada menu rekomendasi.</div>
+                        @endforelse
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
     <!-- MODAL GALERI FOTO -->
     <div class="modal fade" id="tenantGalleryModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content modal-content-3d overflow-hidden border-0">
-                <div class="modal-header border-0 position-absolute w-100 modal-gallery-header">
-                    <h5 class="modal-title fw-bold" id="galleryTitle">Detail Tenant</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
+            <div class="modal-content rounded-4 overflow-hidden border-0 shadow-lg">
+                <div class="modal-header border-bottom bg-white px-4 py-3">
+                    <h5 class="modal-title fw-bold text-dark" id="galleryTitle">Detail Tenant</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-0">
                     <div id="carouselTenant" class="carousel slide" data-bs-ride="false">
@@ -1699,8 +1706,8 @@
                         </button>
                     </div>
                 </div>
-                <div class="modal-footer border-0 pt-3 pb-4 d-flex justify-content-center modal-gallery-footer">
-                    <p id="galleryDesc" class="m-0 small text-center">Keterangan foto</p>
+                <div class="modal-footer border-top bg-white py-3 d-flex justify-content-center">
+                    <p id="galleryDesc" class="m-0 small text-secondary text-center">Keterangan foto</p>
                 </div>
             </div>
         </div>
@@ -1708,6 +1715,16 @@
 
     {{-- SCRIPTS --}}
     <script>
+        function filterMenus(inputEl, listId) {
+            const q = (inputEl.value || '').toLowerCase().trim();
+            const containerEl = document.getElementById(listId);
+            if (!containerEl) return;
+            containerEl.querySelectorAll('.reference-chip').forEach(chip => {
+                const text = (chip.textContent || '').toLowerCase();
+                chip.style.display = text.includes(q) ? '' : 'none';
+            });
+        }
+
         function scrollToFirstAvailable() {
             const mapSection = document.getElementById('denah-3d-section');
             if (mapSection) {
@@ -1719,23 +1736,13 @@
                 if (filterKosongBtn) {
                     set3DFilter('kosong', filterKosongBtn);
                 }
-            } else {
-                const firstSlot = document.querySelector('.target-slot-available');
-                if (firstSlot) {
-                    firstSlot.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'center'
-                    });
-                } else {
-                    alert("Maaf, saat ini semua slot sedang penuh.");
-                }
             }
         }
 
         function scrollToArea(elementId) {
             const element = document.getElementById(elementId);
             if (element) {
-                const y = element.getBoundingClientRect().top + window.scrollY - 100;
+                const y = element.getBoundingClientRect().top + window.scrollY - 90;
                 window.scrollTo({
                     top: y,
                     behavior: 'smooth'
@@ -1745,8 +1752,8 @@
 
         const galleryData = {
             'kecil': {
-                title: "Galeri Tipe Kecil (2x2m)",
-                desc: "Contoh setup untuk booth minuman dan snack ringan.",
+                title: "Galeri Tipe Kecil (2 x 2 m)",
+                desc: "Contoh unit untuk kategori minuman, kopi, dan jajanan ringan.",
                 images: [
                     "{{ asset('images/tk/tk1.jpeg') }}",
                     "{{ asset('images/tk/tk2.jpeg') }}",
@@ -1756,8 +1763,8 @@
                 ]
             },
             'sedang': {
-                title: "Galeri Tipe Sedang (2.5x2.5m)",
-                desc: "Area cukup luas untuk kompor dan persiapan makanan.",
+                title: "Galeri Tipe Sedang (2.5 x 2.5 m)",
+                desc: "Unit kios dengan area meja kompor dan persiapan makanan.",
                 images: [
                     "{{ asset('images/ts/ts1.jpeg') }}",
                     "{{ asset('images/ts/ts2.jpg') }}",
@@ -1769,8 +1776,8 @@
                 ]
             },
             'besar': {
-                title: "Galeri Tipe Besar (3x3m)",
-                desc: "Space maksimal untuk operasional kitchen penuh.",
+                title: "Galeri Tipe Besar (3 x 3 m)",
+                desc: "Unit kios kapasitas besar untuk operasional dapur penuh.",
                 images: [
                     "{{ asset('images/tb/tb1.jpeg') }}",
                     "{{ asset('images/tb/tb2.jpeg') }}",
@@ -1797,9 +1804,7 @@
                 carouselInner.innerHTML += `
                 <div class="carousel-item ${isActive}">
                     <div class="gallery-image-wrapper">
-                        <!-- Latar belakang yang diblur untuk efek sinematik elegan -->
                         <div class="gallery-image-blur" style="background-image: url('${imgUrl}')"></div>
-                        <!-- Gambar aslinya -->
                         <img src="${imgUrl}" class="gallery-main-img" alt="Foto Tenant">
                     </div>
                 </div>
@@ -1932,10 +1937,19 @@
             // 7. Build Dynamic World from Admin Floor Plan Layout
             buildDynamicFoodCourt3D();
 
-            // 8. Listeners
-            container.addEventListener('mousemove', onPointerMove, false);
-            container.addEventListener('click', onPointerClick, false);
+            // 8. Listeners (Mouse & Mobile Touch Tap Support)
+            container.addEventListener('pointermove', onPointerMove, false);
+            container.addEventListener('pointerdown', onPointerDown, false);
+            container.addEventListener('pointerup', onPointerUp, false);
             window.addEventListener('resize', onWindowResize, false);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    const viewer = document.getElementById('mapViewerContainer');
+                    if (viewer && viewer.classList.contains('is-fullscreen')) {
+                        toggle3DFullscreen(false);
+                    }
+                }
+            });
 
             animate();
         }
@@ -2405,11 +2419,16 @@
             return new THREE.Sprite(spriteMat);
         }
 
-        // Interaction & Raycasting
-        function onPointerMove(e) {
+        // Interaction & Raycasting (Desktop Mouse & Mobile Touch Support)
+        let pointerDownPos = { x: 0, y: 0, time: 0 };
+
+        function getRaycasterHitBooth(clientX, clientY) {
+            if (!container || !raycaster || !camera) return null;
             const rect = container.getBoundingClientRect();
-            mouse.x = ((e.clientX - rect.left) / container.clientWidth) * 2 - 1;
-            mouse.y = -((e.clientY - rect.top) / container.clientHeight) * 2 + 1;
+            if (!rect.width || !rect.height) return null;
+
+            mouse.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+            mouse.y = -((clientY - rect.top) / rect.height) * 2 + 1;
 
             raycaster.setFromCamera(mouse, camera);
 
@@ -2424,10 +2443,15 @@
             });
 
             const intersects = raycaster.intersectObjects(allMeshes);
+            return intersects.length > 0 ? intersects[0].object.userData.parentGroup : null;
+        }
 
-            if (intersects.length > 0) {
-                const group = intersects[0].object.userData.parentGroup;
-                if (group && group !== hoveredBooth) {
+        function onPointerMove(e) {
+            if (e.pointerType === 'touch') return;
+            const group = getRaycasterHitBooth(e.clientX, e.clientY);
+
+            if (group) {
+                if (group !== hoveredBooth) {
                     if (hoveredBooth) resetBoothHover(hoveredBooth);
                     hoveredBooth = group;
                     applyBoothHover(hoveredBooth);
@@ -2442,12 +2466,49 @@
             }
         }
 
-        function onPointerClick(e) {
-            if (hoveredBooth) {
-                const code = hoveredBooth.userData.code;
-                focusOnBooth(code);
-                openSlotDetail(code);
+        function onPointerDown(e) {
+            pointerDownPos = { x: e.clientX, y: e.clientY, time: performance.now() };
+        }
+
+        function onPointerUp(e) {
+            const dx = Math.abs(e.clientX - pointerDownPos.x);
+            const dy = Math.abs(e.clientY - pointerDownPos.y);
+            const dt = performance.now() - pointerDownPos.time;
+
+            // Pastikan gerakan berupa klik/ketuk (bukan drag rotasi kamera)
+            if (dx < 10 && dy < 10 && dt < 450) {
+                const hitGroup = getRaycasterHitBooth(e.clientX, e.clientY) || hoveredBooth;
+                if (hitGroup && hitGroup.userData && hitGroup.userData.code) {
+                    const code = hitGroup.userData.code;
+                    focusOnBooth(code);
+                    openSlotDetail(code);
+                }
             }
+        }
+
+        function toggle3DFullscreen(forceState = null) {
+            const viewer = document.getElementById('mapViewerContainer');
+            if (!viewer) return;
+
+            const isCurrentlyFull = viewer.classList.contains('is-fullscreen');
+            const nextState = (forceState !== null) ? forceState : !isCurrentlyFull;
+
+            viewer.classList.toggle('is-fullscreen', nextState);
+            document.body.classList.toggle('map-fullscreen-open', nextState);
+
+            const iconCanvas = document.getElementById('iconCanvasFullscreen');
+            const textCanvas = document.getElementById('textCanvasFullscreen');
+            const iconHeader = document.getElementById('iconHeaderFullscreen');
+            const textHeader = document.getElementById('textHeaderFullscreen');
+
+            if (iconCanvas) iconCanvas.className = nextState ? 'bi bi-fullscreen-exit' : 'bi bi-arrows-fullscreen';
+            if (textCanvas) textCanvas.innerText = nextState ? 'EXIT' : 'FULL';
+            if (iconHeader) iconHeader.className = nextState ? 'bi bi-fullscreen-exit' : 'bi bi-arrows-fullscreen';
+            if (textHeader) textHeader.innerText = nextState ? 'Kecilkan Layar' : 'Perbesar Layar';
+
+            setTimeout(() => {
+                onWindowResize();
+            }, 60);
         }
 
         function applyBoothHover(group) {
@@ -2470,7 +2531,7 @@
         }
 
         function setCameraView(type, btn) {
-            document.querySelectorAll('.ctrl-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('#btnViewIso, #btnViewTop, #btnViewFront').forEach(b => b.classList.remove('active'));
             if (btn) btn.classList.add('active');
             if (!controls) return;
 
@@ -2517,8 +2578,13 @@
 
         function set3DFilter(category, btn) {
             current3DFilter = category;
-            document.querySelectorAll('.map-filter-btn').forEach(b => b.classList.remove('active'));
-            if (btn) btn.classList.add('active');
+            document.querySelectorAll('.map-filter-btn, .fs-filter-chip').forEach(b => {
+                if (b.getAttribute('data-filter-cat') === category) {
+                    b.classList.add('active');
+                } else {
+                    b.classList.remove('active');
+                }
+            });
 
             Object.keys(boothMeshes).forEach(code => {
                 const group = boothMeshes[code];
