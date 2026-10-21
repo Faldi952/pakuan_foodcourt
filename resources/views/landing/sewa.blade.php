@@ -4,19 +4,54 @@
 @section('content')
 
 <style>
-    /* ========== CLEAN EDITORIAL DESIGN SYSTEM (INFO SEWA & DENAH 3D) ========== */
+    /* ========== MODERN CULINARY & SPACE SHOWCASE DESIGN SYSTEM (INFO SEWA & DENAH 3D) ========== */
     .sewa-page-wrapper {
-        background: #f8fafc;
-        color: #0f172a;
-        padding-bottom: 4rem;
+        background: linear-gradient(180deg, #fdfbf7 0%, #f8fafc 45%, #f1f5f9 100%);
+        color: #1e293b;
+        padding-bottom: 4.5rem;
         overflow-x: hidden;
     }
 
-    /* 1. Editorial Page Header */
+    /* 1. Warm Royal-Plum & Emerald Showcase Hero */
     .sewa-hero {
-        background: #ffffff;
-        border-bottom: 1px solid #e2e8f0;
-        padding: 3rem 0 2.5rem;
+        position: relative;
+        background: linear-gradient(135deg, #2e1065 0%, #4c1d95 48%, #065f46 100%);
+        padding: 2.8rem 0 4.5rem;
+        overflow: hidden;
+        color: #ffffff;
+    }
+
+    .sewa-hero::before {
+        content: '';
+        position: absolute;
+        width: 480px;
+        height: 480px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, rgba(245, 158, 11, 0) 70%);
+        top: -160px;
+        right: -100px;
+        pointer-events: none;
+    }
+
+    .sewa-hero::after {
+        content: '';
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0) 70%);
+        bottom: -160px;
+        left: -80px;
+        pointer-events: none;
+    }
+
+    .sewa-hero-pattern {
+        position: absolute;
+        inset: 0;
+        opacity: 0.07;
+        background-image: radial-gradient(#ffffff 1.25px, transparent 1.25px);
+        background-size: 24px 24px;
+        pointer-events: none;
     }
 
     .sewa-eyebrow {
@@ -25,12 +60,11 @@
         gap: 8px;
         font-size: 0.78rem;
         font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: #475569;
-        background: #f1f5f9;
-        border: 1px solid #e2e8f0;
-        padding: 6px 14px;
+        color: #fde68a;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(253, 230, 138, 0.3);
+        padding: 6px 15px;
         border-radius: 999px;
         margin-bottom: 1rem;
     }
@@ -39,58 +73,116 @@
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background: #10b981;
+        background: #34d399;
+        box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
     }
 
     .sewa-headline {
         font-family: 'Plus Jakarta Sans', sans-serif;
         font-weight: 800;
-        font-size: clamp(2rem, 4vw, 2.85rem);
+        font-size: clamp(1.9rem, 3.8vw, 2.75rem);
         letter-spacing: -0.025em;
-        color: #0f172a;
+        color: #ffffff;
         line-height: 1.18;
         margin-bottom: 0.75rem;
     }
 
+    .sewa-headline-accent {
+        color: #fcd34d;
+    }
+
     .sewa-subheadline {
-        color: #475569;
-        font-size: 1.02rem;
+        color: rgba(255, 255, 255, 0.84);
+        font-size: 1rem;
         line-height: 1.65;
-        max-width: 620px;
+        max-width: 610px;
         margin-bottom: 0;
     }
 
-    /* Summary Metric Cards */
+    .btn-hero-3d-jump {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        color: #ffffff;
+        border: none;
+        padding: 11px 20px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.88rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        box-shadow: 0 8px 20px rgba(245, 158, 11, 0.32);
+        transition: all 0.2s ease;
+    }
+
+    .btn-hero-3d-jump:hover {
+        transform: translateY(-2px);
+        color: #ffffff;
+        box-shadow: 0 12px 26px rgba(245, 158, 11, 0.42);
+    }
+
+    .btn-hero-proposal-jump {
+        background: rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(10px);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        padding: 11px 20px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.88rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    .btn-hero-proposal-jump:hover {
+        background: #ffffff;
+        color: #2e1065;
+        transform: translateY(-2px);
+    }
+
+    /* Floating Summary Metric Dock */
+    .sewa-summary-dock-wrap {
+        margin-top: -2.4rem;
+        position: relative;
+        z-index: 15;
+    }
+
     .sewa-summary-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
         gap: 14px;
-        margin-top: 2rem;
     }
 
     .summary-metric-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 16px;
+        border: 1px solid rgba(81, 22, 208, 0.1);
+        border-radius: 20px;
         padding: 18px 20px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         cursor: pointer;
         text-align: left;
+        box-shadow: 0 14px 34px rgba(30, 27, 75, 0.07);
+        position: relative;
+        overflow: hidden;
     }
 
     .summary-metric-card:hover {
-        border-color: #cbd5e1;
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
-        transform: translateY(-2px);
+        border-color: rgba(91, 33, 182, 0.28);
+        box-shadow: 0 20px 40px rgba(81, 22, 208, 0.13);
+        transform: translateY(-4px);
     }
 
     .summary-metric-card.primary-metric {
-        background: #0f172a;
-        border-color: #0f172a;
+        background: linear-gradient(135deg, #065f46 0%, #047857 55%, #059669 100%);
+        border-color: rgba(16, 185, 129, 0.4);
         color: #ffffff;
+        box-shadow: 0 16px 36px rgba(5, 150, 105, 0.24);
     }
 
     .summary-metric-top {
@@ -101,19 +193,50 @@
         margin-bottom: 10px;
     }
 
+    .metric-icon-box {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+    }
+
+    .metric-icon-emerald {
+        background: rgba(255, 255, 255, 0.18);
+        color: #a7f3d0;
+    }
+
+    .metric-icon-purple {
+        background: #f3e8ff;
+        color: #6d28d9;
+    }
+
+    .metric-icon-amber {
+        background: #fef3c7;
+        color: #d97706;
+    }
+
+    .metric-icon-sky {
+        background: #e0f2fe;
+        color: #0284c7;
+    }
+
     .summary-metric-label {
         font-size: 0.82rem;
-        font-weight: 600;
-        color: #64748b;
+        font-weight: 700;
+        color: #475569;
     }
 
     .summary-metric-card.primary-metric .summary-metric-label {
-        color: #94a3b8;
+        color: #d1fae5;
     }
 
     .summary-metric-value {
         font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: 1.85rem;
+        font-size: 1.8rem;
         font-weight: 800;
         line-height: 1.1;
         color: #0f172a;
@@ -124,8 +247,8 @@
     }
 
     .summary-metric-badge {
-        font-size: 0.74rem;
-        font-weight: 700;
+        font-size: 0.72rem;
+        font-weight: 800;
         padding: 4px 10px;
         border-radius: 999px;
     }
@@ -136,6 +259,12 @@
         border: 1px solid #a7f3d0;
     }
 
+    .summary-metric-card.primary-metric .badge-avail-soft {
+        background: rgba(255, 255, 255, 0.2);
+        color: #ffffff;
+        border-color: rgba(255, 255, 255, 0.35);
+    }
+
     .badge-full-soft {
         background: #f1f5f9;
         color: #64748b;
@@ -144,20 +273,24 @@
 
     .summary-metric-sub {
         font-size: 0.78rem;
+        font-weight: 600;
         color: #64748b;
-        margin-top: 6px;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px dashed #e2e8f0;
         display: flex;
         align-items: center;
         justify-content: space-between;
     }
 
     .summary-metric-card.primary-metric .summary-metric-sub {
-        color: #cbd5e1;
+        color: #d1fae5;
+        border-top-color: rgba(255, 255, 255, 0.2);
     }
 
     /* Section Headings */
     .section-block {
-        padding: 3.5rem 0 0;
+        padding: 3.25rem 0 0;
     }
 
     .section-header-bar {
@@ -170,13 +303,19 @@
     }
 
     .section-kicker {
-        font-size: 0.76rem;
-        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.75rem;
+        font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.06em;
-        color: #4f46e5;
-        margin-bottom: 4px;
-        display: block;
+        color: #5b21b6;
+        background: #f3e8ff;
+        border: 1px solid #e9d5ff;
+        padding: 4px 12px;
+        border-radius: 999px;
+        margin-bottom: 8px;
     }
 
     .section-title {
@@ -194,57 +333,60 @@
         margin: 4px 0 0;
     }
 
-    /* ========== 2. DENAH 3D INTERAKTIF & FULLSCREEN SYSTEM ========== */
+    /* ========== 2. DENAH 3D INTERAKTIF & FULLSCREEN STUDIO ========== */
     .map-card-shell {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 20px;
-        padding: 16px;
-        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.04);
+        border: 1px solid rgba(81, 22, 208, 0.12);
+        border-radius: 26px;
+        padding: 18px;
+        box-shadow: 0 20px 50px rgba(30, 27, 75, 0.08);
     }
 
     .map-toolbar-card {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-        border-radius: 14px;
-        padding: 12px 14px;
-        margin-bottom: 14px;
+        background: linear-gradient(135deg, #f8fafc 0%, #f5f3ff 100%);
+        border: 1px solid #e9d5ff;
+        border-radius: 18px;
+        padding: 12px 16px;
+        margin-bottom: 16px;
     }
 
     .map-filter-scroll {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 6px;
+        gap: 8px;
     }
 
     .map-filter-btn {
         background: #ffffff;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #e2e8f0;
         color: #334155;
         padding: 7px 14px;
-        border-radius: 10px;
+        border-radius: 999px;
         font-size: 0.8rem;
-        font-weight: 600;
-        transition: all 0.15s ease;
+        font-weight: 700;
+        transition: all 0.2s ease;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
         gap: 6px;
         white-space: nowrap;
         flex-shrink: 0;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
     }
 
     .map-filter-btn:hover {
-        background: #f1f5f9;
-        color: #0f172a;
-        border-color: #94a3b8;
+        background: #f5f3ff;
+        color: #5b21b6;
+        border-color: #c4b5fd;
+        transform: translateY(-1px);
     }
 
     .map-filter-btn.active {
-        background: #0f172a;
+        background: linear-gradient(135deg, #5116d0 0%, #3b0ca3 100%);
         color: #ffffff;
-        border-color: #0f172a;
+        border-color: transparent;
+        box-shadow: 0 6px 16px rgba(81, 22, 208, 0.25);
     }
 
     .filter-avail-btn {
@@ -253,10 +395,17 @@
         border-color: #a7f3d0;
     }
 
+    .filter-avail-btn:hover {
+        background: #d1fae5;
+        color: #065f46;
+        border-color: #6ee7b7;
+    }
+
     .filter-avail-btn.active {
-        background: #059669;
+        background: linear-gradient(135deg, #059669 0%, #047857 100%);
         color: #ffffff;
-        border-color: #059669;
+        border-color: transparent;
+        box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
     }
 
     .avail-pulse-dot {
@@ -265,6 +414,7 @@
         background: #10b981;
         border-radius: 50%;
         display: inline-block;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
     }
 
     .filter-avail-btn.active .avail-pulse-dot {
@@ -273,9 +423,10 @@
 
     .map-search-box {
         background: #ffffff;
-        border: 1px solid #cbd5e1;
-        border-radius: 10px;
+        border: 1.5px solid #ddd6fe;
+        border-radius: 999px;
         overflow: hidden;
+        padding: 2px 4px 2px 8px;
     }
 
     .map-search-box input {
@@ -283,26 +434,64 @@
         background: transparent;
         font-size: 0.84rem;
         border: none;
+        font-weight: 500;
     }
 
-    .btn-expand-3d {
-        background: #0f172a;
+    .btn-map-search-go {
+        background: linear-gradient(135deg, #5116d0 0%, #3b0ca3 100%);
         color: #ffffff;
-        border: 1px solid #0f172a;
-        border-radius: 10px;
-        padding: 7px 14px;
+        border: none;
+        border-radius: 999px !important;
+        padding: 5px 14px;
+        font-size: 0.78rem;
+        font-weight: 700;
+    }
+
+    .btn-map-search-go:hover {
+        color: #ffffff;
+        opacity: 0.92;
+    }
+
+    .btn-sync-3d {
+        background: #ffffff;
+        color: #4c1d95;
+        border: 1.5px solid #ddd6fe;
+        border-radius: 999px;
+        padding: 6px 14px;
         font-size: 0.8rem;
         font-weight: 700;
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        transition: all 0.15s ease;
+        transition: all 0.2s ease;
+    }
+
+    .btn-sync-3d:hover {
+        background: #f5f3ff;
+        border-color: #a78bfa;
+        color: #3b0ca3;
+    }
+
+    .btn-expand-3d {
+        background: linear-gradient(135deg, #5116d0 0%, #059669 100%);
+        color: #ffffff;
+        border: none;
+        border-radius: 999px;
+        padding: 9px 18px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        transition: all 0.2s ease;
         white-space: nowrap;
+        box-shadow: 0 8px 20px rgba(81, 22, 208, 0.22);
     }
 
     .btn-expand-3d:hover {
-        background: #1e293b;
+        transform: translateY(-2px);
         color: #ffffff;
+        box-shadow: 0 12px 24px rgba(81, 22, 208, 0.32);
     }
 
     /* 3D WebGL Canvas Container */
@@ -311,9 +500,9 @@
         width: 100%;
         height: 620px;
         background: #f0edf7;
-        border-radius: 16px;
+        border-radius: 20px;
         overflow: hidden;
-        border: 1px solid #cbd5e1;
+        border: 1px solid rgba(81, 22, 208, 0.14);
         transition: border-radius 0.2s ease;
     }
 
@@ -370,12 +559,12 @@
     }
 
     .fs-bar-card {
-        background: rgba(15, 23, 42, 0.88);
+        background: rgba(30, 27, 75, 0.88);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.18);
         padding: 8px 14px;
-        border-radius: 12px;
+        border-radius: 999px;
         color: #ffffff;
         display: flex;
         align-items: center;
@@ -388,10 +577,10 @@
         background: rgba(255, 255, 255, 0.12);
         border: 1px solid rgba(255, 255, 255, 0.18);
         color: #f8fafc;
-        padding: 5px 11px;
-        border-radius: 8px;
+        padding: 5px 12px;
+        border-radius: 999px;
         font-size: 0.75rem;
-        font-weight: 600;
+        font-weight: 700;
         cursor: pointer;
         transition: all 0.15s ease;
     }
@@ -404,11 +593,11 @@
     }
 
     .btn-exit-fullscreen {
-        background: #ef4444;
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
         color: #ffffff;
         border: none;
-        padding: 6px 14px;
-        border-radius: 8px;
+        padding: 7px 16px;
+        border-radius: 999px;
         font-size: 0.78rem;
         font-weight: 700;
         display: inline-flex;
@@ -420,7 +609,7 @@
     }
 
     .btn-exit-fullscreen:hover {
-        background: #dc2626;
+        background: #b91c1c;
     }
 
     .webgl-canvas-container {
@@ -455,10 +644,10 @@
     }
 
     .control-group-3d {
-        background: rgba(15, 23, 42, 0.88);
+        background: rgba(30, 27, 75, 0.86);
         backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 14px;
         padding: 4px;
         display: flex;
         flex-direction: column;
@@ -472,13 +661,13 @@
         color: #f8fafc;
         min-width: 42px;
         height: 36px;
-        padding: 0 8px;
-        border-radius: 8px;
+        padding: 0 9px;
+        border-radius: 10px;
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 4px;
-        font-size: 0.76rem;
+        font-size: 0.75rem;
         font-weight: 700;
         cursor: pointer;
         transition: all 0.15s ease;
@@ -490,14 +679,15 @@
     }
 
     .ctrl-btn.active {
-        background: #4f46e5;
+        background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 100%);
         color: #ffffff;
+        box-shadow: 0 4px 10px rgba(109, 40, 217, 0.35);
     }
 
     .ctrl-btn-fullscreen {
-        background: rgba(16, 185, 129, 0.2);
+        background: rgba(16, 185, 129, 0.22);
         color: #6ee7b7;
-        border: 1px solid rgba(16, 185, 129, 0.35);
+        border: 1px solid rgba(16, 185, 129, 0.4);
     }
 
     .ctrl-btn-fullscreen:hover {
@@ -510,14 +700,14 @@
         position: absolute;
         top: 14px;
         left: 14px;
-        background: rgba(15, 23, 42, 0.82);
+        background: rgba(30, 27, 75, 0.82);
         backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.16);
         color: #f8fafc;
-        padding: 6px 12px;
-        border-radius: 8px;
+        padding: 7px 14px;
+        border-radius: 999px;
         font-size: 0.75rem;
-        font-weight: 500;
+        font-weight: 600;
         pointer-events: none;
         z-index: 40;
     }
@@ -528,32 +718,33 @@
         bottom: 12px;
         left: 12px;
         right: 12px;
-        background: rgba(15, 23, 42, 0.88);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 12px;
-        padding: 10px 16px;
+        background: rgba(30, 27, 75, 0.88);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 16px;
+        padding: 10px 18px;
         z-index: 40;
         pointer-events: none;
     }
 
     .legend-indicator {
-        width: 10px;
-        height: 10px;
-        border-radius: 3px;
+        width: 11px;
+        height: 11px;
+        border-radius: 4px;
         display: inline-block;
     }
 
-    .legend-green { background: #10b981; }
-    .legend-purple { background: #7041c9; }
+    .legend-green { background: #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.6); }
+    .legend-purple { background: #8b5cf6; box-shadow: 0 0 8px rgba(139, 92, 246, 0.5); }
 
-    /* ========== 3. AVAILABLE SLOT CARDS ========== */
+    /* ========== 3. AVAILABLE SLOT CARDS (WARM & EXPRESSIVE) ========== */
     .area-group-block {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 18px;
+        border: 1px solid rgba(81, 22, 208, 0.1);
+        border-radius: 24px;
         padding: 24px;
         margin-bottom: 24px;
+        box-shadow: 0 12px 32px rgba(30, 27, 75, 0.05);
     }
 
     .area-header-bar {
@@ -564,71 +755,95 @@
         gap: 12px;
         padding-bottom: 16px;
         margin-bottom: 20px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px dashed #e2e8f0;
     }
 
     .area-title-wrap {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 14px;
     }
 
     .area-badge-icon {
-        width: 42px;
-        height: 42px;
-        border-radius: 10px;
-        background: #f1f5f9;
-        color: #0f172a;
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #f3e8ff 0%, #ede9fe 100%);
+        color: #5b21b6;
+        border: 1px solid #ddd6fe;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.2rem;
+        font-size: 1.25rem;
     }
 
     .slot-item-card {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 14px;
+        background: linear-gradient(180deg, #ffffff 0%, #fcfaff 100%);
+        border: 1px solid rgba(81, 22, 208, 0.12);
+        border-radius: 18px;
         padding: 18px;
         height: 100%;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .slot-item-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #10b981, #5116d0);
+        opacity: 0.85;
     }
 
     .slot-item-card:hover {
-        border-color: #94a3b8;
-        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
-        transform: translateY(-2px);
+        border-color: rgba(81, 22, 208, 0.32);
+        box-shadow: 0 14px 30px rgba(81, 22, 208, 0.1);
+        transform: translateY(-4px);
     }
 
     .slot-code-pill {
         font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: 1.05rem;
+        font-size: 1.02rem;
         font-weight: 800;
-        color: #0f172a;
-        background: #f1f5f9;
-        border: 1px solid #e2e8f0;
-        padding: 4px 12px;
-        border-radius: 8px;
+        color: #3b0ca3;
+        background: #f3e8ff;
+        border: 1px solid #ddd6fe;
+        padding: 5px 13px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
     }
 
     .slot-status-tag {
         font-size: 0.72rem;
-        font-weight: 700;
+        font-weight: 800;
         color: #047857;
         background: #ecfdf5;
         border: 1px solid #a7f3d0;
-        padding: 4px 10px;
+        padding: 4px 11px;
         border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
     }
 
     .slot-price-display {
         font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 1.15rem;
         font-weight: 800;
-        color: #0f172a;
+        color: #047857;
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        padding: 8px 12px;
+        border-radius: 12px;
     }
 
     .btn-slot-wa {
@@ -636,20 +851,22 @@
         align-items: center;
         justify-content: center;
         gap: 6px;
-        background: #059669;
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
         color: #ffffff;
-        border: 1px solid #059669;
-        padding: 8px 12px;
-        border-radius: 9px;
-        font-weight: 600;
-        font-size: 0.82rem;
+        border: none;
+        padding: 9px 12px;
+        border-radius: 11px;
+        font-weight: 700;
+        font-size: 0.8rem;
         text-decoration: none;
-        transition: background 0.15s ease;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+        transition: all 0.2s ease;
     }
 
     .btn-slot-wa:hover {
-        background: #047857;
+        background: linear-gradient(135deg, #059669 0%, #047857 100%);
         color: #ffffff;
+        transform: translateY(-1px);
     }
 
     .btn-slot-map {
@@ -657,88 +874,94 @@
         align-items: center;
         justify-content: center;
         gap: 6px;
-        background: #f8fafc;
-        color: #334155;
-        border: 1px solid #cbd5e1;
-        padding: 8px 12px;
-        border-radius: 9px;
-        font-weight: 600;
-        font-size: 0.82rem;
-        transition: all 0.15s ease;
+        background: #f5f3ff;
+        color: #5b21b6;
+        border: 1px solid #ddd6fe;
+        padding: 9px 12px;
+        border-radius: 11px;
+        font-weight: 700;
+        font-size: 0.8rem;
+        transition: all 0.2s ease;
     }
 
     .btn-slot-map:hover {
-        background: #0f172a;
+        background: #5116d0;
         color: #ffffff;
-        border-color: #0f172a;
+        border-color: #5116d0;
     }
 
-    /* ========== 4. KATEGORI KIOS & GALERI ========== */
+    /* ========== 4. KATEGORI KIOS & GALERI (INSET ROUNDED SHOWCASE) ========== */
     .tier-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 16px;
-        overflow: hidden;
+        border: 1px solid rgba(81, 22, 208, 0.1);
+        border-radius: 22px;
+        padding: 10px;
         height: 100%;
         display: flex;
         flex-direction: column;
-        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
         cursor: pointer;
+        box-shadow: 0 10px 28px rgba(30, 27, 75, 0.05);
     }
 
     .tier-card:hover {
-        border-color: #94a3b8;
-        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+        border-color: rgba(81, 22, 208, 0.28);
+        box-shadow: 0 18px 38px rgba(81, 22, 208, 0.12);
+        transform: translateY(-5px);
     }
 
     .tier-img-wrap {
         position: relative;
-        height: 200px;
+        height: 205px;
+        border-radius: 16px;
         overflow: hidden;
-        background: #0f172a;
+        background: #1e1b4b;
     }
 
     .tier-img-wrap img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 0.35s ease;
+        transition: transform 0.45s ease;
     }
 
     .tier-card:hover .tier-img-wrap img {
-        transform: scale(1.04);
+        transform: scale(1.06);
     }
 
     .tier-size-pill {
         position: absolute;
         top: 12px;
         left: 12px;
-        background: rgba(15, 23, 42, 0.85);
-        backdrop-filter: blur(6px);
-        color: #ffffff;
-        padding: 4px 10px;
-        border-radius: 6px;
+        background: rgba(30, 27, 75, 0.85);
+        backdrop-filter: blur(8px);
+        color: #fde68a;
+        border: 1px solid rgba(253, 230, 138, 0.3);
+        padding: 5px 12px;
+        border-radius: 999px;
         font-size: 0.74rem;
-        font-weight: 700;
+        font-weight: 800;
     }
 
     .tier-photo-btn {
         position: absolute;
         bottom: 12px;
         right: 12px;
-        background: rgba(255, 255, 255, 0.92);
-        color: #0f172a;
-        padding: 5px 11px;
-        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(6px);
+        color: #4c1d95;
+        padding: 6px 13px;
+        border-radius: 999px;
         font-size: 0.76rem;
-        font-weight: 700;
+        font-weight: 800;
         display: inline-flex;
         align-items: center;
-        gap: 5px;
+        gap: 6px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
 
     .tier-body {
-        padding: 20px;
+        padding: 16px 10px 10px;
         flex-grow: 1;
         display: flex;
         flex-direction: column;
@@ -748,22 +971,23 @@
         list-style: none;
         padding: 12px 0;
         margin: 0 0 12px;
-        border-top: 1px solid #f1f5f9;
-        border-bottom: 1px solid #f1f5f9;
+        border-top: 1px dashed #e2e8f0;
+        border-bottom: 1px dashed #e2e8f0;
         font-size: 0.84rem;
         color: #334155;
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: 7px;
     }
 
     /* ========== 5. KETENTUAN SEWA, DISKON & REFERENSI MENU ========== */
     .info-panel-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 16px;
+        border: 1px solid rgba(81, 22, 208, 0.1);
+        border-radius: 24px;
         padding: 28px;
         height: 100%;
+        box-shadow: 0 12px 32px rgba(30, 27, 75, 0.05);
     }
 
     .rules-clean-list {
@@ -782,13 +1006,14 @@
     }
 
     .rule-num-badge {
-        width: 28px;
-        height: 28px;
-        border-radius: 8px;
-        background: #f1f5f9;
-        color: #0f172a;
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #f3e8ff 0%, #ede9fe 100%);
+        color: #5b21b6;
+        border: 1px solid #ddd6fe;
         font-weight: 800;
-        font-size: 0.82rem;
+        font-size: 0.85rem;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -797,27 +1022,32 @@
     }
 
     .discount-banner-card {
-        background: #0f172a;
+        background: linear-gradient(135deg, #2e1065 0%, #4c1d95 52%, #065f46 100%);
         color: #ffffff;
-        border-radius: 16px;
+        border-radius: 24px;
         padding: 28px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        box-shadow: 0 16px 36px rgba(46, 16, 101, 0.2);
+        position: relative;
+        overflow: hidden;
     }
 
     .catalog-trigger-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 14px;
+        border: 1px solid rgba(81, 22, 208, 0.12);
+        border-radius: 18px;
         padding: 20px;
         cursor: pointer;
-        transition: border-color 0.2s ease, transform 0.2s ease;
+        transition: all 0.22s ease;
+        box-shadow: 0 8px 24px rgba(30, 27, 75, 0.04);
     }
 
     .catalog-trigger-card:hover {
-        border-color: #0f172a;
-        transform: translateY(-2px);
+        border-color: #6d28d9;
+        transform: translateY(-4px);
+        box-shadow: 0 14px 30px rgba(81, 22, 208, 0.12);
     }
 
     .menu-grid-reference {
@@ -830,16 +1060,16 @@
     }
 
     .reference-chip {
-        padding: 6px 12px;
-        border-radius: 8px;
+        padding: 6px 13px;
+        border-radius: 999px;
         font-size: 0.82rem;
         font-weight: 600;
     }
 
     .active-chip {
-        background: #f8fafc;
-        color: #334155;
-        border: 1px solid #e2e8f0;
+        background: #f5f3ff;
+        color: #4c1d95;
+        border: 1px solid #ddd6fe;
     }
 
     .recommended-chip {
@@ -858,20 +1088,20 @@
         left: 14px;
         top: 50%;
         transform: translateY(-50%);
-        color: #64748b;
+        color: #6d28d9;
     }
 
     .search-input-3d {
         width: 100%;
-        padding: 9px 14px 9px 38px;
-        border-radius: 10px;
-        border: 1px solid #cbd5e1;
+        padding: 10px 14px 10px 40px;
+        border-radius: 999px;
+        border: 1.5px solid #ddd6fe;
         font-size: 0.86rem;
         outline: none;
     }
 
     .search-input-3d:focus {
-        border-color: #0f172a;
+        border-color: #5b21b6;
     }
 
     /* Gallery Carousel */
@@ -916,9 +1146,9 @@
         color: #047857;
         border: 1px solid #a7f3d0;
         border-radius: 999px;
-        padding: 7px 14px;
+        padding: 8px 14px;
         font-size: 0.78rem;
-        font-weight: 600;
+        font-weight: 700;
         line-height: 1.3;
     }
 
@@ -927,7 +1157,7 @@
             padding-bottom: 2.5rem;
         }
         .sewa-hero {
-            padding: 1.5rem 0 1.5rem;
+            padding: 1.75rem 0 3.6rem;
         }
         .sewa-eyebrow {
             font-size: 0.7rem;
@@ -935,12 +1165,12 @@
             margin-bottom: 0.75rem;
         }
         .sewa-headline {
-            font-size: 1.65rem;
+            font-size: 1.62rem;
             line-height: 1.22;
             margin-bottom: 0.5rem;
         }
         .sewa-subheadline {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             line-height: 1.55;
         }
         .hero-cta-group {
@@ -949,24 +1179,24 @@
             grid-template-columns: 1fr 1fr;
             gap: 8px;
         }
-        .hero-cta-group .btn {
+        .hero-cta-group a {
             width: 100%;
-            display: inline-flex;
-            align-items: center;
             justify-content: center;
             padding: 9px 10px !important;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
         }
 
         /* Compact 2-Column Summary Grid on Mobile */
+        .sewa-summary-dock-wrap {
+            margin-top: -2rem;
+        }
         .sewa-summary-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 10px;
-            margin-top: 1.25rem;
         }
         .summary-metric-card {
             padding: 12px 13px;
-            border-radius: 13px;
+            border-radius: 16px;
         }
         .summary-metric-card.primary-metric {
             grid-column: 1 / -1;
@@ -994,7 +1224,8 @@
         }
         .summary-metric-sub {
             font-size: 0.7rem;
-            margin-top: 4px;
+            margin-top: 6px;
+            padding-top: 6px;
         }
 
         /* Section Header & Action Bar Mobile */
@@ -1023,7 +1254,7 @@
             min-width: 0;
         }
         .btn-expand-3d {
-            padding: 7px 12px;
+            padding: 7px 14px;
             font-size: 0.76rem;
             flex-shrink: 0;
         }
@@ -1031,11 +1262,11 @@
         /* Map Toolbar Horizontal Scroll on Mobile */
         .map-card-shell {
             padding: 10px;
-            border-radius: 16px;
+            border-radius: 20px;
         }
         .map-toolbar-card {
             padding: 10px;
-            border-radius: 12px;
+            border-radius: 14px;
             margin-bottom: 10px;
         }
         .map-filter-scroll {
@@ -1050,15 +1281,14 @@
             display: none;
         }
         .map-filter-btn {
-            padding: 6px 11px;
-            font-size: 0.76rem;
-            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.75rem;
         }
 
         /* 3D Viewer & Floating Controls on Mobile */
         .map-viewer-wrapper {
             height: 430px;
-            border-radius: 12px;
+            border-radius: 14px;
         }
         .map-floating-controls {
             top: 10px;
@@ -1086,7 +1316,7 @@
         }
         .fs-bar-card {
             padding: 6px 8px;
-            border-radius: 10px;
+            border-radius: 12px;
             max-width: 100%;
             overflow-x: auto;
             scrollbar-width: none;
@@ -1107,7 +1337,7 @@
             top: 10px;
             left: 10px;
             font-size: 0.68rem;
-            padding: 5px 9px;
+            padding: 5px 10px;
             max-width: calc(100% - 70px);
             line-height: 1.35;
         }
@@ -1116,7 +1346,7 @@
             bottom: 8px;
             left: 8px;
             right: 8px;
-            border-radius: 10px;
+            border-radius: 12px;
         }
         .map-overlay-legend .small {
             font-size: 0.72rem;
@@ -1125,7 +1355,7 @@
         /* Slot Cards & Lower Sections on Mobile */
         .area-group-block {
             padding: 16px;
-            border-radius: 14px;
+            border-radius: 18px;
             margin-bottom: 16px;
         }
         .area-header-bar {
@@ -1134,7 +1364,7 @@
         }
         .slot-item-card {
             padding: 14px;
-            border-radius: 12px;
+            border-radius: 16px;
         }
         .slot-Action-grid {
             display: grid !important;
@@ -1143,13 +1373,13 @@
         }
         .btn-slot-map,
         .btn-slot-wa {
-            padding: 7px 8px;
+            padding: 8px 8px;
             font-size: 0.76rem;
         }
         .info-panel-card,
         .discount-banner-card {
             padding: 20px;
-            border-radius: 14px;
+            border-radius: 18px;
         }
         .gallery-image-wrapper {
             height: 280px;
@@ -1259,85 +1489,108 @@
         }
     @endphp
 
-    {{-- 1. HERO & RINGKASAN KETERSEDIAAN KIOS --}}
+    {{-- 1. WARM HERO BANNER --}}
     <header class="sewa-hero">
-        <div class="container">
+        <div class="sewa-hero-pattern"></div>
+        <div class="container position-relative" style="z-index: 2;">
             <div class="row align-items-end g-3 g-lg-4">
                 <div class="col-lg-8">
                     <div class="sewa-eyebrow">
                         <span class="sewa-eyebrow-dot"></span>
-                        <span>Informasi Kemitraan & Ketersediaan Kios</span>
+                        <span>Informasi Kemitraan &amp; Ketersediaan Kios</span>
                     </div>
-                    <h1 class="sewa-headline">Sewa Kios & Denah 3D Pakuan Food Court</h1>
+                    <h1 class="sewa-headline">
+                        Sewa Kios &amp; <span class="sewa-headline-accent">Denah 3D</span> Pakuan Food Court
+                    </h1>
                     <p class="sewa-subheadline">
                         Pantau posisi booth yang masih kosong lewat denah 3D interaktif, bandingkan ukuran serta harga sewa bulanan, lalu ajukan kemitraan langsung dari halaman ini.
                     </p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
                     <div class="d-inline-flex flex-wrap gap-2 hero-cta-group">
-                        <a href="#denah-3d-section" class="btn btn-dark rounded-3 px-3 py-2 fw-bold small">
-                            <i class="bi bi-box me-1"></i> Buka Denah 3D
+                        <a href="#denah-3d-section" class="btn-hero-3d-jump">
+                            <i class="bi bi-box-fill"></i>
+                            <span>Buka Denah 3D</span>
                         </a>
-                        <a href="{{ route('home') }}#form-proposal" class="btn btn-outline-secondary rounded-3 px-3 py-2 fw-semibold small">
-                            <i class="bi bi-file-earmark-text me-1"></i> Formulir Proposal
+                        <a href="{{ route('home') }}#form-proposal" class="btn-hero-proposal-jump">
+                            <i class="bi bi-file-earmark-text"></i>
+                            <span>Formulir Proposal</span>
                         </a>
                     </div>
                 </div>
-            </div>
-
-            {{-- Summary Cards --}}
-            <div class="sewa-summary-grid">
-                <div class="summary-metric-card primary-metric" onclick="scrollToFirstAvailable()">
-                    <div class="summary-metric-top">
-                        <span class="summary-metric-label">Total Kios Kosong</span>
-                        <span class="summary-metric-badge badge-avail-soft">Siap Disewa</span>
-                    </div>
-                    <div class="summary-metric-value">{{ $totalAvailable }} <span style="font-size: 0.9rem; font-weight: 500; opacity: 0.75;">/ {{ $totalAllSlots }} Slot</span></div>
-                    <div class="summary-metric-sub">
-                        <span>Filter slot kosong di Denah 3D</span>
-                        <i class="bi bi-arrow-down-right"></i>
-                    </div>
-                </div>
-
-                @foreach ($areaStats as $stat)
-                    <div class="summary-metric-card" onclick="scrollToArea('area-{{ $stat['index'] }}')">
-                        <div class="summary-metric-top">
-                            <span class="summary-metric-label">{{ $stat['name'] }}</span>
-                            <span class="summary-metric-badge {{ $stat['available'] > 0 ? 'badge-avail-soft' : 'badge-full-soft' }}">
-                                {{ $stat['available'] }} Kosong
-                            </span>
-                        </div>
-                        <div class="summary-metric-value">
-                            @if($stat['harga'] >= 1000000)
-                                @php
-                                    $juta = $stat['harga'] / 1000000;
-                                    $formattedJuta = ($juta == floor($juta)) ? number_format($juta, 0, ',', '.') : number_format($juta, 1, ',', '.');
-                                @endphp
-                                Rp {{ $formattedJuta }} Jt
-                            @elseif($stat['harga'] > 0)
-                                Rp {{ number_format($stat['harga'] / 1000, 0, ',', '.') }} Rb
-                            @else
-                                -
-                            @endif
-                        </div>
-                        <div class="summary-metric-sub">
-                            <span>Sewa / bulan</span>
-                            <i class="bi bi-chevron-right"></i>
-                        </div>
-                    </div>
-                @endforeach
             </div>
         </div>
     </header>
+
+    {{-- FLOATING SUMMARY METRIC DOCK --}}
+    <div class="container sewa-summary-dock-wrap">
+        <div class="sewa-summary-grid">
+            <div class="summary-metric-card primary-metric" onclick="scrollToFirstAvailable()">
+                <div class="summary-metric-top">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="metric-icon-box metric-icon-emerald">
+                            <i class="bi bi-shop-window"></i>
+                        </div>
+                        <span class="summary-metric-label">Total Kios Kosong</span>
+                    </div>
+                    <span class="summary-metric-badge badge-avail-soft">Siap Disewa</span>
+                </div>
+                <div class="summary-metric-value">{{ $totalAvailable }} <span style="font-size: 0.9rem; font-weight: 500; opacity: 0.8;">/ {{ $totalAllSlots }} Slot</span></div>
+                <div class="summary-metric-sub">
+                    <span>Filter slot kosong di Denah 3D</span>
+                    <i class="bi bi-arrow-down-right"></i>
+                </div>
+            </div>
+
+            @foreach ($areaStats as $idx => $stat)
+                @php
+                    $iconStyles = ['metric-icon-purple', 'metric-icon-amber', 'metric-icon-sky'];
+                    $iconNames  = ['bi-cup-straw', 'bi-egg-fried', 'bi-stars'];
+                    $boxClass   = $iconStyles[$idx % 3];
+                    $iconClass  = $iconNames[$idx % 3];
+                @endphp
+                <div class="summary-metric-card" onclick="scrollToArea('area-{{ $stat['index'] }}')">
+                    <div class="summary-metric-top">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="metric-icon-box {{ $boxClass }}">
+                                <i class="bi {{ $iconClass }}"></i>
+                            </div>
+                            <span class="summary-metric-label">{{ $stat['name'] }}</span>
+                        </div>
+                        <span class="summary-metric-badge {{ $stat['available'] > 0 ? 'badge-avail-soft' : 'badge-full-soft' }}">
+                            {{ $stat['available'] }} Kosong
+                        </span>
+                    </div>
+                    <div class="summary-metric-value">
+                        @if($stat['harga'] >= 1000000)
+                            @php
+                                $juta = $stat['harga'] / 1000000;
+                                $formattedJuta = ($juta == floor($juta)) ? number_format($juta, 0, ',', '.') : number_format($juta, 1, ',', '.');
+                            @endphp
+                            Rp {{ $formattedJuta }} Jt
+                        @elseif($stat['harga'] > 0)
+                            Rp {{ number_format($stat['harga'] / 1000, 0, ',', '.') }} Rb
+                        @else
+                            -
+                        @endif
+                    </div>
+                    <div class="summary-metric-sub">
+                        <span>Tarif sewa / bulan</span>
+                        <i class="bi bi-chevron-right"></i>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
 
     {{-- 2. DENAH 3D INTERAKTIF --}}
     <section class="section-block" id="denah-3d-section">
         <div class="container">
             <div class="section-header-bar">
                 <div>
-                    <span class="section-kicker">Visualisasi Tata Letak</span>
+                    <span class="section-kicker"><i class="bi bi-box-fill"></i> Visualisasi Tata Letak</span>
                     <h2 class="section-title">Denah 3D Interaktif</h2>
-                    <p class="section-desc">Putar 360°, perbesar tampilan ke layar penuh (mobile & desktop), dan ketuk booth untuk melihat detail ketersediaan atau tenant aktif.</p>
+                    <p class="section-desc">Putar 360°, perbesar tampilan ke layar penuh (mobile &amp; desktop), dan ketuk booth untuk melihat detail ketersediaan atau tenant aktif.</p>
                 </div>
                 <div class="denah-header-actions">
                     <span class="sync-badge-pill" id="liveSyncBadge">
@@ -1358,21 +1611,20 @@
                         <!-- Filter Status & Kategori -->
                         <div class="col-lg-7">
                             <div class="map-filter-scroll">
-                                <span class="small fw-bold text-secondary me-1 d-none d-md-inline">Tampilkan:</span>
                                 <button type="button" class="map-filter-btn active" data-filter-cat="all" onclick="set3DFilter('all', this)">
-                                    Semua Booth
+                                    <i class="bi bi-grid-fill"></i> Semua Booth
                                 </button>
                                 <button type="button" class="map-filter-btn filter-avail-btn" data-filter-cat="kosong" onclick="set3DFilter('kosong', this)">
                                     <span class="avail-pulse-dot"></span> Hanya Kosong ({{ $totalAvailable }})
                                 </button>
                                 <button type="button" class="map-filter-btn" data-filter-cat="kecil" onclick="set3DFilter('kecil', this)">
-                                    TK (Kecil)
+                                    <i class="bi bi-cup-straw text-warning"></i> TK (Kecil)
                                 </button>
                                 <button type="button" class="map-filter-btn" data-filter-cat="sedang" onclick="set3DFilter('sedang', this)">
-                                    TS (Sedang)
+                                    <i class="bi bi-egg-fried text-primary"></i> TS (Sedang)
                                 </button>
                                 <button type="button" class="map-filter-btn" data-filter-cat="besar" onclick="set3DFilter('besar', this)">
-                                    TB (Besar)
+                                    <i class="bi bi-stars text-success"></i> TB (Besar)
                                 </button>
                             </div>
                         </div>
@@ -1381,11 +1633,11 @@
                         <div class="col-lg-5">
                             <div class="d-flex gap-2">
                                 <div class="input-group input-group-sm map-search-box flex-grow-1">
-                                    <span class="input-group-text bg-transparent border-0 text-muted"><i class="bi bi-search"></i></span>
+                                    <span class="input-group-text bg-transparent border-0 text-primary"><i class="bi bi-search"></i></span>
                                     <input type="text" id="slotSearchInput" class="form-control" placeholder="Cari kode booth (contoh: TK 05)..." onkeyup="handleSlotSearch(event)">
-                                    <button class="btn btn-dark btn-sm px-3 fw-semibold" type="button" onclick="executeSlotSearch()">Cari</button>
+                                    <button class="btn-map-search-go" type="button" onclick="executeSlotSearch()">Cari</button>
                                 </div>
-                                <button class="btn btn-outline-secondary btn-sm px-3 rounded-3 d-flex align-items-center gap-1" type="button" onclick="syncLiveFloorPlan(true)" id="btnRefresh3DMap" title="Muat ulang tata letak dari Denah 3D Builder Admin">
+                                <button class="btn-sync-3d" type="button" onclick="syncLiveFloorPlan(true)" id="btnRefresh3DMap" title="Muat ulang tata letak dari Denah 3D Builder Admin">
                                     <i class="bi bi-arrow-clockwise"></i> <span class="d-none d-sm-inline">Sync</span>
                                 </button>
                             </div>
@@ -1461,7 +1713,7 @@
 
                     <!-- Petunjuk Gesture -->
                     <div class="map-gesture-hint">
-                        <i class="bi bi-hand-index-thumb me-1"></i>
+                        <i class="bi bi-hand-index-thumb me-1 text-warning"></i>
                         <span class="d-none d-sm-inline">Geser untuk putar 360° • Cubit / scroll untuk zoom • Ketuk booth untuk detail</span>
                         <span class="d-inline d-sm-none">Geser putar 360° • Cubit zoom • Ketuk booth</span>
                     </div>
@@ -1477,11 +1729,11 @@
                             <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-3">
                                 <div class="d-flex align-items-center gap-2">
                                     <span class="legend-indicator legend-green"></span>
-                                    <span class="small fw-semibold text-white">Hijau = Kosong</span>
+                                    <span class="small fw-semibold text-white">Hijau = Kosong (Siap Sewa)</span>
                                 </div>
                                 <div class="d-flex align-items-center gap-2">
                                     <span class="legend-indicator legend-purple"></span>
-                                    <span class="small fw-semibold text-white">Ungu / Cokelat = Terisi</span>
+                                    <span class="small fw-semibold text-white">Ungu / Cokelat = Terisi (Tenant Aktif)</span>
                                 </div>
                             </div>
                             <div class="d-none d-md-block text-white-50 small">
@@ -1544,7 +1796,7 @@
                                 <small class="text-muted"> / bulan</small>
                             </div>
                             <div class="text-end">
-                                <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-2 py-1 rounded">Termasuk Listrik & Air</span>
+                                <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-2 py-1 rounded">Termasuk Listrik &amp; Air</span>
                             </div>
                         </div>
                     </div>
@@ -1553,9 +1805,9 @@
                     <div class="mb-4">
                         <h6 class="fw-bold mb-2 text-dark small">Fasilitas Standar:</h6>
                         <div class="row g-2 small text-secondary" id="slotModalFacilities">
-                            <div class="col-6"><i class="bi bi-check2 text-success me-1"></i> Listrik & Air Bersih</div>
-                            <div class="col-6"><i class="bi bi-check2 text-success me-1"></i> Meja & Wastafel</div>
-                            <div class="col-6"><i class="bi bi-check2 text-success me-1"></i> Kebersihan & Sampah</div>
+                            <div class="col-6"><i class="bi bi-check2 text-success me-1"></i> Listrik &amp; Air Bersih</div>
+                            <div class="col-6"><i class="bi bi-check2 text-success me-1"></i> Meja &amp; Wastafel</div>
+                            <div class="col-6"><i class="bi bi-check2 text-success me-1"></i> Kebersihan &amp; Sampah</div>
                             <div class="col-6"><i class="bi bi-check2 text-success me-1"></i> Wi-Fi Area Food Court</div>
                         </div>
                     </div>
@@ -1566,7 +1818,7 @@
                             <i class="bi bi-cup-hot-fill"></i> Lihat Menu Tenant Ini
                         </a>
                         <a href="#" id="slotModalWaBtn" target="_blank" class="btn btn-success py-2 fw-bold d-flex align-items-center justify-content-center gap-2 rounded-3">
-                            <i class="bi bi-whatsapp"></i> Tanya & Sewa via WhatsApp
+                            <i class="bi bi-whatsapp"></i> Tanya &amp; Sewa via WhatsApp
                         </a>
                         <a href="{{ route('home') }}#form-proposal" id="slotModalProposalBtn" class="btn btn-outline-secondary py-2 fw-semibold rounded-3">
                             <i class="bi bi-file-earmark-text me-1"></i> Ajukan Proposal Kemitraan
@@ -1585,7 +1837,7 @@
         <div class="container">
             <div class="section-header-bar">
                 <div>
-                    <span class="section-kicker">Unit Siap Pakai</span>
+                    <span class="section-kicker"><i class="bi bi-pin-map-fill"></i> Unit Siap Pakai</span>
                     <h2 class="section-title">Daftar Kios yang Tersedia</h2>
                     <p class="section-desc">Pilih nomor slot yang diinginkan untuk melihat posisinya di denah 3D atau langsung menghubungi pengelola.</p>
                 </div>
@@ -1605,7 +1857,7 @@
                                 </div>
                                 <div>
                                     <h3 class="h5 fw-bold text-dark m-0">{{ $area['nama_area'] }}</h3>
-                                    <span class="small text-success fw-semibold">{{ $currentAreaStat['available'] }} dari {{ $currentAreaStat['total'] }} slot tersedia</span>
+                                    <span class="small text-success fw-bold"><i class="bi bi-check-circle-fill me-1"></i>{{ $currentAreaStat['available'] }} dari {{ $currentAreaStat['total'] }} slot tersedia</span>
                                 </div>
                             </div>
                             <div class="text-md-end">
@@ -1628,10 +1880,16 @@
                                         <div class="slot-item-card target-slot-available">
                                             <div>
                                                 <div class="d-flex align-items-center justify-content-between mb-3">
-                                                    <span class="slot-code-pill">{{ $slot['kode_slot'] }}</span>
-                                                    <span class="slot-status-tag">Kosong</span>
+                                                    <span class="slot-code-pill">
+                                                        <i class="bi bi-geo-alt-fill text-danger"></i> {{ $slot['kode_slot'] }}
+                                                    </span>
+                                                    <span class="slot-status-tag">
+                                                        <span class="avail-pulse-dot" style="width:6px;height:6px;"></span> Kosong
+                                                    </span>
                                                 </div>
-                                                <p class="small text-secondary mb-1">{{ $area['nama_area'] }} • Ukuran {{ $slot['size'] ?? 'Standar' }}</p>
+                                                <p class="small text-secondary fw-medium mb-2">
+                                                    <i class="bi bi-aspect-ratio me-1 text-primary"></i>{{ $area['nama_area'] }} • Ukuran {{ $slot['size'] ?? 'Standar' }}
+                                                </p>
                                                 <div class="slot-price-display mb-3">
                                                     Rp {{ number_format($slotHarga, 0, ',', '.') }}
                                                     <span class="small fw-normal text-muted">/ bln</span>
@@ -1640,12 +1898,12 @@
 
                                             <div class="d-grid gap-2 slot-Action-grid">
                                                 <button type="button" class="btn-slot-map" onclick="locateBoothOn3DMap('{{ $slot['kode_slot'] }}')">
-                                                    <i class="bi bi-box"></i>
+                                                    <i class="bi bi-box-fill"></i>
                                                     <span>Lihat di 3D</span>
                                                 </button>
                                                 <a href="{{ $linkWa }}" target="_blank" class="btn-slot-wa">
                                                     <i class="bi bi-whatsapp"></i>
-                                                    <span>WhatsApp</span>
+                                                    <span>Sewa WA</span>
                                                 </a>
                                             </div>
                                         </div>
@@ -1672,9 +1930,9 @@
         <div class="container">
             <div class="section-header-bar">
                 <div>
-                    <span class="section-kicker">Spesifikasi Unit</span>
-                    <h2 class="section-title">Tipe & Ukuran Kios</h2>
-                    <p class="section-desc">Klik pada kartu tipe kios untuk melihat dokumentasi foto unit secara lengkap.</p>
+                    <span class="section-kicker"><i class="bi bi-images"></i> Spesifikasi &amp; Dokumentasi Unit</span>
+                    <h2 class="section-title">Tipe &amp; Ukuran Kios</h2>
+                    <p class="section-desc">Ketuk pada kartu tipe kios untuk melihat dokumentasi foto unit secara lengkap.</p>
                 </div>
             </div>
 
@@ -1682,21 +1940,21 @@
                 <div class="col-md-4">
                     <div class="tier-card" onclick="openGallery('kecil')">
                         <div class="tier-img-wrap">
-                            <img src="{{ asset('images/tk/tk1.jpeg') }}" alt="Tenant Kecil">
+                            <img src="{{ asset('images/tk/tk1.jpeg') }}" alt="Tenant Kecil" loading="lazy" decoding="async">
                             <span class="tier-size-pill">Kode TK • 2 x 2 m</span>
-                            <span class="tier-photo-btn"><i class="bi bi-images"></i> 5 Foto</span>
+                            <span class="tier-photo-btn"><i class="bi bi-images"></i> Lihat 5 Foto</span>
                         </div>
                         <div class="tier-body">
                             <h5 class="fw-bold text-dark mb-1">Tenant Kecil (TK)</h5>
-                            <p class="text-secondary small mb-2">Ideal untuk usaha minuman, kopi, dessert, dan jajanan ringan.</p>
+                            <p class="text-secondary small mb-2">Ideal untuk usaha minuman segar, kopi, dessert, dan jajanan ringan.</p>
                             <ul class="tier-spec-list">
-                                <li><i class="bi bi-check2 text-success me-2"></i>Meja saji & kabinet bawah</li>
-                                <li><i class="bi bi-check2 text-success me-2"></i>Wastafel pencuci piring</li>
-                                <li><i class="bi bi-check2 text-success me-2"></i>Termasuk air, listrik, Wi-Fi & kebersihan</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Meja saji &amp; kabinet bawah</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Wastafel pencuci piring</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Termasuk air, listrik, Wi-Fi &amp; kebersihan</li>
                             </ul>
                             <div class="mt-auto pt-2 d-flex align-items-baseline justify-content-between">
-                                <span class="text-muted small">Harga Sewa</span>
-                                <span class="fw-bold fs-5 text-dark">
+                                <span class="text-muted small fw-semibold">Harga Sewa</span>
+                                <span class="fw-bold fs-5 text-success">
                                     @if($hargaKecil)
                                         Rp {{ number_format($hargaKecil, 0, ',', '.') }}<small class="text-muted fw-normal"> /bln</small>
                                     @else
@@ -1711,21 +1969,21 @@
                 <div class="col-md-4">
                     <div class="tier-card" onclick="openGallery('sedang')">
                         <div class="tier-img-wrap">
-                            <img src="{{ asset('images/ts/ts7.jpg') }}" alt="Tenant Sedang">
+                            <img src="{{ asset('images/ts/ts7.jpg') }}" alt="Tenant Sedang" loading="lazy" decoding="async">
                             <span class="tier-size-pill">Kode TS • 2.5 x 2.5 m</span>
-                            <span class="tier-photo-btn"><i class="bi bi-images"></i> 7 Foto</span>
+                            <span class="tier-photo-btn"><i class="bi bi-images"></i> Lihat 7 Foto</span>
                         </div>
                         <div class="tier-body">
                             <h5 class="fw-bold text-dark mb-1">Tenant Sedang (TS)</h5>
                             <p class="text-secondary small mb-2">Dirancang untuk hidangan utama dan masakan dengan kompor.</p>
                             <ul class="tier-spec-list">
-                                <li><i class="bi bi-check2 text-success me-2"></i>Meja tenant & meja kompor</li>
-                                <li><i class="bi bi-check2 text-success me-2"></i>Wastafel pencuci piring</li>
-                                <li><i class="bi bi-check2 text-success me-2"></i>Termasuk air, listrik, Wi-Fi & kebersihan</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Meja tenant &amp; meja kompor</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Wastafel pencuci piring</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Termasuk air, listrik, Wi-Fi &amp; kebersihan</li>
                             </ul>
                             <div class="mt-auto pt-2 d-flex align-items-baseline justify-content-between">
-                                <span class="text-muted small">Harga Sewa</span>
-                                <span class="fw-bold fs-5 text-dark">
+                                <span class="text-muted small fw-semibold">Harga Sewa</span>
+                                <span class="fw-bold fs-5 text-success">
                                     @if($hargaSedang)
                                         Rp {{ number_format($hargaSedang, 0, ',', '.') }}<small class="text-muted fw-normal"> /bln</small>
                                     @else
@@ -1740,21 +1998,21 @@
                 <div class="col-md-4">
                     <div class="tier-card" onclick="openGallery('besar')">
                         <div class="tier-img-wrap">
-                            <img src="{{ asset('images/tb/tb9.jpg') }}" alt="Tenant Besar">
+                            <img src="{{ asset('images/tb/tb9.jpg') }}" alt="Tenant Besar" loading="lazy" decoding="async">
                             <span class="tier-size-pill">Kode TB • 3 x 3 m</span>
-                            <span class="tier-photo-btn"><i class="bi bi-images"></i> 9 Foto</span>
+                            <span class="tier-photo-btn"><i class="bi bi-images"></i> Lihat 9 Foto</span>
                         </div>
                         <div class="tier-body">
                             <h5 class="fw-bold text-dark mb-1">Tenant Besar (TB)</h5>
                             <p class="text-secondary small mb-2">Kapasitas ruang produksi maksimal di area tengah (island).</p>
                             <ul class="tier-spec-list">
-                                <li><i class="bi bi-check2 text-success me-2"></i>Area persiapan & meja kompor luas</li>
-                                <li><i class="bi bi-check2 text-success me-2"></i>Wastafel pencuci piring</li>
-                                <li><i class="bi bi-check2 text-success me-2"></i>Termasuk air, listrik, Wi-Fi & kebersihan</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Area persiapan &amp; meja kompor luas</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Wastafel pencuci piring</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Termasuk air, listrik, Wi-Fi &amp; kebersihan</li>
                             </ul>
                             <div class="mt-auto pt-2 d-flex align-items-baseline justify-content-between">
-                                <span class="text-muted small">Harga Sewa</span>
-                                <span class="fw-bold fs-5 text-dark">
+                                <span class="text-muted small fw-semibold">Harga Sewa</span>
+                                <span class="fw-bold fs-5 text-success">
                                     @if($hargaBesar)
                                         Rp {{ number_format($hargaBesar, 0, ',', '.') }}<small class="text-muted fw-normal"> /bln</small>
                                     @else
@@ -1775,8 +2033,8 @@
             <div class="row g-4">
                 <div class="col-lg-7">
                     <div class="info-panel-card">
-                        <span class="section-kicker">Prosedur Kemitraan</span>
-                        <h3 class="h4 fw-bold text-dark mb-4">Syarat & Ketentuan Penyewaan</h3>
+                        <span class="section-kicker"><i class="bi bi-shield-check"></i> Prosedur Kemitraan</span>
+                        <h3 class="h4 fw-bold text-dark mb-4">Syarat &amp; Ketentuan Penyewaan</h3>
                         <ul class="rules-clean-list">
                             <li>
                                 <span class="rule-num-badge">1</span>
@@ -1795,7 +2053,7 @@
                             <li>
                                 <span class="rule-num-badge">3</span>
                                 <div>
-                                    <strong class="d-block text-dark">Pemisahan Kategori Makanan & Minuman</strong>
+                                    <strong class="d-block text-dark">Pemisahan Kategori Makanan &amp; Minuman</strong>
                                     <span class="small text-secondary">Setiap kios difokuskan pada satu kategori (khusus makanan atau khusus minuman).</span>
                                 </div>
                             </li>
@@ -1807,8 +2065,9 @@
                                 </div>
                             </li>
                         </ul>
-                        <a href="{{ route('home') }}#form-proposal" class="btn btn-dark rounded-3 px-4 py-2 fw-semibold">
-                            <i class="bi bi-file-earmark-text me-2"></i>Isi Formulir Pengajuan
+                        <a href="{{ route('home') }}#form-proposal" class="btn-expand-3d text-decoration-none px-4 py-2.5">
+                            <i class="bi bi-file-earmark-text"></i>
+                            <span>Isi Formulir Pengajuan</span>
                         </a>
                     </div>
                 </div>
@@ -1816,15 +2075,17 @@
                 <div class="col-lg-5 d-flex flex-column gap-4">
                     <div class="discount-banner-card">
                         <div>
-                            <span class="badge bg-warning text-dark fw-bold mb-2">Keringanan Tarif</span>
+                            <span class="badge bg-warning text-dark fw-bold rounded-pill px-3 py-1 mb-2">
+                                <i class="bi bi-stars me-1"></i>Keringanan Tarif Mitra
+                            </span>
                             <h3 class="h4 fw-bold text-white mb-2">Potongan Sewa 25%</h3>
                             <p class="small text-white-50 mb-3">
                                 Berlaku khusus selama periode libur semester mahasiswa dan bulan Ramadhan untuk membantu efisiensi biaya operasional mitra.
                             </p>
                         </div>
-                        <div class="d-flex flex-wrap gap-3 pt-2 border-top border-secondary border-opacity-25 small text-light">
-                            <span><i class="bi bi-check2-circle text-success me-1"></i> Beban Operasional Ringan</span>
-                            <span><i class="bi bi-check2-circle text-success me-1"></i> Kontrak Transparan</span>
+                        <div class="d-flex flex-wrap gap-3 pt-2 border-top border-light border-opacity-25 small text-light">
+                            <span><i class="bi bi-check2-circle text-warning me-1"></i> Beban Operasional Ringan</span>
+                            <span><i class="bi bi-check2-circle text-warning me-1"></i> Kontrak Transparan</span>
                         </div>
                     </div>
 
@@ -1832,8 +2093,10 @@
                         <div class="col-sm-6">
                             <div class="catalog-trigger-card h-100" data-bs-toggle="modal" data-bs-target="#activeMenuModal">
                                 <div class="d-flex align-items-center justify-content-between mb-2">
-                                    <span class="badge bg-light text-dark border">{{ count($activeMenus) }} Menu</span>
-                                    <i class="bi bi-arrow-up-right text-secondary"></i>
+                                    <span class="badge rounded-pill px-2.5 py-1" style="background:#f3e8ff; color:#5b21b6; border:1px solid #ddd6fe;">
+                                        <i class="bi bi-cup-hot-fill me-1"></i>{{ count($activeMenus) }} Menu
+                                    </span>
+                                    <i class="bi bi-arrow-up-right text-primary"></i>
                                 </div>
                                 <h6 class="fw-bold text-dark mb-1">Menu Tenant Aktif</h6>
                                 <p class="small text-secondary mb-0">Cek daftar menu yang sudah ada agar proposal Anda tidak bentrok.</p>
@@ -1842,8 +2105,10 @@
                         <div class="col-sm-6">
                             <div class="catalog-trigger-card h-100" data-bs-toggle="modal" data-bs-target="#recommendedMenuModal">
                                 <div class="d-flex align-items-center justify-content-between mb-2">
-                                    <span class="badge bg-warning bg-opacity-15 text-dark border border-warning">{{ count($recommendedMenus) }} Ide</span>
-                                    <i class="bi bi-arrow-up-right text-secondary"></i>
+                                    <span class="badge rounded-pill px-2.5 py-1" style="background:#fef3c7; color:#b45309; border:1px solid #fde68a;">
+                                        <i class="bi bi-lightbulb-fill me-1"></i>{{ count($recommendedMenus) }} Ide
+                                    </span>
+                                    <i class="bi bi-arrow-up-right text-warning"></i>
                                 </div>
                                 <h6 class="fw-bold text-dark mb-1">Menu Rekomendasi</h6>
                                 <p class="small text-secondary mb-0">Referensi menu yang diminati pengunjung dan belum terisi kembali.</p>
@@ -1866,7 +2131,7 @@
                         <p class="text-muted small mb-0">Total {{ count($activeMenus) }} menu yang saat ini dijual oleh tenant aktif</p>
                     </div>
                     <div class="d-flex align-items-center gap-2">
-                        <a href="{{ route('download.menu.aktif') }}" class="btn btn-outline-dark btn-sm rounded-3 px-3">
+                        <a href="{{ route('download.menu.aktif') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3">
                             <i class="bi bi-download me-1"></i> Unduh PDF
                         </a>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -1890,7 +2155,7 @@
                     </div>
                 </div>
                 <div class="modal-footer border-top bg-white px-4 py-3">
-                    <button type="button" class="btn btn-dark btn-sm rounded-3 px-4 py-2 fw-semibold w-100 w-sm-auto" data-bs-dismiss="modal">
+                    <button type="button" class="btn btn-dark btn-sm rounded-pill px-4 py-2 fw-semibold w-100 w-sm-auto" data-bs-dismiss="modal">
                         <i class="bi bi-arrow-left me-1"></i> Kembali
                     </button>
                 </div>
@@ -1908,7 +2173,7 @@
                         <p class="text-muted small mb-0">Daftar {{ count($recommendedMenus) }} menu potensial untuk pengajuan proposal baru</p>
                     </div>
                     <div class="d-flex align-items-center gap-2">
-                        <a href="{{ route('download.menu.rekomendasi') }}" class="btn btn-outline-dark btn-sm rounded-3 px-3">
+                        <a href="{{ route('download.menu.rekomendasi') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3">
                             <i class="bi bi-download me-1"></i> Unduh PDF
                         </a>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -1921,7 +2186,7 @@
                     </div>
                 </div>
                 <div class="modal-body p-4 bg-white">
-                    <div class="alert alert-warning border-0 small mb-3">
+                    <div class="alert alert-warning border-0 small mb-3 rounded-3">
                         <i class="bi bi-info-circle-fill me-1"></i> Daftar ini berisi menu yang banyak dicari pelanggan namun saat ini belum ada tenant yang menjualnya.
                     </div>
                     <div class="menu-grid-reference" id="recommended-list">
@@ -1935,7 +2200,7 @@
                     </div>
                 </div>
                 <div class="modal-footer border-top bg-white px-4 py-3">
-                    <button type="button" class="btn btn-dark btn-sm rounded-3 px-4 py-2 fw-semibold w-100 w-sm-auto" data-bs-dismiss="modal">
+                    <button type="button" class="btn btn-dark btn-sm rounded-pill px-4 py-2 fw-semibold w-100 w-sm-auto" data-bs-dismiss="modal">
                         <i class="bi bi-arrow-left me-1"></i> Kembali
                     </button>
                 </div>
@@ -1949,7 +2214,7 @@
             <div class="modal-content rounded-4 overflow-hidden border-0 shadow-lg">
                 <div class="modal-header border-bottom bg-white px-3 px-sm-4 py-3 d-flex align-items-center justify-content-between gap-2">
                     <div class="d-flex align-items-center gap-2 min-w-0">
-                        <button type="button" class="btn btn-sm btn-light border rounded-3 px-2 py-1 fw-semibold text-dark d-inline-flex align-items-center gap-1 flex-shrink-0" data-bs-dismiss="modal">
+                        <button type="button" class="btn btn-sm btn-light border rounded-pill px-3 py-1 fw-semibold text-dark d-inline-flex align-items-center gap-1 flex-shrink-0" data-bs-dismiss="modal">
                             <i class="bi bi-arrow-left"></i> <span>Kembali</span>
                         </button>
                         <h5 class="modal-title fw-bold text-dark m-0 text-truncate" id="galleryTitle" style="font-size: 1rem;">Detail Tenant</h5>
@@ -1975,13 +2240,13 @@
                 <div class="modal-footer border-top bg-white px-3 px-sm-4 py-3 d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2">
                     <p id="galleryDesc" class="m-0 small text-secondary text-center text-sm-start">Keterangan foto</p>
                     <div class="d-flex align-items-center gap-2 w-100 w-sm-auto justify-content-center" style="width: auto;">
-                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-3 px-3 py-2 fw-semibold" data-bs-target="#carouselTenant" data-bs-slide="prev">
+                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-2 fw-semibold" data-bs-target="#carouselTenant" data-bs-slide="prev">
                             <i class="bi bi-chevron-left"></i> Foto Sebelumnya
                         </button>
-                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-3 px-3 py-2 fw-semibold" data-bs-target="#carouselTenant" data-bs-slide="next">
+                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-2 fw-semibold" data-bs-target="#carouselTenant" data-bs-slide="next">
                             Foto Berikutnya <i class="bi bi-chevron-right"></i>
                         </button>
-                        <button type="button" class="btn btn-dark btn-sm rounded-3 px-3 py-2 fw-bold" data-bs-dismiss="modal">
+                        <button type="button" class="btn btn-dark btn-sm rounded-pill px-3 py-2 fw-bold" data-bs-dismiss="modal">
                             <i class="bi bi-x-lg me-1"></i> Tutup
                         </button>
                     </div>
