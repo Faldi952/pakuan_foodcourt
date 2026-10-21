@@ -472,6 +472,40 @@
         color: #3b0ca3;
     }
 
+    /* 3D Theme Switcher Pill Group */
+    .theme-switch-3d {
+        display: inline-flex;
+        align-items: center;
+        background: #ffffff;
+        border: 1.5px solid #ddd6fe;
+        border-radius: 999px;
+        padding: 3px;
+        gap: 2px;
+        flex-shrink: 0;
+    }
+
+    .theme-switch-btn {
+        border: none;
+        background: transparent;
+        color: #475569;
+        font-size: 0.76rem;
+        font-weight: 700;
+        padding: 5px 11px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+    }
+
+    .theme-switch-btn.active {
+        background: linear-gradient(135deg, #5116d0 0%, #3b0ca3 100%);
+        color: #ffffff;
+        box-shadow: 0 3px 10px rgba(81, 22, 208, 0.25);
+    }
+
     .btn-expand-3d {
         background: linear-gradient(135deg, #5116d0 0%, #059669 100%);
         color: #ffffff;
@@ -1629,16 +1663,24 @@
                             </div>
                         </div>
 
-                        <!-- Quick Search Slot & Sync -->
+                        <!-- Quick Search Slot, Theme Switcher & Sync -->
                         <div class="col-lg-5">
-                            <div class="d-flex gap-2">
+                            <div class="d-flex flex-wrap flex-sm-nowrap gap-2 align-items-center">
                                 <div class="input-group input-group-sm map-search-box flex-grow-1">
                                     <span class="input-group-text bg-transparent border-0 text-primary"><i class="bi bi-search"></i></span>
-                                    <input type="text" id="slotSearchInput" class="form-control" placeholder="Cari kode booth (contoh: TK 05)..." onkeyup="handleSlotSearch(event)">
+                                    <input type="text" id="slotSearchInput" class="form-control" placeholder="Cari kode booth (TK 05)..." onkeyup="handleSlotSearch(event)">
                                     <button class="btn-map-search-go" type="button" onclick="executeSlotSearch()">Cari</button>
                                 </div>
+                                <div class="theme-switch-3d" title="Pilih Tema Warna Denah 3D">
+                                    <button type="button" class="theme-switch-btn active" data-theme-3d="light" onclick="set3DMapTheme('light')">
+                                        <i class="bi bi-sun-fill text-warning"></i> <span>Terang</span>
+                                    </button>
+                                    <button type="button" class="theme-switch-btn" data-theme-3d="dark" onclick="set3DMapTheme('dark')">
+                                        <i class="bi bi-moon-stars-fill text-info"></i> <span>Gelap</span>
+                                    </button>
+                                </div>
                                 <button class="btn-sync-3d" type="button" onclick="syncLiveFloorPlan(true)" id="btnRefresh3DMap" title="Muat ulang tata letak dari Denah 3D Builder Admin">
-                                    <i class="bi bi-arrow-clockwise"></i> <span class="d-none d-sm-inline">Sync</span>
+                                    <i class="bi bi-arrow-clockwise"></i> <span class="d-none d-xl-inline">Sync</span>
                                 </button>
                             </div>
                         </div>
@@ -1669,11 +1711,15 @@
 
                     <!-- Floating 3D Preset Camera & Navigation Controls -->
                     <div class="map-floating-controls">
-                        <!-- Fullscreen Toggle Button -->
+                        <!-- Fullscreen Toggle & Theme Toggle Button -->
                         <div class="control-group-3d">
                             <button type="button" class="ctrl-btn ctrl-btn-fullscreen" id="btnCanvasFullscreen" title="Perbesar / Layar Penuh" onclick="toggle3DFullscreen()">
                                 <i class="bi bi-arrows-fullscreen" id="iconCanvasFullscreen"></i>
                                 <span id="textCanvasFullscreen">FULL</span>
+                            </button>
+                            <button type="button" class="ctrl-btn" id="btnCanvasThemeToggle" title="Ganti Tema Terang / Gelap" onclick="toggle3DMapTheme()">
+                                <i class="bi bi-moon-stars-fill text-warning" id="iconCanvasTheme"></i>
+                                <span id="textCanvasTheme">GELAP</span>
                             </button>
                         </div>
 
@@ -1733,11 +1779,15 @@
                                 </div>
                                 <div class="d-flex align-items-center gap-2">
                                     <span class="legend-indicator legend-purple"></span>
-                                    <span class="small fw-semibold text-white">Ungu / Cokelat = Terisi (Tenant Aktif)</span>
+                                    <span class="small fw-semibold text-white">Ungu / Cokelat = Terisi</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="legend-indicator" style="background: #64748b; border: 1px solid #cbd5e1;"></span>
+                                    <span class="small fw-semibold text-white">Abu Granit = Jalur Jalan</span>
                                 </div>
                             </div>
                             <div class="d-none d-md-block text-white-50 small">
-                                Klik tombol <strong>FULL</strong> di kanan atas untuk layar penuh
+                                Pilih tema <strong>Terang / Gelap</strong> atau klik <strong>FULL</strong> di kanan atas
                             </div>
                         </div>
                     </div>
@@ -2390,6 +2440,34 @@
         let hoveredBooth = null;
         let isAutoRotating = false;
         let current3DFilter = 'all';
+        let current3DTheme = 'light';
+        let sceneAmbientLight = null, sceneSunLight = null, sceneFillLight = null;
+
+        function set3DMapTheme(theme) {
+            current3DTheme = (theme === 'dark') ? 'dark' : 'light';
+
+            document.querySelectorAll('.theme-switch-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-theme-3d') === current3DTheme);
+            });
+
+            const iconEl = document.getElementById('iconCanvasTheme');
+            const textEl = document.getElementById('textCanvasTheme');
+            if (iconEl && textEl) {
+                if (current3DTheme === 'dark') {
+                    iconEl.className = 'bi bi-sun-fill text-warning';
+                    textEl.textContent = 'TERANG';
+                } else {
+                    iconEl.className = 'bi bi-moon-stars-fill text-warning';
+                    textEl.textContent = 'GELAP';
+                }
+            }
+
+            buildDynamicFoodCourt3D();
+        }
+
+        function toggle3DMapTheme() {
+            set3DMapTheme(current3DTheme === 'light' ? 'dark' : 'light');
+        }
 
         const container = document.getElementById('webglContainer');
         const canvas = document.getElementById('threeDCanvas');
@@ -2470,24 +2548,20 @@
                 controls.target.set(0, 0, 0);
             }
 
-            // 5. Lighting Setup
-            const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
-            scene.add(ambientLight);
+            // 5. Balanced Architectural Lighting Setup (Anti-Overexposure)
+            sceneAmbientLight = new THREE.HemisphereLight(0xffffff, 0x94a3b8, 0.72);
+            scene.add(sceneAmbientLight);
 
-            const sunLight = new THREE.DirectionalLight(0xffffff, 1.2);
-            sunLight.position.set(25, 45, 25);
-            sunLight.castShadow = true;
-            sunLight.shadow.mapSize.width = 1024;
-            sunLight.shadow.mapSize.height = 1024;
-            scene.add(sunLight);
+            sceneSunLight = new THREE.DirectionalLight(0xfffbeb, 0.85);
+            sceneSunLight.position.set(26, 46, 26);
+            sceneSunLight.castShadow = true;
+            sceneSunLight.shadow.mapSize.width = 1024;
+            sceneSunLight.shadow.mapSize.height = 1024;
+            scene.add(sceneSunLight);
 
-            const purpleLight = new THREE.PointLight(0x6c47ff, 2, 70);
-            purpleLight.position.set(-20, 15, -15);
-            scene.add(purpleLight);
-
-            const cyanLight = new THREE.PointLight(0x00d8ff, 1.8, 70);
-            cyanLight.position.set(20, 15, 15);
-            scene.add(cyanLight);
+            sceneFillLight = new THREE.DirectionalLight(0xe0e7ff, 0.35);
+            sceneFillLight.position.set(-24, 28, -20);
+            scene.add(sceneFillLight);
 
             // 6. Raycaster
             raycaster = new THREE.Raycaster();
@@ -2655,8 +2729,55 @@
             const worldW = gridWidth * tileSize;
             const worldD = gridHeight * tileSize;
 
-            scene.background = new THREE.Color(0xf0edf7);
-            scene.fog = new THREE.Fog(0xf0edf7, 95, 190);
+            const isDark = (current3DTheme === 'dark');
+
+            // Palette kontras tinggi untuk Mode Terang & Mode Gelap
+            const palette = isDark ? {
+                bg: 0x0f172a,
+                plinthBottom: 0x090d16,
+                plinthMid: 0x1e293b,
+                floorMain: 0x1e2638,
+                gridCenter: 0x475569,
+                gridLine: 0x334155,
+                wallBody: 0x334155,
+                wallCap: 0x94a3b8,
+                roadCurb: 0x6366f1,
+                roadSurface: 0x3b4c6b,
+                arrowColor: 0x34d399,
+                tableTop: 0xc27838,
+                tableLeg: 0x94a3b8,
+                chairColor: 0x9a5b25,
+                planterBox: 0x475569
+            } : {
+                bg: 0xd4deec,          // Biru-abu arsitektural agar batas gedung kontras
+                plinthBottom: 0x64748b,
+                plinthMid: 0x94a3b8,
+                floorMain: 0xe3d5c1,   // Krem batu alam hangat (tidak putih silau)
+                gridCenter: 0x9c8b75,
+                gridLine: 0xbab0a0,
+                wallBody: 0xb8c4d4,    // Dinding abu tegas
+                wallCap: 0x475569,     // List atas dinding gelap tegas
+                roadCurb: 0x334155,    // Garis tepi jalan koridor
+                roadSurface: 0x526071, // Jalan koridor Abu-abu Batu Granit (Sangat Jelas!)
+                arrowColor: 0xfef08a,  // Panah jalan kuning emas terang
+                tableTop: 0x9a5822,    // Meja kayu Walnut tua kontras
+                tableLeg: 0x334155,
+                chairColor: 0x78350f,  // Kursi cokelat tua tegas
+                planterBox: 0x8c7a65
+            };
+
+            scene.background = new THREE.Color(palette.bg);
+            scene.fog = new THREE.Fog(palette.bg, 105, 210);
+
+            if (sceneAmbientLight) {
+                sceneAmbientLight.intensity = isDark ? 0.82 : 0.68;
+            }
+            if (sceneSunLight) {
+                sceneSunLight.intensity = isDark ? 0.95 : 0.78;
+            }
+            if (sceneFillLight) {
+                sceneFillLight.intensity = isDark ? 0.45 : 0.3;
+            }
 
             const mat = (color, roughness = 0.78, metalness = 0) =>
                 new THREE.MeshStandardMaterial({ color, roughness, metalness });
@@ -2677,49 +2798,61 @@
             tiles.forEach(t => occupiedSet.add(`${t.x}_${t.y}`));
 
             // Platform, polished tiled floor, and layered base plinth.
-            const base = addBox(worldGroup, worldW + 3.2, 0.65, worldD + 3.2, 0x9da2ad, 0, -0.62, 0);
+            const base = addBox(worldGroup, worldW + 3.2, 0.65, worldD + 3.2, palette.plinthBottom, 0, -0.62, 0);
             base.material.roughness = 0.65;
-            addBox(worldGroup, worldW + 2.5, 0.18, worldD + 2.5, 0xe0dce8, 0, -0.22, 0);
-            addBox(worldGroup, worldW, 0.12, worldD, 0xf5eddf, 0, -0.08, 0);
+            addBox(worldGroup, worldW + 2.5, 0.18, worldD + 2.5, palette.plinthMid, 0, -0.22, 0);
+            addBox(worldGroup, worldW, 0.12, worldD, palette.floorMain, 0, -0.08, 0);
 
-            // Subtle floor tile joints
-            const tileGrid = new THREE.GridHelper(worldW, gridWidth, 0xd4c9b8, 0xe7ddcf);
-            tileGrid.position.y = 0.0;
+            // Crisp floor tile joints
+            const tileGrid = new THREE.GridHelper(worldW, gridWidth, palette.gridCenter, palette.gridLine);
+            tileGrid.position.y = 0.005;
             tileGrid.scale.z = worldD / worldW;
             worldGroup.add(tileGrid);
 
             // Cutaway walls around the rear and sides; front remains open as the entrance.
             const wallH = 3.8;
-            const wallT = 0.32;
-            addBox(worldGroup, worldW, wallH, wallT, 0xd6d4dc, 0, wallH / 2 - 0.02, -worldD / 2, { roughness: 0.9 });
-            addBox(worldGroup, wallT, wallH, worldD, 0xd6d4dc, -worldW / 2, wallH / 2 - 0.02, 0, { roughness: 0.9 });
-            addBox(worldGroup, wallT, wallH, worldD, 0xd6d4dc, worldW / 2, wallH / 2 - 0.02, 0, { roughness: 0.9 });
+            const wallT = 0.36;
+            addBox(worldGroup, worldW, wallH, wallT, palette.wallBody, 0, wallH / 2 - 0.02, -worldD / 2, { roughness: 0.85 });
+            addBox(worldGroup, wallT, wallH, worldD, palette.wallBody, -worldW / 2, wallH / 2 - 0.02, 0, { roughness: 0.85 });
+            addBox(worldGroup, wallT, wallH, worldD, palette.wallBody, worldW / 2, wallH / 2 - 0.02, 0, { roughness: 0.85 });
 
             // Wall caps
-            addBox(worldGroup, worldW + 0.35, 0.18, wallT + 0.12, 0x777b8a, 0, wallH + 0.02, -worldD / 2, { roughness: 0.4 });
-            addBox(worldGroup, wallT + 0.12, 0.18, worldD + 0.35, 0x777b8a, -worldW / 2, wallH + 0.02, 0, { roughness: 0.4 });
-            addBox(worldGroup, wallT + 0.12, 0.18, worldD + 0.35, 0x777b8a, worldW / 2, wallH + 0.02, 0, { roughness: 0.4 });
+            addBox(worldGroup, worldW + 0.35, 0.22, wallT + 0.14, palette.wallCap, 0, wallH + 0.02, -worldD / 2, { roughness: 0.4 });
+            addBox(worldGroup, wallT + 0.14, 0.22, worldD + 0.35, palette.wallCap, -worldW / 2, wallH + 0.02, 0, { roughness: 0.4 });
+            addBox(worldGroup, wallT + 0.14, 0.22, worldD + 0.35, palette.wallCap, worldW / 2, wallH + 0.02, 0, { roughness: 0.4 });
 
-            // Main walking routes: warm stone paving
-            const routeMat = mat(0xe8dfd1, 0.9);
+            // Main walking routes: High-contrast Granite Slate / Indigo Corridor with border curb
+            const routeCurbMat = mat(palette.roadCurb, 0.75);
+            const routeMat = mat(palette.roadSurface, 0.65);
             tiles.filter(t => t.type === 'road').forEach(t => {
                 const p = worldPos(t);
-                const road = new THREE.Mesh(new THREE.BoxGeometry(tileSize * 0.98, 0.035, tileSize * 0.98), routeMat);
-                road.position.set(p.x, 0.015, p.z);
+                const curb = new THREE.Mesh(new THREE.BoxGeometry(tileSize * 0.99, 0.04, tileSize * 0.99), routeCurbMat);
+                curb.position.set(p.x, 0.02, p.z);
+                curb.receiveShadow = true;
+                worldGroup.add(curb);
+
+                const road = new THREE.Mesh(new THREE.BoxGeometry(tileSize * 0.91, 0.06, tileSize * 0.91), routeMat);
+                road.position.set(p.x, 0.035, p.z);
                 road.receiveShadow = true;
                 worldGroup.add(road);
             });
 
             function addArrow(x, z, rotation = 0) {
                 const group = new THREE.Group();
-                const shaft = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.035, 0.75), mat(0x7e6a53));
-                shaft.position.z = 0.13;
+                const arrowMat = new THREE.MeshStandardMaterial({
+                    color: palette.arrowColor,
+                    emissive: palette.arrowColor,
+                    emissiveIntensity: 0.28,
+                    roughness: 0.4
+                });
+                const shaft = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.05, 0.82), arrowMat);
+                shaft.position.z = 0.14;
                 group.add(shaft);
-                const head = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.42, 3), mat(0x7e6a53));
+                const head = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.48, 3), arrowMat);
                 head.rotation.x = Math.PI / 2;
-                head.position.z = -0.35;
+                head.position.z = -0.36;
                 group.add(head);
-                group.position.set(x, 0.07, z);
+                group.position.set(x, 0.085, z);
                 group.rotation.y = rotation;
                 worldGroup.add(group);
             }
@@ -2747,34 +2880,34 @@
                     sumX += ep.x;
                     sumZ += ep.z;
                     if (et.label) label = et.label.toUpperCase();
-                    addBox(worldGroup, tileSize * 0.98, 0.05, tileSize * 0.98, 0xc4b5fd, ep.x, 0.03, ep.z);
+                    addBox(worldGroup, tileSize * 0.98, 0.07, tileSize * 0.98, 0x6d28d9, ep.x, 0.035, ep.z);
                 });
                 const avgX = sumX / entranceTiles.length;
                 const avgZ = sumZ / entranceTiles.length;
                 const gateSpan = Math.max(2.4, entranceTiles.length * 1.3);
                 [-gateSpan, gateSpan].forEach(dx => {
-                    addBox(worldGroup, 0.28, 2.6, 0.28, 0x777b8a, avgX + dx, 1.3, avgZ + 0.55);
+                    addBox(worldGroup, 0.32, 2.7, 0.32, 0x4c1d95, avgX + dx, 1.35, avgZ + 0.55);
                 });
-                addBox(worldGroup, gateSpan * 2 + 0.4, 0.25, 0.28, 0x5b2bbd, avgX, 2.55, avgZ + 0.55);
-                addSign(label, avgX, 3.35, avgZ + 0.55, '#4f25a8', '#c4b5fd', 5.6, 1.15);
+                addBox(worldGroup, gateSpan * 2 + 0.45, 0.3, 0.32, 0x5b21b6, avgX, 2.6, avgZ + 0.55);
+                addSign(label, avgX, 3.4, avgZ + 0.55, '#4c1d95', '#fde68a', 5.6, 1.15);
             } else {
                 const entranceZ = worldD / 2 + 0.55;
                 [-2.4, 2.4].forEach(x => {
-                    addBox(worldGroup, 0.28, 2.6, 0.28, 0x777b8a, x, 1.3, entranceZ);
+                    addBox(worldGroup, 0.32, 2.7, 0.32, 0x4c1d95, x, 1.35, entranceZ);
                 });
-                addBox(worldGroup, 5.0, 0.25, 0.28, 0x5b2bbd, 0, 2.55, entranceZ);
-                addSign('PINTU MASUK UTAMA', 0, 3.35, entranceZ, '#4f25a8', '#c4b5fd', 5.6, 1.15);
+                addBox(worldGroup, 5.0, 0.3, 0.32, 0x5b21b6, 0, 2.6, entranceZ);
+                addSign('PINTU MASUK UTAMA', 0, 3.4, entranceZ, '#4c1d95', '#fde68a', 5.6, 1.15);
             }
 
-            // Build dining tables with wood tops and four chairs.
-            function buildDiningTable(x, z, chairColor = 0x9b795a) {
+            // Build dining tables with high-contrast wood tops and four chairs.
+            function buildDiningTable(x, z, chairColor = palette.chairColor) {
                 const group = new THREE.Group();
-                addBox(group, 1.45, 0.14, 1.1, 0xb88757, 0, 0.88, 0, { roughness: 0.45 });
-                addBox(group, 0.13, 0.82, 0.13, 0x5b5149, 0, 0.42, 0);
+                addBox(group, 1.48, 0.15, 1.12, palette.tableTop, 0, 0.88, 0, { roughness: 0.42 });
+                addBox(group, 0.15, 0.82, 0.15, palette.tableLeg, 0, 0.42, 0);
                 const chairPositions = [[-1.0, 0], [1.0, 0], [0, -0.85], [0, 0.85]];
                 chairPositions.forEach(([cx, cz]) => {
-                    addBox(group, 0.52, 0.13, 0.48, chairColor, cx, 0.43, cz);
-                    addBox(group, 0.52, 0.46, 0.10, chairColor, cx, 0.68, cz + (cz >= 0 ? 0.2 : -0.2));
+                    addBox(group, 0.54, 0.14, 0.5, chairColor, cx, 0.44, cz);
+                    addBox(group, 0.54, 0.48, 0.11, chairColor, cx, 0.69, cz + (cz >= 0 ? 0.2 : -0.2));
                 });
                 group.position.set(x, 0, z);
                 worldGroup.add(group);
@@ -2782,11 +2915,11 @@
 
             // Indoor planters with low square planter and green foliage.
             function addPlanter(x, z, scale = 1) {
-                addBox(worldGroup, 1.05 * scale, 0.38 * scale, 1.05 * scale, 0xb3a28c, x, 0.19 * scale, z);
-                const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.07 * scale, 0.11 * scale, 0.8 * scale, 8), mat(0x846348));
+                addBox(worldGroup, 1.05 * scale, 0.38 * scale, 1.05 * scale, palette.planterBox, x, 0.19 * scale, z);
+                const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.07 * scale, 0.11 * scale, 0.8 * scale, 8), mat(0x6b4423));
                 trunk.position.set(x, 0.75 * scale, z);
                 worldGroup.add(trunk);
-                const foliage = new THREE.Mesh(new THREE.SphereGeometry(0.48 * scale, 12, 10), mat(0x3e9867));
+                const foliage = new THREE.Mesh(new THREE.SphereGeometry(0.48 * scale, 12, 10), mat(0x16a34a));
                 foliage.position.set(x, 1.18 * scale, z);
                 foliage.scale.y = 1.22;
                 foliage.castShadow = true;
