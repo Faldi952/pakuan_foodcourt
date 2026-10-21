@@ -23,130 +23,218 @@
     $tenantJenisList = $tenant->menus->pluck('jenis_menu')->filter(function($val) {
         return !empty($val) && $val !== '-';
     })->unique()->values();
+
+    $coverImgUrl = $tenant->foto_tenant_path ? asset('storage/' . $tenant->foto_tenant_path) : null;
 @endphp
 
 <style>
-    /* ========== CLEAN EDITORIAL DESIGN SYSTEM (DETAIL TENANT & MENU) ========== */
-    .tenant-detail-wrapper {
-        background: #f8fafc;
-        color: #0f172a;
-        padding: 1.75rem 0 4.5rem;
+    /* ========== MODERN CULINARY APP DESIGN SYSTEM (STOREFRONT & MENU) ========== */
+    .storefront-page-wrapper {
+        background: linear-gradient(180deg, #faf8f5 0%, #f8fafc 45%, #f4f1fa 100%);
+        color: #1e293b;
+        padding: 1.5rem 0 5rem;
         min-height: calc(100vh - 80px);
         overflow-x: hidden;
     }
 
-    /* Top Back Navigation Bar */
-    .detail-topbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-bottom: 1.25rem;
-    }
-
-    .btn-back-directory {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
+    /* 1. Storefront Showcase Hero Card */
+    .storefront-hero-card {
         background: #ffffff;
-        color: #0f172a;
-        border: 1px solid #cbd5e1;
-        border-radius: 10px;
-        padding: 8px 14px;
-        font-size: 0.84rem;
-        font-weight: 700;
-        text-decoration: none;
-        transition: all 0.15s ease;
-    }
-
-    .btn-back-directory:hover {
-        background: #0f172a;
-        color: #ffffff;
-        border-color: #0f172a;
-    }
-
-    .detail-breadcrumb-trail {
-        font-size: 0.82rem;
-        color: #64748b;
-        display: flex;
-        align-items: center;
-        gap: 6px;
-    }
-
-    .detail-breadcrumb-trail a {
-        color: #64748b;
-        text-decoration: none;
-        font-weight: 600;
-    }
-
-    .detail-breadcrumb-trail a:hover {
-        color: #0f172a;
-    }
-
-    /* 1. Tenant Editorial Profile Card */
-    .tenant-profile-card {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 20px;
-        padding: 24px;
-        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04);
-        margin-bottom: 2rem;
-    }
-
-    .t-profile-photo-box {
-        width: 120px;
-        height: 120px;
-        border-radius: 16px;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 26px;
         overflow: hidden;
-        background: #0f172a;
-        border: 1px solid #e2e8f0;
+        box-shadow: 0 18px 45px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(81, 22, 208, 0.04);
+        margin-bottom: 2.25rem;
+    }
+
+    .storefront-banner {
         position: relative;
-        flex-shrink: 0;
-        cursor: pointer;
+        height: 165px;
+        background: linear-gradient(135deg, #2e1065 0%, #4c1d95 50%, #065f46 100%);
+        overflow: hidden;
     }
 
-    .t-profile-photo-box img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.25s ease;
-    }
-
-    .t-profile-photo-box:hover img {
-        transform: scale(1.05);
-    }
-
-    .t-profile-zoom-tag {
+    .storefront-banner-blur {
         position: absolute;
-        bottom: 6px;
-        right: 6px;
-        background: rgba(15, 23, 42, 0.82);
-        color: #ffffff;
-        border-radius: 6px;
-        padding: 2px 6px;
-        font-size: 0.65rem;
-        font-weight: 700;
+        inset: -20px;
+        background-size: cover;
+        background-position: center;
+        filter: blur(22px) brightness(0.55) saturate(1.25);
+        opacity: 0.7;
         pointer-events: none;
     }
 
-    .t-profile-fallback {
+    .storefront-banner-glow {
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(circle at 20% 30%, rgba(251, 191, 36, 0.25) 0%, transparent 45%),
+            radial-gradient(circle at 80% 70%, rgba(16, 185, 129, 0.3) 0%, transparent 50%),
+            linear-gradient(180deg, rgba(15, 23, 42, 0.3) 0%, transparent 45%, rgba(15, 23, 42, 0.55) 100%);
+        pointer-events: none;
+    }
+
+    .storefront-banner-pattern {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+        background-size: 20px 20px;
+        opacity: 0.6;
+        pointer-events: none;
+    }
+
+    /* Floating Top Bar Inside Banner */
+    .storefront-topbar {
+        position: relative;
+        z-index: 5;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .btn-glass-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        color: #0f172a !important;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        padding: 7px 16px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-decoration: none !important;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+        transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-glass-back:hover {
+        background: #ffffff;
+        color: #5b21b6 !important;
+        transform: translateY(-2px);
+    }
+
+    .storefront-status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .storefront-status-pill.open {
+        background: rgba(5, 150, 105, 0.95);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .storefront-status-pill.closed {
+        background: rgba(220, 38, 38, 0.95);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .status-live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #ffffff;
+        animation: liveDotBlink 1.8s infinite;
+    }
+
+    @keyframes liveDotBlink {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.4; transform: scale(0.75); }
+    }
+
+    /* Storefront Body & Overlapping Avatar */
+    .storefront-body {
+        padding: 0 28px 26px;
+        position: relative;
+        z-index: 3;
+    }
+
+    .storefront-avatar-wrap {
+        margin-top: -58px;
+        margin-bottom: 12px;
+        display: inline-block;
+        position: relative;
+    }
+
+    .storefront-avatar-box {
+        width: 124px;
+        height: 124px;
+        border-radius: 26px;
+        background: #ffffff;
+        padding: 5px;
+        box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+        position: relative;
+        cursor: pointer;
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .storefront-avatar-box:hover {
+        transform: translateY(-3px) scale(1.02);
+    }
+
+    .storefront-avatar-inner {
         width: 100%;
         height: 100%;
-        background: #0f172a;
-        color: #ffffff;
+        border-radius: 21px;
+        overflow: hidden;
+        position: relative;
+        background: linear-gradient(135deg, #4c1d95 0%, #065f46 100%);
+    }
+
+    .storefront-avatar-inner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .storefront-avatar-fallback {
+        width: 100%;
+        height: 100%;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
+        color: #ffffff;
         font-family: 'Plus Jakarta Sans', sans-serif;
         font-weight: 800;
-        font-size: 2rem;
+        font-size: 2.2rem;
     }
 
-    .t-profile-title {
+    .avatar-zoom-pill {
+        position: absolute;
+        bottom: -6px;
+        right: -6px;
+        background: #0f172a;
+        color: #ffffff;
+        border: 2.5px solid #ffffff;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.78rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .storefront-title {
         font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: clamp(1.45rem, 2.8vw, 2rem);
+        font-size: clamp(1.55rem, 3vw, 2.15rem);
         font-weight: 800;
         color: #0f172a;
         letter-spacing: -0.02em;
@@ -154,134 +242,142 @@
         line-height: 1.2;
     }
 
-    .t-status-badge {
+    .verified-partner-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: #ede9fe;
+        color: #5b21b6;
+        border: 1px solid #ddd6fe;
+        padding: 4px 11px;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 700;
+    }
+
+    /* Warm Meta Chips */
+    .storefront-chips-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 12px 0 14px;
+    }
+
+    .sf-chip {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 5px 12px;
+        padding: 6px 13px;
         border-radius: 999px;
-        font-size: 0.75rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform 0.15s ease;
     }
 
-    .t-status-badge.open {
+    .sf-chip:hover {
+        transform: translateY(-1px);
+    }
+
+    .sf-chip-stand {
+        background: #fef3c7;
+        color: #92400e;
+        border: 1px solid #fde68a;
+    }
+
+    .sf-chip-owner {
         background: #ecfdf5;
-        color: #047857;
+        color: #065f46;
         border: 1px solid #a7f3d0;
     }
 
-    .t-status-badge.closed {
-        background: #fef2f2;
-        color: #b91c1c;
-        border: 1px solid #fecaca;
+    .sf-chip-menus {
+        background: #f3e8ff;
+        color: #5b21b6;
+        border: 1px solid #e9d5ff;
     }
 
-    .t-meta-pills {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin: 12px 0;
-    }
-
-    .t-meta-item {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-        color: #334155;
-        border-radius: 8px;
-        padding: 5px 11px;
-        font-size: 0.8rem;
-        font-weight: 600;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        text-decoration: none;
-    }
-
-    a.t-meta-item:hover {
-        background: #0f172a;
-        color: #ffffff;
-        border-color: #0f172a;
-    }
-
-    .t-bio-desc {
+    .storefront-bio {
         color: #475569;
-        font-size: 0.9rem;
+        font-size: 0.92rem;
         line-height: 1.6;
-        margin-bottom: 14px;
+        margin-bottom: 16px;
         max-width: 680px;
     }
 
-    .t-profile-actions {
+    .storefront-cta-group {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 10px;
     }
 
-    .btn-profile-wa {
-        background: #059669;
-        color: #ffffff;
-        border: 1px solid #059669;
-        border-radius: 10px;
-        padding: 9px 18px;
-        font-size: 0.84rem;
+    .btn-sf-wa {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: #ffffff !important;
+        border: none;
+        border-radius: 14px;
+        padding: 10px 20px;
+        font-size: 0.86rem;
         font-weight: 700;
-        text-decoration: none;
+        text-decoration: none !important;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+        transition: all 0.2s ease;
+    }
+
+    .btn-sf-wa:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(16, 185, 129, 0.38);
+    }
+
+    .btn-sf-3d {
+        background: #f5f3ff;
+        color: #5b21b6 !important;
+        border: 1.5px solid #ddd6fe;
+        border-radius: 14px;
+        padding: 10px 18px;
+        font-size: 0.86rem;
+        font-weight: 700;
+        text-decoration: none !important;
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        transition: background 0.15s ease;
+        transition: all 0.2s ease;
     }
 
-    .btn-profile-wa:hover {
-        background: #047857;
-        color: #ffffff;
+    .btn-sf-3d:hover {
+        background: #5b21b6;
+        color: #ffffff !important;
+        border-color: #5b21b6;
+        transform: translateY(-2px);
     }
 
-    .btn-profile-secondary {
-        background: #f8fafc;
-        color: #0f172a;
-        border: 1px solid #cbd5e1;
-        border-radius: 10px;
-        padding: 9px 16px;
-        font-size: 0.84rem;
-        font-weight: 600;
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        transition: all 0.15s ease;
-    }
-
-    .btn-profile-secondary:hover {
-        background: #f1f5f9;
-        color: #0f172a;
-        border-color: #94a3b8;
-    }
-
-    /* 2. Menu Toolbar (Search + Category Filter) */
-    .menu-toolbar-card {
+    /* 2. Menu Search & Category Filter Dock */
+    .menu-filter-dock {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 16px;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 20px;
         padding: 14px 16px;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.03);
         margin-bottom: 1.5rem;
     }
 
-    .menu-search-input-wrap {
-        position: relative;
+    .menu-search-box {
         display: flex;
         align-items: center;
         background: #f8fafc;
-        border: 1px solid #cbd5e1;
-        border-radius: 10px;
-        padding: 4px 10px;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 13px;
+        padding: 4px 12px;
+        transition: all 0.2s ease;
     }
 
-    .menu-search-input-wrap:focus-within {
+    .menu-search-box:focus-within {
         background: #ffffff;
-        border-color: #0f172a;
+        border-color: #6d28d9;
+        box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.1);
     }
 
     .menu-search-input {
@@ -289,15 +385,15 @@
         outline: none;
         background: transparent;
         width: 100%;
-        font-size: 0.86rem;
+        font-size: 0.88rem;
         color: #0f172a;
-        padding: 5px 8px;
+        padding: 6px 8px;
     }
 
     .menu-filter-scroll {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 7px;
         overflow-x: auto;
         scrollbar-width: none;
         -webkit-overflow-scrolling: touch;
@@ -310,127 +406,133 @@
     .btn-menu-filter-pill {
         background: #f8fafc;
         color: #475569;
-        border: 1px solid #cbd5e1;
-        padding: 7px 14px;
+        border: 1.5px solid #e2e8f0;
+        padding: 7px 15px;
         border-radius: 999px;
         font-size: 0.8rem;
-        font-weight: 600;
+        font-weight: 700;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
-        gap: 5px;
+        gap: 6px;
         white-space: nowrap;
         flex-shrink: 0;
-        transition: all 0.15s ease;
+        transition: all 0.2s ease;
     }
 
     .btn-menu-filter-pill:hover {
-        background: #f1f5f9;
-        color: #0f172a;
+        background: #f3e8ff;
+        border-color: #c4b5fd;
+        color: #4c1d95;
     }
 
     .btn-menu-filter-pill.active {
-        background: #0f172a;
+        background: linear-gradient(135deg, #5b21b6 0%, #4c1d95 100%);
         color: #ffffff;
-        border-color: #0f172a;
+        border-color: transparent;
+        box-shadow: 0 6px 16px rgba(91, 33, 182, 0.25);
     }
 
-    /* 3. Desktop Menu Cards (High Contrast & Clean) */
-    .menu-card-desktop {
+    /* 3. Appetizing Desktop Menu Cards (Inset Rounded Photo) */
+    .culinary-menu-card-desktop {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 16px;
-        overflow: hidden;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        border-radius: 20px;
+        padding: 12px;
         height: 100%;
         display: flex;
-        transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        gap: 16px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+        transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .menu-card-desktop:hover {
-        border-color: #94a3b8;
-        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
-        transform: translateY(-2px);
+    .culinary-menu-card-desktop:hover {
+        transform: translateY(-4px);
+        border-color: #c4b5fd;
+        box-shadow: 0 16px 36px rgba(76, 29, 149, 0.1);
     }
 
-    .menu-card-desktop.is-disabled {
+    .culinary-menu-card-desktop.is-disabled {
         opacity: 0.72;
     }
 
-    .m-card-thumb {
-        width: 155px;
-        min-width: 155px;
-        background: #f1f5f9;
-        position: relative;
+    .m-inset-thumb {
+        width: 140px;
+        min-width: 140px;
+        height: 140px;
+        border-radius: 15px;
         overflow: hidden;
+        position: relative;
+        background: #f1f5f9;
         cursor: pointer;
+        align-self: center;
     }
 
-    .m-card-thumb img {
+    .m-inset-thumb img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 0.3s ease;
+        transition: transform 0.4s ease;
     }
 
-    .menu-card-desktop:hover .m-card-thumb img {
-        transform: scale(1.05);
+    .culinary-menu-card-desktop:hover .m-inset-thumb img {
+        transform: scale(1.08);
     }
 
-    .m-thumb-zoom-hint {
+    .m-zoom-badge {
         position: absolute;
-        bottom: 8px;
-        left: 8px;
+        bottom: 6px;
+        right: 6px;
         background: rgba(15, 23, 42, 0.8);
+        backdrop-filter: blur(4px);
         color: #ffffff;
-        font-size: 0.68rem;
-        font-weight: 600;
+        font-size: 0.65rem;
+        font-weight: 700;
         padding: 3px 8px;
-        border-radius: 6px;
+        border-radius: 999px;
         display: inline-flex;
         align-items: center;
         gap: 4px;
     }
 
-    .m-card-no-img {
+    .m-no-photo {
         width: 100%;
         height: 100%;
-        min-height: 150px;
+        background: linear-gradient(135deg, #f5f3ff 0%, #ecfdf5 100%);
+        color: #6d28d9;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        color: #94a3b8;
-        background: #f8fafc;
-        border-right: 1px solid #f1f5f9;
-        font-size: 1.75rem;
+        font-size: 1.8rem;
     }
 
-    .m-card-content {
-        padding: 16px 18px;
+    .m-card-body {
         flex: 1;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         min-width: 0;
+        padding: 2px 4px 2px 0;
     }
 
     .m-card-title {
         font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: 1.02rem;
+        font-size: 1.06rem;
         font-weight: 800;
         color: #0f172a;
         margin: 0;
         line-height: 1.3;
     }
 
-    .m-type-pill {
-        background: #f1f5f9;
-        color: #334155;
-        border: 1px solid #e2e8f0;
-        font-size: 0.7rem;
+    .m-type-badge {
+        background: #fef3c7;
+        color: #92400e;
+        border: 1px solid #fde68a;
+        font-size: 0.68rem;
         font-weight: 700;
-        padding: 3px 8px;
-        border-radius: 6px;
+        padding: 3px 9px;
+        border-radius: 999px;
         white-space: nowrap;
         flex-shrink: 0;
     }
@@ -444,61 +546,63 @@
 
     .m-card-footer {
         padding-top: 10px;
-        border-top: 1px solid #f1f5f9;
+        border-top: 1px dashed #e2e8f0;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 8px;
     }
 
-    .m-price-tag {
+    .m-price-display {
         font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: 1.08rem;
+        font-size: 1.12rem;
         font-weight: 800;
-        color: #047857;
+        color: #059669;
     }
 
-    .btn-order-menu {
-        background: #0f172a;
+    .btn-add-order {
+        background: linear-gradient(135deg, #5b21b6 0%, #4c1d95 100%);
         color: #ffffff !important;
-        border: 1px solid #0f172a;
-        border-radius: 9px;
-        padding: 7px 14px;
+        border: none;
+        border-radius: 12px;
+        padding: 8px 16px;
         font-size: 0.8rem;
         font-weight: 700;
-        text-decoration: none;
+        text-decoration: none !important;
         display: inline-flex;
         align-items: center;
         gap: 6px;
         cursor: pointer;
-        transition: all 0.15s ease;
+        box-shadow: 0 5px 14px rgba(91, 33, 182, 0.22);
+        transition: all 0.2s ease;
     }
 
-    .btn-order-menu:hover {
-        background: #1e293b;
-        color: #ffffff !important;
+    .btn-add-order:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(91, 33, 182, 0.32);
     }
 
-    .btn-order-menu.wa-direct {
-        background: #059669;
-        border-color: #059669;
+    .btn-add-order.wa-order {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        box-shadow: 0 5px 14px rgba(16, 185, 129, 0.24);
     }
 
-    .btn-order-menu.wa-direct:hover {
-        background: #047857;
+    .btn-add-order.wa-order:hover {
+        box-shadow: 0 8px 18px rgba(16, 185, 129, 0.35);
     }
 
-    /* 4. Mobile Menu Accordion Cards */
+    /* 4. Mobile App-Style Menu Cards */
     .menu-card-mobile-accordion {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 14px;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        border-radius: 16px;
         overflow: hidden;
-        transition: border-color 0.2s ease;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+        transition: all 0.2s ease;
     }
 
     .mobile-menu-header {
-        padding: 12px 14px;
+        padding: 12px;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -509,9 +613,9 @@
     }
 
     .mobile-menu-thumb {
-        width: 48px;
-        height: 48px;
-        border-radius: 10px;
+        width: 54px;
+        height: 54px;
+        border-radius: 12px;
         overflow: hidden;
         flex-shrink: 0;
         background: #f1f5f9;
@@ -525,22 +629,21 @@
     }
 
     .mobile-menu-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 10px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-        color: #475569;
+        width: 54px;
+        height: 54px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #f5f3ff 0%, #ecfdf5 100%);
+        color: #5b21b6;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.15rem;
+        font-size: 1.25rem;
         flex-shrink: 0;
     }
 
     .mobile-menu-title {
         font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: 0.92rem;
+        font-size: 0.94rem;
         font-weight: 800;
         color: #0f172a;
         line-height: 1.25;
@@ -551,54 +654,62 @@
         align-items: center;
         flex-wrap: wrap;
         gap: 5px;
-        margin-top: 3px;
+        margin-top: 4px;
     }
 
     .badge-mobile-type {
-        font-size: 0.66rem;
+        font-size: 0.65rem;
         font-weight: 700;
-        color: #334155;
-        background: #f1f5f9;
+        color: #92400e;
+        background: #fef3c7;
         padding: 2px 7px;
-        border-radius: 5px;
+        border-radius: 6px;
     }
 
     .badge-mobile-variant {
-        font-size: 0.68rem;
+        font-size: 0.66rem;
         font-weight: 700;
-        color: #4338ca;
-        background: #eef2ff;
+        color: #5b21b6;
+        background: #ede9fe;
         padding: 2px 7px;
-        border-radius: 5px;
+        border-radius: 6px;
     }
 
     .mobile-menu-price {
         font-family: 'Plus Jakarta Sans', sans-serif;
         font-weight: 800;
-        font-size: 0.9rem;
-        color: #047857;
+        font-size: 0.92rem;
+        color: #059669;
     }
 
     .mobile-chevron {
-        font-size: 0.85rem;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #f8fafc;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.78rem;
         color: #64748b;
-        transition: transform 0.25s ease;
+        transition: transform 0.25s ease, background 0.2s ease;
     }
 
     .mobile-chevron.rotate {
         transform: rotate(180deg);
-        color: #0f172a;
+        background: #ede9fe;
+        color: #5b21b6;
     }
 
     .mobile-menu-collapse {
         max-height: 0;
         overflow: hidden;
         transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-        background: #f8fafc;
+        background: #faf8ff;
     }
 
     .mobile-menu-collapse.open {
-        border-top: 1px solid #e2e8f0;
+        border-top: 1px dashed #e2e8f0;
     }
 
     .mobile-menu-body {
@@ -608,8 +719,8 @@
     .mobile-photo-preview {
         position: relative;
         width: 100%;
-        height: 185px;
-        border-radius: 12px;
+        height: 190px;
+        border-radius: 14px;
         overflow: hidden;
         background: #0f172a;
         cursor: pointer;
@@ -658,177 +769,196 @@
     }
 
     @media (max-width: 767.98px) {
-        .tenant-detail-wrapper {
-            padding: 1rem 0 3.5rem;
+        .storefront-page-wrapper {
+            padding: 0.75rem 0 3.5rem;
         }
-        .tenant-profile-card {
-            padding: 16px;
+        .storefront-hero-card {
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+        }
+        .storefront-banner {
+            height: 128px;
+        }
+        .storefront-topbar {
+            padding: 12px 14px;
+        }
+        .btn-glass-back {
+            padding: 6px 13px;
+            font-size: 0.76rem;
+        }
+        .storefront-status-pill {
+            padding: 5px 11px;
+            font-size: 0.68rem;
+        }
+        .storefront-body {
+            padding: 0 16px 18px;
+        }
+        .storefront-avatar-wrap {
+            margin-top: -46px;
+            margin-bottom: 8px;
+        }
+        .storefront-avatar-box {
+            width: 96px;
+            height: 96px;
+            border-radius: 20px;
+            padding: 4px;
+        }
+        .storefront-avatar-inner {
             border-radius: 16px;
-            margin-bottom: 1.25rem;
         }
-        .t-profile-photo-box {
-            width: 84px;
-            height: 84px;
-            border-radius: 14px;
+        .storefront-title {
+            font-size: 1.38rem;
         }
-        .t-profile-title {
-            font-size: 1.3rem;
-        }
-        .t-meta-pills {
+        .storefront-chips-row {
             gap: 6px;
             margin: 10px 0;
         }
-        .t-meta-item {
-            font-size: 0.74rem;
-            padding: 4px 9px;
+        .sf-chip {
+            font-size: 0.73rem;
+            padding: 5px 10px;
         }
-        .t-bio-desc {
-            font-size: 0.84rem;
+        .storefront-bio {
+            font-size: 0.85rem;
             margin-bottom: 12px;
         }
-        .t-profile-actions {
+        .storefront-cta-group {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 8px;
             width: 100%;
         }
-        .btn-profile-wa,
-        .btn-profile-secondary {
+        .btn-sf-wa,
+        .btn-sf-3d {
             justify-content: center;
-            padding: 8px 10px;
+            padding: 9px 10px;
             font-size: 0.78rem;
+            border-radius: 11px;
             width: 100%;
         }
     }
 </style>
 
-<div class="tenant-detail-wrapper">
+<div class="storefront-page-wrapper">
     <div class="container">
 
-        {{-- Top Navigation Bar --}}
-        <div class="detail-topbar">
-            <a href="{{ route('daftar.tenant') }}" class="btn-back-directory" onclick="if (document.referrer && document.referrer.includes(window.location.host)) { history.back(); return false; }">
-                <i class="bi bi-arrow-left"></i>
-                <span>Kembali ke Daftar Tenant</span>
-            </a>
+        {{-- 1. STOREFRONT SHOWCASE HERO CARD --}}
+        <div class="storefront-hero-card">
+            <div class="storefront-banner">
+                @if($coverImgUrl)
+                    <div class="storefront-banner-blur" style="background-image: url('{{ $coverImgUrl }}')"></div>
+                @endif
+                <div class="storefront-banner-glow"></div>
+                <div class="storefront-banner-pattern"></div>
 
-            <div class="detail-breadcrumb-trail d-none d-sm-flex">
-                <a href="{{ route('home') }}">Home</a>
-                <i class="bi bi-chevron-right" style="font-size: 0.7rem;"></i>
-                <a href="{{ route('daftar.tenant') }}">Tenant & Menu</a>
-                <i class="bi bi-chevron-right" style="font-size: 0.7rem;"></i>
-                <span class="text-dark fw-semibold">{{ $tenant->nama_tenant }}</span>
-            </div>
-        </div>
+                <div class="storefront-topbar">
+                    <a href="{{ route('daftar.tenant') }}" class="btn-glass-back" onclick="if (document.referrer && document.referrer.includes(window.location.host)) { history.back(); return false; }">
+                        <i class="bi bi-arrow-left"></i>
+                        <span>Kembali ke Daftar Tenant</span>
+                    </a>
 
-        {{-- 1. TENANT PROFILE CARD --}}
-        <div class="tenant-profile-card">
-            <div class="d-flex flex-column flex-md-row align-items-start gap-3 gap-md-4">
-                {{-- Tenant Photo --}}
-                <div class="d-flex align-items-center gap-3 w-100 w-md-auto" style="width: auto;">
-                    @if ($tenant->foto_tenant_path)
-                        <div class="t-profile-photo-box" onclick="openPhotoPreview('{{ asset('storage/' . $tenant->foto_tenant_path) }}', '{{ addslashes($tenant->nama_tenant) }}', 'Foto Profil Tenant • Stand {{ addslashes($tenant->kode_tenant ?? '-') }}')">
-                            <img src="{{ asset('storage/' . $tenant->foto_tenant_path) }}"
-                                alt="{{ $tenant->nama_tenant }}"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="t-profile-fallback" style="display: none;">{{ $initials }}</div>
-                            <span class="t-profile-zoom-tag"><i class="bi bi-arrows-fullscreen"></i></span>
-                        </div>
-                    @else
-                        <div class="t-profile-photo-box" style="cursor: default;">
-                            <div class="t-profile-fallback">{{ $initials }}</div>
-                        </div>
-                    @endif
-
-                    {{-- Mobile Title & Status Next to Avatar --}}
-                    <div class="d-md-none flex-grow-1 min-w-0">
-                        <div class="mb-1">
-                            <span class="t-status-badge {{ $isOpen ? 'open' : 'closed' }}">
-                                <i class="bi {{ $isOpen ? 'bi-check-circle-fill' : 'bi-lock-fill' }}"></i>
-                                {{ $isOpen ? 'Sedang Buka' : 'Sedang Tutup' }}
-                            </span>
-                        </div>
-                        <h1 class="t-profile-title text-break">{{ $tenant->nama_tenant }}</h1>
-                    </div>
+                    <span class="storefront-status-pill {{ $isOpen ? 'open' : 'closed' }}">
+                        <span class="status-live-dot"></span>
+                        <span>{{ $isOpen ? 'Sedang Buka' : 'Sedang Tutup' }}</span>
+                    </span>
                 </div>
+            </div>
 
-                {{-- Tenant Info & Actions --}}
-                <div class="flex-grow-1 w-100">
-                    <div class="d-none d-md-flex align-items-center justify-content-between flex-wrap gap-2 mb-1">
-                        <div class="d-flex align-items-center gap-2 flex-wrap">
-                            <h1 class="t-profile-title">{{ $tenant->nama_tenant }}</h1>
-                            <span class="badge bg-light text-primary border px-2 py-1 rounded-pill" style="font-size: 0.72rem;">
-                                <i class="bi bi-patch-check-fill me-1"></i>Mitra Resmi
+            <div class="storefront-body">
+                <div class="row align-items-end g-3">
+                    <div class="col-md-auto text-center text-md-start">
+                        <div class="storefront-avatar-wrap">
+                            @if ($coverImgUrl)
+                                <div class="storefront-avatar-box" onclick="openPhotoPreview('{{ $coverImgUrl }}', '{{ addslashes($tenant->nama_tenant) }}', 'Foto Profil Tenant • Kios {{ addslashes($tenant->kode_tenant ?? '-') }}')">
+                                    <div class="storefront-avatar-inner">
+                                        <img src="{{ $coverImgUrl }}" alt="{{ $tenant->nama_tenant }}"
+                                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                        <div class="storefront-avatar-fallback" style="display: none;">{{ $initials }}</div>
+                                    </div>
+                                    <span class="avatar-zoom-pill" title="Perbesar Foto"><i class="bi bi-arrows-fullscreen"></i></span>
+                                </div>
+                            @else
+                                <div class="storefront-avatar-box" style="cursor: default;">
+                                    <div class="storefront-avatar-inner">
+                                        <div class="storefront-avatar-fallback">{{ $initials }}</div>
+                                    </div>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+
+                    <div class="col-md text-center text-md-start">
+                        <div class="d-flex align-items-center justify-content-center justify-content-md-start flex-wrap gap-2 mb-1">
+                            <h1 class="storefront-title">{{ $tenant->nama_tenant }}</h1>
+                            <span class="verified-partner-pill">
+                                <i class="bi bi-patch-check-fill"></i> Mitra Resmi
                             </span>
                         </div>
-                        <span class="t-status-badge {{ $isOpen ? 'open' : 'closed' }}">
-                            <i class="bi {{ $isOpen ? 'bi-check-circle-fill' : 'bi-lock-fill' }}"></i>
-                            {{ $isOpen ? 'Sedang Buka' : 'Sedang Tutup' }}
-                        </span>
-                    </div>
 
-                    <div class="t-meta-pills">
-                        @if($tenant->kode_tenant)
-                            <a href="{{ route('info.sewa') }}#denah-3d-section" class="t-meta-item" title="Lihat posisi kios di Denah 3D">
-                                <i class="bi bi-geo-alt-fill text-danger"></i>
-                                <span>Kios <strong>{{ $tenant->kode_tenant }}</strong></span>
-                            </a>
-                        @endif
-                        @if($tenant->nama_pemilik)
-                            <span class="t-meta-item">
-                                <i class="bi bi-person-fill text-secondary"></i>
-                                <span>{{ $tenant->nama_pemilik }}</span>
+                        <div class="storefront-chips-row justify-content-center justify-content-md-start">
+                            @if($tenant->kode_tenant)
+                                <a href="{{ route('info.sewa') }}#denah-3d-section" class="sf-chip sf-chip-stand" title="Lihat posisi di Denah 3D">
+                                    <i class="bi bi-geo-alt-fill"></i>
+                                    <span>Kios <strong>{{ $tenant->kode_tenant }}</strong></span>
+                                </a>
+                            @endif
+                            @if($tenant->nama_pemilik)
+                                <span class="sf-chip sf-chip-owner">
+                                    <i class="bi bi-person-heart"></i>
+                                    <span>{{ $tenant->nama_pemilik }}</span>
+                                </span>
+                            @endif
+                            <span class="sf-chip sf-chip-menus">
+                                <i class="bi bi-journal-richtext"></i>
+                                <span><strong>{{ $tenant->menus->count() }}</strong> Hidangan</span>
                             </span>
-                        @endif
-                        <span class="t-meta-item">
-                            <i class="bi bi-journal-text text-primary"></i>
-                            <span><strong>{{ $tenant->menus->count() }}</strong> Menu Tersedia</span>
-                        </span>
-                    </div>
+                        </div>
 
-                    <p class="t-bio-desc">
-                        @if ($isOpen)
-                            Menyajikan aneka menu pilihan di Pakuan Food Court. Pilih menu di bawah untuk memesan langsung via WhatsApp atau kunjungi Kios <strong>{{ $tenant->kode_tenant }}</strong>.
-                        @else
-                            <span class="text-danger fw-semibold"><i class="bi bi-info-circle-fill me-1"></i>Saat ini tenant sedang tutup.</span> Anda tetap dapat melihat katalog menu dan harga di bawah ini.
-                        @endif
-                    </p>
+                        <p class="storefront-bio mx-auto mx-md-0">
+                            @if ($isOpen)
+                                Menyajikan hidangan segar setiap hari di Pakuan Food Court. Pilih menu favorit Anda di bawah untuk memesan langsung via WhatsApp atau kunjungi Kios <strong>{{ $tenant->kode_tenant }}</strong>.
+                            @else
+                                <span class="text-danger fw-bold"><i class="bi bi-clock-history me-1"></i>Saat ini tenant sedang tutup.</span> Anda tetap dapat menjelajahi katalog menu dan harga di bawah ini.
+                            @endif
+                        </p>
 
-                    <div class="t-profile-actions">
-                        @if($rawPhone && $isWaActive)
-                            <a href="https://wa.me/{{ $phone }}?text=Halo%20{{ urlencode($tenant->nama_tenant) }},%20saya%20ingin%20tanya%20menu%20dan%20memesan"
-                                target="_blank" class="btn-profile-wa">
-                                <i class="bi bi-whatsapp"></i>
-                                <span>Chat Penjual</span>
+                        <div class="storefront-cta-group justify-content-center justify-content-md-start">
+                            @if($rawPhone && $isWaActive)
+                                <a href="https://wa.me/{{ $phone }}?text=Halo%20{{ urlencode($tenant->nama_tenant) }},%20saya%20ingin%20tanya%20menu%20dan%20memesan"
+                                    target="_blank" class="btn-sf-wa">
+                                    <i class="bi bi-whatsapp"></i>
+                                    <span>Chat &amp; Pesan via WA</span>
+                                </a>
+                            @endif
+
+                            <a href="{{ route('info.sewa') }}#denah-3d-section" class="btn-sf-3d">
+                                <i class="bi bi-box-fill"></i>
+                                <span>Lokasi di Denah 3D</span>
                             </a>
-                        @endif
-
-                        <a href="{{ route('info.sewa') }}#denah-3d-section" class="btn-profile-secondary">
-                            <i class="bi bi-box"></i>
-                            <span>Lokasi di Denah 3D</span>
-                        </a>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        {{-- 2. DAFTAR MENU & FILTER --}}
+        {{-- 2. MENU SECTION & FILTER DOCK --}}
         <div class="menu-section-block">
             <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
                 <div>
-                    <h2 class="h4 fw-bold text-dark m-0" style="font-family: 'Plus Jakarta Sans', sans-serif;">Daftar Menu ({{ $tenant->menus->count() }})</h2>
-                    <p class="text-secondary small m-0">Klik foto menu untuk memperbesar atau pilih opsi varian untuk memesan.</p>
+                    <h2 class="h4 fw-bold text-dark m-0" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+                        <i class="bi bi-stars text-warning me-1"></i>Katalog Menu ({{ $tenant->menus->count() }})
+                    </h2>
+                    <p class="text-secondary small m-0">Ketuk foto menu untuk memperbesar tampilan atau pilih opsi varian untuk memesan.</p>
                 </div>
             </div>
 
             @if($tenant->menus->count() > 0)
-                <div class="menu-toolbar-card">
+                <div class="menu-filter-dock">
                     <div class="row g-2 align-items-center">
                         <div class="col-md-5">
-                            <div class="menu-search-input-wrap">
-                                <i class="bi bi-search text-secondary ms-1"></i>
+                            <div class="menu-search-box">
+                                <i class="bi bi-search text-primary"></i>
                                 <input type="text" id="tenantMenuSearch" class="menu-search-input"
-                                    placeholder="Cari nama menu di {{ $tenant->nama_tenant }}..."
+                                    placeholder="Cari menu di {{ $tenant->nama_tenant }}..."
                                     oninput="filterTenantMenus()">
                             </div>
                         </div>
@@ -887,28 +1017,28 @@
                         data-jenis="{{ strtolower($menu->jenis_menu ?? '') }}"
                         data-kategori="{{ strtolower($menu->kategori_menu ?? '') }}">
 
-                        {{-- 1. DESKTOP CARD --}}
-                        <div class="menu-card-desktop d-none d-md-flex {{ !$isOpen ? 'is-disabled' : '' }}">
-                            <div class="m-card-thumb"
+                        {{-- 1. DESKTOP VIEW: Inset Rounded Photo Card --}}
+                        <div class="culinary-menu-card-desktop d-none d-md-flex {{ !$isOpen ? 'is-disabled' : '' }}">
+                            <div class="m-inset-thumb"
                                 @if($menuImgUrl)
                                     onclick="openPhotoPreview('{{ $menuImgUrl }}', '{{ addslashes($menu->nama_menu) }}', '{{ addslashes($menu->deskripsi ?? $tenant->nama_tenant) }}')"
                                 @endif>
                                 @if ($menuImgUrl)
                                     <img src="{{ $menuImgUrl }}" alt="{{ $menu->nama_menu }}" loading="lazy" decoding="async">
-                                    <span class="m-thumb-zoom-hint"><i class="bi bi-zoom-in"></i> Perbesar</span>
+                                    <span class="m-zoom-badge"><i class="bi bi-zoom-in"></i> Foto</span>
                                 @else
-                                    <div class="m-card-no-img">
-                                        <i class="bi bi-cup-hot"></i>
-                                        <span style="font-size: 0.7rem; margin-top: 4px;">Tanpa Foto</span>
+                                    <div class="m-no-photo">
+                                        <i class="bi bi-cup-hot-fill"></i>
+                                        <span style="font-size: 0.68rem; font-weight: 700; margin-top: 4px;">Hidangan</span>
                                     </div>
                                 @endif
                             </div>
 
-                            <div class="m-card-content">
+                            <div class="m-card-body">
                                 <div>
                                     <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
                                         <h3 class="m-card-title">{{ $menu->nama_menu }}</h3>
-                                        <span class="m-type-pill">{{ $menu->jenis_menu ?? 'Menu' }}</span>
+                                        <span class="m-type-badge">{{ $menu->jenis_menu ?? 'Menu' }}</span>
                                     </div>
 
                                     @if($hasVariants)
@@ -920,7 +1050,7 @@
                                         <div class="d-flex align-items-center flex-wrap gap-1 mt-1 mb-1">
                                             @if($rasaVariants->count() > 0)
                                                 <span class="badge rounded-pill px-2 py-1" style="font-size: 0.68rem; font-weight: 700; background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff;">
-                                                    {{ $rasaVariants->count() }} Rasa
+                                                    <i class="bi bi-palette-fill me-1"></i>{{ $rasaVariants->count() }} Rasa
                                                 </span>
                                             @endif
                                             @if($allUkuranVariants->count() > 0)
@@ -937,17 +1067,17 @@
                                     @endif
 
                                     <p class="m-desc-text">
-                                        {{ Str::limit($menu->deskripsi ?? 'Tersedia di ' . $tenant->nama_tenant, 70) }}
+                                        {{ Str::limit($menu->deskripsi ?? 'Hidangan spesial dari ' . $tenant->nama_tenant, 72) }}
                                     </p>
                                 </div>
 
                                 <div class="m-card-footer">
-                                    <div class="m-price-tag">
+                                    <div class="m-price-display">
                                         @if($hasVariants)
                                             @if($minHarga == $maxHarga)
                                                 Rp {{ number_format($minHarga, 0, ',', '.') }}
                                             @else
-                                                <span class="d-block text-muted fw-normal" style="font-size: 0.7rem; line-height: 1;">Mulai dari</span>
+                                                <span class="d-block text-muted fw-normal" style="font-size: 0.68rem; line-height: 1;">Mulai dari</span>
                                                 Rp {{ number_format($minHarga, 0, ',', '.') }}
                                             @endif
                                         @else
@@ -957,14 +1087,14 @@
 
                                     @if ($isOpen)
                                         @if($hasVariants)
-                                            <button type="button" class="btn-order-menu" onclick="openVariantModal({{ json_encode($menu) }})">
+                                            <button type="button" class="btn-add-order" onclick="openVariantModal({{ json_encode($menu) }})">
                                                 <i class="bi bi-sliders"></i>
                                                 <span>Pilih Opsi</span>
                                             </button>
                                         @elseif($rawPhone && $isWaActive)
-                                            <a href="{{ $linkWa }}" target="_blank" class="btn-order-menu wa-direct">
+                                            <a href="{{ $linkWa }}" target="_blank" class="btn-add-order wa-order">
                                                 <i class="bi bi-whatsapp"></i>
-                                                <span>Pesan</span>
+                                                <span>+ Pesan</span>
                                             </a>
                                         @else
                                             <span class="badge bg-light text-secondary border px-2 py-1">WA Nonaktif</span>
@@ -978,20 +1108,20 @@
                             </div>
                         </div>
 
-                        {{-- 2. MOBILE VIEW: Ringkas & Mudah Dibuka --}}
+                        {{-- 2. MOBILE VIEW: App-Style Card --}}
                         <div class="menu-card-mobile-accordion d-md-none {{ !$isOpen ? 'is-disabled' : '' }}">
                             <div class="mobile-menu-header" onclick="toggleMobileMenu({{ $menu->id }})">
-                                <div class="d-flex align-items-center gap-2 flex-grow-1 min-w-0">
+                                <div class="d-flex align-items-center gap-2.5 flex-grow-1 min-w-0">
                                     @if($menuImgUrl)
                                         <div class="mobile-menu-thumb">
                                             <img src="{{ $menuImgUrl }}" alt="{{ $menu->nama_menu }}" loading="lazy">
                                         </div>
                                     @else
                                         <div class="mobile-menu-icon">
-                                            <i class="bi bi-cup-hot"></i>
+                                            <i class="bi bi-cup-hot-fill"></i>
                                         </div>
                                     @endif
-                                    <div class="text-truncate">
+                                    <div class="text-truncate ms-1">
                                         <div class="mobile-menu-title text-truncate">{{ $menu->nama_menu }}</div>
                                         <div class="mobile-menu-sub">
                                             <span class="badge-mobile-type">{{ $menu->jenis_menu ?? 'Menu' }}</span>
@@ -1014,7 +1144,9 @@
                                         @endif
                                         Rp {{ number_format($minHarga, 0, ',', '.') }}
                                     </span>
-                                    <i class="bi bi-chevron-down mobile-chevron" id="chevron-{{ $menu->id }}"></i>
+                                    <span class="mobile-chevron" id="chevron-{{ $menu->id }}">
+                                        <i class="bi bi-chevron-down"></i>
+                                    </span>
                                 </div>
                             </div>
 
@@ -1047,14 +1179,14 @@
 
                                         @if ($isOpen)
                                             @if($hasVariants)
-                                                <button type="button" onclick="event.stopPropagation(); openVariantModal({{ json_encode($menu) }})" class="btn-order-menu">
+                                                <button type="button" onclick="event.stopPropagation(); openVariantModal({{ json_encode($menu) }})" class="btn-add-order">
                                                     <i class="bi bi-sliders"></i>
                                                     <span>Pilih Opsi</span>
                                                 </button>
                                             @elseif($rawPhone && $isWaActive)
-                                                <a href="{{ $linkWa }}" target="_blank" onclick="event.stopPropagation();" class="btn-order-menu wa-direct">
+                                                <a href="{{ $linkWa }}" target="_blank" onclick="event.stopPropagation();" class="btn-add-order wa-order">
                                                     <i class="bi bi-whatsapp"></i>
-                                                    <span>Pesan via WA</span>
+                                                    <span>+ Pesan via WA</span>
                                                 </a>
                                             @endif
                                         @else
@@ -1087,7 +1219,7 @@
         <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
             <div class="modal-header border-bottom bg-white px-3 px-sm-4 py-3 d-flex align-items-center justify-content-between gap-2">
                 <div class="d-flex align-items-center gap-2 min-w-0">
-                    <button type="button" class="btn btn-sm btn-light border rounded-3 px-2 py-1 fw-semibold text-dark d-inline-flex align-items-center gap-1 flex-shrink-0" data-bs-dismiss="modal">
+                    <button type="button" class="btn btn-sm btn-light border rounded-pill px-3 py-1 fw-bold text-dark d-inline-flex align-items-center gap-1 flex-shrink-0" data-bs-dismiss="modal">
                         <i class="bi bi-arrow-left"></i> <span>Kembali</span>
                     </button>
                     <h5 class="modal-title fw-bold text-dark m-0 text-truncate" id="photoModalTitle" style="font-size: 1rem;">Preview Foto</h5>
@@ -1101,7 +1233,7 @@
             </div>
             <div class="modal-footer border-top bg-white px-3 px-sm-4 py-3 d-flex align-items-center justify-content-between gap-2">
                 <p id="photoModalDesc" class="m-0 small text-secondary text-truncate"></p>
-                <button type="button" class="btn btn-dark btn-sm rounded-3 px-4 py-2 fw-bold flex-shrink-0" data-bs-dismiss="modal">
+                <button type="button" class="btn btn-dark btn-sm rounded-pill px-4 py-2 fw-bold flex-shrink-0" data-bs-dismiss="modal">
                     <i class="bi bi-x-lg me-1"></i> Tutup Foto
                 </button>
             </div>
@@ -1114,7 +1246,7 @@
     <div class="variant-modal-content">
         <div class="variant-modal-header">
             <div>
-                <span class="badge px-2 py-1 rounded-pill mb-1" style="font-size: 0.68rem; background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; font-weight: 700;">
+                <span class="badge px-2.5 py-1 rounded-pill mb-1" style="font-size: 0.68rem; background: #ede9fe; color: #5b21b6; font-weight: 700;">
                     KUSTOMISASI PESANAN
                 </span>
                 <h4 id="vmMenuName" style="font-weight: 800; font-size: 1.2rem; color: #0f172a; margin: 0;"></h4>
@@ -1152,7 +1284,7 @@
                 <div id="vmToppingOptions" class="variant-options-list"></div>
             </div>
 
-            <div class="d-flex justify-content-between align-items-center mb-3 p-2.5 rounded-3" style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px 14px;">
+            <div class="d-flex justify-content-between align-items-center mb-3 rounded-3" style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px 14px;">
                 <div>
                     <span class="fw-bold text-dark d-block" style="font-size: 0.86rem;">Jumlah Porsi</span>
                     <span class="text-muted small" style="font-size: 0.74rem;">Sesuaikan kuantitas</span>
@@ -1175,10 +1307,10 @@
         <div class="variant-modal-footer">
             <div>
                 <span class="text-muted small d-block" style="font-size: 0.74rem; line-height: 1;">Total Estimasi:</span>
-                <span id="vmTotalPrice" class="fw-bold" style="font-size: 1.2rem; color: #047857; line-height: 1.2;">Rp 0</span>
+                <span id="vmTotalPrice" class="fw-bold" style="font-size: 1.2rem; color: #059669; line-height: 1.2;">Rp 0</span>
             </div>
             <div class="d-flex align-items-center gap-2">
-                <button type="button" class="btn btn-light border rounded-3 px-3 py-2 fw-semibold small text-secondary" onclick="closeVariantModal()">
+                <button type="button" class="btn btn-light border rounded-pill px-3 py-2 fw-semibold small text-secondary" onclick="closeVariantModal()">
                     Batal
                 </button>
                 @if($rawPhone && $isWaActive)
@@ -1219,7 +1351,7 @@
     }
     .variant-modal-content {
         background: #ffffff;
-        border-radius: 20px;
+        border-radius: 22px;
         width: 100%;
         max-width: 480px;
         max-height: 90vh;
@@ -1274,7 +1406,7 @@
         align-items: center;
         justify-content: space-between;
         padding: 11px 14px;
-        border-radius: 11px;
+        border-radius: 12px;
         border: 1.5px solid #e2e8f0;
         background: #ffffff;
         cursor: pointer;
@@ -1283,13 +1415,13 @@
     .variant-option-card.selected,
     .rasa-option-card.selected,
     .topping-option-card.checked {
-        border-color: #0f172a;
-        background: #f8fafc;
+        border-color: #5b21b6;
+        background: #f5f3ff;
     }
     .btn-qty {
         width: 32px;
         height: 32px;
-        border-radius: 8px;
+        border-radius: 50%;
         border: 1px solid #cbd5e1;
         background: #ffffff;
         font-weight: 700;
@@ -1301,9 +1433,9 @@
         justify-content: center;
     }
     .btn-qty:hover {
-        background: #0f172a;
+        background: #5b21b6;
         color: #ffffff;
-        border-color: #0f172a;
+        border-color: #5b21b6;
     }
     .variant-modal-footer {
         padding: 14px 20px;
@@ -1313,23 +1445,21 @@
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        border-radius: 0 0 20px 20px;
+        border-radius: 0 0 22px 22px;
     }
     .btn-pesan-variant {
-        background: #059669;
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
         color: #ffffff;
         border: none;
         padding: 9px 18px;
-        border-radius: 10px;
+        border-radius: 999px;
         font-weight: 700;
         font-size: 0.86rem;
         display: inline-flex;
         align-items: center;
         gap: 6px;
         cursor: pointer;
-    }
-    .btn-pesan-variant:hover {
-        background: #047857;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
     }
 
     @media (max-width: 575.98px) {
@@ -1338,7 +1468,7 @@
             align-items: flex-end;
         }
         .variant-modal-content {
-            border-radius: 20px 20px 0 0;
+            border-radius: 22px 22px 0 0;
             max-height: 86vh;
             max-width: 100%;
         }
@@ -1475,10 +1605,10 @@
 
                 opt.innerHTML = `
                     <div class="d-flex align-items-center gap-2">
-                        <input type="radio" name="rasa_choice" value="${r.id}" ${idx === 0 ? 'checked' : ''} style="accent-color: #0f172a; width: 16px; height: 16px;">
+                        <input type="radio" name="rasa_choice" value="${r.id}" ${idx === 0 ? 'checked' : ''} style="accent-color: #5b21b6; width: 16px; height: 16px;">
                         <span class="fw-bold text-dark" style="font-size: 0.88rem;">${r.nama_varian}</span>
                     </div>
-                    <span class="fw-bold text-secondary" style="font-size: 0.84rem;">${priceLabel}</span>
+                    <span class="fw-bold" style="color: #5b21b6; font-size: 0.84rem;">${priceLabel}</span>
                 `;
                 containerRasa.appendChild(opt);
             });
@@ -1539,7 +1669,7 @@
                 opt.onclick = () => selectUkuranOption(v);
                 opt.innerHTML = `
                     <div class="d-flex align-items-center gap-2">
-                        <input type="radio" name="ukuran_choice" value="${v.id}" ${idx === 0 ? 'checked' : ''} style="accent-color: #0f172a; width: 16px; height: 16px;">
+                        <input type="radio" name="ukuran_choice" value="${v.id}" ${idx === 0 ? 'checked' : ''} style="accent-color: #5b21b6; width: 16px; height: 16px;">
                         <span class="fw-bold text-dark" style="font-size: 0.88rem;">${v.nama_varian}</span>
                     </div>
                     <span class="fw-bold text-success" style="font-size: 0.88rem;">Rp ${new Intl.NumberFormat('id-ID').format(v.harga)}</span>
@@ -1570,7 +1700,7 @@
                 opt.onclick = () => selectUkuranOption(v);
                 opt.innerHTML = `
                     <div class="d-flex align-items-center gap-2">
-                        <input type="radio" name="ukuran_choice" value="${v.id}" ${idx === 0 ? 'checked' : ''} style="accent-color: #0f172a; width: 16px; height: 16px;">
+                        <input type="radio" name="ukuran_choice" value="${v.id}" ${idx === 0 ? 'checked' : ''} style="accent-color: #5b21b6; width: 16px; height: 16px;">
                         <span class="fw-bold text-dark" style="font-size: 0.88rem;">${v.nama_varian}</span>
                     </div>
                     <span class="fw-bold text-success" style="font-size: 0.88rem;">Rp ${new Intl.NumberFormat('id-ID').format(v.harga)}</span>
