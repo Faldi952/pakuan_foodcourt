@@ -1024,7 +1024,9 @@
                                     onclick="openPhotoPreview('{{ $menuImgUrl }}', '{{ addslashes($menu->nama_menu) }}', '{{ addslashes($menu->deskripsi ?? $tenant->nama_tenant) }}')"
                                 @endif>
                                 @if ($menuImgUrl)
-                                    <img src="{{ $menuImgUrl }}" alt="{{ $menu->nama_menu }}" loading="lazy" decoding="async">
+                                    <img src="{{ $menuImgUrl }}" alt="{{ $menu->nama_menu }}"
+                                        loading="{{ $loop->index < 4 ? 'eager' : 'lazy' }}"
+                                        decoding="async">
                                     <span class="m-zoom-badge"><i class="bi bi-zoom-in"></i> Foto</span>
                                 @else
                                     <div class="m-no-photo">
@@ -1114,7 +1116,9 @@
                                 <div class="d-flex align-items-center gap-2.5 flex-grow-1 min-w-0">
                                     @if($menuImgUrl)
                                         <div class="mobile-menu-thumb">
-                                            <img src="{{ $menuImgUrl }}" alt="{{ $menu->nama_menu }}" loading="lazy">
+                                            <img src="{{ $menuImgUrl }}" alt="{{ $menu->nama_menu }}"
+                                                loading="{{ $loop->index < 6 ? 'eager' : 'lazy' }}"
+                                                decoding="async">
                                         </div>
                                     @else
                                         <div class="mobile-menu-icon">
@@ -1154,7 +1158,7 @@
                                 <div class="mobile-menu-body">
                                     @if($menuImgUrl)
                                         <div class="mobile-photo-preview mb-3" onclick="openPhotoPreview('{{ $menuImgUrl }}', '{{ addslashes($menu->nama_menu) }}', '{{ addslashes($menu->deskripsi ?? $tenant->nama_tenant) }}')">
-                                            <img src="{{ $menuImgUrl }}" alt="{{ $menu->nama_menu }}">
+                                            <img data-src="{{ $menuImgUrl }}" alt="{{ $menu->nama_menu }}" decoding="async">
                                             <div class="mobile-photo-tag">
                                                 <i class="bi bi-zoom-in"></i> Ketuk untuk perbesar foto
                                             </div>
@@ -1506,8 +1510,13 @@
             collapse.classList.remove('open');
             if (chevron) chevron.classList.remove('rotate');
         } else {
+            // Muat foto di dalam accordion hanya saat dibuka agar loading halaman awal instan
+            const deferredImg = collapse.querySelector('img[data-src]');
+            if (deferredImg && !deferredImg.getAttribute('src')) {
+                deferredImg.setAttribute('src', deferredImg.getAttribute('data-src'));
+            }
             collapse.classList.add('open');
-            collapse.style.maxHeight = collapse.scrollHeight + 'px';
+            collapse.style.maxHeight = (collapse.scrollHeight + 220) + 'px';
             if (chevron) chevron.classList.add('rotate');
         }
     }

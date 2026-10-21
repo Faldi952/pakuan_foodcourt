@@ -21,9 +21,11 @@ class TenantMasukController extends Controller
     {
         Cache::forget('landing.featured_tenants');
         Cache::forget('landing.daftar_tenant');
+        Cache::forget('landing.daftar_tenant.v2');
         Cache::forget('landing.info_sewa');
         if ($tenantId) {
             Cache::forget("landing.tenant.{$tenantId}");
+            Cache::forget("landing.tenant.v2.{$tenantId}");
         }
     }
 

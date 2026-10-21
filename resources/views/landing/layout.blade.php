@@ -7,10 +7,13 @@
     <title>@yield('title', 'Pakuan Food Court - Pusat Kuliner Modern')</title>
 
     <link rel="icon" href="{{ asset('images/Logo FC.png') }}">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@700&family=Playball&family=Alex+Brush&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
         rel="stylesheet">
 
     <style>
@@ -233,61 +236,45 @@
             font-family: 'Plus Jakarta Sans', sans-serif !important;
         }
 
-        /* 4-Color Brand Glow Orbs Backdrop (Ungu, Hijau, Kuning, Putih) */
+        /* 4-Color Brand Glow Orbs Backdrop (Ungu, Hijau, Kuning, Putih) - Ringan tanpa GPU Blur berat */
         .brand-glow-orb {
             position: fixed;
             border-radius: 50%;
-            filter: blur(100px);
             pointer-events: none;
             z-index: 0;
-            opacity: 0.55;
-            animation: orbFloat 22s ease-in-out infinite alternate;
+            opacity: 0.45;
         }
 
         .orb-purple {
-            width: 480px;
-            height: 480px;
-            background: radial-gradient(circle, rgba(81, 22, 208, 0.25) 0%, rgba(81, 22, 208, 0) 70%);
-            top: -100px;
-            left: -80px;
+            width: 520px;
+            height: 520px;
+            background: radial-gradient(circle, rgba(81, 22, 208, 0.14) 0%, rgba(81, 22, 208, 0) 70%);
+            top: -120px;
+            left: -100px;
         }
 
         .orb-green {
-            width: 420px;
-            height: 420px;
-            background: radial-gradient(circle, rgba(0, 109, 55, 0.22) 0%, rgba(0, 109, 55, 0) 70%);
+            width: 460px;
+            height: 460px;
+            background: radial-gradient(circle, rgba(0, 109, 55, 0.12) 0%, rgba(0, 109, 55, 0) 70%);
             top: 35%;
-            right: -100px;
-            animation-delay: -6s;
+            right: -120px;
         }
 
         .orb-yellow {
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(115, 92, 0, 0.22) 0%, rgba(115, 92, 0, 0) 70%);
+            width: 440px;
+            height: 440px;
+            background: radial-gradient(circle, rgba(115, 92, 0, 0.1) 0%, rgba(115, 92, 0, 0) 70%);
             bottom: 10%;
             left: 10%;
-            animation-delay: -12s;
         }
 
         .orb-white {
             width: 550px;
             height: 550px;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 70%);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 70%);
             top: 20%;
             left: 40%;
-        }
-
-        @keyframes orbFloat {
-            0% {
-                transform: translate(0, 0) scale(1);
-            }
-            50% {
-                transform: translate(35px, -25px) scale(1.08);
-            }
-            100% {
-                transform: translate(-25px, 35px) scale(0.95);
-            }
         }
 
         /* ========== 3D PERSPECTIVE CONTAINER ========== */
@@ -932,7 +919,7 @@
 
         /* Smooth Page Transitions */
         main {
-            animation: fadeInUp 0.5s ease-out;
+            opacity: 1;
         }
 
         /* Glow Orb Background */

@@ -978,7 +978,10 @@
                             <div class="c-card-media">
                                 @if ($tenant->foto_tenant_path)
                                     <img src="{{ asset('storage/' . $tenant->foto_tenant_path) }}"
-                                        alt="{{ $tenant->nama_tenant }}" loading="lazy" decoding="async"
+                                        alt="{{ $tenant->nama_tenant }}"
+                                        loading="{{ $loop->index < 4 ? 'eager' : 'lazy' }}"
+                                        fetchpriority="{{ $loop->index < 4 ? 'high' : 'auto' }}"
+                                        decoding="async"
                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <div class="c-media-fallback" style="display: none;">
                                         <div class="c-fallback-avatar">{{ $initials }}</div>

@@ -57,12 +57,16 @@ class LandingPageController extends Controller
         return view('landing.home', compact('featuredTenants', 'mitras', 'jenisTenants', 'galleries'));
     }
 
-    // 2. Halaman Daftar Semua Tenant (cache 10 menit)
+    // 2. Halaman Daftar Semua Tenant (cache 10 menit - select kolom ringan saja)
     public function daftarTenant()
     {
-        $tenants = Cache::remember('landing.daftar_tenant', 600, function () {
-            return TenantMasuk::whereDoesntHave('tenantKeluar')
-                ->with('menus')
+        $tenants = Cache::remember('landing.daftar_tenant.v2', 600, function () {
+            return TenantMasuk::select([
+                    'id', 'nama_tenant', 'kode_tenant', 'nama_pemilik',
+                    'no_whatsapp', 'foto_tenant_path', 'is_open', 'is_wa_active', 'priority', 'created_at'
+                ])
+                ->whereDoesntHave('tenantKeluar')
+                ->with(['menus:id,tenant_masuk_id,nama_menu,jenis_menu,kategori_menu'])
                 ->orderBy('priority', 'desc')
                 ->latest()
                 ->get();
@@ -74,9 +78,16 @@ class LandingPageController extends Controller
     // 3. Halaman Detail Tenant & Menu (cache per-tenant, 5 menit)
     public function show($id)
     {
-        $tenant = Cache::remember("landing.tenant.{$id}", 300, function () use ($id) {
-            return TenantMasuk::whereDoesntHave('tenantKeluar')
-                ->with('menus.variants')
+        $tenant = Cache::remember("landing.tenant.v2.{$id}", 300, function () use ($id) {
+            return TenantMasuk::select([
+                    'id', 'nama_tenant', 'kode_tenant', 'nama_pemilik',
+                    'no_whatsapp', 'foto_tenant_path', 'is_open', 'is_wa_active', 'priority'
+                ])
+                ->whereDoesntHave('tenantKeluar')
+                ->with([
+                    'menus:id,tenant_masuk_id,nama_menu,harga_menu,jenis_menu,kategori_menu,foto_menu_path',
+                    'menus.variants:id,menu_tenant_id,parent_id,nama_varian,harga,tipe'
+                ])
                 ->findOrFail($id);
         });
 

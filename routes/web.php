@@ -23,14 +23,39 @@ use App\Http\Controllers\PublicLelangController;
 use App\Http\Controllers\MenuRekomendasiController;
 use Illuminate\Support\Facades\Storage;
 
-// STORAGE DIRECT SERVE FALLBACK (Solusi jika symlink server/hPanel/cPanel terputus)
-Route::get('/storage/{path}', function ($path) {
-    $fullPath = storage_path('app/public/' . $path);
-    if (!file_exists($fullPath)) {
+// STORAGE DIRECT SERVE FALLBACK (Solusi jika symlink server/hPanel/cPanel terputus - Cepat & Ter-cache di Browser)
+Route::get('/storage/{path}', function (\Illuminate\Http\Request $request, $path) {
+    // Cegah directory traversal
+    $cleanPath = str_replace(['..', '\\'], ['', '/'], $path);
+    $fullPath = storage_path('app/public/' . ltrim($cleanPath, '/'));
+
+    if (!is_file($fullPath)) {
         abort(404);
     }
-    return response()->file($fullPath);
-})->where('path', '.*');
+
+    $lastModified = filemtime($fullPath);
+    $etag = '"' . md5($fullPath . '|' . $lastModified . '|' . filesize($fullPath)) . '"';
+
+    // Jika gambar sudah ada di cache browser (304 Not Modified), langsung balas tanpa kirim ulang file
+    if ($request->header('If-None-Match') === $etag) {
+        return response('', 304, [
+            'Cache-Control' => 'public, max-age=31536000, immutable',
+            'ETag' => $etag,
+        ]);
+    }
+
+    return response()->file($fullPath, [
+        'Cache-Control' => 'public, max-age=31536000, immutable',
+        'ETag' => $etag,
+        'Last-Modified' => gmdate('D, d M Y H:i:s', $lastModified) . ' GMT',
+    ]);
+})->where('path', '.*')->withoutMiddleware([
+    \Illuminate\Session\Middleware\StartSession::class,
+    \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+    \Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class,
+    \Illuminate\Cookie\Middleware\EncryptCookies::class,
+    \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+]);
 
 // LOGIN
 Route::get('/admin/login', [AdminLoginController::class, 'showLoginForm'])->name('login');

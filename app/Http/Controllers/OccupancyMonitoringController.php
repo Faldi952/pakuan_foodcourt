@@ -113,8 +113,10 @@ class OccupancyMonitoringController extends Controller
             // Hapus semua cache landing page agar website publik langsung update
             Cache::forget('landing.featured_tenants');
             Cache::forget('landing.daftar_tenant');
+            Cache::forget('landing.daftar_tenant.v2');
             Cache::forget('landing.info_sewa');
             Cache::forget("landing.tenant.{$tenant->id}");
+            Cache::forget("landing.tenant.v2.{$tenant->id}");
 
             return response()->json([
                 'success'  => true,
@@ -158,7 +160,9 @@ class OccupancyMonitoringController extends Controller
             // Clear cache
             Cache::forget('landing.featured_tenants');
             Cache::forget('landing.daftar_tenant');
+            Cache::forget('landing.daftar_tenant.v2');
             Cache::forget("landing.tenant.{$tenant->id}");
+            Cache::forget("landing.tenant.v2.{$tenant->id}");
 
             return response()->json([
                 'success' => true,
@@ -204,8 +208,10 @@ class OccupancyMonitoringController extends Controller
             // Hapus semua cache landing page agar website publik langsung update
             Cache::forget('landing.featured_tenants');
             Cache::forget('landing.daftar_tenant');
+            Cache::forget('landing.daftar_tenant.v2');
             Cache::forget('landing.info_sewa');
             Cache::forget("landing.tenant.{$tenant->id}");
+            Cache::forget("landing.tenant.v2.{$tenant->id}");
 
             return response()->json([
                 'success'      => true,

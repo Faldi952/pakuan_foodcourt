@@ -32,12 +32,15 @@ class TenantMasuk extends Model
     // --- LOGIKA OTOMATIS TUTUP JAM 18:00 ---
     public function getIsOpenAttribute($value)
     {
-        // 1. Ambil waktu sekarang (Asia/Jakarta)
-        // Pastikan config/app.php timezone-nya 'Asia/Jakarta'
-        $now = Carbon::now('Asia/Jakarta');
+        static $jakartaHour = null;
+
+        // 1. Ambil waktu sekarang (Asia/Jakarta) cukup 1x per request agar ringan
+        if ($jakartaHour === null) {
+            $jakartaHour = (int) Carbon::now('Asia/Jakarta')->hour;
+        }
 
         // 2. Jika jam sekarang >= 18 (Jam 6 Sore), Paksa Return 0 (Tutup)
-        if ($now->hour >= 18) {
+        if ($jakartaHour >= 18) {
             return 0;
         }
 
