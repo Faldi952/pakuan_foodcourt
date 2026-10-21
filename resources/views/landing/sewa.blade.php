@@ -334,8 +334,12 @@
         margin: 0 !important;
     }
 
-    /* Keep Bootstrap Modals above Fullscreen 3D Map */
-    #slotDetailModal {
+    /* Keep ALL Bootstrap Modals above Fullscreen 3D Map & Backdrop */
+    .modal,
+    #slotDetailModal,
+    #tenantGalleryModal,
+    #activeMenuModal,
+    #recommendedMenuModal {
         z-index: 2100 !important;
     }
     .modal-backdrop {
@@ -1567,6 +1571,9 @@
                         <a href="{{ route('home') }}#form-proposal" id="slotModalProposalBtn" class="btn btn-outline-secondary py-2 fw-semibold rounded-3">
                             <i class="bi bi-file-earmark-text me-1"></i> Ajukan Proposal Kemitraan
                         </a>
+                        <button type="button" class="btn btn-light border py-2 fw-semibold rounded-3 text-secondary" data-bs-dismiss="modal">
+                            <i class="bi bi-arrow-left me-1"></i> Kembali ke Denah
+                        </button>
                     </div>
                 </div>
             </div>
@@ -1882,6 +1889,11 @@
                         @endforelse
                     </div>
                 </div>
+                <div class="modal-footer border-top bg-white px-4 py-3">
+                    <button type="button" class="btn btn-dark btn-sm rounded-3 px-4 py-2 fw-semibold w-100 w-sm-auto" data-bs-dismiss="modal">
+                        <i class="bi bi-arrow-left me-1"></i> Kembali
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -1922,6 +1934,11 @@
                         @endforelse
                     </div>
                 </div>
+                <div class="modal-footer border-top bg-white px-4 py-3">
+                    <button type="button" class="btn btn-dark btn-sm rounded-3 px-4 py-2 fw-semibold w-100 w-sm-auto" data-bs-dismiss="modal">
+                        <i class="bi bi-arrow-left me-1"></i> Kembali
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -1930,25 +1947,44 @@
     <div class="modal fade" id="tenantGalleryModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content rounded-4 overflow-hidden border-0 shadow-lg">
-                <div class="modal-header border-bottom bg-white px-4 py-3">
-                    <h5 class="modal-title fw-bold text-dark" id="galleryTitle">Detail Tenant</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="modal-header border-bottom bg-white px-3 px-sm-4 py-3 d-flex align-items-center justify-content-between gap-2">
+                    <div class="d-flex align-items-center gap-2 min-w-0">
+                        <button type="button" class="btn btn-sm btn-light border rounded-3 px-2 py-1 fw-semibold text-dark d-inline-flex align-items-center gap-1 flex-shrink-0" data-bs-dismiss="modal">
+                            <i class="bi bi-arrow-left"></i> <span>Kembali</span>
+                        </button>
+                        <h5 class="modal-title fw-bold text-dark m-0 text-truncate" id="galleryTitle" style="font-size: 1rem;">Detail Tenant</h5>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                        <span class="badge bg-dark rounded-pill px-2 py-1" id="galleryCounter">1 / 1</span>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
                 </div>
                 <div class="modal-body p-0">
                     <div id="carouselTenant" class="carousel slide" data-bs-ride="false">
                         <div class="carousel-inner" id="carouselInner"></div>
                         <button class="carousel-control-prev" type="button" data-bs-target="#carouselTenant"
-                            data-bs-slide="prev" style="z-index: 11; width: 10%;">
-                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            data-bs-slide="prev" style="z-index: 11; width: 12%;">
+                            <span class="carousel-control-prev-icon bg-dark bg-opacity-75 rounded-circle p-3" aria-hidden="true" style="background-size: 55%;"></span>
                         </button>
                         <button class="carousel-control-next" type="button" data-bs-target="#carouselTenant"
-                            data-bs-slide="next" style="z-index: 11; width: 10%;">
-                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            data-bs-slide="next" style="z-index: 11; width: 12%;">
+                            <span class="carousel-control-next-icon bg-dark bg-opacity-75 rounded-circle p-3" aria-hidden="true" style="background-size: 55%;"></span>
                         </button>
                     </div>
                 </div>
-                <div class="modal-footer border-top bg-white py-3 d-flex justify-content-center">
-                    <p id="galleryDesc" class="m-0 small text-secondary text-center">Keterangan foto</p>
+                <div class="modal-footer border-top bg-white px-3 px-sm-4 py-3 d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2">
+                    <p id="galleryDesc" class="m-0 small text-secondary text-center text-sm-start">Keterangan foto</p>
+                    <div class="d-flex align-items-center gap-2 w-100 w-sm-auto justify-content-center" style="width: auto;">
+                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-3 px-3 py-2 fw-semibold" data-bs-target="#carouselTenant" data-bs-slide="prev">
+                            <i class="bi bi-chevron-left"></i> Foto Sebelumnya
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-3 px-3 py-2 fw-semibold" data-bs-target="#carouselTenant" data-bs-slide="next">
+                            Foto Berikutnya <i class="bi bi-chevron-right"></i>
+                        </button>
+                        <button type="button" class="btn btn-dark btn-sm rounded-3 px-3 py-2 fw-bold" data-bs-dismiss="modal">
+                            <i class="bi bi-x-lg me-1"></i> Tutup
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -2038,12 +2074,16 @@
             if (!data) return;
             document.getElementById('galleryTitle').innerText = data.title;
             document.getElementById('galleryDesc').innerText = data.desc;
+            const counterEl = document.getElementById('galleryCounter');
+            if (counterEl) {
+                counterEl.innerText = `1 / ${data.images.length}`;
+            }
             const carouselInner = document.getElementById('carouselInner');
             carouselInner.innerHTML = '';
             data.images.forEach((imgUrl, index) => {
                 const isActive = index === 0 ? 'active' : '';
                 carouselInner.innerHTML += `
-                <div class="carousel-item ${isActive}">
+                <div class="carousel-item ${isActive}" data-index="${index + 1}" data-total="${data.images.length}">
                     <div class="gallery-image-wrapper">
                         <div class="gallery-image-blur" style="background-image: url('${imgUrl}')"></div>
                         <img src="${imgUrl}" class="gallery-main-img" alt="Foto Tenant">
@@ -2051,7 +2091,18 @@
                 </div>
             `;
             });
-            const myModal = new bootstrap.Modal(document.getElementById('tenantGalleryModal'));
+            const carouselEl = document.getElementById('carouselTenant');
+            if (carouselEl && !carouselEl.dataset.counterBound) {
+                carouselEl.addEventListener('slid.bs.carousel', function (event) {
+                    const item = event.relatedTarget;
+                    if (item && counterEl) {
+                        counterEl.innerText = `${item.getAttribute('data-index')} / ${item.getAttribute('data-total')}`;
+                    }
+                });
+                carouselEl.dataset.counterBound = '1';
+            }
+            const modalEl = document.getElementById('tenantGalleryModal');
+            const myModal = bootstrap.Modal.getOrCreateInstance(modalEl);
             myModal.show();
         }
     </script>
@@ -2990,7 +3041,7 @@
                 }
             }
 
-            const modal = new bootstrap.Modal(document.getElementById('slotDetailModal'));
+            const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('slotDetailModal'));
             modal.show();
         }
 
