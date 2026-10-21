@@ -9,6 +9,7 @@
         background: #f8fafc;
         color: #0f172a;
         padding-bottom: 4rem;
+        overflow-x: hidden;
     }
 
     /* 1. Editorial Page Header */
@@ -210,6 +211,13 @@
         margin-bottom: 14px;
     }
 
+    .map-filter-scroll {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+    }
+
     .map-filter-btn {
         background: #ffffff;
         border: 1px solid #cbd5e1;
@@ -223,6 +231,8 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
+        white-space: nowrap;
+        flex-shrink: 0;
     }
 
     .map-filter-btn:hover {
@@ -887,37 +897,258 @@
         object-fit: contain;
     }
 
+    .denah-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .sync-badge-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #ecfdf5;
+        color: #047857;
+        border: 1px solid #a7f3d0;
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
     @media (max-width: 767.98px) {
-        .sewa-hero {
-            padding: 2rem 0 1.75rem;
+        .sewa-page-wrapper {
+            padding-bottom: 2.5rem;
         }
+        .sewa-hero {
+            padding: 1.5rem 0 1.5rem;
+        }
+        .sewa-eyebrow {
+            font-size: 0.7rem;
+            padding: 5px 11px;
+            margin-bottom: 0.75rem;
+        }
+        .sewa-headline {
+            font-size: 1.65rem;
+            line-height: 1.22;
+            margin-bottom: 0.5rem;
+        }
+        .sewa-subheadline {
+            font-size: 0.9rem;
+            line-height: 1.55;
+        }
+        .hero-cta-group {
+            width: 100%;
+            display: grid !important;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .hero-cta-group .btn {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 10px !important;
+            font-size: 0.8rem;
+        }
+
+        /* Compact 2-Column Summary Grid on Mobile */
+        .sewa-summary-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 1.25rem;
+        }
+        .summary-metric-card {
+            padding: 12px 13px;
+            border-radius: 13px;
+        }
+        .summary-metric-card.primary-metric {
+            grid-column: 1 / -1;
+            padding: 14px 16px;
+        }
+        .summary-metric-top {
+            margin-bottom: 6px;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        .summary-metric-label {
+            font-size: 0.73rem;
+            line-height: 1.25;
+        }
+        .summary-metric-badge {
+            font-size: 0.65rem;
+            padding: 2px 7px;
+            white-space: nowrap;
+        }
+        .summary-metric-value {
+            font-size: 1.25rem;
+        }
+        .summary-metric-card.primary-metric .summary-metric-value {
+            font-size: 1.55rem;
+        }
+        .summary-metric-sub {
+            font-size: 0.7rem;
+            margin-top: 4px;
+        }
+
+        /* Section Header & Action Bar Mobile */
+        .section-block {
+            padding: 2.25rem 0 0;
+        }
+        .section-header-bar {
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+        .section-title {
+            font-size: 1.35rem;
+        }
+        .section-desc {
+            font-size: 0.84rem;
+        }
+        .denah-header-actions {
+            width: 100%;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .sync-badge-pill {
+            font-size: 0.72rem;
+            padding: 6px 10px;
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+        .btn-expand-3d {
+            padding: 7px 12px;
+            font-size: 0.76rem;
+            flex-shrink: 0;
+        }
+
+        /* Map Toolbar Horizontal Scroll on Mobile */
         .map-card-shell {
             padding: 10px;
             border-radius: 16px;
         }
+        .map-toolbar-card {
+            padding: 10px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+        .map-filter-scroll {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 2px;
+        }
+        .map-filter-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .map-filter-btn {
+            padding: 6px 11px;
+            font-size: 0.76rem;
+            border-radius: 8px;
+        }
+
+        /* 3D Viewer & Floating Controls on Mobile */
         .map-viewer-wrapper {
-            height: 460px;
+            height: 430px;
             border-radius: 12px;
         }
+        .map-floating-controls {
+            top: 10px;
+            right: 10px;
+            gap: 6px;
+        }
+        .control-group-3d {
+            padding: 3px;
+            border-radius: 10px;
+        }
         .ctrl-btn {
-            min-width: 36px;
-            height: 34px;
-            font-size: 0.72rem;
+            min-width: 34px;
+            height: 32px;
+            font-size: 0.7rem;
             padding: 0 6px;
         }
+        .control-group-3d:not(:first-child) .ctrl-btn span {
+            display: none;
+        }
+        .map-fullscreen-topbar {
+            top: 10px;
+            left: 10px;
+            right: 60px;
+            gap: 6px;
+        }
+        .fs-bar-card {
+            padding: 6px 8px;
+            border-radius: 10px;
+            max-width: 100%;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .fs-bar-card::-webkit-scrollbar {
+            display: none;
+        }
+        .fs-filter-chip {
+            padding: 4px 9px;
+            font-size: 0.72rem;
+            white-space: nowrap;
+        }
+        .btn-exit-fullscreen {
+            padding: 6px 10px;
+            font-size: 0.73rem;
+        }
         .map-gesture-hint {
+            top: 10px;
+            left: 10px;
             font-size: 0.68rem;
-            padding: 5px 10px;
-            max-width: calc(100% - 76px);
+            padding: 5px 9px;
+            max-width: calc(100% - 70px);
+            line-height: 1.35;
         }
         .map-overlay-legend {
-            padding: 8px 12px;
+            padding: 7px 10px;
             bottom: 8px;
             left: 8px;
             right: 8px;
+            border-radius: 10px;
+        }
+        .map-overlay-legend .small {
+            font-size: 0.72rem;
+        }
+
+        /* Slot Cards & Lower Sections on Mobile */
+        .area-group-block {
+            padding: 16px;
+            border-radius: 14px;
+            margin-bottom: 16px;
+        }
+        .area-header-bar {
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+        }
+        .slot-item-card {
+            padding: 14px;
+            border-radius: 12px;
+        }
+        .slot-Action-grid {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .btn-slot-map,
+        .btn-slot-wa {
+            padding: 7px 8px;
+            font-size: 0.76rem;
+        }
+        .info-panel-card,
+        .discount-banner-card {
+            padding: 20px;
+            border-radius: 14px;
         }
         .gallery-image-wrapper {
-            height: 300px;
+            height: 280px;
         }
     }
 </style>
@@ -1027,7 +1258,7 @@
     {{-- 1. HERO & RINGKASAN KETERSEDIAAN KIOS --}}
     <header class="sewa-hero">
         <div class="container">
-            <div class="row align-items-end g-4">
+            <div class="row align-items-end g-3 g-lg-4">
                 <div class="col-lg-8">
                     <div class="sewa-eyebrow">
                         <span class="sewa-eyebrow-dot"></span>
@@ -1039,7 +1270,7 @@
                     </p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
-                    <div class="d-inline-flex flex-wrap gap-2">
+                    <div class="d-inline-flex flex-wrap gap-2 hero-cta-group">
                         <a href="#denah-3d-section" class="btn btn-dark rounded-3 px-3 py-2 fw-bold small">
                             <i class="bi bi-box me-1"></i> Buka Denah 3D
                         </a>
@@ -1057,7 +1288,7 @@
                         <span class="summary-metric-label">Total Kios Kosong</span>
                         <span class="summary-metric-badge badge-avail-soft">Siap Disewa</span>
                     </div>
-                    <div class="summary-metric-value">{{ $totalAvailable }} <span style="font-size: 0.95rem; font-weight: 500; opacity: 0.75;">/ {{ $totalAllSlots }} Slot</span></div>
+                    <div class="summary-metric-value">{{ $totalAvailable }} <span style="font-size: 0.9rem; font-weight: 500; opacity: 0.75;">/ {{ $totalAllSlots }} Slot</span></div>
                     <div class="summary-metric-sub">
                         <span>Filter slot kosong di Denah 3D</span>
                         <i class="bi bi-arrow-down-right"></i>
@@ -1073,18 +1304,24 @@
                             </span>
                         </div>
                         <div class="summary-metric-value">
-                            @if($stat['harga'] > 0)
-                                Rp {{ number_format($stat['harga'] / 1000000, 1, ',', '.') }} Jt
+                            @if($stat['harga'] >= 1000000)
+                                @php
+                                    $juta = $stat['harga'] / 1000000;
+                                    $formattedJuta = ($juta == floor($juta)) ? number_format($juta, 0, ',', '.') : number_format($juta, 1, ',', '.');
+                                @endphp
+                                Rp {{ $formattedJuta }} Jt
+                            @elseif($stat['harga'] > 0)
+                                Rp {{ number_format($stat['harga'] / 1000, 0, ',', '.') }} Rb
                             @else
                                 -
                             @endif
                         </div>
                         <div class="summary-metric-sub">
-                            <span>Harga sewa per bulan</span>
+                            <span>Sewa / bulan</span>
                             <i class="bi bi-chevron-right"></i>
                         </div>
                     </div>
-                @endforeach
+                endforeach
             </div>
         </div>
     </header>
@@ -1096,11 +1333,12 @@
                 <div>
                     <span class="section-kicker">Visualisasi Tata Letak</span>
                     <h2 class="section-title">Denah 3D Interaktif</h2>
-                    <p class="section-desc">Putar 360°, perbesar tampilan ke layar penuh (mobile & desktop), dan klik booth untuk melihat detail ketersediaan atau tenant aktif.</p>
+                    <p class="section-desc">Putar 360°, perbesar tampilan ke layar penuh (mobile & desktop), dan ketuk booth untuk melihat detail ketersediaan atau tenant aktif.</p>
                 </div>
-                <div class="d-flex align-items-center gap-2">
-                    <span class="badge rounded-pill px-3 py-2 fw-semibold" id="liveSyncBadge" style="background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;">
-                        <span class="avail-pulse-dot me-1"></span> Tersinkronisasi dengan 3D Builder Admin
+                <div class="denah-header-actions">
+                    <span class="sync-badge-pill" id="liveSyncBadge">
+                        <span class="avail-pulse-dot flex-shrink-0"></span>
+                        <span>Sinkron Live 3D Builder Admin</span>
                     </span>
                     <button type="button" class="btn-expand-3d" onclick="toggle3DFullscreen()" id="btnHeaderFullscreen">
                         <i class="bi bi-arrows-fullscreen" id="iconHeaderFullscreen"></i>
@@ -1115,8 +1353,8 @@
                     <div class="row g-2 align-items-center justify-content-between">
                         <!-- Filter Status & Kategori -->
                         <div class="col-lg-7">
-                            <div class="d-flex flex-wrap gap-1 align-items-center">
-                                <span class="small fw-bold text-secondary me-1">Tampilkan:</span>
+                            <div class="map-filter-scroll">
+                                <span class="small fw-bold text-secondary me-1 d-none d-md-inline">Tampilkan:</span>
                                 <button type="button" class="map-filter-btn active" data-filter-cat="all" onclick="set3DFilter('all', this)">
                                     Semua Booth
                                 </button>
@@ -1157,8 +1395,8 @@
                     <!-- Top Bar saat Mode Layar Penuh (Fullscreen Mobile & Desktop) -->
                     <div class="map-fullscreen-topbar">
                         <div class="fs-bar-card">
-                            <strong class="small d-none d-sm-inline"><i class="bi bi-box me-1"></i>Denah 3D Pakuan Food Court</strong>
-                            <div class="d-flex flex-wrap gap-1">
+                            <strong class="small d-none d-md-inline"><i class="bi bi-box me-1"></i>Denah 3D Pakuan Food Court</strong>
+                            <div class="d-flex flex-nowrap gap-1">
                                 <button type="button" class="fs-filter-chip active" data-filter-cat="all" onclick="set3DFilter('all', this)">Semua</button>
                                 <button type="button" class="fs-filter-chip" data-filter-cat="kosong" onclick="set3DFilter('kosong', this)">Kosong</button>
                                 <button type="button" class="fs-filter-chip" data-filter-cat="kecil" onclick="set3DFilter('kecil', this)">TK</button>
@@ -1168,7 +1406,8 @@
                         </div>
                         <button type="button" class="btn-exit-fullscreen" onclick="toggle3DFullscreen()">
                             <i class="bi bi-fullscreen-exit"></i>
-                            <span>Tutup Layar Penuh</span>
+                            <span class="d-none d-sm-inline">Tutup Layar Penuh</span>
+                            <span class="d-inline d-sm-none">Tutup</span>
                         </button>
                     </div>
 
@@ -1218,7 +1457,9 @@
 
                     <!-- Petunjuk Gesture -->
                     <div class="map-gesture-hint">
-                        <i class="bi bi-hand-index-thumb me-1"></i> Geser untuk putar 360° • Cubit / scroll untuk zoom • Ketuk booth untuk detail
+                        <i class="bi bi-hand-index-thumb me-1"></i>
+                        <span class="d-none d-sm-inline">Geser untuk putar 360° • Cubit / scroll untuk zoom • Ketuk booth untuk detail</span>
+                        <span class="d-inline d-sm-none">Geser putar 360° • Cubit zoom • Ketuk booth</span>
                     </div>
 
                     <!-- 3D Canvas Element -->
@@ -1229,14 +1470,14 @@
                     <!-- Bottom Legend On Map -->
                     <div class="map-overlay-legend">
                         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-                            <div class="d-flex flex-wrap align-items-center gap-3">
+                            <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-3">
                                 <div class="d-flex align-items-center gap-2">
                                     <span class="legend-indicator legend-green"></span>
-                                    <span class="small fw-semibold text-white">Hijau = Kosong (Siap Disewa)</span>
+                                    <span class="small fw-semibold text-white">Hijau = Kosong</span>
                                 </div>
                                 <div class="d-flex align-items-center gap-2">
                                     <span class="legend-indicator legend-purple"></span>
-                                    <span class="small fw-semibold text-white">Ungu / Cokelat = Terisi Tenant</span>
+                                    <span class="small fw-semibold text-white">Ungu / Cokelat = Terisi</span>
                                 </div>
                             </div>
                             <div class="d-none d-md-block text-white-50 small">
@@ -1390,14 +1631,14 @@
                                                 </div>
                                             </div>
 
-                                            <div class="d-grid gap-2">
+                                            <div class="d-grid gap-2 slot-Action-grid">
                                                 <button type="button" class="btn-slot-map" onclick="locateBoothOn3DMap('{{ $slot['kode_slot'] }}')">
                                                     <i class="bi bi-box"></i>
-                                                    <span>Lihat Posisi di 3D</span>
+                                                    <span>Lihat di 3D</span>
                                                 </button>
                                                 <a href="{{ $linkWa }}" target="_blank" class="btn-slot-wa">
                                                     <i class="bi bi-whatsapp"></i>
-                                                    <span>Hubungi via WhatsApp</span>
+                                                    <span>WhatsApp</span>
                                                 </a>
                                             </div>
                                         </div>
@@ -1884,9 +2125,11 @@
             scene.background = new THREE.Color(0x0a0f1d);
             scene.fog = new THREE.FogExp2(0x0a0f1d, 0.012);
 
-            // 2. Camera
-            camera = new THREE.PerspectiveCamera(40, width / height, 0.5, 600);
-            camera.position.set(0, 38, 48);
+            // 2. Camera (Responsive Portrait & Landscape Framing)
+            const aspect = width / height;
+            const portraitScale = aspect < 1 ? Math.min(1.5, 1 / Math.max(aspect, 0.58)) : 1;
+            camera = new THREE.PerspectiveCamera(40, aspect, 0.5, 600);
+            camera.position.set(0, 38 * portraitScale, 48 * portraitScale);
 
             // 3. High-Performance Renderer
             renderer = new THREE.WebGLRenderer({
@@ -2535,17 +2778,20 @@
             if (btn) btn.classList.add('active');
             if (!controls) return;
 
-            let targetCam = { x: 0, y: 38, z: 48 };
+            const aspect = (container && container.clientHeight) ? (container.clientWidth / container.clientHeight) : 1.4;
+            const portraitScale = aspect < 1 ? Math.min(1.5, 1 / Math.max(aspect, 0.58)) : 1;
+
+            let targetCam = { x: 0, y: 38 * portraitScale, z: 48 * portraitScale };
             let targetLook = { x: 0, y: 0, z: 0 };
 
             if (type === 'iso') {
-                targetCam = { x: 0, y: 38, z: 48 };
+                targetCam = { x: 0, y: 38 * portraitScale, z: 48 * portraitScale };
                 targetLook = { x: 0, y: 0, z: 0 };
             } else if (type === 'top') {
-                targetCam = { x: 0.01, y: 65, z: 0.01 };
+                targetCam = { x: 0.01, y: 65 * portraitScale, z: 0.01 };
                 targetLook = { x: 0, y: 0, z: 0 };
             } else if (type === 'front') {
-                targetCam = { x: 0, y: 10, z: 32 };
+                targetCam = { x: 0, y: 10 * portraitScale, z: 32 * portraitScale };
                 targetLook = { x: 0, y: 2, z: 0 };
             }
 
@@ -2767,7 +3013,7 @@
                         buildDynamicFoodCourt3D();
                     }
                     if (badge) {
-                        badge.innerHTML = '<span class="avail-pulse-dot me-1"></span> Terhubung Live dengan 3D Builder Admin';
+                        badge.innerHTML = '<span class="avail-pulse-dot flex-shrink-0"></span><span>Sinkron Live 3D Builder Admin</span>';
                     }
                 }
             } catch (err) {
