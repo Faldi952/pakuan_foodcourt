@@ -139,11 +139,11 @@
                                 <span class="tool-tag">Live Music</span>
                             </div>
                         </button>
-                        <button type="button" class="tool-card" data-tool="toilet" onclick="selectTool('toilet', this, '🚻', 'Toilet Umum', 'Restroom pengunjung')">
+                        <button type="button" class="tool-card" data-tool="toilet" onclick="selectTool('toilet', this, '🚻', 'Toilet Umum', 'Restroom pria & wanita')">
                             <div class="tool-card-icon bg-toilet">🚻</div>
                             <div class="tool-card-meta">
-                                <span class="tool-name">Toilet</span>
-                                <span class="tool-tag">Pria / Wanita</span>
+                                <span class="tool-name">Toilet (WC)</span>
+                                <span class="tool-tag">Icon Restroom</span>
                             </div>
                         </button>
                         <button type="button" class="tool-card" data-tool="wastafel" onclick="selectTool('wastafel', this, '🚰', 'Wastafel Cuci', 'Area cuci tangan & higienis')">
@@ -153,11 +153,60 @@
                                 <span class="tool-tag">Cuci Tangan</span>
                             </div>
                         </button>
+                        <button type="button" class="tool-card" data-tool="stairs" onclick="selectTool('stairs', this, '🪜', 'Tangga Gedung', 'Akses tangga antar lantai')">
+                            <div class="tool-card-icon bg-stairs">🪜</div>
+                            <div class="tool-card-meta">
+                                <span class="tool-name">Tangga</span>
+                                <span class="tool-tag">Icon Tangga</span>
+                            </div>
+                        </button>
+                        <button type="button" class="tool-card" data-tool="elevator" onclick="selectTool('elevator', this, '🛗', 'Lift / Elevator', 'Akses lift pengunjung')">
+                            <div class="tool-card-icon bg-elevator">🛗</div>
+                            <div class="tool-card-meta">
+                                <span class="tool-name">Lift</span>
+                                <span class="tool-tag">Icon Elevator</span>
+                            </div>
+                        </button>
+                        <button type="button" class="tool-card" data-tool="minimarket" onclick="selectTool('minimarket', this, '🛒', 'Toko Minimarket', 'Retail & kebutuhan harian')">
+                            <div class="tool-card-icon bg-minimarket">🛒</div>
+                            <div class="tool-card-meta">
+                                <span class="tool-name">Minimarket</span>
+                                <span class="tool-tag">Toko Retail</span>
+                            </div>
+                        </button>
+                        <button type="button" class="tool-card" data-tool="warehouse" onclick="selectTool('warehouse', this, '📦', 'Gudang Penyimpanan', 'Ruang stok & logistik')">
+                            <div class="tool-card-icon bg-warehouse">📦</div>
+                            <div class="tool-card-meta">
+                                <span class="tool-name">Gudang</span>
+                                <span class="tool-tag">Ruang Stok</span>
+                            </div>
+                        </button>
                         <button type="button" class="tool-card" style="grid-column: span 2;" data-tool="cashier" onclick="selectTool('cashier', this, '💳', 'Kasir / Informasi', 'Customer Service & Kasir Pusat')">
                             <div class="tool-card-icon bg-cashier">💳</div>
                             <div class="tool-card-meta">
                                 <span class="tool-name">Kasir / Informasi Pusat</span>
                                 <span class="tool-tag">Customer Service & Kasir</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kategori 4: Zona Smoking & Non-Smoking -->
+                <div class="tool-section">
+                    <div class="section-title">ZONA SMOKING & NON-SMOKING</div>
+                    <div class="tool-grid-2">
+                        <button type="button" class="tool-card" data-tool="smoking_area" onclick="selectTool('smoking_area', this, '🚬', 'Area Smoking', 'Zona merokok (Warna Oranye/Amber)')">
+                            <div class="tool-card-icon bg-smoking">🚬</div>
+                            <div class="tool-card-meta">
+                                <span class="tool-name">Smoking Area</span>
+                                <span class="tool-tag">Zona Oranye</span>
+                            </div>
+                        </button>
+                        <button type="button" class="tool-card" data-tool="non_smoking_area" onclick="selectTool('non_smoking_area', this, '🚭', 'Area Non-Smoking', 'Zona bebas asap rokok (Warna Hijau/Teal)')">
+                            <div class="tool-card-icon bg-nonsmoking">🚭</div>
+                            <div class="tool-card-meta">
+                                <span class="tool-name">Non-Smoking</span>
+                                <span class="tool-tag">Zona Hijau</span>
                             </div>
                         </button>
                     </div>
@@ -316,6 +365,34 @@
                             <span class="legend-swatch bg-stage"></span>
                             <span>Panggung</span>
                         </div>
+                        <div class="legend-item" onclick="selectTool('toilet', document.querySelector('[data-tool=toilet]'), '🚻', 'Toilet Umum', 'Restroom')">
+                            <span class="legend-swatch bg-toilet"></span>
+                            <span>Toilet</span>
+                        </div>
+                        <div class="legend-item" onclick="selectTool('stairs', document.querySelector('[data-tool=stairs]'), '🪜', 'Tangga Gedung', 'Akses Lantai')">
+                            <span class="legend-swatch bg-stairs"></span>
+                            <span>Tangga</span>
+                        </div>
+                        <div class="legend-item" onclick="selectTool('elevator', document.querySelector('[data-tool=elevator]'), '🛗', 'Lift / Elevator', 'Akses Lift')">
+                            <span class="legend-swatch bg-elevator"></span>
+                            <span>Lift</span>
+                        </div>
+                        <div class="legend-item" onclick="selectTool('minimarket', document.querySelector('[data-tool=minimarket]'), '🛒', 'Toko Minimarket', 'Retail')">
+                            <span class="legend-swatch bg-minimarket"></span>
+                            <span>Minimarket</span>
+                        </div>
+                        <div class="legend-item" onclick="selectTool('warehouse', document.querySelector('[data-tool=warehouse]'), '📦', 'Gudang', 'Ruang Stok')">
+                            <span class="legend-swatch bg-warehouse"></span>
+                            <span>Gudang</span>
+                        </div>
+                        <div class="legend-item" onclick="selectTool('smoking_area', document.querySelector('[data-tool=smoking_area]'), '🚬', 'Area Smoking', 'Zona Merokok')">
+                            <span class="legend-swatch bg-smoking"></span>
+                            <span>Smoking</span>
+                        </div>
+                        <div class="legend-item" onclick="selectTool('non_smoking_area', document.querySelector('[data-tool=non_smoking_area]'), '🚭', 'Area Non-Smoking', 'Bebas Asap Rokok')">
+                            <span class="legend-swatch bg-nonsmoking"></span>
+                            <span>Non-Smoking</span>
+                        </div>
                     </div>
 
                     <div class="legend-status-info">
@@ -443,6 +520,8 @@
 
             <!-- Camera Preset Quick Buttons -->
             <div class="floating-camera-presets">
+                <button type="button" class="btn-preset active" id="btnAdminPedestrians" onclick="toggleAdminPedestrians(this)" title="Tampilkan/Sembunyikan Animasi Orang Berjalan">🚶 Orang Jalan: ON</button>
+                <button type="button" class="btn-preset" id="btnAdminTheme" onclick="toggleAdmin3DTheme(this)" title="Ganti Mode Terang / Gelap">☀️ Terang</button>
                 <button type="button" class="btn-preset active" onclick="setAdmin3DCamera('iso', this)">Perspektif 3D</button>
                 <button type="button" class="btn-preset" onclick="setAdmin3DCamera('top', this)">Top-Down (2D)</button>
                 <button type="button" class="btn-preset" onclick="setAdmin3DCamera('front', this)">Gerbang Masuk</button>
@@ -876,6 +955,12 @@
     .bg-stage { background: #be185d; color: #fff; }
     .bg-toilet { background: #0f766e; color: #fff; }
     .bg-wastafel { background: #0369a1; color: #fff; }
+    .bg-stairs { background: linear-gradient(135deg, #475569, #334155); color: #fff; }
+    .bg-elevator { background: linear-gradient(135deg, #0891b2, #0e7490); color: #fff; }
+    .bg-minimarket { background: linear-gradient(135deg, #2563eb, #dc2626); color: #fff; }
+    .bg-warehouse { background: linear-gradient(135deg, #78350f, #451a03); color: #fff; }
+    .bg-smoking { background: linear-gradient(135deg, #ea580c, #b45309); color: #fff; }
+    .bg-nonsmoking { background: linear-gradient(135deg, #0d9488, #047857); color: #fff; }
     .bg-cashier { background: #4338ca; color: #fff; }
     .bg-eraser { background: #ef4444; color: #fff; }
 
@@ -1197,6 +1282,34 @@
         background: #1e40af;
         border: 1px solid #60a5fa;
     }
+    .tile-stairs {
+        background: linear-gradient(135deg, #334155, #475569);
+        border: 1px solid #94a3b8;
+    }
+    .tile-elevator {
+        background: linear-gradient(135deg, #0e7490, #0891b2);
+        border: 1px solid #67e8f9;
+        box-shadow: 0 2px 8px rgba(8, 145, 178, 0.35);
+    }
+    .tile-minimarket {
+        background: linear-gradient(135deg, #1d4ed8, #dc2626);
+        border: 1px solid #93c5fd;
+        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+    }
+    .tile-warehouse {
+        background: linear-gradient(135deg, #57534e, #78350f);
+        border: 1px solid #d6d3d1;
+    }
+    .tile-smoking_area {
+        background: linear-gradient(135deg, #c2410c, #d97706);
+        border: 1.5px solid #fbbf24;
+        box-shadow: inset 0 0 8px rgba(251, 191, 36, 0.3);
+    }
+    .tile-non_smoking_area {
+        background: linear-gradient(135deg, #047857, #0d9488);
+        border: 1.5px solid #34d399;
+        box-shadow: inset 0 0 8px rgba(52, 211, 153, 0.3);
+    }
     .tile-cashier {
         background: #3730a3;
         border: 1px solid #818cf8;
@@ -1512,6 +1625,12 @@
         else if (toolName === 'stage') iconEl.classList.add('bg-stage');
         else if (toolName === 'toilet') iconEl.classList.add('bg-toilet');
         else if (toolName === 'wastafel') iconEl.classList.add('bg-wastafel');
+        else if (toolName === 'stairs') iconEl.classList.add('bg-stairs');
+        else if (toolName === 'elevator') iconEl.classList.add('bg-elevator');
+        else if (toolName === 'minimarket') iconEl.classList.add('bg-minimarket');
+        else if (toolName === 'warehouse') iconEl.classList.add('bg-warehouse');
+        else if (toolName === 'smoking_area') iconEl.classList.add('bg-smoking');
+        else if (toolName === 'non_smoking_area') iconEl.classList.add('bg-nonsmoking');
         else if (toolName === 'cashier') iconEl.classList.add('bg-cashier');
         else if (toolName === 'empty') iconEl.classList.add('bg-eraser');
     }
@@ -1580,7 +1699,13 @@
                 });
 
                 cell.addEventListener('mouseenter', () => {
-                    if (isMouseDown && (currentTool === 'road' || currentTool === 'dining_table' || currentTool === 'empty')) {
+                    if (isMouseDown && (
+                        currentTool === 'road' ||
+                        currentTool === 'dining_table' ||
+                        currentTool === 'smoking_area' ||
+                        currentTool === 'non_smoking_area' ||
+                        currentTool === 'empty'
+                    )) {
                         handleCellAction(cell, x, y);
                     }
                 });
@@ -1617,6 +1742,7 @@
             case 'road':
                 cell.classList.add('tile-road');
                 icon = '🚶';
+                label = '';
                 typeName = 'Jalan Utama';
                 break;
             case 'entrance':
@@ -1647,6 +1773,7 @@
             case 'dining_table':
                 cell.classList.add('tile-dining_table');
                 icon = '🪑';
+                label = '';
                 typeName = 'Meja Makan';
                 break;
             case 'stage':
@@ -1658,16 +1785,55 @@
             case 'toilet':
                 cell.classList.add('tile-toilet');
                 icon = '🚻';
-                typeName = 'Toilet';
+                label = 'WC';
+                typeName = 'Toilet Umum';
                 break;
             case 'wastafel':
                 cell.classList.add('tile-wastafel');
                 icon = '🚰';
+                label = 'CUCI';
                 typeName = 'Wastafel';
+                break;
+            case 'stairs':
+                cell.classList.add('tile-stairs');
+                icon = '🪜';
+                label = 'TANGGA';
+                typeName = 'Tangga Gedung';
+                break;
+            case 'elevator':
+                cell.classList.add('tile-elevator');
+                icon = '🛗';
+                label = 'LIFT';
+                typeName = 'Lift / Elevator';
+                break;
+            case 'minimarket':
+                cell.classList.add('tile-minimarket');
+                icon = '🛒';
+                label = 'MART';
+                typeName = 'Toko Minimarket';
+                break;
+            case 'warehouse':
+                cell.classList.add('tile-warehouse');
+                icon = '📦';
+                label = 'GUDANG';
+                typeName = 'Gudang Penyimpanan';
+                break;
+            case 'smoking_area':
+                cell.classList.add('tile-smoking_area');
+                icon = '🚬';
+                label = 'SMOKE';
+                typeName = 'Zona Smoking Area';
+                break;
+            case 'non_smoking_area':
+                cell.classList.add('tile-non_smoking_area');
+                icon = '🚭';
+                label = 'FREE';
+                typeName = 'Zona Non-Smoking Area';
                 break;
             case 'cashier':
                 cell.classList.add('tile-cashier');
                 icon = '💳';
+                label = 'KASIR';
                 typeName = 'Kasir Pusat';
                 break;
         }
@@ -1751,6 +1917,18 @@
             newTile.label = 'Toilet';
         } else if (currentTool === 'wastafel') {
             newTile.label = 'Wastafel & Cuci Tangan';
+        } else if (currentTool === 'stairs') {
+            newTile.label = 'Tangga';
+        } else if (currentTool === 'elevator') {
+            newTile.label = 'Lift';
+        } else if (currentTool === 'minimarket') {
+            newTile.label = 'Minimarket';
+        } else if (currentTool === 'warehouse') {
+            newTile.label = 'Gudang';
+        } else if (currentTool === 'smoking_area') {
+            newTile.label = 'Smoking Area';
+        } else if (currentTool === 'non_smoking_area') {
+            newTile.label = 'Non-Smoking Area';
         } else if (currentTool === 'cashier') {
             newTile.label = 'Pos Informasi / Kasir';
         }
@@ -1947,7 +2125,7 @@
         const totalTiles = tilesData.length;
         const totalBooths = tilesData.filter(t => t.type && (t.type === 'booth' || t.type.startsWith('booth_'))).length;
         const totalAvailBooths = tilesData.filter(t => (t.type === 'booth' || t.type.startsWith('booth_')) && t.status === 'Kosong').length;
-        const totalTables = tilesData.filter(t => t.type === 'dining_table').length;
+        const totalTables = tilesData.filter(t => t.type === 'dining_table' || t.type === 'smoking_area' || t.type === 'non_smoking_area').length;
 
         document.getElementById('gridTileCountBadge').textContent = `${totalTiles} Petak Terisi`;
         document.getElementById('statTileCount').textContent = totalTiles;
@@ -2052,9 +2230,36 @@
     // =========================================================================
     // 🌐 ADMIN THREE.JS 3D LIVE PREVIEW (100% SYNCED WITH LANDING 3D ENGINE)
     // =========================================================================
-    let adminScene, adminCamera, adminRenderer, adminControls;
+    let adminScene, adminCamera, adminRenderer, adminControls, adminWorldGroup;
     let adminAnimationId = null;
+    let admin3DTheme = 'light';
+    let showAdminPedestrians = true;
+    let adminPedestrians = [];
+    let adminPedestrianGroup = null;
+    let adminLastFrameTime = 0;
     const adminTextSpriteCache = {};
+
+    function toggleAdmin3DTheme(btnEl) {
+        admin3DTheme = (admin3DTheme === 'light') ? 'dark' : 'light';
+        if (btnEl) {
+            btnEl.textContent = (admin3DTheme === 'light') ? '☀️ Terang' : '🌙 Gelap';
+            btnEl.classList.toggle('active', admin3DTheme === 'dark');
+        }
+        if (adminScene) {
+            build3DWorldFromTiles(adminScene);
+        }
+    }
+
+    function toggleAdminPedestrians(btnEl) {
+        showAdminPedestrians = !showAdminPedestrians;
+        if (btnEl) {
+            btnEl.textContent = showAdminPedestrians ? '🚶 Orang Jalan: ON' : '🚶 Orang Jalan: OFF';
+            btnEl.classList.toggle('active', showAdminPedestrians);
+        }
+        if (adminPedestrianGroup) {
+            adminPedestrianGroup.visible = showAdminPedestrians;
+        }
+    }
 
     function createAdminTextSprite(text, textColor, bgColor, borderColor) {
         const cacheKey = `${text}_${textColor}_${bgColor}_${borderColor}`;
@@ -2118,10 +2323,8 @@
 
         if (adminAnimationId) cancelAnimationFrame(adminAnimationId);
 
-        // 1. Scene (matching Landing 3D architectural palette)
+        // 1. Scene
         adminScene = new THREE.Scene();
-        adminScene.background = new THREE.Color(0xf0edf7);
-        adminScene.fog = new THREE.Fog(0xf0edf7, 95, 190);
 
         // 2. Camera
         adminCamera = new THREE.PerspectiveCamera(40, width / height, 0.5, 600);
@@ -2145,36 +2348,230 @@
             adminControls.target.set(0, 0, 0);
         }
 
-        // 5. Lights
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+        // 5. Balanced Architectural Lights
+        const ambientLight = new THREE.HemisphereLight(0xffffff, 0x94a3b8, 0.72);
         adminScene.add(ambientLight);
 
-        const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
+        const dirLight = new THREE.DirectionalLight(0xfffbeb, 0.85);
         dirLight.position.set(25, 45, 25);
         dirLight.castShadow = true;
         adminScene.add(dirLight);
 
-        const purpleGlow = new THREE.PointLight(0x6c47ff, 2, 70);
-        purpleGlow.position.set(-20, 15, -15);
-        adminScene.add(purpleGlow);
-
-        const cyanGlow = new THREE.PointLight(0x00d8ff, 1.8, 70);
-        cyanGlow.position.set(20, 15, 15);
-        adminScene.add(cyanGlow);
+        const fillLight = new THREE.DirectionalLight(0xe0e7ff, 0.35);
+        fillLight.position.set(-22, 26, -18);
+        adminScene.add(fillLight);
 
         // 6. Build 3D World from tilesData
         build3DWorldFromTiles(adminScene);
 
-        // 7. Render Loop
-        function animate() {
+        // 7. Render Loop with Walking Pedestrians
+        adminLastFrameTime = performance.now();
+        function animate(now) {
             adminAnimationId = requestAnimationFrame(animate);
+            const dt = Math.min(((now || performance.now()) - adminLastFrameTime) / 1000, 0.1);
+            adminLastFrameTime = now || performance.now();
+
+            if (showAdminPedestrians && adminPedestrians.length > 0) {
+                updateAdminWalkingPedestrians(dt, (now || 0) * 0.001);
+            }
             if (adminControls) adminControls.update();
             adminRenderer.render(adminScene, adminCamera);
         }
-        animate();
+        animate(performance.now());
+    }
+
+    function createStylizedPersonMesh(shirtColor, pantsColor = 0x1e293b) {
+        const person = new THREE.Group();
+        const mat = (c, r = 0.65) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
+
+        // Head & Hair
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 10), mat(0xfde68a, 0.5));
+        head.position.y = 1.18;
+        head.castShadow = true;
+        person.add(head);
+
+        const hair = new THREE.Mesh(new THREE.SphereGeometry(0.185, 12, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), mat(0x1f2937, 0.8));
+        hair.position.y = 1.20;
+        person.add(hair);
+
+        // Torso
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.46, 0.22), mat(shirtColor, 0.55));
+        torso.position.y = 0.76;
+        torso.castShadow = true;
+        person.add(torso);
+
+        // Left & Right Leg Pivots (at hip y = 0.52)
+        const leftLegPivot = new THREE.Group();
+        leftLegPivot.position.set(-0.09, 0.52, 0);
+        const leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.48, 0.14), mat(pantsColor, 0.7));
+        leftLeg.position.y = -0.24;
+        leftLeg.castShadow = true;
+        leftLegPivot.add(leftLeg);
+        person.add(leftLegPivot);
+
+        const rightLegPivot = new THREE.Group();
+        rightLegPivot.position.set(0.09, 0.52, 0);
+        const rightLeg = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.48, 0.14), mat(pantsColor, 0.7));
+        rightLeg.position.y = -0.24;
+        rightLeg.castShadow = true;
+        rightLegPivot.add(rightLeg);
+        person.add(rightLegPivot);
+
+        // Left & Right Arm Pivots (at shoulder y = 0.94)
+        const leftArmPivot = new THREE.Group();
+        leftArmPivot.position.set(-0.24, 0.94, 0);
+        const leftArm = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.38, 0.10), mat(shirtColor, 0.6));
+        leftArm.position.y = -0.17;
+        leftArmPivot.add(leftArm);
+        person.add(leftArmPivot);
+
+        const rightArmPivot = new THREE.Group();
+        rightArmPivot.position.set(0.24, 0.94, 0);
+        const rightArm = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.38, 0.10), mat(shirtColor, 0.6));
+        rightArm.position.y = -0.17;
+        rightArmPivot.add(rightArm);
+        person.add(rightArmPivot);
+
+        person.userData = { leftLegPivot, rightLegPivot, leftArmPivot, rightArmPivot };
+        return person;
+    }
+
+    function spawnAdminWalkingPedestrians(parentGroup, walkableTiles, worldPosFn) {
+        adminPedestrians = [];
+        adminPedestrianGroup = new THREE.Group();
+        adminPedestrianGroup.visible = showAdminPedestrians;
+        parentGroup.add(adminPedestrianGroup);
+
+        if (!walkableTiles || walkableTiles.length < 2) return;
+
+        const tileMap = new Map();
+        walkableTiles.forEach(t => tileMap.set(`${t.x}_${t.y}`, t));
+
+        const getNeighbors = (tile) => {
+            const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+            const res = [];
+            dirs.forEach(([dx, dy]) => {
+                const nb = tileMap.get(`${tile.x + dx}_${tile.y + dy}`);
+                if (nb) res.push(nb);
+            });
+            return res;
+        };
+
+        const shirtColors = [0xef4444, 0x3b82f6, 0x10b981, 0xf59e0b, 0x8b5cf6, 0xec4899, 0x06b6d4, 0xf97316, 0x14b8a6];
+        const targetCount = Math.min(14, Math.max(4, Math.floor(walkableTiles.length / 4)));
+
+        for (let i = 0; i < targetCount; i++) {
+            const startTile = walkableTiles[(i * 5) % walkableTiles.length];
+            const neighbors = getNeighbors(startTile);
+            const nextTile = neighbors.length > 0 ? neighbors[i % neighbors.length] : startTile;
+
+            const mesh = createStylizedPersonMesh(shirtColors[i % shirtColors.length]);
+            const laneOffset = ((i % 2 === 0) ? 1 : -1) * 0.28;
+            const startP = worldPosFn(startTile);
+            mesh.position.set(startP.x + laneOffset, 0.05, startP.z + laneOffset);
+            adminPedestrianGroup.add(mesh);
+
+            adminPedestrians.push({
+                mesh,
+                currentTile: startTile,
+                targetTile: nextTile,
+                prevTile: null,
+                progress: (i * 0.23) % 0.9,
+                speed: 0.65 + (i % 4) * 0.12,
+                phaseOffset: i * 1.7,
+                laneOffset,
+                getNeighbors,
+                worldPosFn
+            });
+        }
+    }
+
+    function updateAdminWalkingPedestrians(dt, elapsed) {
+        adminPedestrians.forEach(p => {
+            p.progress += dt * p.speed;
+            if (p.progress >= 1.0) {
+                p.progress = 0;
+                p.prevTile = p.currentTile;
+                p.currentTile = p.targetTile;
+                const nbs = p.getNeighbors(p.currentTile);
+                if (nbs.length > 1 && p.prevTile) {
+                    const forward = nbs.filter(n => !(n.x === p.prevTile.x && n.y === p.prevTile.y));
+                    p.targetTile = forward[Math.floor(Math.random() * forward.length)];
+                } else if (nbs.length === 1) {
+                    p.targetTile = nbs[0];
+                } else {
+                    p.targetTile = p.currentTile;
+                }
+            }
+
+            const posA = p.worldPosFn(p.currentTile);
+            const posB = p.worldPosFn(p.targetTile);
+            const x = posA.x + (posB.x - posA.x) * p.progress + p.laneOffset;
+            const z = posA.z + (posB.z - posA.z) * p.progress + p.laneOffset;
+
+            const walkCycle = (elapsed * p.speed * 8.5) + p.phaseOffset;
+            const swing = Math.sin(walkCycle) * 0.55;
+            const bob = Math.abs(Math.sin(walkCycle)) * 0.04;
+
+            p.mesh.position.set(x, 0.04 + bob, z);
+
+            const dx = posB.x - posA.x;
+            const dz = posB.z - posA.z;
+            if (Math.abs(dx) > 0.001 || Math.abs(dz) > 0.001) {
+                p.mesh.rotation.y = Math.atan2(dx, dz);
+            }
+
+            const limbs = p.mesh.userData;
+            if (limbs && limbs.leftLegPivot) {
+                limbs.leftLegPivot.rotation.x = swing;
+                limbs.rightLegPivot.rotation.x = -swing;
+                limbs.leftArmPivot.rotation.x = -swing * 0.75;
+                limbs.rightArmPivot.rotation.x = swing * 0.75;
+            }
+        });
     }
 
     function build3DWorldFromTiles(scene) {
+        if (adminWorldGroup) {
+            scene.remove(adminWorldGroup);
+        }
+        adminWorldGroup = new THREE.Group();
+        scene.add(adminWorldGroup);
+
+        const isDark = (admin3DTheme === 'dark');
+        const palette = isDark ? {
+            bg: 0x0f172a,
+            plinthBottom: 0x090d16,
+            plinthMid: 0x1e293b,
+            floorMain: 0x1e2638,
+            gridCenter: 0x475569,
+            gridLine: 0x334155,
+            wallBody: 0x334155,
+            wallCap: 0x94a3b8,
+            roadCurb: 0x6366f1,
+            roadSurface: 0x3b4c6b,
+            tableTop: 0xc27838,
+            tableLeg: 0x94a3b8,
+            chairColor: 0x9a5b25
+        } : {
+            bg: 0xd4deec,
+            plinthBottom: 0x64748b,
+            plinthMid: 0x94a3b8,
+            floorMain: 0xe3d5c1,
+            gridCenter: 0x9c8b75,
+            gridLine: 0xbab0a0,
+            wallBody: 0xb8c4d4,
+            wallCap: 0x475569,
+            roadCurb: 0x334155,
+            roadSurface: 0x526071,
+            tableTop: 0x9a5822,
+            tableLeg: 0x334155,
+            chairColor: 0x78350f
+        };
+
+        scene.background = new THREE.Color(palette.bg);
+        scene.fog = new THREE.Fog(palette.bg, 105, 210);
+
         const tileSize = 2.4;
         const offsetX = (gridCols * tileSize) / 2;
         const offsetZ = (gridRows * tileSize) / 2;
@@ -2199,77 +2596,180 @@
             const sign = createAdminTextSprite(text, '#ffffff', bg, border);
             sign.position.set(x, y, z);
             sign.scale.set(scaleX, scaleY, 1);
-            scene.add(sign);
+            adminWorldGroup.add(sign);
             return sign;
         };
 
         // Platform & Base Floor
-        const base = addBox(scene, worldW + 3.2, 0.65, worldD + 3.2, 0x9da2ad, 0, -0.62, 0);
+        const base = addBox(adminWorldGroup, worldW + 3.2, 0.65, worldD + 3.2, palette.plinthBottom, 0, -0.62, 0);
         base.material.roughness = 0.65;
-        addBox(scene, worldW + 2.5, 0.18, worldD + 2.5, 0xe0dce8, 0, -0.22, 0);
-        addBox(scene, worldW, 0.12, worldD, 0xf5eddf, 0, -0.08, 0);
+        addBox(adminWorldGroup, worldW + 2.5, 0.18, worldD + 2.5, palette.plinthMid, 0, -0.22, 0);
+        addBox(adminWorldGroup, worldW, 0.12, worldD, palette.floorMain, 0, -0.08, 0);
 
-        const tileGrid = new THREE.GridHelper(worldW, gridCols, 0xd4c9b8, 0xe7ddcf);
-        tileGrid.position.y = 0.0;
+        const tileGrid = new THREE.GridHelper(worldW, gridCols, palette.gridCenter, palette.gridLine);
+        tileGrid.position.y = 0.005;
         tileGrid.scale.z = worldD / worldW;
-        scene.add(tileGrid);
+        adminWorldGroup.add(tileGrid);
 
         // Cutaway walls
         const wallH = 3.8;
-        const wallT = 0.32;
-        addBox(scene, worldW, wallH, wallT, 0xd6d4dc, 0, wallH / 2 - 0.02, -worldD / 2, { roughness: 0.9 });
-        addBox(scene, wallT, wallH, worldD, 0xd6d4dc, -worldW / 2, wallH / 2 - 0.02, 0, { roughness: 0.9 });
-        addBox(scene, wallT, wallH, worldD, 0xd6d4dc, worldW / 2, wallH / 2 - 0.02, 0, { roughness: 0.9 });
+        const wallT = 0.36;
+        addBox(adminWorldGroup, worldW, wallH, wallT, palette.wallBody, 0, wallH / 2 - 0.02, -worldD / 2, { roughness: 0.85 });
+        addBox(adminWorldGroup, wallT, wallH, worldD, palette.wallBody, -worldW / 2, wallH / 2 - 0.02, 0, { roughness: 0.85 });
+        addBox(adminWorldGroup, wallT, wallH, worldD, palette.wallBody, worldW / 2, wallH / 2 - 0.02, 0, { roughness: 0.85 });
 
-        addBox(scene, worldW + 0.35, 0.18, wallT + 0.12, 0x777b8a, 0, wallH + 0.02, -worldD / 2, { roughness: 0.4 });
-        addBox(scene, wallT + 0.12, 0.18, worldD + 0.35, 0x777b8a, -worldW / 2, wallH + 0.02, 0, { roughness: 0.4 });
-        addBox(scene, wallT + 0.12, 0.18, worldD + 0.35, 0x777b8a, worldW / 2, wallH + 0.02, 0, { roughness: 0.4 });
+        addBox(adminWorldGroup, worldW + 0.35, 0.22, wallT + 0.14, palette.wallCap, 0, wallH + 0.02, -worldD / 2, { roughness: 0.4 });
+        addBox(adminWorldGroup, wallT + 0.14, 0.22, worldD + 0.35, palette.wallCap, -worldW / 2, wallH + 0.02, 0, { roughness: 0.4 });
+        addBox(adminWorldGroup, wallT + 0.14, 0.22, worldD + 0.35, palette.wallCap, worldW / 2, wallH + 0.02, 0, { roughness: 0.4 });
 
-        function buildDiningTable(x, z, chairColor = 0x9b795a) {
+        function buildDiningTable(x, z, chairColor = palette.chairColor, topColor = palette.tableTop) {
             const group = new THREE.Group();
-            addBox(group, 1.45, 0.14, 1.1, 0xb88757, 0, 0.88, 0, { roughness: 0.45 });
-            addBox(group, 0.13, 0.82, 0.13, 0x5b5149, 0, 0.42, 0);
+            addBox(group, 1.48, 0.15, 1.12, topColor, 0, 0.88, 0, { roughness: 0.42 });
+            addBox(group, 0.15, 0.82, 0.15, palette.tableLeg, 0, 0.42, 0);
             const chairPositions = [[-1.0, 0], [1.0, 0], [0, -0.85], [0, 0.85]];
             chairPositions.forEach(([cx, cz]) => {
-                addBox(group, 0.52, 0.13, 0.48, chairColor, cx, 0.43, cz);
-                addBox(group, 0.52, 0.46, 0.10, chairColor, cx, 0.68, cz + (cz >= 0 ? 0.2 : -0.2));
+                addBox(group, 0.54, 0.14, 0.5, chairColor, cx, 0.44, cz);
+                addBox(group, 0.54, 0.48, 0.11, chairColor, cx, 0.69, cz + (cz >= 0 ? 0.2 : -0.2));
             });
             group.position.set(x, 0, z);
-            scene.add(group);
+            adminWorldGroup.add(group);
         }
 
-        const routeMat = mat(0xe8dfd1, 0.9);
+        function build3DStairs(x, z, labelText) {
+            const group = new THREE.Group();
+            const steps = 6;
+            const stepW = tileSize * 0.78;
+            const stepD = (tileSize * 0.88) / steps;
+            for (let i = 0; i < steps; i++) {
+                const h = (i + 1) * 0.34;
+                const sz = (tileSize * 0.42) - (i * stepD) - stepD / 2;
+                addBox(group, stepW, h, stepD * 0.96, i % 2 === 0 ? 0x64748b : 0x475569, 0, h / 2, sz, { roughness: 0.5 });
+                // Yellow safety nosing strip
+                addBox(group, stepW * 0.92, 0.03, 0.04, 0xfacc15, 0, h + 0.01, sz + stepD * 0.44);
+            }
+            // Handrails left & right
+            [-stepW / 2 - 0.06, stepW / 2 + 0.06].forEach(rx => {
+                addBox(group, 0.08, 2.3, tileSize * 0.88, 0x94a3b8, rx, 1.15, 0, { metalness: 0.4, roughness: 0.35 });
+            });
+            group.position.set(x, 0, z);
+            adminWorldGroup.add(group);
+            addSign(`🪜 ${(labelText || 'TANGGA').toUpperCase()}`, x, 2.75, z, '#334155', '#cbd5e1', 3.1, 0.82);
+        }
+
+        function build3DElevator(x, z, labelText) {
+            const group = new THREE.Group();
+            const w = tileSize * 0.88, d = tileSize * 0.88, h = 2.85;
+            // Shaft frame
+            addBox(group, w, h, d, 0x334155, 0, h / 2, 0, { metalness: 0.35, roughness: 0.4 });
+            // Glass / Cyan side accent
+            addBox(group, w * 0.92, h * 0.82, d * 0.82, 0x0891b2, 0, h * 0.52, -0.02, { roughness: 0.25 });
+            // Double sliding metallic doors
+            addBox(group, w * 0.36, 1.95, 0.08, 0xcbd5e1, -w * 0.19, 0.98, d / 2 + 0.03, { metalness: 0.6, roughness: 0.25 });
+            addBox(group, w * 0.36, 1.95, 0.08, 0xcbd5e1, w * 0.19, 0.98, d / 2 + 0.03, { metalness: 0.6, roughness: 0.25 });
+            // Glowing header indicator
+            addBox(group, w * 0.5, 0.16, 0.1, 0x22d3ee, 0, 2.15, d / 2 + 0.04);
+            group.position.set(x, 0, z);
+            adminWorldGroup.add(group);
+            addSign(`🛗 ${(labelText || 'LIFT').toUpperCase()}`, x, 3.25, z, '#0e7490', '#67e8f9', 2.9, 0.82);
+        }
+
+        function build3DMinimarket(x, z, labelText) {
+            const group = new THREE.Group();
+            const w = tileSize * 0.95, d = tileSize * 0.95, h = 2.35;
+            // Store building body
+            addBox(group, w, h, d, 0xf8fafc, 0, h / 2, 0, { roughness: 0.5 });
+            // Retail signature stripes (Blue, Red, Yellow) on fascia
+            addBox(group, w * 1.04, 0.22, d * 1.04, 0x1d4ed8, 0, h - 0.05, 0);
+            addBox(group, w * 1.05, 0.14, d * 1.05, 0xdc2626, 0, h - 0.23, 0);
+            addBox(group, w * 1.05, 0.10, d * 1.05, 0xfacc15, 0, h - 0.35, 0);
+            // Glass storefront window & entrance door
+            addBox(group, w * 0.78, 1.4, 0.08, 0x38bdf8, 0, 0.75, d / 2 + 0.02, { roughness: 0.2 });
+            addBox(group, w * 0.86, 0.14, 0.45, 0x2563eb, 0, 1.55, d / 2 + 0.18);
+            group.position.set(x, 0, z);
+            adminWorldGroup.add(group);
+            addSign(`🛒 ${(labelText || 'MINIMARKET').toUpperCase()}`, x, 2.85, z, '#1d4ed8', '#93c5fd', 3.6, 0.88);
+        }
+
+        function build3DWarehouse(x, z, labelText) {
+            const group = new THREE.Group();
+            const w = tileSize * 0.94, d = tileSize * 0.94, h = 2.45;
+            // Industrial warehouse body
+            addBox(group, w, h, d, 0x57534e, 0, h / 2, 0, { roughness: 0.8 });
+            addBox(group, w * 1.04, 0.18, d * 1.04, 0x44403c, 0, h + 0.05, 0);
+            // Rolling shutter door
+            addBox(group, w * 0.64, 1.75, 0.08, 0xa8a29e, -0.12, 0.88, d / 2 + 0.02, { metalness: 0.4, roughness: 0.5 });
+            // Stacked wooden crates in front/side
+            addBox(group, 0.46, 0.46, 0.46, 0xb45309, w * 0.28, 0.23, d / 2 + 0.18);
+            addBox(group, 0.38, 0.38, 0.38, 0xd97706, w * 0.26, 0.65, d / 2 + 0.16);
+            group.position.set(x, 0, z);
+            adminWorldGroup.add(group);
+            addSign(`📦 ${(labelText || 'GUDANG').toUpperCase()}`, x, 2.95, z, '#78350f', '#fcd34d', 3.2, 0.85);
+        }
+
+        const routeCurbMat = mat(palette.roadCurb, 0.75);
+        const routeMat = mat(palette.roadSurface, 0.65);
         const entranceTiles = [];
         const stageTiles = [];
+        const smokingTiles = [];
+        const nonSmokingTiles = [];
+        const walkableTiles = [];
 
         tilesData.forEach(t => {
             const p = worldPos(t);
             if (t.type === 'road') {
-                const road = new THREE.Mesh(new THREE.BoxGeometry(tileSize * 0.98, 0.035, tileSize * 0.98), routeMat);
-                road.position.set(p.x, 0.015, p.z);
+                walkableTiles.push(t);
+                const curb = new THREE.Mesh(new THREE.BoxGeometry(tileSize * 0.99, 0.04, tileSize * 0.99), routeCurbMat);
+                curb.position.set(p.x, 0.02, p.z);
+                curb.receiveShadow = true;
+                adminWorldGroup.add(curb);
+
+                const road = new THREE.Mesh(new THREE.BoxGeometry(tileSize * 0.91, 0.06, tileSize * 0.91), routeMat);
+                road.position.set(p.x, 0.035, p.z);
                 road.receiveShadow = true;
-                scene.add(road);
+                adminWorldGroup.add(road);
             } else if (t.type === 'entrance') {
+                walkableTiles.push(t);
                 entranceTiles.push({ t, p });
-                const gateFloor = new THREE.Mesh(new THREE.BoxGeometry(tileSize * 0.98, 0.05, tileSize * 0.98), mat(0xc8f5dd, 0.6));
-                gateFloor.position.set(p.x, 0.025, p.z);
-                scene.add(gateFloor);
+                const gateFloor = new THREE.Mesh(new THREE.BoxGeometry(tileSize * 0.98, 0.07, tileSize * 0.98), mat(0x6d28d9, 0.6));
+                gateFloor.position.set(p.x, 0.035, p.z);
+                adminWorldGroup.add(gateFloor);
             } else if (t.type === 'dining_table') {
                 buildDiningTable(p.x, p.z);
+            } else if (t.type === 'smoking_area') {
+                smokingTiles.push({ t, p });
+                // Warm Amber / Orange Zone Floor Pad
+                addBox(adminWorldGroup, tileSize * 0.99, 0.045, tileSize * 0.99, 0xea580c, p.x, 0.022, p.z, { roughness: 0.6 });
+                addBox(adminWorldGroup, tileSize * 0.90, 0.065, tileSize * 0.90, isDark ? 0x7c2d12 : 0xfed7aa, p.x, 0.038, p.z, { roughness: 0.7 });
+                buildDiningTable(p.x, p.z, 0xc2410c, 0x9a3412);
+            } else if (t.type === 'non_smoking_area') {
+                nonSmokingTiles.push({ t, p });
+                // Fresh Emerald / Teal Zone Floor Pad
+                addBox(adminWorldGroup, tileSize * 0.99, 0.045, tileSize * 0.99, 0x059669, p.x, 0.022, p.z, { roughness: 0.6 });
+                addBox(adminWorldGroup, tileSize * 0.90, 0.065, tileSize * 0.90, isDark ? 0x064e3b : 0xa7f3d0, p.x, 0.038, p.z, { roughness: 0.7 });
+                buildDiningTable(p.x, p.z, 0x047857, 0x065f46);
             } else if (t.type === 'stage') {
                 stageTiles.push({ t, p });
-                addBox(scene, tileSize * 0.98, 0.42, tileSize * 0.95, 0xb9a2dc, p.x, 0.21, p.z);
+                addBox(adminWorldGroup, tileSize * 0.98, 0.42, tileSize * 0.95, 0xb9a2dc, p.x, 0.21, p.z);
             } else if (t.type === 'toilet') {
-                addBox(scene, tileSize * 0.92, 2.5, tileSize * 0.92, 0xd6dce6, p.x, 1.25, p.z);
-                addBox(scene, tileSize * 0.66, 1.55, 0.08, 0x7e8ca1, p.x, 0.78, p.z + tileSize * 0.47);
-                addSign(t.label || 'TOILET', p.x, 2.85, p.z, '#0f766e', '#99f6e4', 2.8, 0.8);
+                addBox(adminWorldGroup, tileSize * 0.92, 2.5, tileSize * 0.92, 0xd6dce6, p.x, 1.25, p.z);
+                addBox(adminWorldGroup, tileSize * 0.30, 1.6, 0.08, 0x0284c7, p.x - 0.42, 0.8, p.z + tileSize * 0.47);
+                addBox(adminWorldGroup, tileSize * 0.30, 1.6, 0.08, 0xdb2777, p.x + 0.42, 0.8, p.z + tileSize * 0.47);
+                addSign(`🚻 ${(t.label || 'TOILET').toUpperCase()}`, p.x, 2.85, p.z, '#0f766e', '#99f6e4', 3.0, 0.82);
             } else if (t.type === 'wastafel') {
-                addBox(scene, tileSize * 0.72, 1.0, tileSize * 0.72, 0xa7c6d8, p.x, 0.5, p.z);
-                addBox(scene, tileSize * 0.8, 0.12, tileSize * 0.8, 0xe8f5fb, p.x, 1.05, p.z);
-                addSign(t.label || 'WASTAFEL', p.x, 1.65, p.z, '#0369a1', '#bae6fd', 2.8, 0.8);
+                addBox(adminWorldGroup, tileSize * 0.72, 1.0, tileSize * 0.72, 0xa7c6d8, p.x, 0.5, p.z);
+                addBox(adminWorldGroup, tileSize * 0.8, 0.12, tileSize * 0.8, 0xe8f5fb, p.x, 1.05, p.z);
+                addSign(`🚰 ${(t.label || 'WASTAFEL').toUpperCase()}`, p.x, 1.65, p.z, '#0369a1', '#bae6fd', 2.9, 0.8);
+            } else if (t.type === 'stairs') {
+                build3DStairs(p.x, p.z, t.label);
+            } else if (t.type === 'elevator') {
+                build3DElevator(p.x, p.z, t.label);
+            } else if (t.type === 'minimarket') {
+                build3DMinimarket(p.x, p.z, t.label);
+            } else if (t.type === 'warehouse') {
+                build3DWarehouse(p.x, p.z, t.label);
             } else if (t.type === 'cashier') {
-                addBox(scene, tileSize * 0.9, 1.3, tileSize * 0.9, 0x5b2bbd, p.x, 0.65, p.z);
-                addSign(t.label || 'KASIR / INFO', p.x, 1.75, p.z, '#4f25a8', '#c4b5fd', 3.6, 0.95);
+                addBox(adminWorldGroup, tileSize * 0.9, 1.3, tileSize * 0.9, 0x5b2bbd, p.x, 0.65, p.z);
+                addSign(`💳 ${(t.label || 'KASIR / INFO').toUpperCase()}`, p.x, 1.75, p.z, '#4f25a8', '#c4b5fd', 3.6, 0.95);
             } else if (t.type === 'booth' || t.type.startsWith('booth_')) {
                 const code = (t.code || t.label || 'BOOTH').trim();
                 const isAvail = (t.status || 'Kosong') === 'Kosong';
@@ -2326,18 +2826,30 @@
                 }
 
                 boothGroup.position.set(p.x, 0, p.z);
-                scene.add(boothGroup);
+                adminWorldGroup.add(boothGroup);
             }
         });
+
+        // Floating Zone Signs for Smoking & Non-Smoking Areas
+        if (smokingTiles.length > 0) {
+            const avgX = smokingTiles.reduce((s, item) => s + item.p.x, 0) / smokingTiles.length;
+            const avgZ = smokingTiles.reduce((s, item) => s + item.p.z, 0) / smokingTiles.length;
+            addSign('🚬 SMOKING AREA', avgX, 2.05, avgZ, '#c2410c', '#fde68a', 3.8, 0.92);
+        }
+        if (nonSmokingTiles.length > 0) {
+            const avgX = nonSmokingTiles.reduce((s, item) => s + item.p.x, 0) / nonSmokingTiles.length;
+            const avgZ = nonSmokingTiles.reduce((s, item) => s + item.p.z, 0) / nonSmokingTiles.length;
+            addSign('🚭 NON-SMOKING AREA', avgX, 2.05, avgZ, '#047857', '#6ee7b7', 4.1, 0.92);
+        }
 
         // Render Entrance Gate at dynamic position from Admin Builder entrance tiles
         if (entranceTiles.length > 0) {
             const avgX = entranceTiles.reduce((s, item) => s + item.p.x, 0) / entranceTiles.length;
             const maxZ = Math.max(...entranceTiles.map(item => item.p.z)) + tileSize * 0.45;
             const gateSpan = Math.max(4.8, entranceTiles.length * tileSize);
-            addBox(scene, 0.28, 2.6, 0.28, 0x777b8a, avgX - gateSpan / 2, 1.3, maxZ);
-            addBox(scene, 0.28, 2.6, 0.28, 0x777b8a, avgX + gateSpan / 2, 1.3, maxZ);
-            addBox(scene, gateSpan + 0.3, 0.25, 0.28, 0x5b2bbd, avgX, 2.55, maxZ);
+            addBox(adminWorldGroup, 0.28, 2.6, 0.28, 0x777b8a, avgX - gateSpan / 2, 1.3, maxZ);
+            addBox(adminWorldGroup, 0.28, 2.6, 0.28, 0x777b8a, avgX + gateSpan / 2, 1.3, maxZ);
+            addBox(adminWorldGroup, gateSpan + 0.3, 0.25, 0.28, 0x5b2bbd, avgX, 2.55, maxZ);
             addSign(entranceTiles[0].t.label || 'PINTU MASUK UTAMA', avgX, 3.35, maxZ, '#4f25a8', '#c4b5fd', 5.6, 1.15);
         }
 
@@ -2349,11 +2861,18 @@
         }
 
         addSign('PAKUAN FOOD COURT', 0, 5.15, -1.5, '#4f25a8', '#d9c8ff', 5.2, 1.1);
+
+        // Spawn Animated Walking Pedestrians on Road Tiles
+        spawnAdminWalkingPedestrians(adminWorldGroup, walkableTiles, worldPos);
     }
 
     function setAdmin3DCamera(viewType, btnEl) {
         if (btnEl) {
-            document.querySelectorAll('.btn-preset').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.floating-camera-presets .btn-preset').forEach(b => {
+                if (b.id !== 'btnAdminPedestrians' && b.id !== 'btnAdminTheme') {
+                    b.classList.remove('active');
+                }
+            });
             btnEl.classList.add('active');
         }
         if (!adminCamera || !adminControls) return;

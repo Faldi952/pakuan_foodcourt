@@ -1736,8 +1736,11 @@
                             </button>
                         </div>
 
-                        <!-- Rotate & Reset -->
+                        <!-- Rotate, Pedestrians & Reset -->
                         <div class="control-group-3d">
+                            <button type="button" class="ctrl-btn active" id="btnTogglePedestrians" title="Tampilkan / Sembunyikan Animasi Orang Berjalan" onclick="togglePublicPedestrians(this)">
+                                <i class="bi bi-person-walking"></i> <span>ORANG</span>
+                            </button>
                             <button type="button" class="ctrl-btn" id="btnAutoRotate" title="Putar Otomatis 360°" onclick="toggleAutoRotate(this)">
                                 <i class="bi bi-arrow-repeat"></i>
                             </button>
@@ -1782,11 +1785,15 @@
                                     <span class="small fw-semibold text-white">Ungu / Cokelat = Terisi</span>
                                 </div>
                                 <div class="d-flex align-items-center gap-2">
-                                    <span class="legend-indicator" style="background: #64748b; border: 1px solid #cbd5e1;"></span>
-                                    <span class="small fw-semibold text-white">Abu Granit = Jalur Jalan</span>
+                                    <span class="legend-indicator" style="background: #ea580c; border: 1px solid #fdba74;"></span>
+                                    <span class="small fw-semibold text-white">🚬 Oranye = Smoking Area</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="legend-indicator" style="background: #0d9488; border: 1px solid #5eead4;"></span>
+                                    <span class="small fw-semibold text-white">🚭 Teal = Non-Smoking</span>
                                 </div>
                             </div>
-                            <div class="d-none d-md-block text-white-50 small">
+                            <div class="d-none d-xl-block text-white-50 small">
                                 Pilih tema <strong>Terang / Gelap</strong> atau klik <strong>FULL</strong> di kanan atas
                             </div>
                         </div>
@@ -2441,7 +2448,172 @@
         let isAutoRotating = false;
         let current3DFilter = 'all';
         let current3DTheme = 'light';
+        let showPublicPedestrians = true;
+        let publicPedestrians = [];
+        let publicPedestrianGroup = null;
+        let publicLastFrameTime = performance.now();
         let sceneAmbientLight = null, sceneSunLight = null, sceneFillLight = null;
+
+        function togglePublicPedestrians(btnEl) {
+            showPublicPedestrians = !showPublicPedestrians;
+            if (btnEl) {
+                btnEl.classList.toggle('active', showPublicPedestrians);
+            }
+            if (publicPedestrianGroup) {
+                publicPedestrianGroup.visible = showPublicPedestrians;
+            }
+        }
+
+        function createStylizedVisitorMesh(shirtColor, pantsColor = 0x1e293b) {
+            const person = new THREE.Group();
+            const mat = (c, r = 0.65) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
+
+            // Head & Hair
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 10), mat(0xfde68a, 0.5));
+            head.position.y = 1.18;
+            head.castShadow = true;
+            person.add(head);
+
+            const hair = new THREE.Mesh(new THREE.SphereGeometry(0.185, 12, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), mat(0x1f2937, 0.8));
+            hair.position.y = 1.20;
+            person.add(hair);
+
+            // Torso
+            const torso = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.46, 0.22), mat(shirtColor, 0.55));
+            torso.position.y = 0.76;
+            torso.castShadow = true;
+            person.add(torso);
+
+            // Left & Right Leg Pivots
+            const leftLegPivot = new THREE.Group();
+            leftLegPivot.position.set(-0.09, 0.52, 0);
+            const leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.48, 0.14), mat(pantsColor, 0.7));
+            leftLeg.position.y = -0.24;
+            leftLeg.castShadow = true;
+            leftLegPivot.add(leftLeg);
+            person.add(leftLegPivot);
+
+            const rightLegPivot = new THREE.Group();
+            rightLegPivot.position.set(0.09, 0.52, 0);
+            const rightLeg = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.48, 0.14), mat(pantsColor, 0.7));
+            rightLeg.position.y = -0.24;
+            rightLeg.castShadow = true;
+            rightLegPivot.add(rightLeg);
+            person.add(rightLegPivot);
+
+            // Left & Right Arm Pivots
+            const leftArmPivot = new THREE.Group();
+            leftArmPivot.position.set(-0.24, 0.94, 0);
+            const leftArm = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.38, 0.10), mat(shirtColor, 0.6));
+            leftArm.position.y = -0.17;
+            leftArmPivot.add(leftArm);
+            person.add(leftArmPivot);
+
+            const rightArmPivot = new THREE.Group();
+            rightArmPivot.position.set(0.24, 0.94, 0);
+            const rightArm = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.38, 0.10), mat(shirtColor, 0.6));
+            rightArm.position.y = -0.17;
+            rightArmPivot.add(rightArm);
+            person.add(rightArmPivot);
+
+            person.userData = { leftLegPivot, rightLegPivot, leftArmPivot, rightArmPivot };
+            return person;
+        }
+
+        function spawnPublicWalkingPedestrians(parentGroup, walkableTiles, worldPosFn) {
+            publicPedestrians = [];
+            publicPedestrianGroup = new THREE.Group();
+            publicPedestrianGroup.visible = showPublicPedestrians;
+            parentGroup.add(publicPedestrianGroup);
+
+            if (!walkableTiles || walkableTiles.length < 2) return;
+
+            const tileMap = new Map();
+            walkableTiles.forEach(t => tileMap.set(`${t.x}_${t.y}`, t));
+
+            const getNeighbors = (tile) => {
+                const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+                const res = [];
+                dirs.forEach(([dx, dy]) => {
+                    const nb = tileMap.get(`${tile.x + dx}_${tile.y + dy}`);
+                    if (nb) res.push(nb);
+                });
+                return res;
+            };
+
+            const shirtColors = [0xef4444, 0x3b82f6, 0x10b981, 0xf59e0b, 0x8b5cf6, 0xec4899, 0x06b6d4, 0xf97316, 0x14b8a6];
+            const targetCount = Math.min(14, Math.max(4, Math.floor(walkableTiles.length / 4)));
+
+            for (let i = 0; i < targetCount; i++) {
+                const startTile = walkableTiles[(i * 5) % walkableTiles.length];
+                const neighbors = getNeighbors(startTile);
+                const nextTile = neighbors.length > 0 ? neighbors[i % neighbors.length] : startTile;
+
+                const mesh = createStylizedVisitorMesh(shirtColors[i % shirtColors.length]);
+                const laneOffset = ((i % 2 === 0) ? 1 : -1) * 0.28;
+                const startP = worldPosFn(startTile);
+                mesh.position.set(startP.x + laneOffset, 0.05, startP.z + laneOffset);
+                publicPedestrianGroup.add(mesh);
+
+                publicPedestrians.push({
+                    mesh,
+                    currentTile: startTile,
+                    targetTile: nextTile,
+                    prevTile: null,
+                    progress: (i * 0.23) % 0.9,
+                    speed: 0.65 + (i % 4) * 0.12,
+                    phaseOffset: i * 1.7,
+                    laneOffset,
+                    getNeighbors,
+                    worldPosFn
+                });
+            }
+        }
+
+        function updatePublicWalkingPedestrians(dt, elapsed) {
+            publicPedestrians.forEach(p => {
+                p.progress += dt * p.speed;
+                if (p.progress >= 1.0) {
+                    p.progress = 0;
+                    p.prevTile = p.currentTile;
+                    p.currentTile = p.targetTile;
+                    const nbs = p.getNeighbors(p.currentTile);
+                    if (nbs.length > 1 && p.prevTile) {
+                        const forward = nbs.filter(n => !(n.x === p.prevTile.x && n.y === p.prevTile.y));
+                        p.targetTile = forward[Math.floor(Math.random() * forward.length)];
+                    } else if (nbs.length === 1) {
+                        p.targetTile = nbs[0];
+                    } else {
+                        p.targetTile = p.currentTile;
+                    }
+                }
+
+                const posA = p.worldPosFn(p.currentTile);
+                const posB = p.worldPosFn(p.targetTile);
+                const x = posA.x + (posB.x - posA.x) * p.progress + p.laneOffset;
+                const z = posA.z + (posB.z - posA.z) * p.progress + p.laneOffset;
+
+                const walkCycle = (elapsed * p.speed * 8.5) + p.phaseOffset;
+                const swing = Math.sin(walkCycle) * 0.55;
+                const bob = Math.abs(Math.sin(walkCycle)) * 0.04;
+
+                p.mesh.position.set(x, 0.04 + bob, z);
+
+                const dx = posB.x - posA.x;
+                const dz = posB.z - posA.z;
+                if (Math.abs(dx) > 0.001 || Math.abs(dz) > 0.001) {
+                    p.mesh.rotation.y = Math.atan2(dx, dz);
+                }
+
+                const limbs = p.mesh.userData;
+                if (limbs && limbs.leftLegPivot) {
+                    limbs.leftLegPivot.rotation.x = swing;
+                    limbs.rightLegPivot.rotation.x = -swing;
+                    limbs.leftArmPivot.rotation.x = -swing * 0.75;
+                    limbs.rightArmPivot.rotation.x = swing * 0.75;
+                }
+            });
+        }
 
         function set3DMapTheme(theme) {
             current3DTheme = (theme === 'dark') ? 'dark' : 'light';
@@ -2900,9 +3072,9 @@
             }
 
             // Build dining tables with high-contrast wood tops and four chairs.
-            function buildDiningTable(x, z, chairColor = palette.chairColor) {
+            function buildDiningTable(x, z, chairColor = palette.chairColor, topColor = palette.tableTop) {
                 const group = new THREE.Group();
-                addBox(group, 1.48, 0.15, 1.12, palette.tableTop, 0, 0.88, 0, { roughness: 0.42 });
+                addBox(group, 1.48, 0.15, 1.12, topColor, 0, 0.88, 0, { roughness: 0.42 });
                 addBox(group, 0.15, 0.82, 0.15, palette.tableLeg, 0, 0.42, 0);
                 const chairPositions = [[-1.0, 0], [1.0, 0], [0, -0.85], [0, 0.85]];
                 chairPositions.forEach(([cx, cz]) => {
@@ -2911,6 +3083,65 @@
                 });
                 group.position.set(x, 0, z);
                 worldGroup.add(group);
+            }
+
+            function build3DStairs(x, z, labelText) {
+                const group = new THREE.Group();
+                const steps = 6;
+                const stepW = tileSize * 0.78;
+                const stepD = (tileSize * 0.88) / steps;
+                for (let i = 0; i < steps; i++) {
+                    const h = (i + 1) * 0.34;
+                    const sz = (tileSize * 0.42) - (i * stepD) - stepD / 2;
+                    addBox(group, stepW, h, stepD * 0.96, i % 2 === 0 ? 0x64748b : 0x475569, 0, h / 2, sz, { roughness: 0.5 });
+                    addBox(group, stepW * 0.92, 0.03, 0.04, 0xfacc15, 0, h + 0.01, sz + stepD * 0.44);
+                }
+                [-stepW / 2 - 0.06, stepW / 2 + 0.06].forEach(rx => {
+                    addBox(group, 0.08, 2.3, tileSize * 0.88, 0x94a3b8, rx, 1.15, 0, { metalness: 0.4, roughness: 0.35 });
+                });
+                group.position.set(x, 0, z);
+                worldGroup.add(group);
+                addSign(`🪜 ${(labelText || 'TANGGA').toUpperCase()}`, x, 2.75, z, '#334155', '#cbd5e1', 3.1, 0.82);
+            }
+
+            function build3DElevator(x, z, labelText) {
+                const group = new THREE.Group();
+                const w = tileSize * 0.88, d = tileSize * 0.88, h = 2.85;
+                addBox(group, w, h, d, 0x334155, 0, h / 2, 0, { metalness: 0.35, roughness: 0.4 });
+                addBox(group, w * 0.92, h * 0.82, d * 0.82, 0x0891b2, 0, h * 0.52, -0.02, { roughness: 0.25 });
+                addBox(group, w * 0.36, 1.95, 0.08, 0xcbd5e1, -w * 0.19, 0.98, d / 2 + 0.03, { metalness: 0.6, roughness: 0.25 });
+                addBox(group, w * 0.36, 1.95, 0.08, 0xcbd5e1, w * 0.19, 0.98, d / 2 + 0.03, { metalness: 0.6, roughness: 0.25 });
+                addBox(group, w * 0.5, 0.16, 0.1, 0x22d3ee, 0, 2.15, d / 2 + 0.04);
+                group.position.set(x, 0, z);
+                worldGroup.add(group);
+                addSign(`🛗 ${(labelText || 'LIFT').toUpperCase()}`, x, 3.25, z, '#0e7490', '#67e8f9', 2.9, 0.82);
+            }
+
+            function build3DMinimarket(x, z, labelText) {
+                const group = new THREE.Group();
+                const w = tileSize * 0.95, d = tileSize * 0.95, h = 2.35;
+                addBox(group, w, h, d, 0xf8fafc, 0, h / 2, 0, { roughness: 0.5 });
+                addBox(group, w * 1.04, 0.22, d * 1.04, 0x1d4ed8, 0, h - 0.05, 0);
+                addBox(group, w * 1.05, 0.14, d * 1.05, 0xdc2626, 0, h - 0.23, 0);
+                addBox(group, w * 1.05, 0.10, d * 1.05, 0xfacc15, 0, h - 0.35, 0);
+                addBox(group, w * 0.78, 1.4, 0.08, 0x38bdf8, 0, 0.75, d / 2 + 0.02, { roughness: 0.2 });
+                addBox(group, w * 0.86, 0.14, 0.45, 0x2563eb, 0, 1.55, d / 2 + 0.18);
+                group.position.set(x, 0, z);
+                worldGroup.add(group);
+                addSign(`🛒 ${(labelText || 'MINIMARKET').toUpperCase()}`, x, 2.85, z, '#1d4ed8', '#93c5fd', 3.6, 0.88);
+            }
+
+            function build3DWarehouse(x, z, labelText) {
+                const group = new THREE.Group();
+                const w = tileSize * 0.94, d = tileSize * 0.94, h = 2.45;
+                addBox(group, w, h, d, 0x57534e, 0, h / 2, 0, { roughness: 0.8 });
+                addBox(group, w * 1.04, 0.18, d * 1.04, 0x44403c, 0, h + 0.05, 0);
+                addBox(group, w * 0.64, 1.75, 0.08, 0xa8a29e, -0.12, 0.88, d / 2 + 0.02, { metalness: 0.4, roughness: 0.5 });
+                addBox(group, 0.46, 0.46, 0.46, 0xb45309, w * 0.28, 0.23, d / 2 + 0.18);
+                addBox(group, 0.38, 0.38, 0.38, 0xd97706, w * 0.26, 0.65, d / 2 + 0.16);
+                group.position.set(x, 0, z);
+                worldGroup.add(group);
+                addSign(`📦 ${(labelText || 'GUDANG').toUpperCase()}`, x, 2.95, z, '#78350f', '#fcd34d', 3.2, 0.85);
             }
 
             // Indoor planters with low square planter and green foliage.
@@ -2926,6 +3157,10 @@
                 worldGroup.add(foliage);
             }
 
+            const smokingTiles = [];
+            const nonSmokingTiles = [];
+            const walkableTiles = tiles.filter(t => t.type === 'road' || t.type === 'entrance');
+
             // Render all layout tiles from Admin 3D Builder
             tiles.forEach(t => {
                 const p = worldPos(t);
@@ -2933,20 +3168,39 @@
                     // Rendered in entrance group above
                 } else if (t.type === 'dining_table') {
                     buildDiningTable(p.x, p.z);
+                } else if (t.type === 'smoking_area') {
+                    smokingTiles.push({ t, p });
+                    addBox(worldGroup, tileSize * 0.99, 0.045, tileSize * 0.99, 0xea580c, p.x, 0.022, p.z, { roughness: 0.6 });
+                    addBox(worldGroup, tileSize * 0.90, 0.065, tileSize * 0.90, isDark ? 0x7c2d12 : 0xfed7aa, p.x, 0.038, p.z, { roughness: 0.7 });
+                    buildDiningTable(p.x, p.z, 0xc2410c, 0x9a3412);
+                } else if (t.type === 'non_smoking_area') {
+                    nonSmokingTiles.push({ t, p });
+                    addBox(worldGroup, tileSize * 0.99, 0.045, tileSize * 0.99, 0x059669, p.x, 0.022, p.z, { roughness: 0.6 });
+                    addBox(worldGroup, tileSize * 0.90, 0.065, tileSize * 0.90, isDark ? 0x064e3b : 0xa7f3d0, p.x, 0.038, p.z, { roughness: 0.7 });
+                    buildDiningTable(p.x, p.z, 0x047857, 0x065f46);
                 } else if (t.type === 'stage') {
                     addBox(worldGroup, tileSize * 0.96, 0.45, tileSize * 0.92, 0xb9a2dc, p.x, 0.22, p.z);
                     if (t.label) addSign(t.label.toUpperCase(), p.x, 1.35, p.z, '#be185d', '#fbcfe8', 3.4, 0.85);
                 } else if (t.type === 'toilet') {
                     addBox(worldGroup, tileSize * 0.92, 2.5, tileSize * 0.92, 0xd6dce6, p.x, 1.25, p.z);
-                    addBox(worldGroup, tileSize * 0.66, 1.55, 0.08, 0x7e8ca1, p.x, 0.78, p.z + tileSize * 0.47);
-                    addSign((t.label || 'TOILET').toUpperCase(), p.x, 2.85, p.z, '#0e7490', '#a5f3fc', 3.0, 0.8);
+                    addBox(worldGroup, tileSize * 0.30, 1.6, 0.08, 0x0284c7, p.x - 0.42, 0.8, p.z + tileSize * 0.47);
+                    addBox(worldGroup, tileSize * 0.30, 1.6, 0.08, 0xdb2777, p.x + 0.42, 0.8, p.z + tileSize * 0.47);
+                    addSign(`🚻 ${(t.label || 'TOILET').toUpperCase()}`, p.x, 2.85, p.z, '#0e7490', '#a5f3fc', 3.0, 0.82);
                 } else if (t.type === 'wastafel') {
                     addBox(worldGroup, tileSize * 0.72, 1.0, tileSize * 0.72, 0xa7c6d8, p.x, 0.5, p.z);
                     addBox(worldGroup, tileSize * 0.8, 0.12, tileSize * 0.8, 0xe8f5fb, p.x, 1.05, p.z);
-                    addSign((t.label || 'WASTAFEL').toUpperCase(), p.x, 1.75, p.z, '#0369a1', '#bae6fd', 3.0, 0.8);
+                    addSign(`🚰 ${(t.label || 'WASTAFEL').toUpperCase()}`, p.x, 1.75, p.z, '#0369a1', '#bae6fd', 3.0, 0.8);
+                } else if (t.type === 'stairs') {
+                    build3DStairs(p.x, p.z, t.label);
+                } else if (t.type === 'elevator') {
+                    build3DElevator(p.x, p.z, t.label);
+                } else if (t.type === 'minimarket') {
+                    build3DMinimarket(p.x, p.z, t.label);
+                } else if (t.type === 'warehouse') {
+                    build3DWarehouse(p.x, p.z, t.label);
                 } else if (t.type === 'cashier') {
                     addBox(worldGroup, tileSize * 0.9, 1.3, tileSize * 0.9, 0x5b2bbd, p.x, 0.65, p.z);
-                    addSign((t.label || 'KASIR / INFO').toUpperCase(), p.x, 1.75, p.z, '#4f25a8', '#c4b5fd', 3.6, 0.95);
+                    addSign(`💳 ${(t.label || 'KASIR / INFO').toUpperCase()}`, p.x, 1.75, p.z, '#4f25a8', '#c4b5fd', 3.6, 0.95);
                 } else if (t.type === 'booth' || (t.type && t.type.startsWith('booth_'))) {
                     const code = (t.code || t.label || 'BOOTH').trim();
                     const slotFallback = mapData[code] || {};
@@ -3052,6 +3306,18 @@
                 }
             });
 
+            // Floating Zone Signs for Smoking & Non-Smoking Areas
+            if (smokingTiles.length > 0) {
+                const avgX = smokingTiles.reduce((s, item) => s + item.p.x, 0) / smokingTiles.length;
+                const avgZ = smokingTiles.reduce((s, item) => s + item.p.z, 0) / smokingTiles.length;
+                addSign('🚬 SMOKING AREA', avgX, 2.05, avgZ, '#c2410c', '#fde68a', 3.8, 0.92);
+            }
+            if (nonSmokingTiles.length > 0) {
+                const avgX = nonSmokingTiles.reduce((s, item) => s + item.p.x, 0) / nonSmokingTiles.length;
+                const avgZ = nonSmokingTiles.reduce((s, item) => s + item.p.z, 0) / nonSmokingTiles.length;
+                addSign('🚭 NON-SMOKING AREA', avgX, 2.05, avgZ, '#047857', '#6ee7b7', 4.1, 0.92);
+            }
+
             // Extra greenery on unoccupied decorative coordinates
             [
                 {x: 7, y: 4}, {x: 10, y: 6}, {x: 13, y: 6},
@@ -3065,6 +3331,9 @@
 
             // Title label floating above the center of the model.
             addSign('PAKUAN FOOD COURT', 0, 5.15, -1.5, '#4f25a8', '#d9c8ff', 5.2, 1.1);
+
+            // Spawn Animated Walking Visitors on Road & Entrance Tiles
+            spawnPublicWalkingPedestrians(worldGroup, walkableTiles, worldPos);
 
             if (current3DFilter !== 'all') {
                 const activeBtn = document.querySelector('.map-filter-btn.active');
@@ -3487,10 +3756,17 @@
         function animate(time) {
             requestAnimationFrame(animate);
 
+            const now = time || performance.now();
+            const dt = Math.min((now - publicLastFrameTime) / 1000, 0.1);
+            publicLastFrameTime = now;
+
             updateActiveTweens();
+            if (showPublicPedestrians && publicPedestrians.length > 0) {
+                updatePublicWalkingPedestrians(dt, now * 0.001);
+            }
             if (controls) controls.update();
 
-            const elapsedTime = (time || 0) * 0.003;
+            const elapsedTime = now * 0.003;
             floatingDiamonds.forEach((crystal, idx) => {
                 crystal.rotation.y = elapsedTime + idx;
                 crystal.position.y = 2.8 + Math.sin(elapsedTime * 2 + idx) * 0.2;
