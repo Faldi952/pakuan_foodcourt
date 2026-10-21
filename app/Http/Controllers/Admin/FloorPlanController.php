@@ -16,28 +16,52 @@ class FloorPlanController extends Controller
         return storage_path('app/floor_plan_layout.json');
     }
 
-    private function getStoredFloorPlan()
+    private function getStoredFloorPlan(): array
     {
+        $dbPlan = null;
+        $dbUpdatedAt = 0;
+
         try {
             $plan = FloorPlan::first();
-            if ($plan && !empty($plan->layout_data)) {
-                return [
+            if ($plan && !empty($plan->layout_data) && is_array($plan->layout_data)) {
+                $dbPlan = [
                     'name' => $plan->name ?? 'Denah Utama Pakuan Food Court',
-                    'grid_width' => $plan->grid_width ?? 24,
-                    'grid_height' => $plan->grid_height ?? 16,
+                    'grid_width' => (int) ($plan->grid_width ?? 24),
+                    'grid_height' => (int) ($plan->grid_height ?? 16),
                     'layout_data' => $plan->layout_data,
+                    'updated_at' => $plan->updated_at ? $plan->updated_at->timestamp : 0,
                 ];
+                $dbUpdatedAt = $dbPlan['updated_at'];
             }
         } catch (\Throwable $e) {
             // Fallback to file storage
         }
 
+        $filePlan = null;
+        $fileUpdatedAt = 0;
         $filePath = $this->getStorageFilePath();
         if (file_exists($filePath)) {
             $data = json_decode(file_get_contents($filePath), true);
             if (is_array($data) && !empty($data['layout_data'])) {
-                return $data;
+                $fileUpdatedAt = (int) ($data['updated_at'] ?? @filemtime($filePath) ?: 0);
+                $filePlan = [
+                    'name' => $data['name'] ?? 'Denah Utama Pakuan Food Court',
+                    'grid_width' => (int) ($data['grid_width'] ?? 24),
+                    'grid_height' => (int) ($data['grid_height'] ?? 16),
+                    'layout_data' => $data['layout_data'],
+                    'updated_at' => $fileUpdatedAt,
+                ];
             }
+        }
+
+        if ($filePlan && $dbPlan) {
+            return ($fileUpdatedAt >= $dbUpdatedAt) ? $filePlan : $dbPlan;
+        }
+        if ($filePlan) {
+            return $filePlan;
+        }
+        if ($dbPlan) {
+            return $dbPlan;
         }
 
         // Return default generated blueprint
@@ -46,14 +70,17 @@ class FloorPlanController extends Controller
             'grid_width' => 24,
             'grid_height' => 16,
             'layout_data' => $this->generateDefaultLayout(),
+            'updated_at' => time(),
         ];
         @file_put_contents($filePath, json_encode($default, JSON_PRETTY_PRINT));
         return $default;
     }
 
-    private function saveStoredFloorPlan(array $data)
+    private function saveStoredFloorPlan(array $data): void
     {
-        // 1. Save to JSON file as fallback
+        $data['updated_at'] = time();
+
+        // 1. Save to JSON file as primary reliable storage
         $filePath = $this->getStorageFilePath();
         @file_put_contents($filePath, json_encode($data, JSON_PRETTY_PRINT));
 
@@ -61,8 +88,8 @@ class FloorPlanController extends Controller
         try {
             $floorPlan = FloorPlan::first() ?? new FloorPlan();
             $floorPlan->name = $data['name'] ?? 'Denah Utama Pakuan Food Court';
-            $floorPlan->grid_width = $data['grid_width'] ?? 24;
-            $floorPlan->grid_height = $data['grid_height'] ?? 16;
+            $floorPlan->grid_width = (int) ($data['grid_width'] ?? 24);
+            $floorPlan->grid_height = (int) ($data['grid_height'] ?? 16);
             $floorPlan->layout_data = $data['layout_data'];
             $floorPlan->is_active = true;
             $floorPlan->save();
@@ -72,18 +99,119 @@ class FloorPlanController extends Controller
     }
 
     /**
+     * Ambil denah beserta status real-time yang tersinkronisasi antara 3D Builder & Database Tenant
+     */
+    public function getSynchronizedFloorPlan(): array
+    {
+        $plan = $this->getStoredFloorPlan();
+        $layoutData = $plan['layout_data'] ?? $this->generateDefaultLayout();
+        $gridWidth = (int) ($plan['grid_width'] ?? 24);
+        $gridHeight = (int) ($plan['grid_height'] ?? 16);
+
+        try {
+            $jenisTenants = JenisTenant::all()->keyBy('kode_tenant');
+            $activeTenantsRaw = TenantMasuk::whereDoesntHave('tenantKeluar')->get();
+            $activeTenants = collect();
+            foreach ($activeTenantsRaw as $t) {
+                $normKey = strtoupper(preg_replace('/\s+/', ' ', trim($t->kode_tenant)));
+                $activeTenants->put($normKey, $t);
+                $noSpaceKey = strtoupper(preg_replace('/\s+/', '', trim($t->kode_tenant)));
+                $activeTenants->put($noSpaceKey, $t);
+            }
+        } catch (\Throwable $e) {
+            $jenisTenants = collect([]);
+            $activeTenants = collect([]);
+        }
+
+        if (is_array($layoutData)) {
+            foreach ($layoutData as &$tile) {
+                if (!isset($tile['type'])) {
+                    continue;
+                }
+
+                $isBooth = in_array($tile['type'], ['booth', 'booth_small', 'booth_medium', 'booth_large']);
+                if ($isBooth) {
+                    $code = trim($tile['code'] ?? $tile['label'] ?? '');
+                    $tile['code'] = $code;
+                    $tile['label'] = $code;
+
+                    // Normalize booth_type
+                    $boothType = $tile['booth_type'] ?? null;
+                    if ($tile['type'] === 'booth_small' || $boothType === 'small' || stripos($code, 'TK') === 0) {
+                        $boothType = 'small';
+                    } elseif ($tile['type'] === 'booth_medium' || $boothType === 'medium' || stripos($code, 'TS') === 0) {
+                        $boothType = 'medium';
+                    } elseif ($tile['type'] === 'booth_large' || $boothType === 'large' || stripos($code, 'TB') === 0) {
+                        $boothType = 'large';
+                    } else {
+                        $boothType = $boothType ?: 'small';
+                    }
+                    $tile['type'] = 'booth';
+                    $tile['booth_type'] = $boothType;
+
+                    $normCode = strtoupper(preg_replace('/\s+/', ' ', $code));
+                    $noSpaceCode = strtoupper(preg_replace('/\s+/', '', $code));
+                    $tenant = $activeTenants->get($normCode) ?? $activeTenants->get($noSpaceCode);
+
+                    $prefix = explode(' ', $normCode)[0] ?? substr($noSpaceCode, 0, 2);
+                    $jt = $jenisTenants->get($prefix);
+
+                    if (empty($tile['size'])) {
+                        $tile['size'] = $boothType === 'large' ? '3 x 3 m' : ($boothType === 'medium' ? '2.5 x 2.5 m' : '2 x 2 m');
+                    }
+                    if (empty($tile['price']) && $jt) {
+                        $tile['price'] = $jt->harga_sewa ?? 0;
+                    }
+                    $tile['area_name'] = $tile['area_name'] ?? ($jt ? $jt->jenis_tenant : ($boothType === 'large' ? 'Tenant Besar' : ($boothType === 'medium' ? 'Tenant Sedang' : 'Tenant Kecil')));
+
+                    if ($tenant) {
+                        $tile['status'] = 'Terisi';
+                        $tile['is_db_occupied'] = true;
+                        $tile['tenant_id'] = $tenant->id;
+                        $tile['tenant_name'] = $tenant->nama_tenant;
+                        $tile['tenant_photo'] = $tenant->foto_tenant_path;
+                        $tile['owner_name'] = $tenant->nama_pemilik;
+                        $tile['is_open'] = (bool) $tenant->getRawOriginal('is_open');
+                    } else {
+                        $tile['is_db_occupied'] = false;
+                        // Respect manual status set in Admin 3D Builder if present, otherwise default to Kosong
+                        $savedStatus = $tile['manual_status'] ?? ($tile['status'] ?? 'Kosong');
+                        $tile['status'] = ($savedStatus === 'Terisi') ? 'Terisi' : 'Kosong';
+                        $tile['tenant_id'] = null;
+                        $tile['tenant_name'] = $tile['custom_tenant_name'] ?? null;
+                        $tile['tenant_photo'] = null;
+                    }
+                }
+            }
+            unset($tile);
+        }
+
+        return [
+            'name' => $plan['name'] ?? 'Denah Utama Pakuan Food Court',
+            'grid_width' => $gridWidth,
+            'grid_height' => $gridHeight,
+            'layout_data' => $layoutData,
+            'tiles' => $layoutData,
+            'updated_at' => $plan['updated_at'] ?? time(),
+        ];
+    }
+
+    /**
      * Tampilkan halaman 2D Grid Builder Denah di Admin
      */
     public function index()
     {
-        $floorPlan = (object) $this->getStoredFloorPlan();
+        $syncedPlan = $this->getSynchronizedFloorPlan();
+        $floorPlan = (object) $syncedPlan;
 
         // Ambil data jenis tenant & tenant aktif untuk referensi slot
         try {
             $jenisTenants = JenisTenant::all();
             $activeTenants = TenantMasuk::whereDoesntHave('tenantKeluar')
                 ->get()
-                ->keyBy('kode_tenant');
+                ->keyBy(function ($item) {
+                    return strtoupper(preg_replace('/\s+/', ' ', trim($item->kode_tenant)));
+                });
         } catch (\Throwable $e) {
             $jenisTenants = collect([]);
             $activeTenants = collect([]);
@@ -93,7 +221,7 @@ class FloorPlanController extends Controller
         $allOfficialSlots = [];
         foreach ($jenisTenants as $jt) {
             for ($i = 1; $i <= $jt->jumlah_tenant; $i++) {
-                $code = $jt->kode_tenant . ' ' . str_pad($i, 2, '0', STR_PAD_LEFT);
+                $code = strtoupper(trim($jt->kode_tenant)) . ' ' . str_pad($i, 2, '0', STR_PAD_LEFT);
                 $isOccupied = $activeTenants->has($code);
                 $tenant = $isOccupied ? $activeTenants->get($code) : null;
 
@@ -134,23 +262,35 @@ class FloorPlanController extends Controller
             'name' => 'nullable|string|max:255',
         ]);
 
+        $rawTiles = $request->input('layout_data', []);
+        foreach ($rawTiles as &$tile) {
+            if (isset($tile['type']) && in_array($tile['type'], ['booth', 'booth_small', 'booth_medium', 'booth_large'])) {
+                if (isset($tile['status'])) {
+                    $tile['manual_status'] = $tile['status'];
+                }
+            }
+        }
+        unset($tile);
+
         $data = [
             'name' => $request->input('name', 'Denah Utama Pakuan Food Court'),
             'grid_width' => (int) $request->input('grid_width', 24),
             'grid_height' => (int) $request->input('grid_height', 16),
-            'layout_data' => $request->input('layout_data'),
+            'layout_data' => $rawTiles,
         ];
 
         $this->saveStoredFloorPlan($data);
 
-        // Clear cache info sewa
+        // Clear cache info sewa & floor plan
         Cache::forget('landing.floor_plan');
         Cache::forget('landing.info_sewa');
 
+        $synced = $this->getSynchronizedFloorPlan();
+
         return response()->json([
             'success' => true,
-            'message' => 'Denah Food Court berhasil disimpan!',
-            'floor_plan' => $data,
+            'message' => 'Denah Food Court berhasil disimpan dan disinkronkan ke halaman publik!',
+            'floor_plan' => $synced,
         ]);
     }
 
@@ -173,10 +313,12 @@ class FloorPlanController extends Controller
         Cache::forget('landing.floor_plan');
         Cache::forget('landing.info_sewa');
 
+        $synced = $this->getSynchronizedFloorPlan();
+
         return response()->json([
             'success' => true,
             'message' => 'Denah berhasil di-reset ke tata letak default Pakuan Food Court!',
-            'floor_plan' => $data,
+            'floor_plan' => $synced,
         ]);
     }
 
@@ -185,54 +327,14 @@ class FloorPlanController extends Controller
      */
     public function getLiveLayout()
     {
-        $plan = $this->getStoredFloorPlan();
-        $layoutData = $plan['layout_data'] ?? $this->generateDefaultLayout();
-        $gridWidth = $plan['grid_width'] ?? 24;
-        $gridHeight = $plan['grid_height'] ?? 16;
-
-        // Ambil data database terkini
-        try {
-            $jenisTenants = JenisTenant::all()->keyBy('kode_tenant');
-            $activeTenants = TenantMasuk::whereDoesntHave('tenantKeluar')
-                ->get()
-                ->keyBy('kode_tenant');
-        } catch (\Throwable $e) {
-            $jenisTenants = collect([]);
-            $activeTenants = collect([]);
-        }
-
-        // Sinkronisasi status tiap booth
-        if (is_array($layoutData)) {
-            foreach ($layoutData as &$tile) {
-                if (isset($tile['type']) && in_array($tile['type'], ['booth', 'booth_small', 'booth_medium', 'booth_large']) && !empty($tile['code'])) {
-                    $code = trim($tile['code']);
-                    $isOccupied = $activeTenants->has($code);
-                    $tenant = $isOccupied ? $activeTenants->get($code) : null;
-                    
-                    $tile['status'] = $isOccupied ? 'Terisi' : 'Kosong';
-                    if ($tenant) {
-                        $tile['tenant_name'] = $tenant->nama_tenant;
-                        $tile['tenant_photo'] = $tenant->foto_tenant_path;
-                        $tile['owner_name'] = $tenant->nama_pemilik;
-                        $tile['is_open'] = (bool) $tenant->getRawOriginal('is_open');
-                    } else {
-                        $tile['tenant_name'] = null;
-                        $tile['tenant_photo'] = null;
-                    }
-
-                    // Tentukan harga jika belum ada
-                    $prefix = explode(' ', $code)[0] ?? '';
-                    if (isset($jenisTenants[$prefix]) && empty($tile['price'])) {
-                        $tile['price'] = $jenisTenants[$prefix]->harga_sewa;
-                    }
-                }
-            }
-        }
+        $synced = $this->getSynchronizedFloorPlan();
 
         return response()->json([
-            'grid_width' => $gridWidth,
-            'grid_height' => $gridHeight,
-            'tiles' => $layoutData,
+            'name' => $synced['name'],
+            'grid_width' => $synced['grid_width'],
+            'grid_height' => $synced['grid_height'],
+            'tiles' => $synced['tiles'],
+            'updated_at' => $synced['updated_at'],
         ]);
     }
 

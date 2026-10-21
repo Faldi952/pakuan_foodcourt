@@ -351,8 +351,13 @@
                 <input type="hidden" id="editTileY">
                 <input type="hidden" id="editTileType">
 
-                <!-- Pilih Slot Resmi -->
-                <div class="form-group-studio mb-3">
+                <!-- Info Sinkronisasi Tenant Aktif -->
+                <div id="dbOccupiedNotice" style="display: none; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.78rem; color: #6ee7b7;">
+                    <strong>🔗 Terhubung dengan Tenant Aktif:</strong> <span id="dbOccupiedTenantName"></span>
+                </div>
+
+                <!-- Pilih Slot Resmi (Khusus Booth) -->
+                <div class="form-group-studio mb-3" id="boothOfficialSlotGroup">
                     <label class="form-label-studio">Tautkan ke Master Slot Resmi Food Court:</label>
                     <select id="editSlotSelect" class="studio-input" onchange="handleOfficialSlotSelect(this.value)">
                         <option value="">-- Pilih / Tautkan Slot Resmi --</option>
@@ -364,7 +369,7 @@
                                 data-type="{{ $slot['type'] }}"
                                 data-status="{{ $slot['status'] }}"
                                 data-tenant="{{ $slot['tenant_name'] ?? '' }}">
-                                {{ $slot['code'] }} — {{ $slot['area_name'] }} ({{ $slot['size'] }}) [{{ $slot['status'] }}]
+                                {{ $slot['code'] }} — {{ $slot['area_name'] }} ({{ $slot['size'] }}) [{{ $slot['status'] }}{{ !empty($slot['tenant_name']) ? ' - ' . $slot['tenant_name'] : '' }}]
                             </option>
                         @endforeach
                     </select>
@@ -372,16 +377,16 @@
 
                 <div class="form-row-2 mb-3">
                     <div class="form-group-studio">
-                        <label class="form-label-studio">Kode Booth / Label *</label>
+                        <label class="form-label-studio" id="editTileCodeLabel">Kode Booth / Label *</label>
                         <input type="text" id="editTileCode" class="studio-input" placeholder="misal: TK 01" required>
                     </div>
-                    <div class="form-group-studio">
+                    <div class="form-group-studio" id="boothSizeGroup">
                         <label class="form-label-studio">Dimensi Ukuran</label>
                         <input type="text" id="editTileSize" class="studio-input" placeholder="misal: 2 x 2 m">
                     </div>
                 </div>
 
-                <div class="form-row-2 mb-3">
+                <div class="form-row-2 mb-3" id="boothMetaGroup">
                     <div class="form-group-studio">
                         <label class="form-label-studio">Harga Sewa (Rp/bulan)</label>
                         <input type="number" id="editTilePrice" class="studio-input" placeholder="2000000">
@@ -1606,6 +1611,8 @@
         let label = tile.code || tile.label || '';
         let typeName = 'Objek';
 
+        const bType = tile.booth_type || (tile.type === 'booth_medium' ? 'medium' : (tile.type === 'booth_large' ? 'large' : 'small'));
+
         switch (tile.type) {
             case 'road':
                 cell.classList.add('tile-road');
@@ -1620,19 +1627,22 @@
                 break;
             case 'booth':
             case 'booth_small':
-                cell.classList.add('tile-booth-small');
-                icon = '🏪';
-                typeName = `Booth TK (${label})`;
-                break;
             case 'booth_medium':
-                cell.classList.add('tile-booth-medium');
-                icon = '🏪';
-                typeName = `Booth TS (${label})`;
-                break;
             case 'booth_large':
-                cell.classList.add('tile-booth-large');
                 icon = '🏪';
-                typeName = `Booth TB (${label})`;
+                if (bType === 'large' || label.toUpperCase().startsWith('TB')) {
+                    cell.classList.add('tile-booth-large');
+                    typeName = `Booth TB (${label})`;
+                } else if (bType === 'medium' || label.toUpperCase().startsWith('TS')) {
+                    cell.classList.add('tile-booth-medium');
+                    typeName = `Booth TS (${label})`;
+                } else {
+                    cell.classList.add('tile-booth-small');
+                    typeName = `Booth TK (${label})`;
+                }
+                if (tile.tenant_name) {
+                    typeName += ` — ${tile.tenant_name}`;
+                }
                 break;
             case 'dining_table':
                 cell.classList.add('tile-dining_table');
@@ -1732,17 +1742,17 @@
         } else if (currentTool === 'road') {
             newTile.label = 'Jalan';
         } else if (currentTool === 'entrance') {
-            newTile.label = 'Pintu Masuk';
+            newTile.label = 'Pintu Masuk Utama';
         } else if (currentTool === 'dining_table') {
-            newTile.label = 'Meja';
+            newTile.label = 'Meja Pengunjung';
         } else if (currentTool === 'stage') {
-            newTile.label = 'Panggung';
+            newTile.label = 'Panggung / Live Acoustic';
         } else if (currentTool === 'toilet') {
             newTile.label = 'Toilet';
         } else if (currentTool === 'wastafel') {
-            newTile.label = 'Wastafel';
+            newTile.label = 'Wastafel & Cuci Tangan';
         } else if (currentTool === 'cashier') {
-            newTile.label = 'Kasir';
+            newTile.label = 'Pos Informasi / Kasir';
         }
 
         if (existingIndex !== -1) {
@@ -1777,6 +1787,8 @@
         const tile = tilesData.find(t => t.x === x && t.y === y);
         if (!tile) return;
 
+        const isBooth = tile.type && tile.type.startsWith('booth');
+
         document.getElementById('editTileX').value = x;
         document.getElementById('editTileY').value = y;
         document.getElementById('editTileType').value = tile.type;
@@ -1787,6 +1799,22 @@
         document.getElementById('editTileDesc').value = tile.desc || '';
 
         document.getElementById('modalTileCoords').textContent = `Koordinat Petak (${x}, ${y})`;
+        document.getElementById('modalTileHeading').textContent = isBooth ? 'Pengaturan Petak Booth' : 'Pengaturan Petak Fasilitas';
+        document.getElementById('editTileCodeLabel').textContent = isBooth ? 'Kode Booth / Label *' : 'Label Objek *';
+
+        document.getElementById('boothOfficialSlotGroup').style.display = isBooth ? 'flex' : 'none';
+        document.getElementById('boothSizeGroup').style.display = isBooth ? 'flex' : 'none';
+        document.getElementById('boothMetaGroup').style.display = isBooth ? 'grid' : 'none';
+
+        const dbNotice = document.getElementById('dbOccupiedNotice');
+        const dbTenantName = document.getElementById('dbOccupiedTenantName');
+        if (isBooth && tile.tenant_name) {
+            dbNotice.style.display = 'block';
+            dbTenantName.textContent = tile.tenant_name;
+        } else {
+            dbNotice.style.display = 'none';
+            dbTenantName.textContent = '';
+        }
 
         // Match with select
         const select = document.getElementById('editSlotSelect');
@@ -1811,6 +1839,15 @@
         document.getElementById('editTileSize').value = selectedOpt.dataset.size || '2 x 2 m';
         document.getElementById('editTilePrice').value = selectedOpt.dataset.price || '0';
         document.getElementById('editTileStatus').value = selectedOpt.dataset.status || 'Kosong';
+
+        const dbNotice = document.getElementById('dbOccupiedNotice');
+        const dbTenantName = document.getElementById('dbOccupiedTenantName');
+        if (selectedOpt.dataset.tenant) {
+            dbNotice.style.display = 'block';
+            dbTenantName.textContent = selectedOpt.dataset.tenant;
+        } else {
+            dbNotice.style.display = 'none';
+        }
     }
 
     function applyTileEdit(e) {
@@ -1820,17 +1857,34 @@
         const tileIndex = tilesData.findIndex(t => t.x === x && t.y === y);
 
         if (tileIndex !== -1) {
-            tilesData[tileIndex].code = document.getElementById('editTileCode').value.trim();
-            tilesData[tileIndex].label = tilesData[tileIndex].code;
-            tilesData[tileIndex].size = document.getElementById('editTileSize').value.trim();
-            tilesData[tileIndex].price = parseFloat(document.getElementById('editTilePrice').value) || 0;
-            tilesData[tileIndex].status = document.getElementById('editTileStatus').value;
-            tilesData[tileIndex].desc = document.getElementById('editTileDesc').value.trim();
+            const tile = tilesData[tileIndex];
+            const isBooth = tile.type && tile.type.startsWith('booth');
+            const newCode = document.getElementById('editTileCode').value.trim();
+
+            if (isBooth) {
+                tile.code = newCode;
+                tile.label = newCode;
+                tile.size = document.getElementById('editTileSize').value.trim();
+                tile.price = parseFloat(document.getElementById('editTilePrice').value) || 0;
+                tile.status = document.getElementById('editTileStatus').value;
+                tile.manual_status = tile.status;
+
+                if (newCode.toUpperCase().startsWith('TB')) {
+                    tile.booth_type = 'large';
+                } else if (newCode.toUpperCase().startsWith('TS')) {
+                    tile.booth_type = 'medium';
+                } else if (newCode.toUpperCase().startsWith('TK')) {
+                    tile.booth_type = 'small';
+                }
+            } else {
+                tile.label = newCode;
+            }
+            tile.desc = document.getElementById('editTileDesc').value.trim();
 
             // Re-render that specific cell
             const cell = document.querySelector(`.grid-tile[data-x="${x}"][data-y="${y}"]`);
             if (cell) {
-                applyTileStyle(cell, tilesData[tileIndex]);
+                applyTileStyle(cell, tile);
             }
         }
 
@@ -1945,6 +1999,10 @@
             saveTxt.textContent = origText;
             saveBtn.style.opacity = '1';
             if (data.success) {
+                if (data.floor_plan && Array.isArray(data.floor_plan.tiles)) {
+                    tilesData = data.floor_plan.tiles;
+                    renderGrid();
+                }
                 showToast(data.message || 'Denah berhasil disimpan!');
             }
         })
@@ -1974,7 +2032,7 @@
             if (data.success) {
                 gridCols = data.floor_plan.grid_width || 24;
                 gridRows = data.floor_plan.grid_height || 16;
-                tilesData = data.floor_plan.layout_data || [];
+                tilesData = data.floor_plan.tiles || data.floor_plan.layout_data || [];
                 
                 // update select
                 const sel = document.getElementById('gridSizeSelect');
@@ -1992,10 +2050,48 @@
     }
 
     // =========================================================================
-    // 🌐 ADMIN THREE.JS 3D LIVE PREVIEW (Native Standalone Modal)
+    // 🌐 ADMIN THREE.JS 3D LIVE PREVIEW (100% SYNCED WITH LANDING 3D ENGINE)
     // =========================================================================
     let adminScene, adminCamera, adminRenderer, adminControls;
     let adminAnimationId = null;
+    const adminTextSpriteCache = {};
+
+    function createAdminTextSprite(text, textColor, bgColor, borderColor) {
+        const cacheKey = `${text}_${textColor}_${bgColor}_${borderColor}`;
+        if (adminTextSpriteCache[cacheKey]) {
+            return new THREE.Sprite(adminTextSpriteCache[cacheKey].clone());
+        }
+
+        const cv = document.createElement('canvas');
+        cv.width = 256;
+        cv.height = 64;
+        const ctx = cv.getContext('2d', { alpha: true });
+
+        ctx.fillStyle = bgColor || '#1e293b';
+        ctx.beginPath();
+        if (ctx.roundRect) {
+            ctx.roundRect(4, 4, 248, 56, 12);
+        } else {
+            ctx.rect(4, 4, 248, 56);
+        }
+        ctx.fill();
+
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = borderColor || '#ffffff';
+        ctx.stroke();
+
+        ctx.fillStyle = textColor || '#ffffff';
+        ctx.font = 'bold 20px "Inter", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, 128, 32);
+
+        const texture = new THREE.CanvasTexture(cv);
+        texture.minFilter = THREE.LinearFilter;
+        const spriteMat = new THREE.SpriteMaterial({ map: texture, transparent: true });
+        adminTextSpriteCache[cacheKey] = spriteMat;
+        return new THREE.Sprite(spriteMat);
+    }
 
     function open3DPreviewModal() {
         const modal = document.getElementById('live3DPreviewModal');
@@ -2003,7 +2099,7 @@
 
         setTimeout(() => {
             initAdmin3DScene();
-        }, 150);
+        }, 120);
     }
 
     function close3DPreviewModal() {
@@ -2022,14 +2118,14 @@
 
         if (adminAnimationId) cancelAnimationFrame(adminAnimationId);
 
-        // 1. Scene
+        // 1. Scene (matching Landing 3D architectural palette)
         adminScene = new THREE.Scene();
-        adminScene.background = new THREE.Color(0x0a0f1d);
-        adminScene.fog = new THREE.FogExp2(0x0a0f1d, 0.015);
+        adminScene.background = new THREE.Color(0xf0edf7);
+        adminScene.fog = new THREE.Fog(0xf0edf7, 95, 190);
 
         // 2. Camera
-        adminCamera = new THREE.PerspectiveCamera(45, width / height, 0.5, 500);
-        adminCamera.position.set(0, 34, 40);
+        adminCamera = new THREE.PerspectiveCamera(40, width / height, 0.5, 600);
+        adminCamera.position.set(0, 38, 48);
 
         // 3. Renderer
         adminRenderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
@@ -2044,6 +2140,9 @@
             adminControls.enableDamping = true;
             adminControls.dampingFactor = 0.08;
             adminControls.maxPolarAngle = Math.PI / 2.05;
+            adminControls.minDistance = 10;
+            adminControls.maxDistance = 140;
+            adminControls.target.set(0, 0, 0);
         }
 
         // 5. Lights
@@ -2051,16 +2150,16 @@
         adminScene.add(ambientLight);
 
         const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
-        dirLight.position.set(20, 40, 20);
+        dirLight.position.set(25, 45, 25);
         dirLight.castShadow = true;
         adminScene.add(dirLight);
 
-        const purpleGlow = new THREE.PointLight(0x6c47ff, 2, 60);
-        purpleGlow.position.set(-15, 12, -10);
+        const purpleGlow = new THREE.PointLight(0x6c47ff, 2, 70);
+        purpleGlow.position.set(-20, 15, -15);
         adminScene.add(purpleGlow);
 
-        const cyanGlow = new THREE.PointLight(0x00d8ff, 1.5, 60);
-        cyanGlow.position.set(15, 12, 10);
+        const cyanGlow = new THREE.PointLight(0x00d8ff, 1.8, 70);
+        cyanGlow.position.set(20, 15, 15);
         adminScene.add(cyanGlow);
 
         // 6. Build 3D World from tilesData
@@ -2076,102 +2175,180 @@
     }
 
     function build3DWorldFromTiles(scene) {
-        const tileSize = 2.0;
+        const tileSize = 2.4;
         const offsetX = (gridCols * tileSize) / 2;
         const offsetZ = (gridRows * tileSize) / 2;
+        const worldW = gridCols * tileSize;
+        const worldD = gridRows * tileSize;
 
-        // Ground Floor Base
-        const floorGeo = new THREE.PlaneGeometry(gridCols * tileSize + 8, gridRows * tileSize + 8);
-        const floorMat = new THREE.MeshStandardMaterial({
-            color: 0x111827,
-            roughness: 0.8,
-            metalness: 0.2
+        const mat = (color, roughness = 0.78, metalness = 0) =>
+            new THREE.MeshStandardMaterial({ color, roughness, metalness });
+        const addBox = (parent, w, h, d, color, x, y, z, opts = {}) => {
+            const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(color, opts.roughness ?? 0.78, opts.metalness ?? 0));
+            mesh.position.set(x, y, z);
+            mesh.castShadow = opts.castShadow !== false;
+            mesh.receiveShadow = true;
+            parent.add(mesh);
+            return mesh;
+        };
+        const worldPos = (t) => ({
+            x: (t.x * tileSize) - offsetX + (tileSize / 2),
+            z: (t.y * tileSize) - offsetZ + (tileSize / 2)
         });
-        const floor = new THREE.Mesh(floorGeo, floorMat);
-        floor.rotation.x = -Math.PI / 2;
-        floor.position.y = -0.05;
-        floor.receiveShadow = true;
-        scene.add(floor);
+        const addSign = (text, x, y, z, bg, border = '#ffffff', scaleX = 4.2, scaleY = 1.05) => {
+            const sign = createAdminTextSprite(text, '#ffffff', bg, border);
+            sign.position.set(x, y, z);
+            sign.scale.set(scaleX, scaleY, 1);
+            scene.add(sign);
+            return sign;
+        };
 
-        // Grid lines helper
-        const gridHelper = new THREE.GridHelper(gridCols * tileSize + 4, gridCols, 0x334155, 0x1e293b);
-        gridHelper.position.y = 0;
-        scene.add(gridHelper);
+        // Platform & Base Floor
+        const base = addBox(scene, worldW + 3.2, 0.65, worldD + 3.2, 0x9da2ad, 0, -0.62, 0);
+        base.material.roughness = 0.65;
+        addBox(scene, worldW + 2.5, 0.18, worldD + 2.5, 0xe0dce8, 0, -0.22, 0);
+        addBox(scene, worldW, 0.12, worldD, 0xf5eddf, 0, -0.08, 0);
 
-        // Shared Geometries & Materials
-        const roadGeo = new THREE.BoxGeometry(tileSize * 0.96, 0.08, tileSize * 0.96);
-        const roadMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 });
+        const tileGrid = new THREE.GridHelper(worldW, gridCols, 0xd4c9b8, 0xe7ddcf);
+        tileGrid.position.y = 0.0;
+        tileGrid.scale.z = worldD / worldW;
+        scene.add(tileGrid);
 
-        const boothSmallGeo = new THREE.BoxGeometry(tileSize * 0.9, 1.6, tileSize * 0.9);
-        const boothMedGeo = new THREE.BoxGeometry(tileSize * 0.92, 1.8, tileSize * 0.92);
-        const boothLrgGeo = new THREE.BoxGeometry(tileSize * 0.95, 2.0, tileSize * 0.95);
+        // Cutaway walls
+        const wallH = 3.8;
+        const wallT = 0.32;
+        addBox(scene, worldW, wallH, wallT, 0xd6d4dc, 0, wallH / 2 - 0.02, -worldD / 2, { roughness: 0.9 });
+        addBox(scene, wallT, wallH, worldD, 0xd6d4dc, -worldW / 2, wallH / 2 - 0.02, 0, { roughness: 0.9 });
+        addBox(scene, wallT, wallH, worldD, 0xd6d4dc, worldW / 2, wallH / 2 - 0.02, 0, { roughness: 0.9 });
 
-        const tableGeo = new THREE.CylinderGeometry(0.55, 0.55, 0.6, 16);
-        const tableMat = new THREE.MeshStandardMaterial({ color: 0x713f12, roughness: 0.5 });
+        addBox(scene, worldW + 0.35, 0.18, wallT + 0.12, 0x777b8a, 0, wallH + 0.02, -worldD / 2, { roughness: 0.4 });
+        addBox(scene, wallT + 0.12, 0.18, worldD + 0.35, 0x777b8a, -worldW / 2, wallH + 0.02, 0, { roughness: 0.4 });
+        addBox(scene, wallT + 0.12, 0.18, worldD + 0.35, 0x777b8a, worldW / 2, wallH + 0.02, 0, { roughness: 0.4 });
 
-        const stageGeo = new THREE.BoxGeometry(tileSize * 0.96, 0.4, tileSize * 0.96);
-        const stageMat = new THREE.MeshStandardMaterial({ color: 0x831843, roughness: 0.4 });
+        function buildDiningTable(x, z, chairColor = 0x9b795a) {
+            const group = new THREE.Group();
+            addBox(group, 1.45, 0.14, 1.1, 0xb88757, 0, 0.88, 0, { roughness: 0.45 });
+            addBox(group, 0.13, 0.82, 0.13, 0x5b5149, 0, 0.42, 0);
+            const chairPositions = [[-1.0, 0], [1.0, 0], [0, -0.85], [0, 0.85]];
+            chairPositions.forEach(([cx, cz]) => {
+                addBox(group, 0.52, 0.13, 0.48, chairColor, cx, 0.43, cz);
+                addBox(group, 0.52, 0.46, 0.10, chairColor, cx, 0.68, cz + (cz >= 0 ? 0.2 : -0.2));
+            });
+            group.position.set(x, 0, z);
+            scene.add(group);
+        }
+
+        const routeMat = mat(0xe8dfd1, 0.9);
+        const entranceTiles = [];
+        const stageTiles = [];
 
         tilesData.forEach(t => {
-            const posX = (t.x * tileSize) - offsetX + (tileSize / 2);
-            const posZ = (t.y * tileSize) - offsetZ + (tileSize / 2);
-
+            const p = worldPos(t);
             if (t.type === 'road') {
-                const rMesh = new THREE.Mesh(roadGeo, roadMat);
-                rMesh.position.set(posX, 0.04, posZ);
-                rMesh.receiveShadow = true;
-                scene.add(rMesh);
+                const road = new THREE.Mesh(new THREE.BoxGeometry(tileSize * 0.98, 0.035, tileSize * 0.98), routeMat);
+                road.position.set(p.x, 0.015, p.z);
+                road.receiveShadow = true;
+                scene.add(road);
             } else if (t.type === 'entrance') {
-                const gateGeo = new THREE.BoxGeometry(tileSize * 0.95, 2.2, 0.3);
-                const gateMat = new THREE.MeshStandardMaterial({ color: 0x059669, roughness: 0.3, emissive: 0x059669, emissiveIntensity: 0.2 });
-                const gate = new THREE.Mesh(gateGeo, gateMat);
-                gate.position.set(posX, 1.1, posZ);
-                scene.add(gate);
+                entranceTiles.push({ t, p });
+                const gateFloor = new THREE.Mesh(new THREE.BoxGeometry(tileSize * 0.98, 0.05, tileSize * 0.98), mat(0xc8f5dd, 0.6));
+                gateFloor.position.set(p.x, 0.025, p.z);
+                scene.add(gateFloor);
             } else if (t.type === 'dining_table') {
-                const table = new THREE.Mesh(tableGeo, tableMat);
-                table.position.set(posX, 0.3, posZ);
-                table.castShadow = true;
-                scene.add(table);
+                buildDiningTable(p.x, p.z);
             } else if (t.type === 'stage') {
-                const stage = new THREE.Mesh(stageGeo, stageMat);
-                stage.position.set(posX, 0.2, posZ);
-                scene.add(stage);
+                stageTiles.push({ t, p });
+                addBox(scene, tileSize * 0.98, 0.42, tileSize * 0.95, 0xb9a2dc, p.x, 0.21, p.z);
+            } else if (t.type === 'toilet') {
+                addBox(scene, tileSize * 0.92, 2.5, tileSize * 0.92, 0xd6dce6, p.x, 1.25, p.z);
+                addBox(scene, tileSize * 0.66, 1.55, 0.08, 0x7e8ca1, p.x, 0.78, p.z + tileSize * 0.47);
+                addSign(t.label || 'TOILET', p.x, 2.85, p.z, '#0f766e', '#99f6e4', 2.8, 0.8);
+            } else if (t.type === 'wastafel') {
+                addBox(scene, tileSize * 0.72, 1.0, tileSize * 0.72, 0xa7c6d8, p.x, 0.5, p.z);
+                addBox(scene, tileSize * 0.8, 0.12, tileSize * 0.8, 0xe8f5fb, p.x, 1.05, p.z);
+                addSign(t.label || 'WASTAFEL', p.x, 1.65, p.z, '#0369a1', '#bae6fd', 2.8, 0.8);
+            } else if (t.type === 'cashier') {
+                addBox(scene, tileSize * 0.9, 1.3, tileSize * 0.9, 0x5b2bbd, p.x, 0.65, p.z);
+                addSign(t.label || 'KASIR / INFO', p.x, 1.75, p.z, '#4f25a8', '#c4b5fd', 3.6, 0.95);
             } else if (t.type === 'booth' || t.type.startsWith('booth_')) {
-                // Booth Stall 3D
-                let geo = boothSmallGeo;
-                let bColor = 0x0284c7; // default small
-                if (t.booth_type === 'medium' || t.type === 'booth_medium') {
-                    geo = boothMedGeo;
-                    bColor = 0x6c47ff;
-                } else if (t.booth_type === 'large' || t.type === 'booth_large') {
-                    geo = boothLrgGeo;
-                    bColor = 0xf59e0b;
+                const code = (t.code || t.label || 'BOOTH').trim();
+                const isAvail = (t.status || 'Kosong') === 'Kosong';
+                let width = tileSize * 0.92, depth = tileSize * 0.92, height = 1.8;
+                let theme = 0x7041c9;
+                if (t.booth_type === 'medium' || t.type === 'booth_medium' || code.toUpperCase().startsWith('TS')) {
+                    width = tileSize * 0.94; depth = tileSize * 0.94; height = 2.0; theme = 0x6540b5;
+                } else if (t.booth_type === 'large' || t.type === 'booth_large' || code.toUpperCase().startsWith('TB')) {
+                    width = tileSize * 0.96; depth = tileSize * 0.96; height = 2.2; theme = 0x9a6a28;
                 }
 
-                // Available Booth gets Green Glowing Neon
-                const isAvail = (t.status === 'Kosong');
-                const bMat = new THREE.MeshStandardMaterial({
-                    color: isAvail ? 0x10b981 : bColor,
-                    emissive: isAvail ? 0x059669 : 0x000000,
-                    emissiveIntensity: isAvail ? 0.4 : 0,
-                    roughness: 0.3
-                });
+                const boothGroup = new THREE.Group();
+                const body = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), mat(isAvail ? 0x16835c : theme, 0.55));
+                body.position.y = height / 2;
+                body.castShadow = true; body.receiveShadow = true;
+                boothGroup.add(body);
 
-                const stall = new THREE.Mesh(geo, bMat);
-                stall.position.set(posX, geo.parameters.height / 2, posZ);
-                stall.castShadow = true;
-                stall.receiveShadow = true;
-                scene.add(stall);
+                const frontPanel = new THREE.Mesh(
+                    new THREE.BoxGeometry(width * 0.78, height * 0.38, 0.07),
+                    mat(isAvail ? 0xc8f5dd : 0xf4e5cc, 0.45)
+                );
+                frontPanel.position.set(0, height * 0.38, depth / 2 + 0.04);
+                boothGroup.add(frontPanel);
 
-                // Canopy Roof on top
-                const roofGeo = new THREE.ConeGeometry(tileSize * 0.7, 0.5, 4);
-                const roofMat = new THREE.MeshStandardMaterial({ color: isAvail ? 0x047857 : 0x1e293b });
-                const roof = new THREE.Mesh(roofGeo, roofMat);
-                roof.rotation.y = Math.PI / 4;
-                roof.position.set(posX, geo.parameters.height + 0.25, posZ);
-                scene.add(roof);
+                const top = new THREE.Mesh(
+                    new THREE.BoxGeometry(width * 1.06, 0.15, depth * 1.06),
+                    mat(0x5c4436, 0.32)
+                );
+                top.position.y = height + 0.07;
+                top.castShadow = true;
+                boothGroup.add(top);
+
+                const backboard = new THREE.Mesh(
+                    new THREE.BoxGeometry(width * 0.88, 0.55, 0.12),
+                    mat(isAvail ? 0x128257 : 0x342744, 0.4)
+                );
+                backboard.position.set(0, height + 0.52, -depth * 0.34);
+                boothGroup.add(backboard);
+
+                const signText = isAvail ? `${code} • KOSONG` : (t.tenant_name ? `${code} • ${t.tenant_name.substring(0, 12)}` : `${code} • TERISI`);
+                const sign = createAdminTextSprite(signText, '#ffffff',
+                    isAvail ? '#078451' : '#5426a8', isAvail ? '#a7f3d0' : '#d9c8ff');
+                sign.position.set(0, height + 0.55, depth * 0.34);
+                sign.scale.set(3.3, 0.9, 1);
+                boothGroup.add(sign);
+
+                if (isAvail) {
+                    const beacon = new THREE.Mesh(
+                        new THREE.SphereGeometry(0.22, 12, 10),
+                        new THREE.MeshStandardMaterial({ color: 0x20c783, emissive: 0x0c9f62, emissiveIntensity: 0.65 })
+                    );
+                    beacon.position.set(width * 0.38, height + 0.72, depth * 0.35);
+                    boothGroup.add(beacon);
+                }
+
+                boothGroup.position.set(p.x, 0, p.z);
+                scene.add(boothGroup);
             }
         });
+
+        // Render Entrance Gate at dynamic position from Admin Builder entrance tiles
+        if (entranceTiles.length > 0) {
+            const avgX = entranceTiles.reduce((s, item) => s + item.p.x, 0) / entranceTiles.length;
+            const maxZ = Math.max(...entranceTiles.map(item => item.p.z)) + tileSize * 0.45;
+            const gateSpan = Math.max(4.8, entranceTiles.length * tileSize);
+            addBox(scene, 0.28, 2.6, 0.28, 0x777b8a, avgX - gateSpan / 2, 1.3, maxZ);
+            addBox(scene, 0.28, 2.6, 0.28, 0x777b8a, avgX + gateSpan / 2, 1.3, maxZ);
+            addBox(scene, gateSpan + 0.3, 0.25, 0.28, 0x5b2bbd, avgX, 2.55, maxZ);
+            addSign(entranceTiles[0].t.label || 'PINTU MASUK UTAMA', avgX, 3.35, maxZ, '#4f25a8', '#c4b5fd', 5.6, 1.15);
+        }
+
+        // Render Stage Sign at dynamic position from Admin Builder stage tiles
+        if (stageTiles.length > 0) {
+            const avgX = stageTiles.reduce((s, item) => s + item.p.x, 0) / stageTiles.length;
+            const avgZ = stageTiles.reduce((s, item) => s + item.p.z, 0) / stageTiles.length;
+            addSign(stageTiles[0].t.label || 'PANGGUNG LIVE', avgX, 1.35, avgZ, '#9d174d', '#fbcfe8', 4.2, 1.0);
+        }
+
+        addSign('PAKUAN FOOD COURT', 0, 5.15, -1.5, '#4f25a8', '#d9c8ff', 5.2, 1.1);
     }
 
     function setAdmin3DCamera(viewType, btnEl) {
@@ -2181,11 +2358,11 @@
         }
         if (!adminCamera || !adminControls) return;
         if (viewType === 'iso') {
-            adminCamera.position.set(0, 34, 40);
+            adminCamera.position.set(0, 38, 48);
         } else if (viewType === 'top') {
-            adminCamera.position.set(0, 52, 0.1);
+            adminCamera.position.set(0.01, 65, 0.01);
         } else if (viewType === 'front') {
-            adminCamera.position.set(0, 8, 34);
+            adminCamera.position.set(0, 10, 32);
         }
         adminControls.target.set(0, 0, 0);
     }

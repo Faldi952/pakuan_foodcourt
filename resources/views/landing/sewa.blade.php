@@ -1041,7 +1041,7 @@
             'TB 08' => ['x' => 51.5, 'y' => 35.8, 'type' => 'besar', 'size' => '3 x 3 m'],
         ];
 
-        // Sinkronisasi data real-time dari database ke map
+        // Sinkronisasi data real-time dari database & 3D Builder ke map
         $mapSlotsData = [];
         foreach ($occupancyData as $area) {
             foreach ($area['slots'] as $s) {
@@ -1051,12 +1051,13 @@
                     'kode'      => $code,
                     'status'    => $s['status'], // 'Kosong' atau 'Terisi'
                     'nama_area' => $area['nama_area'],
-                    'harga'     => $area['harga'] ?? 0,
+                    'harga'     => $s['harga'] ?? ($area['harga'] ?? 0),
                     'tenant'    => $s['tenant'] ?? null,
+                    'desc'      => $s['desc'] ?? null,
                     'x'         => $coords ? $coords['x'] : 50,
                     'y'         => $coords ? $coords['y'] : 50,
                     'type'      => $coords ? $coords['type'] : 'sedang',
-                    'size'      => $coords ? $coords['size'] : '2.5 x 2.5 m',
+                    'size'      => $s['size'] ?? ($coords ? $coords['size'] : '2.5 x 2.5 m'),
                 ];
             }
         }
@@ -1065,17 +1066,22 @@
     <div class="interactive-map-section py-5 position-relative" id="denah-3d-section">
         <div class="container">
             <div class="text-center mb-4 reveal">
-                <span class="sewa-badge">
-                    <i class="bi bi-box-fill me-2"></i>Full 3D Real-Time World
-                </span>
+                <div class="d-inline-flex align-items-center gap-2 flex-wrap justify-content-center mb-2">
+                    <span class="sewa-badge m-0">
+                        <i class="bi bi-box-fill me-2"></i>Full 3D Real-Time World
+                    </span>
+                    <span class="badge rounded-pill px-3 py-2 fw-bold" id="liveSyncBadge" style="background: rgba(16, 185, 129, 0.12); color: #059669; border: 1px solid rgba(16, 185, 129, 0.3);">
+                        <span class="avail-pulse-dot me-1"></span> Terhubung Live dengan 3D Builder Admin
+                    </span>
+                </div>
                 <h2 class="fw-bold text-dark-bold mb-2">Denah 3D Interaktif Pakuan Food Court</h2>
                 <p class="text-muted" style="max-width: 680px; margin: 0 auto;">
-                    Eksplorasi miniatur 3D Pakuan Food Court secara bebas <strong>360 derajat</strong>. Anda bisa <strong>memutar kamera</strong>, <strong>zoom dekat</strong>, dan <strong>klik kios yang menyala hijau</strong> untuk informasi sewa.
+                    Eksplorasi miniatur 3D Pakuan Food Court secara bebas <strong>360 derajat</strong>. Anda bisa <strong>memutar kamera</strong>, <strong>zoom dekat</strong>, dan <strong>klik kios mana saja</strong> untuk melihat detail sewa maupun tenant aktif.
                 </p>
             </div>
 
             <!-- Toolbar Kontrol Peta -->
-            <div class="map-toolbar-card mb-3 p-3 reveal-3d">
+            <div class="map-toolbar-card mb-3 p-3 reveal">
                 <div class="row g-3 align-items-center justify-content-between">
                     <!-- Filter Status & Kategori -->
                     <div class="col-lg-7">
@@ -1099,21 +1105,24 @@
                         </div>
                     </div>
 
-                    <!-- Quick Search Slot -->
+                    <!-- Quick Search Slot & Sync -->
                     <div class="col-lg-5">
                         <div class="d-flex gap-2">
-                            <div class="input-group input-group-sm map-search-box">
+                            <div class="input-group input-group-sm map-search-box flex-grow-1">
                                 <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-search"></i></span>
                                 <input type="text" id="slotSearchInput" class="form-control border-start-0" placeholder="Cari kode slot (misal: TK 05)..." onkeyup="handleSlotSearch(event)">
                                 <button class="btn btn-primary btn-sm px-3" type="button" onclick="executeSlotSearch()">Cari</button>
                             </div>
+                            <button class="btn btn-outline-secondary btn-sm px-3 rounded-3 d-flex align-items-center gap-1" type="button" onclick="syncLiveFloorPlan(true)" id="btnRefresh3DMap" title="Sinkronkan ulang dengan Denah 3D Builder Admin">
+                                <i class="bi bi-arrow-clockwise"></i> <span class="d-none d-sm-inline">Sync</span>
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- 3D WebGL Canvas Container -->
-            <div class="map-viewer-wrapper reveal-3d" id="mapViewerContainer">
+            <div class="map-viewer-wrapper reveal" id="mapViewerContainer">
 
                 <!-- Floating 3D Preset Camera & Navigation Controls -->
                 <div class="map-floating-controls">
@@ -1204,6 +1213,24 @@
                         </div>
                     </div>
 
+                    <!-- Info Tenant Aktif (Jika Terisi) -->
+                    <div id="slotModalTenantBox" class="p-3 rounded-3 mb-3 d-none" style="background: rgba(81, 22, 208, 0.08); border: 1px solid rgba(81, 22, 208, 0.2);">
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            <div>
+                                <small class="text-muted d-block fw-semibold"><i class="bi bi-shop me-1 text-primary"></i>Ditempati Oleh Tenant:</small>
+                                <h6 class="fw-bold m-0 text-dark-bold" id="slotModalTenantName">-</h6>
+                                <small class="text-muted" id="slotModalOwnerName"></small>
+                            </div>
+                            <span class="badge rounded-pill px-2 py-1" id="slotModalOpenBadge">Buka</span>
+                        </div>
+                    </div>
+
+                    <!-- Catatan Khusus dari Admin 3D Builder -->
+                    <div id="slotModalDescBox" class="p-3 rounded-3 mb-3 d-none" style="background: rgba(245, 158, 11, 0.08); border-left: 3px solid #f59e0b;">
+                        <small class="fw-bold d-block text-warning mb-1"><i class="bi bi-info-circle-fill me-1"></i>Keterangan Booth:</small>
+                        <p class="m-0 small text-dark-bold" id="slotModalDescText"></p>
+                    </div>
+
                     <!-- Pricing Box -->
                     <div class="p-3 rounded-3 mb-3" style="background: rgba(16, 185, 129, 0.08); border: 1px dashed rgba(16, 185, 129, 0.3);">
                         <div class="d-flex justify-content-between align-items-center">
@@ -1231,10 +1258,13 @@
 
                     <!-- Action Buttons -->
                     <div class="d-grid gap-2" id="slotModalActions">
+                        <a href="#" id="slotModalTenantMenuBtn" class="btn btn-primary py-2 fw-bold d-none align-items-center justify-content-center gap-2 rounded-pill shadow">
+                            <i class="bi bi-cup-hot-fill"></i> Lihat Menu Tenant Ini
+                        </a>
                         <a href="#" id="slotModalWaBtn" target="_blank" class="btn btn-success py-2 fw-bold d-flex align-items-center justify-content-center gap-2 rounded-pill shadow">
                             <i class="bi bi-whatsapp"></i> Ajukan Sewa via WhatsApp
                         </a>
-                        <a href="{{ route('home') }}#form-proposal" class="btn btn-outline-primary py-2 fw-semibold rounded-pill">
+                        <a href="{{ route('home') }}#form-proposal" id="slotModalProposalBtn" class="btn btn-outline-primary py-2 fw-semibold rounded-pill">
                             <i class="bi bi-file-earmark-text me-1"></i> Isi Formulir Proposal
                         </a>
                     </div>
@@ -1583,13 +1613,16 @@
                         <div class="row g-4">
                             @foreach ($area['slots'] as $slotIndex => $slot)
                                 @if ($slot['status'] != 'Terisi')
+                                    @php
+                                        $slotHarga = $slot['harga'] ?? ($area['harga'] ?? 0);
+                                    @endphp
                                     <div class="col-xl-3 col-lg-4 col-md-6">
                                         <div class="slot-card-3d target-slot-available tilt-card">
                                             <div class="available-icon-wrapper-3d">
                                                 <div class="available-icon-3d"><i class="bi bi-shop-window"></i></div>
                                                 <div class="icon-pulse-3d"></div>
                                                 <div class="price-bubble-3d">
-                                                    Rp {{ number_format(($area['harga'] ?? 0) / 1000, 0) }}rb
+                                                    Rp {{ number_format($slotHarga / 1000, 0) }}rb
                                                 </div>
                                             </div>
 
@@ -1601,7 +1634,7 @@
                                                 <p class="available-text-3d">
                                                     Posisi strategis di {{ $area['nama_area'] }}<br>
                                                     <span class="text-success fw-bold">Rp
-                                                        {{ number_format($area['harga'] ?? 0, 0, ',', '.') }} /bln</span>
+                                                        {{ number_format($slotHarga, 0, ',', '.') }} /bln</span>
                                                 </p>
 
                                                 @php
@@ -1615,10 +1648,15 @@
                                                     $linkWa = 'https://wa.me/' . $noHp . '?text=' . urlencode($pesan);
                                                 @endphp
 
-                                                <a href="{{ $linkWa }}" target="_blank" class="btn-slot-3d">
-                                                    <i class="bi bi-whatsapp"></i>
-                                                    <span>Pilih Area</span>
-                                                </a>
+                                                <div class="d-grid gap-2">
+                                                    <button type="button" class="btn btn-outline-primary btn-sm rounded-pill fw-bold py-2" onclick="locateBoothOn3DMap('{{ $slot['kode_slot'] }}')">
+                                                        <i class="bi bi-box-fill me-1"></i> Lihat di Denah 3D
+                                                    </button>
+                                                    <a href="{{ $linkWa }}" target="_blank" class="btn-slot-3d">
+                                                        <i class="bi bi-whatsapp"></i>
+                                                        <span>Pilih Area</span>
+                                                    </a>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -1781,14 +1819,15 @@
         // 🚀 DYNAMIC 3D WEBGL ENGINE - PAKUAN FOOD COURT (ADMIN MAP SYNC)
         // =========================================================================
         const mapData = @json($mapSlotsData);
-        const floorPlanConfig = @json($floorPlanData ?? []);
+        let floorPlanConfig = @json($floorPlanData ?? []);
 
-        let scene, camera, renderer, controls;
+        let scene, camera, renderer, controls, worldGroup;
         let boothMeshes = {};
         let floatingDiamonds = [];
         let raycaster, mouse;
         let hoveredBooth = null;
         let isAutoRotating = false;
+        let current3DFilter = 'all';
 
         const container = document.getElementById('webglContainer');
         const canvas = document.getElementById('threeDCanvas');
@@ -2021,8 +2060,16 @@
         }
 
         function buildDynamicFoodCourt3D() {
-            // Denah isometrik arsitektural. Data slot dan status tetap berasal
-            // dari $mapSlotsData / floorPlanData seperti implementasi sebelumnya.
+            if (!scene) return;
+            if (worldGroup) {
+                scene.remove(worldGroup);
+            }
+            worldGroup = new THREE.Group();
+            scene.add(worldGroup);
+            boothMeshes = {};
+            hoveredBooth = null;
+
+            // Data slot dan tata letak tersinkronisasi langsung dengan Denah 3D Builder Admin
             let tiles = (floorPlanConfig && Array.isArray(floorPlanConfig.tiles) && floorPlanConfig.tiles.length > 0)
                 ? floorPlanConfig.tiles
                 : getDefaultBlueprintTiles();
@@ -2035,7 +2082,6 @@
             const worldW = gridWidth * tileSize;
             const worldD = gridHeight * tileSize;
 
-            // Palet lebih terang agar terasa seperti miniatur food court, bukan grid gelap.
             scene.background = new THREE.Color(0xf0edf7);
             scene.fog = new THREE.Fog(0xf0edf7, 95, 190);
 
@@ -2054,38 +2100,41 @@
                 z: (t.y * tileSize) - offsetZ + (tileSize / 2)
             });
 
-            // Platform, polished tiled floor, and layered base plinth.
-            const base = addBox(scene, worldW + 3.2, 0.65, worldD + 3.2, 0x9da2ad, 0, -0.62, 0);
-            base.material.roughness = 0.65;
-            addBox(scene, worldW + 2.5, 0.18, worldD + 2.5, 0xe0dce8, 0, -0.22, 0);
-            addBox(scene, worldW, 0.12, worldD, 0xf5eddf, 0, -0.08, 0);
+            const occupiedSet = new Set();
+            tiles.forEach(t => occupiedSet.add(`${t.x}_${t.y}`));
 
-            // Subtle floor tile joints: small low-contrast grid instead of the old neon grid.
+            // Platform, polished tiled floor, and layered base plinth.
+            const base = addBox(worldGroup, worldW + 3.2, 0.65, worldD + 3.2, 0x9da2ad, 0, -0.62, 0);
+            base.material.roughness = 0.65;
+            addBox(worldGroup, worldW + 2.5, 0.18, worldD + 2.5, 0xe0dce8, 0, -0.22, 0);
+            addBox(worldGroup, worldW, 0.12, worldD, 0xf5eddf, 0, -0.08, 0);
+
+            // Subtle floor tile joints
             const tileGrid = new THREE.GridHelper(worldW, gridWidth, 0xd4c9b8, 0xe7ddcf);
             tileGrid.position.y = 0.0;
             tileGrid.scale.z = worldD / worldW;
-            scene.add(tileGrid);
+            worldGroup.add(tileGrid);
 
             // Cutaway walls around the rear and sides; front remains open as the entrance.
             const wallH = 3.8;
             const wallT = 0.32;
-            addBox(scene, worldW, wallH, wallT, 0xd6d4dc, 0, wallH / 2 - 0.02, -worldD / 2, { roughness: 0.9 });
-            addBox(scene, wallT, wallH, worldD, 0xd6d4dc, -worldW / 2, wallH / 2 - 0.02, 0, { roughness: 0.9 });
-            addBox(scene, wallT, wallH, worldD, 0xd6d4dc, worldW / 2, wallH / 2 - 0.02, 0, { roughness: 0.9 });
+            addBox(worldGroup, worldW, wallH, wallT, 0xd6d4dc, 0, wallH / 2 - 0.02, -worldD / 2, { roughness: 0.9 });
+            addBox(worldGroup, wallT, wallH, worldD, 0xd6d4dc, -worldW / 2, wallH / 2 - 0.02, 0, { roughness: 0.9 });
+            addBox(worldGroup, wallT, wallH, worldD, 0xd6d4dc, worldW / 2, wallH / 2 - 0.02, 0, { roughness: 0.9 });
 
-            // Wall caps and glass-like panels on side walls.
-            addBox(scene, worldW + 0.35, 0.18, wallT + 0.12, 0x777b8a, 0, wallH + 0.02, -worldD / 2, { roughness: 0.4 });
-            addBox(scene, wallT + 0.12, 0.18, worldD + 0.35, 0x777b8a, -worldW / 2, wallH + 0.02, 0, { roughness: 0.4 });
-            addBox(scene, wallT + 0.12, 0.18, worldD + 0.35, 0x777b8a, worldW / 2, wallH + 0.02, 0, { roughness: 0.4 });
+            // Wall caps
+            addBox(worldGroup, worldW + 0.35, 0.18, wallT + 0.12, 0x777b8a, 0, wallH + 0.02, -worldD / 2, { roughness: 0.4 });
+            addBox(worldGroup, wallT + 0.12, 0.18, worldD + 0.35, 0x777b8a, -worldW / 2, wallH + 0.02, 0, { roughness: 0.4 });
+            addBox(worldGroup, wallT + 0.12, 0.18, worldD + 0.35, 0x777b8a, worldW / 2, wallH + 0.02, 0, { roughness: 0.4 });
 
-            // Main walking routes: warm stone paving, plus visible directional arrows.
+            // Main walking routes: warm stone paving
             const routeMat = mat(0xe8dfd1, 0.9);
             tiles.filter(t => t.type === 'road').forEach(t => {
                 const p = worldPos(t);
                 const road = new THREE.Mesh(new THREE.BoxGeometry(tileSize * 0.98, 0.035, tileSize * 0.98), routeMat);
                 road.position.set(p.x, 0.015, p.z);
                 road.receiveShadow = true;
-                scene.add(road);
+                worldGroup.add(road);
             });
 
             function addArrow(x, z, rotation = 0) {
@@ -2099,47 +2148,50 @@
                 group.add(head);
                 group.position.set(x, 0.07, z);
                 group.rotation.y = rotation;
-                scene.add(group);
+                worldGroup.add(group);
             }
             for (let y = 3; y <= 12; y += 3) {
-                const p = worldPos({ x: 11.5, y });
-                addArrow(p.x, p.z, 0);
+                if (occupiedSet.has(`11_${y}`) || occupiedSet.has(`12_${y}`)) {
+                    const p = worldPos({ x: 11.5, y });
+                    addArrow(p.x, p.z, 0);
+                }
             }
-            const crossArrowA = worldPos({ x: 5, y: 2 });
-            addArrow(crossArrowA.x, crossArrowA.z, Math.PI / 2);
-            const crossArrowB = worldPos({ x: 17, y: 13 });
-            addArrow(crossArrowB.x, crossArrowB.z, -Math.PI / 2);
-
-            // Zones are built as inset coloured floor areas, leaving circulation clear.
-            const zoneTile = (x, y, color) => {
-                const p = worldPos({ x, y });
-                const z = addBox(scene, tileSize * 0.98, 0.045, tileSize * 0.98, color, p.x, 0.045, p.z);
-                z.material.transparent = true;
-                z.material.opacity = 0.9;
-            };
-            // Rear-right smoking zone and front-right no-smoking seating zone.
-            for (let x = 17; x <= 21; x++) for (let y = 1; y <= 2; y++) zoneTile(x, y, 0xb9ddb0);
-            for (let x = 17; x <= 21; x++) for (let y = 13; y <= 15; y++) zoneTile(x, y, 0xb8dcf3);
 
             const addSign = (text, x, y, z, bg, border = '#ffffff', scaleX = 4.2, scaleY = 1.05) => {
                 const sign = createTextSprite(text, '#ffffff', bg, border);
                 sign.position.set(x, y, z);
                 sign.scale.set(scaleX, scaleY, 1);
-                scene.add(sign);
+                worldGroup.add(sign);
                 return sign;
             };
-            const smokeP = worldPos({ x: 19, y: 1.5 });
-            addSign('AREA MEROKOK', smokeP.x, 2.1, smokeP.z, '#28784b', '#b9e8c9', 4.6, 1.1);
-            const noSmokeP = worldPos({ x: 19, y: 14 });
-            addSign('AREA TANPA ROKOK', noSmokeP.x, 2.1, noSmokeP.z, '#245b91', '#b7dcff', 5.0, 1.1);
 
-            // Main entrance: side pillars and a header sign rather than a solid wall.
-            const entranceZ = worldD / 2 + 0.55;
-            [-2.4, 2.4].forEach(x => {
-                addBox(scene, 0.28, 2.6, 0.28, 0x777b8a, x, 1.3, entranceZ);
-            });
-            addBox(scene, 5.0, 0.25, 0.28, 0x5b2bbd, 0, 2.55, entranceZ);
-            addSign('PINTU MASUK UTAMA', 0, 3.35, entranceZ, '#4f25a8', '#c4b5fd', 5.6, 1.15);
+            // Dynamic Main Entrance based on 'entrance' tiles from Admin 3D Builder
+            const entranceTiles = tiles.filter(t => t.type === 'entrance');
+            if (entranceTiles.length > 0) {
+                let sumX = 0, sumZ = 0, label = 'PINTU MASUK UTAMA';
+                entranceTiles.forEach(et => {
+                    const ep = worldPos(et);
+                    sumX += ep.x;
+                    sumZ += ep.z;
+                    if (et.label) label = et.label.toUpperCase();
+                    addBox(worldGroup, tileSize * 0.98, 0.05, tileSize * 0.98, 0xc4b5fd, ep.x, 0.03, ep.z);
+                });
+                const avgX = sumX / entranceTiles.length;
+                const avgZ = sumZ / entranceTiles.length;
+                const gateSpan = Math.max(2.4, entranceTiles.length * 1.3);
+                [-gateSpan, gateSpan].forEach(dx => {
+                    addBox(worldGroup, 0.28, 2.6, 0.28, 0x777b8a, avgX + dx, 1.3, avgZ + 0.55);
+                });
+                addBox(worldGroup, gateSpan * 2 + 0.4, 0.25, 0.28, 0x5b2bbd, avgX, 2.55, avgZ + 0.55);
+                addSign(label, avgX, 3.35, avgZ + 0.55, '#4f25a8', '#c4b5fd', 5.6, 1.15);
+            } else {
+                const entranceZ = worldD / 2 + 0.55;
+                [-2.4, 2.4].forEach(x => {
+                    addBox(worldGroup, 0.28, 2.6, 0.28, 0x777b8a, x, 1.3, entranceZ);
+                });
+                addBox(worldGroup, 5.0, 0.25, 0.28, 0x5b2bbd, 0, 2.55, entranceZ);
+                addSign('PINTU MASUK UTAMA', 0, 3.35, entranceZ, '#4f25a8', '#c4b5fd', 5.6, 1.15);
+            }
 
             // Build dining tables with wood tops and four chairs.
             function buildDiningTable(x, z, chairColor = 0x9b795a) {
@@ -2152,56 +2204,86 @@
                     addBox(group, 0.52, 0.46, 0.10, chairColor, cx, 0.68, cz + (cz >= 0 ? 0.2 : -0.2));
                 });
                 group.position.set(x, 0, z);
-                scene.add(group);
+                worldGroup.add(group);
             }
 
             // Indoor planters with low square planter and green foliage.
             function addPlanter(x, z, scale = 1) {
-                addBox(scene, 1.05 * scale, 0.38 * scale, 1.05 * scale, 0xb3a28c, x, 0.19 * scale, z);
+                addBox(worldGroup, 1.05 * scale, 0.38 * scale, 1.05 * scale, 0xb3a28c, x, 0.19 * scale, z);
                 const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.07 * scale, 0.11 * scale, 0.8 * scale, 8), mat(0x846348));
                 trunk.position.set(x, 0.75 * scale, z);
-                scene.add(trunk);
+                worldGroup.add(trunk);
                 const foliage = new THREE.Mesh(new THREE.SphereGeometry(0.48 * scale, 12, 10), mat(0x3e9867));
                 foliage.position.set(x, 1.18 * scale, z);
                 foliage.scale.y = 1.22;
                 foliage.castShadow = true;
-                scene.add(foliage);
+                worldGroup.add(foliage);
             }
 
-            // Render the original layout tiles, retaining the existing coordinates and statuses.
+            // Render all layout tiles from Admin 3D Builder
             tiles.forEach(t => {
                 const p = worldPos(t);
                 if (t.type === 'entrance') {
-                    // Entrance tile is handled by the architectural gate above.
+                    // Rendered in entrance group above
                 } else if (t.type === 'dining_table') {
                     buildDiningTable(p.x, p.z);
                 } else if (t.type === 'stage') {
-                    addBox(scene, tileSize * 1.8, 0.42, tileSize * 0.9, 0xb9a2dc, p.x, 0.21, p.z);
+                    addBox(worldGroup, tileSize * 0.96, 0.45, tileSize * 0.92, 0xb9a2dc, p.x, 0.22, p.z);
+                    if (t.label) addSign(t.label.toUpperCase(), p.x, 1.35, p.z, '#be185d', '#fbcfe8', 3.4, 0.85);
                 } else if (t.type === 'toilet') {
-                    addBox(scene, tileSize * 0.92, 2.5, tileSize * 0.92, 0xd6dce6, p.x, 1.25, p.z);
-                    addBox(scene, tileSize * 0.66, 1.55, 0.08, 0x7e8ca1, p.x, 0.78, p.z + tileSize * 0.47);
+                    addBox(worldGroup, tileSize * 0.92, 2.5, tileSize * 0.92, 0xd6dce6, p.x, 1.25, p.z);
+                    addBox(worldGroup, tileSize * 0.66, 1.55, 0.08, 0x7e8ca1, p.x, 0.78, p.z + tileSize * 0.47);
+                    addSign((t.label || 'TOILET').toUpperCase(), p.x, 2.85, p.z, '#0e7490', '#a5f3fc', 3.0, 0.8);
                 } else if (t.type === 'wastafel') {
-                    addBox(scene, tileSize * 0.72, 1.0, tileSize * 0.72, 0xa7c6d8, p.x, 0.5, p.z);
-                    addBox(scene, tileSize * 0.8, 0.12, tileSize * 0.8, 0xe8f5fb, p.x, 1.05, p.z);
+                    addBox(worldGroup, tileSize * 0.72, 1.0, tileSize * 0.72, 0xa7c6d8, p.x, 0.5, p.z);
+                    addBox(worldGroup, tileSize * 0.8, 0.12, tileSize * 0.8, 0xe8f5fb, p.x, 1.05, p.z);
+                    addSign((t.label || 'WASTAFEL').toUpperCase(), p.x, 1.75, p.z, '#0369a1', '#bae6fd', 3.0, 0.8);
                 } else if (t.type === 'cashier') {
-                    addBox(scene, tileSize * 0.9, 1.3, tileSize * 0.9, 0x5b2bbd, p.x, 0.65, p.z);
-                    addSign('KASIR / INFO', p.x, 1.65, p.z, '#4f25a8', '#c4b5fd', 3.6, 0.95);
-                } else if (t.type === 'booth' || t.type.startsWith('booth_')) {
+                    addBox(worldGroup, tileSize * 0.9, 1.3, tileSize * 0.9, 0x5b2bbd, p.x, 0.65, p.z);
+                    addSign((t.label || 'KASIR / INFO').toUpperCase(), p.x, 1.75, p.z, '#4f25a8', '#c4b5fd', 3.6, 0.95);
+                } else if (t.type === 'booth' || (t.type && t.type.startsWith('booth_'))) {
                     const code = (t.code || t.label || 'BOOTH').trim();
-                    const isAvail = t.status === 'Kosong';
+                    const slotFallback = mapData[code] || {};
+                    const status = t.status || slotFallback.status || 'Kosong';
+                    const isAvail = status === 'Kosong';
+
                     let boothType = 'kecil';
+                    let defaultAreaName = 'Tenant Kecil';
+                    let defaultPrice = 2000000;
+                    let defaultSize = '2 x 2 m';
                     let width = tileSize * 0.92, depth = tileSize * 0.92, height = 1.8;
                     let theme = 0x7041c9;
-                    if (t.booth_type === 'medium' || t.type === 'booth_medium' || code.startsWith('TS')) {
-                        boothType = 'sedang'; width = tileSize * 0.94; depth = tileSize * 0.94; height = 2.0; theme = 0x6540b5;
-                    } else if (t.booth_type === 'large' || t.type === 'booth_large' || code.startsWith('TB')) {
-                        boothType = 'besar'; width = tileSize * 0.96; depth = tileSize * 0.96; height = 2.2; theme = 0x9a6a28;
+
+                    if (t.booth_type === 'medium' || t.type === 'booth_medium' || code.toUpperCase().startsWith('TS')) {
+                        boothType = 'sedang';
+                        defaultAreaName = 'Tenant Sedang';
+                        defaultPrice = 2500000;
+                        defaultSize = '2.5 x 2.5 m';
+                        width = tileSize * 0.94; depth = tileSize * 0.94; height = 2.0; theme = 0x6540b5;
+                    } else if (t.booth_type === 'large' || t.type === 'booth_large' || code.toUpperCase().startsWith('TB')) {
+                        boothType = 'besar';
+                        defaultAreaName = 'Tenant Besar';
+                        defaultPrice = 3500000;
+                        defaultSize = '3 x 3 m';
+                        width = tileSize * 0.96; depth = tileSize * 0.96; height = 2.2; theme = 0x9a6a28;
                     }
 
+                    const fallbackTenant = slotFallback.tenant || null;
                     const boothGroup = new THREE.Group();
                     boothGroup.userData = {
-                        code, type: boothType, status: t.status || 'Kosong',
-                        price: t.price || 0, size: t.size || '2 x 2 m', origY: 0
+                        code,
+                        type: boothType,
+                        status: status,
+                        price: (t.price && Number(t.price) > 0) ? Number(t.price) : (slotFallback.harga || defaultPrice),
+                        size: t.size || slotFallback.size || defaultSize,
+                        desc: t.desc || slotFallback.desc || '',
+                        area_name: slotFallback.nama_area || defaultAreaName,
+                        tenant_id: t.tenant_id || (fallbackTenant ? fallbackTenant.id : null),
+                        tenant_name: t.tenant_name || (fallbackTenant ? fallbackTenant.nama_tenant : null),
+                        tenant_photo: t.tenant_photo || (fallbackTenant ? fallbackTenant.foto_tenant : null),
+                        owner_name: t.owner_name || (fallbackTenant ? fallbackTenant.nama_pemilik : null),
+                        is_open: t.is_open !== undefined ? t.is_open : (fallbackTenant ? fallbackTenant.is_buka : null),
+                        origY: 0
                     };
 
                     // Main counter carcass with lighter front panel and wood service top.
@@ -2226,7 +2308,7 @@
                     top.castShadow = true;
                     boothGroup.add(top);
 
-                    // Backboard / menu header makes each stall read as a real food counter.
+                    // Backboard / menu header
                     const backboard = new THREE.Mesh(
                         new THREE.BoxGeometry(width * 0.88, 0.55, 0.12),
                         mat(isAvail ? 0x128257 : 0x342744, 0.4)
@@ -2248,7 +2330,7 @@
                     trim.position.set(0, height * 0.58, depth / 2 + 0.075);
                     boothGroup.add(trim);
 
-                    // Availability marker remains obvious but is less visually noisy than floating crystals.
+                    // Availability marker
                     if (isAvail) {
                         const beacon = new THREE.Mesh(
                             new THREE.SphereGeometry(0.22, 12, 10),
@@ -2259,30 +2341,29 @@
                     }
 
                     boothGroup.position.set(p.x, 0, p.z);
-                    scene.add(boothGroup);
+                    worldGroup.add(boothGroup);
                     boothMeshes[code] = boothGroup;
                 }
             });
 
-            // Extra greenery between dining groups and a defined staircase at the rear-left.
+            // Extra greenery on unoccupied decorative coordinates
             [
                 {x: 7, y: 4}, {x: 10, y: 6}, {x: 13, y: 6},
                 {x: 7, y: 10}, {x: 16, y: 10}, {x: 13, y: 12}
             ].forEach(v => {
-                const p = worldPos(v);
-                addPlanter(p.x, p.z, 0.82);
+                if (!occupiedSet.has(`${v.x}_${v.y}`)) {
+                    const p = worldPos(v);
+                    addPlanter(p.x, p.z, 0.82);
+                }
             });
-
-            const stairP = worldPos({x: 1.2, y: 0.8});
-            addBox(scene, 3.4, 0.28, 3.0, 0xa7aab4, stairP.x, 0.14, stairP.z);
-            for (let i = 0; i < 7; i++) {
-                addBox(scene, 0.48, 0.18 + i * 0.12, 2.35, 0x858b99,
-                    stairP.x - 1.3 + i * 0.43, 0.18 + i * 0.06, stairP.z);
-            }
-            addSign('TANGGA', stairP.x, 2.25, stairP.z, '#263449', '#d9e3f3', 3.0, 0.85);
 
             // Title label floating above the center of the model.
             addSign('PAKUAN FOOD COURT', 0, 5.15, -1.5, '#4f25a8', '#d9c8ff', 5.2, 1.1);
+
+            if (current3DFilter !== 'all') {
+                const activeBtn = document.querySelector('.map-filter-btn.active');
+                set3DFilter(current3DFilter, activeBtn);
+            }
         }
 
         // Text Sprite Helper
@@ -2435,6 +2516,7 @@
         }
 
         function set3DFilter(category, btn) {
+            current3DFilter = category;
             document.querySelectorAll('.map-filter-btn').forEach(b => b.classList.remove('active'));
             if (btn) btn.classList.add('active');
 
@@ -2473,7 +2555,7 @@
             const query = (document.getElementById('slotSearchInput').value || '').trim().toUpperCase();
             if (!query) return;
 
-            const matchedKey = Object.keys(boothMeshes).find(k => k.replace(/\s+/g, '') === query.replace(/\s+/g, ''));
+            const matchedKey = Object.keys(boothMeshes).find(k => k.replace(/\s+/g, '').toUpperCase() === query.replace(/\s+/g, ''));
 
             if (matchedKey) {
                 focusOnBooth(matchedKey);
@@ -2483,14 +2565,28 @@
             }
         }
 
+        function locateBoothOn3DMap(code) {
+            const mapSection = document.getElementById('denah-3d-section');
+            if (mapSection) {
+                mapSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            const matchedKey = Object.keys(boothMeshes).find(k => k.replace(/\s+/g, '').toUpperCase() === code.replace(/\s+/g, '').toUpperCase()) || code;
+            setTimeout(() => {
+                focusOnBooth(matchedKey);
+                openSlotDetail(matchedKey);
+            }, 450);
+        }
+
         function openSlotDetail(code) {
             const slot = mapData[code] || {};
             const boothGroup = boothMeshes[code];
-            const isAvail = boothGroup ? (boothGroup.userData.status === 'Kosong') : (slot.status === 'Kosong');
+            const uData = boothGroup ? boothGroup.userData : {};
 
-            const areaName = slot.nama_area || (code.startsWith('TK') ? 'Tenant Kecil' : (code.startsWith('TS') ? 'Tenant Sedang' : 'Tenant Besar'));
-            const boothSize = slot.size || (boothGroup ? boothGroup.userData.size : '2 x 2 m');
-            const boothPrice = slot.harga || (boothGroup ? boothGroup.userData.price : 2000000);
+            const isAvail = uData.status ? (uData.status === 'Kosong') : (slot.status === 'Kosong');
+            const areaName = uData.area_name || slot.nama_area || (code.toUpperCase().startsWith('TK') ? 'Tenant Kecil' : (code.toUpperCase().startsWith('TS') ? 'Tenant Sedang' : 'Tenant Besar'));
+            const boothSize = uData.size || slot.size || '2 x 2 m';
+            const boothPrice = uData.price || slot.harga || 2000000;
+            const boothDesc = uData.desc || slot.desc || '';
 
             document.getElementById('slotModalCode').innerText = code;
             document.getElementById('slotModalArea').innerText = areaName + ' - Pakuan Food Court';
@@ -2499,10 +2595,36 @@
             const formattedPrice = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(boothPrice);
             document.getElementById('slotModalPrice').innerText = formattedPrice;
 
+            // Tampilkan Keterangan dari 3D Builder jika ada
+            const descBox = document.getElementById('slotModalDescBox');
+            const descText = document.getElementById('slotModalDescText');
+            if (descBox && descText) {
+                if (boothDesc && boothDesc.trim() !== '') {
+                    descText.innerText = boothDesc;
+                    descBox.classList.remove('d-none');
+                } else {
+                    descBox.classList.add('d-none');
+                }
+            }
+
+            // Tampilkan Info Tenant Aktif jika sedang ditempati
+            const tenantBox = document.getElementById('slotModalTenantBox');
+            const tenantMenuBtn = document.getElementById('slotModalTenantMenuBtn');
+            const tenantName = uData.tenant_name || (slot.tenant ? slot.tenant.nama_tenant : null);
+            const tenantId = uData.tenant_id || (slot.tenant ? slot.tenant.id : null);
+            const ownerName = uData.owner_name || (slot.tenant ? slot.tenant.nama_pemilik : null);
+            const isOpen = uData.is_open !== undefined && uData.is_open !== null ? uData.is_open : (slot.tenant ? slot.tenant.is_buka : true);
+            const tenantPhoto = uData.tenant_photo || (slot.tenant ? slot.tenant.foto_tenant : null);
+
             const imgElem = document.getElementById('slotModalImg');
-            if (code.startsWith('TK')) {
+            if (!isAvail && tenantPhoto) {
+                imgElem.src = "{{ asset('storage/foto_tenant') }}/" + tenantPhoto;
+                imgElem.onerror = function() {
+                    this.src = code.toUpperCase().startsWith('TK') ? "{{ asset('images/tk/tk1.jpeg') }}" : (code.toUpperCase().startsWith('TS') ? "{{ asset('images/ts/ts7.jpg') }}" : "{{ asset('images/tb/tb9.jpg') }}");
+                };
+            } else if (code.toUpperCase().startsWith('TK') || uData.type === 'kecil') {
                 imgElem.src = "{{ asset('images/tk/tk1.jpeg') }}";
-            } else if (code.startsWith('TS')) {
+            } else if (code.toUpperCase().startsWith('TS') || uData.type === 'sedang') {
                 imgElem.src = "{{ asset('images/ts/ts7.jpg') }}";
             } else {
                 imgElem.src = "{{ asset('images/tb/tb9.jpg') }}";
@@ -2511,6 +2633,7 @@
             const badgeElem = document.getElementById('slotModalBadge');
             const headerElem = document.getElementById('slotModalHeader');
             const waBtn = document.getElementById('slotModalWaBtn');
+            const proposalBtn = document.getElementById('slotModalProposalBtn');
 
             if (isAvail) {
                 badgeElem.className = 'badge bg-white text-success fw-bold px-3 py-1 rounded-pill mb-2';
@@ -2520,21 +2643,81 @@
                 const waMessage = encodeURIComponent(`Halo Admin Pakuan Food Court, saya tertarik untuk menyewa Slot ${code} (${areaName}). Apakah slot ini masih tersedia?`);
                 waBtn.href = `https://wa.me/6281398082771?text=${waMessage}`;
                 waBtn.style.display = 'flex';
+                if (proposalBtn) proposalBtn.style.display = 'block';
+                if (tenantBox) tenantBox.classList.add('d-none');
+                if (tenantMenuBtn) {
+                    tenantMenuBtn.classList.add('d-none');
+                    tenantMenuBtn.classList.remove('d-flex');
+                }
             } else {
                 badgeElem.className = 'badge bg-secondary text-white fw-bold px-3 py-1 rounded-pill mb-2';
                 badgeElem.innerHTML = '<i class="bi bi-lock-fill me-1"></i>SLOT SUDAH TERISI';
                 headerElem.style.background = 'linear-gradient(135deg, #475569 0%, #334155 100%)';
                 waBtn.style.display = 'none';
+
+                if (tenantName && tenantBox) {
+                    document.getElementById('slotModalTenantName').innerText = tenantName;
+                    document.getElementById('slotModalOwnerName').innerText = ownerName ? ('Pemilik: ' + ownerName) : '';
+                    const openBadge = document.getElementById('slotModalOpenBadge');
+                    if (openBadge) {
+                        openBadge.className = isOpen ? 'badge bg-success rounded-pill px-2 py-1' : 'badge bg-danger rounded-pill px-2 py-1';
+                        openBadge.innerText = isOpen ? 'Sedang Buka' : 'Tutup';
+                    }
+                    tenantBox.classList.remove('d-none');
+                } else if (tenantBox) {
+                    tenantBox.classList.add('d-none');
+                }
+
+                if (tenantId && tenantMenuBtn) {
+                    tenantMenuBtn.href = "{{ url('/tenant') }}/" + tenantId;
+                    tenantMenuBtn.classList.remove('d-none');
+                    tenantMenuBtn.classList.add('d-flex');
+                } else if (tenantMenuBtn) {
+                    tenantMenuBtn.classList.add('d-none');
+                    tenantMenuBtn.classList.remove('d-flex');
+                }
             }
 
             const modal = new bootstrap.Modal(document.getElementById('slotDetailModal'));
             modal.show();
         }
 
+        async function syncLiveFloorPlan(manual = false) {
+            const btn = document.getElementById('btnRefresh3DMap');
+            const badge = document.getElementById('liveSyncBadge');
+            if (manual && btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
+            }
+            try {
+                const res = await fetch("{{ route('api.denah.layout') }}", {
+                    headers: { 'Accept': 'application/json', 'Cache-Control': 'no-cache' }
+                });
+                const json = await res.json();
+                if (json && json.status === 'success' && json.data) {
+                    const prevUpdatedAt = floorPlanConfig ? floorPlanConfig.updated_at : null;
+                    floorPlanConfig = json.data;
+                    if (manual || prevUpdatedAt !== json.data.updated_at) {
+                        buildDynamicFoodCourt3D();
+                    }
+                    if (badge) {
+                        badge.innerHTML = '<span class="avail-pulse-dot me-1"></span> Terhubung Live dengan 3D Builder Admin';
+                    }
+                }
+            } catch (err) {
+                console.warn('Live sync denah 3D gagal:', err);
+            } finally {
+                if (manual && btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="bi bi-arrow-clockwise"></i> <span class="d-none d-sm-inline">Sync</span>';
+                }
+            }
+        }
+
         function onWindowResize() {
             if (!container || !renderer || !camera) return;
-            const width = container.clientWidth;
-            const height = container.clientHeight;
+            const width = container.clientWidth || 900;
+            const height = container.clientHeight || 640;
             camera.aspect = width / height;
             camera.updateProjectionMatrix();
             renderer.setSize(width, height);
@@ -2557,13 +2740,36 @@
             }
         }
 
+        function handleHashJumpToDenah3D() {
+            if (window.location.hash === '#denah-3d-section') {
+                const mapSection = document.getElementById('denah-3d-section');
+                if (mapSection) {
+                    document.querySelectorAll('#denah-3d-section .reveal, #denah-3d-section .reveal-3d').forEach(el => {
+                        el.classList.add('active');
+                    });
+                    setTimeout(() => {
+                        mapSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        onWindowResize();
+                    }, 150);
+                }
+            }
+        }
+
         function startThreeEngine() {
             if (typeof THREE !== 'undefined' && document.getElementById('threeDCanvas')) {
                 initThreeDWorld();
+                handleHashJumpToDenah3D();
+                // Sinkronisasi berkala setiap 20 detik atau saat tab kembali aktif
+                setInterval(() => syncLiveFloorPlan(false), 20000);
+                document.addEventListener('visibilitychange', () => {
+                    if (!document.hidden) syncLiveFloorPlan(false);
+                });
             } else {
                 setTimeout(startThreeEngine, 40);
             }
         }
+
+        window.addEventListener('hashchange', handleHashJumpToDenah3D);
 
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', startThreeEngine);

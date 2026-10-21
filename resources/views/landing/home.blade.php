@@ -36,6 +36,10 @@
                                 <i class="bi bi-grid-fill me-2"></i>
                                 <span>Jelajahi Stan & Menu</span>
                             </a>
+                            <a href="{{ route('info.sewa') }}#denah-3d-section" class="btn-hero-secondary text-decoration-none">
+                                <i class="bi bi-box-fill me-2"></i>
+                                <span>Denah 3D Interaktif</span>
+                            </a>
                             <button type="button" class="btn-hero-secondary" data-bs-toggle="modal" data-bs-target="#modalFormulirProposal">
                                 <i class="bi bi-shop-window me-2"></i>
                                 <span>Kemitraan Stan</span>
@@ -203,9 +207,14 @@
                             </div>
                         </div>
 
-                        <button type="button" class="btn-partnership-action" data-bs-toggle="modal" data-bs-target="#modalFormulirProposal">
-                            <i class="bi bi-file-earmark-plus me-2"></i> Ajukan Proposal Kemitraan
-                        </button>
+                        <div class="d-flex flex-wrap gap-3">
+                            <button type="button" class="btn-partnership-action" data-bs-toggle="modal" data-bs-target="#modalFormulirProposal">
+                                <i class="bi bi-file-earmark-plus me-2"></i> Ajukan Proposal Kemitraan
+                            </button>
+                            <a href="{{ route('info.sewa') }}#denah-3d-section" class="btn btn-outline-primary rounded-pill px-4 py-2 fw-bold d-inline-flex align-items-center text-decoration-none">
+                                <i class="bi bi-box-fill me-2"></i> Cek Slot di Denah 3D
+                            </a>
+                        </div>
                     </div>
 
                     <div class="col-lg-5">

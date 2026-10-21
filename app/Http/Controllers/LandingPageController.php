@@ -83,59 +83,73 @@ class LandingPageController extends Controller
         return view('landing.show', compact('tenant'));
     }
 
-    // 4. Halaman Info Sewa (Cek Slot) — FIX N+1 QUERY
+    // 4. Halaman Info Sewa (Cek Slot) — FIX N+1 QUERY & SINKRONISASI 3D BUILDER
     public function infoSewa()
     {
-        $occupancyData = Cache::remember('landing.info_sewa', 120, function () {
-            // ✅ SATU query untuk semua jenis tenant
-            $jenisTenants = JenisTenant::all();
+        // Ambil Denah 3D yang sudah tersinkronisasi dari FloorPlanController
+        $floorPlanData = app(\App\Http\Controllers\Admin\FloorPlanController::class)->getSynchronizedFloorPlan();
 
-            // ✅ SATU query untuk semua tenant aktif, index by kode_tenant
-            $allActiveTenants = TenantMasuk::whereDoesntHave('tenantKeluar')
-                ->get()
-                ->keyBy('kode_tenant');
+        // Map booth tiles dari 3D Builder berdasarkan kode slot
+        $builderBoothMap = [];
+        if (!empty($floorPlanData['tiles']) && is_array($floorPlanData['tiles'])) {
+            foreach ($floorPlanData['tiles'] as $t) {
+                if (isset($t['type']) && in_array($t['type'], ['booth', 'booth_small', 'booth_medium', 'booth_large']) && !empty($t['code'])) {
+                    $normCode = strtoupper(preg_replace('/\s+/', ' ', trim($t['code'])));
+                    $builderBoothMap[$normCode] = $t;
+                }
+            }
+        }
 
-            $result = [];
-            foreach ($jenisTenants as $jenis) {
-                $slots = [];
+        // ✅ SATU query untuk semua jenis tenant & semua tenant aktif
+        $jenisTenants = JenisTenant::all();
+        $allActiveTenantsRaw = TenantMasuk::whereDoesntHave('tenantKeluar')->get();
+        $allActiveTenants = collect();
+        foreach ($allActiveTenantsRaw as $t) {
+            $normKey = strtoupper(preg_replace('/\s+/', ' ', trim($t->kode_tenant)));
+            $allActiveTenants->put($normKey, $t);
+        }
 
-                for ($i = 1; $i <= $jenis->jumlah_tenant; $i++) {
-                    $kodeSlot = $jenis->kode_tenant . ' ' . str_pad($i, 2, '0', STR_PAD_LEFT);
+        $occupancyData = [];
+        foreach ($jenisTenants as $jenis) {
+            $slots = [];
 
-                    // Lookup dari memory, bukan dari database
-                    $activeTenant = $allActiveTenants->get($kodeSlot);
+            for ($i = 1; $i <= $jenis->jumlah_tenant; $i++) {
+                $kodeSlot = strtoupper(trim($jenis->kode_tenant)) . ' ' . str_pad($i, 2, '0', STR_PAD_LEFT);
+                $activeTenant = $allActiveTenants->get($kodeSlot);
+                $builderTile = $builderBoothMap[$kodeSlot] ?? null;
 
-                    $status = 'Kosong';
-                    $data   = null;
+                $status = 'Kosong';
+                $data   = null;
 
-                    if ($activeTenant) {
-                        $status = 'Terisi';
-                        $data   = [
-                            'id'          => $activeTenant->id,
-                            'nama_tenant' => $activeTenant->nama_tenant,
-                            'foto'        => $activeTenant->foto_tenant_path,
-                            'pemilik'     => $activeTenant->nama_pemilik,
-                            'is_open'     => (bool) $activeTenant->getRawOriginal('is_open'), // raw value, tanpa mutator jam 18
-                        ];
-                    }
-
-                    $slots[] = [
-                        'kode_slot' => $kodeSlot,
-                        'status'    => $status,
-                        'tenant'    => $data,
+                if ($activeTenant) {
+                    $status = 'Terisi';
+                    $data   = [
+                        'id'          => $activeTenant->id,
+                        'nama_tenant' => $activeTenant->nama_tenant,
+                        'foto'        => $activeTenant->foto_tenant_path,
+                        'pemilik'     => $activeTenant->nama_pemilik,
+                        'is_open'     => (bool) $activeTenant->getRawOriginal('is_open'),
                     ];
+                } elseif ($builderTile && ($builderTile['status'] ?? 'Kosong') === 'Terisi') {
+                    $status = 'Terisi';
                 }
 
-                $result[] = [
-                    'nama_area' => $jenis->jenis_tenant,
-                    'harga'     => $jenis->harga_sewa,
-                    'slots'     => $slots,
+                $slots[] = [
+                    'kode_slot' => $kodeSlot,
+                    'status'    => $status,
+                    'tenant'    => $data,
+                    'price'     => ($builderTile && !empty($builderTile['price'])) ? $builderTile['price'] : $jenis->harga_sewa,
+                    'size'      => ($builderTile && !empty($builderTile['size'])) ? $builderTile['size'] : null,
+                    'desc'      => ($builderTile && !empty($builderTile['desc'])) ? $builderTile['desc'] : null,
                 ];
             }
 
-            return $result;
-        });
-
+            $occupancyData[] = [
+                'nama_area' => $jenis->jenis_tenant,
+                'harga'     => $jenis->harga_sewa,
+                'slots'     => $slots,
+            ];
+        }
 
         // Fetch Menu names for reference (Active and Recommended) - SEPARATED
         $activeMenus = Cache::remember('landing.active_menus_list', 300, function () {
@@ -155,68 +169,6 @@ class LandingPageController extends Controller
                 return collect([]);
             }
         });
-
-        // Fetch Floor Plan Layout from Admin Map Builder
-        $floorPlanData = Cache::remember('landing.floor_plan', 120, function () {
-            $layout = null;
-            $width = 24;
-            $height = 16;
-
-            try {
-                $plan = \App\Models\FloorPlan::first();
-                if ($plan && !empty($plan->layout_data)) {
-                    $layout = $plan->layout_data;
-                    $width = $plan->grid_width ?? 24;
-                    $height = $plan->grid_height ?? 16;
-                }
-            } catch (\Throwable $e) {
-                // Ignore DB error
-            }
-
-            if (!$layout) {
-                $filePath = storage_path('app/floor_plan_layout.json');
-                if (file_exists($filePath)) {
-                    $json = json_decode(file_get_contents($filePath), true);
-                    if (is_array($json) && !empty($json['layout_data'])) {
-                        $layout = $json['layout_data'];
-                        $width = $json['grid_width'] ?? 24;
-                        $height = $json['grid_height'] ?? 16;
-                    }
-                }
-            }
-
-            return [
-                'grid_width' => $width,
-                'grid_height' => $height,
-                'tiles' => $layout,
-            ];
-        });
-
-        // Sync tenant realtime state to floor plan tiles
-        if (!empty($floorPlanData['tiles']) && is_array($floorPlanData['tiles'])) {
-            $allActiveTenants = TenantMasuk::whereDoesntHave('tenantKeluar')
-                ->get()
-                ->keyBy('kode_tenant');
-
-            foreach ($floorPlanData['tiles'] as &$tile) {
-                if (isset($tile['type']) && in_array($tile['type'], ['booth', 'booth_small', 'booth_medium', 'booth_large']) && !empty($tile['code'])) {
-                    $code = trim($tile['code']);
-                    $isOccupied = $allActiveTenants->has($code);
-                    $tenant = $isOccupied ? $allActiveTenants->get($code) : null;
-
-                    $tile['status'] = $isOccupied ? 'Terisi' : 'Kosong';
-                    if ($tenant) {
-                        $tile['tenant_name'] = $tenant->nama_tenant;
-                        $tile['tenant_photo'] = $tenant->foto_tenant_path;
-                        $tile['owner_name'] = $tenant->nama_pemilik;
-                        $tile['is_open'] = (bool) $tenant->getRawOriginal('is_open');
-                    } else {
-                        $tile['tenant_name'] = null;
-                        $tile['tenant_photo'] = null;
-                    }
-                }
-            }
-        }
 
         return view('landing.sewa', compact('occupancyData', 'activeMenus', 'recommendedMenus', 'floorPlanData'));
     }

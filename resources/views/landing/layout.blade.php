@@ -1158,6 +1158,12 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link"
+                            href="{{ route('info.sewa') }}#denah-3d-section">
+                            <i class="bi bi-box-fill me-2"></i>Denah 3D
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('info.proposal') ? 'active' : '' }}"
                             href="{{ route('info.proposal') }}">
                             <i class="bi bi-file-earmark-text-fill me-2"></i>Proposal
@@ -1202,7 +1208,13 @@
             <div class="nav-icon-wrap">
                 <i class="bi bi-geo-alt{{ request()->routeIs('info.sewa') ? '-fill' : '' }}"></i>
             </div>
-            <span>Lokasi/Sewa</span>
+            <span>Info Sewa</span>
+        </a>
+        <a href="{{ route('info.sewa') }}#denah-3d-section" class="bottom-nav-item">
+            <div class="nav-icon-wrap">
+                <i class="bi bi-box-fill"></i>
+            </div>
+            <span>Denah 3D</span>
         </a>
         <a href="{{ route('saran.index') }}" class="bottom-nav-item {{ request()->routeIs('saran.index') ? 'active' : '' }}">
             <div class="nav-icon-wrap">
