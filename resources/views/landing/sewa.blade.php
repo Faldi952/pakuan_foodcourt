@@ -1321,7 +1321,7 @@
                             <i class="bi bi-chevron-right"></i>
                         </div>
                     </div>
-                endforeach
+                @endforeach
             </div>
         </div>
     </header>
