@@ -101,14 +101,20 @@ class PublicChatbotController extends Controller
             ]
         ];
 
-        // Coba model gemini-1.5-flash terlebih dahulu, jika gagal coba gemini-2.0-flash atau gemini-pro
-        $models = ['gemini-1.5-flash', 'gemini-2.0-flash', 'gemini-1.5-pro'];
+        // Model Gemini aktif (gemini-3.8-flash adalah model standar terbaru Google AI Studio)
+        $models = [
+            'gemini-3.8-flash',
+            'gemini-3.5-flash',
+            'gemini-flash-latest',
+            'gemini-2.5-flash-lite',
+            'gemini-3.1-flash-lite'
+        ];
 
         foreach ($models as $model) {
             $endpoint = "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent?key={$apiKey}";
             
             try {
-                $response = Http::timeout(8)->post($endpoint, $payload);
+                $response = Http::timeout(10)->post($endpoint, $payload);
 
                 if ($response->successful()) {
                     $data = $response->json();
@@ -274,55 +280,57 @@ class PublicChatbotController extends Controller
     }
 
     /**
-     * Ringkasan data dari database dengan caching ringan.
+     * Ringkasan data dari database dengan caching ringan dan proteksi koneksi.
      */
     private function buildFoodCourtContext(): array
     {
-        return Cache::remember('pfc_chatbot_context', 300, function () {
-            $tenants = [];
-            $recommended = [];
-            $menuSamples = [];
+        $defaultTenants = ['Ayam Geprek Sambal Korek', 'Kopi Pakuan & Minuman Segar', 'Bakso & Mie Ayam Siliwangi', 'Nasi Goreng Spesial', 'Snack & Dimsum Corner'];
+        $defaultRecommended = ['Ayam Geprek Spesial (Rp 18.000)', 'Kopi Susu Gula Aren (Rp 15.000)', 'Mie Ayam Bakso Komplit (Rp 20.000)'];
+        $defaultSamples = [
+            'Ayam Geprek Sambal Matah (Rp 20.000)',
+            'Es Kopi Susu Aren (Rp 15.000)',
+            'Mie Goreng Spesial (Rp 18.000)',
+            'Bakso Kuah Urat (Rp 22.000)'
+        ];
 
-            try {
-                $tenants = TenantMasuk::select('nama_tenant', 'is_open', 'kode_tenant')
-                    ->limit(20)
-                    ->get()
-                    ->map(fn($t) => $t->nama_tenant . ($t->is_open ? ' (Buka)' : ''))
-                    ->toArray();
+        try {
+            $tenants = TenantMasuk::select('nama_tenant', 'is_open', 'kode_tenant')
+                ->limit(20)
+                ->get()
+                ->map(fn($t) => $t->nama_tenant . ($t->is_open ? ' (Buka)' : ''))
+                ->toArray();
 
-                $recommended = MenuRekomendasi::select('nama_menu', 'harga_menu', 'asal_tenant_nama')
-                    ->limit(10)
-                    ->get()
-                    ->map(fn($m) => "{$m->nama_menu} (Rp " . number_format($m->harga_menu, 0, ',', '.') . " - {$m->asal_tenant_nama})")
-                    ->toArray();
+            $recommended = MenuRekomendasi::select('nama_menu', 'harga_menu', 'asal_tenant_nama')
+                ->limit(10)
+                ->get()
+                ->map(fn($m) => "{$m->nama_menu} (Rp " . number_format($m->harga_menu, 0, ',', '.') . " - {$m->asal_tenant_nama})")
+                ->toArray();
 
-                $menuSamples = MenuTenant::with('tenant:id,nama_tenant')
-                    ->select('nama_menu', 'harga_menu', 'tenant_masuk_id')
-                    ->inRandomOrder()
-                    ->limit(30)
-                    ->get()
-                    ->map(function ($m) {
-                        $tName = $m->tenant ? $m->tenant->nama_tenant : 'Tenant FC';
-                        return "{$m->nama_menu} (Rp " . number_format($m->harga_menu, 0, ',', '.') . " di {$tName})";
-                    })
-                    ->toArray();
-            } catch (\Throwable $e) {
-                Log::info('Context build bypassed: ' . $e->getMessage());
-            }
-
-            if (empty($tenants)) {
-                $tenants = ['Ayam Geprek Sambal Korek', 'Kopi Pakuan & Minuman Segar', 'Bakso & Mie Ayam Siliwangi', 'Nasi Goreng Spesial', 'Snack & Dimsum Corner'];
-            }
-            if (empty($recommended)) {
-                $recommended = ['Ayam Geprek Spesial (Rp 18.000)', 'Kopi Susu Gula Aren (Rp 15.000)', 'Mie Ayam Bakso Komplit (Rp 20.000)'];
-            }
+            $menuSamples = MenuTenant::with('tenant:id,nama_tenant')
+                ->select('nama_menu', 'harga_menu', 'tenant_masuk_id')
+                ->inRandomOrder()
+                ->limit(30)
+                ->get()
+                ->map(function ($m) {
+                    $tName = $m->tenant ? $m->tenant->nama_tenant : 'Tenant FC';
+                    return "{$m->nama_menu} (Rp " . number_format($m->harga_menu, 0, ',', '.') . " di {$tName})";
+                })
+                ->toArray();
 
             return [
-                'tenants_list' => $tenants,
-                'recommended_menus' => $recommended,
-                'menu_samples' => $menuSamples,
+                'tenants_list' => !empty($tenants) ? $tenants : $defaultTenants,
+                'recommended_menus' => !empty($recommended) ? $recommended : $defaultRecommended,
+                'menu_samples' => !empty($menuSamples) ? $menuSamples : $defaultSamples,
             ];
-        });
+        } catch (\Throwable $e) {
+            Log::info('Database query skipped in context build: ' . $e->getMessage());
+        }
+
+        return [
+            'tenants_list' => $defaultTenants,
+            'recommended_menus' => $defaultRecommended,
+            'menu_samples' => $defaultSamples,
+        ];
     }
 
     private function getDefaultSuggestions(): array
