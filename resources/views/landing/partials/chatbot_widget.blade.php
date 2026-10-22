@@ -620,10 +620,17 @@
                 history: pakubotHistory.slice(-4)
             })
         })
-        .then(response => response.json())
+        .then(async response => {
+            const data = await response.json().catch(() => null);
+            if (!response.ok) {
+                const errMsg = data?.reply || data?.message || 'Status ' + response.status;
+                throw new Error(errMsg);
+            }
+            return data;
+        })
         .then(data => {
             showTypingIndicator(false);
-            if (data.reply) {
+            if (data && data.reply) {
                 appendMessage('bot', data.reply);
                 pakubotHistory.push({ role: 'model', text: data.reply });
 
@@ -638,7 +645,7 @@
         .catch(err => {
             showTypingIndicator(false);
             console.error('PakuBot Error:', err);
-            appendMessage('bot', 'Maaf, sambungan internet terputus atau server sedang sibuk. Silakan coba lagi ya!');
+            appendMessage('bot', 'Mohon maaf, respon AI sedang diproses atau terjadi kendala. Anda juga dapat langsung bertanya ke Admin via WhatsApp: <a href="https://wa.me/6281398082771" target="_blank">0813-9808-2771</a>.');
         });
     }
 

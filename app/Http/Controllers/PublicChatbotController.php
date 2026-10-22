@@ -5,10 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\TenantMasuk;
 use App\Models\MenuTenant;
 use App\Models\MenuRekomendasi;
-use App\Models\FloorPlan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Cache;
 
 class PublicChatbotController extends Controller
 {
@@ -23,19 +23,20 @@ class PublicChatbotController extends Controller
         if (empty($question)) {
             return response()->json([
                 'status' => 'error',
-                'reply' => 'Silakan ketikkan pertanyaan atau pilih salah satu menu bantuan di bawah ya! 😊',
+                'reply' => 'Silakan ketikkan pertanyaan Anda ya! 😊',
                 'suggestions' => $this->getDefaultSuggestions(),
             ], 400);
         }
 
-        // 1. Ambil data real-time dari database untuk konteks AI
+        // 1. Ambil data real-time dari database/cache untuk konteks AI
         $context = $this->buildFoodCourtContext();
 
-        // 2. Cek apakah ada GEMINI_API_KEY di .env
-        $geminiKey = env('GEMINI_API_KEY');
+        // 2. Cek apakah ada GEMINI_API_KEY (support config caching & env)
+        $geminiKey = trim(config('services.gemini.api_key') ?: env('GEMINI_API_KEY', ''));
+
         if (!empty($geminiKey)) {
             try {
-                $geminiReply = $this->askGemini($question, $history, $context, $geminiKey);
+                $geminiReply = $this->askGemini($question, $context, $geminiKey);
                 if (!empty($geminiReply)) {
                     return response()->json([
                         'status' => 'success',
@@ -44,12 +45,12 @@ class PublicChatbotController extends Controller
                         'suggestions' => $this->detectSuggestionsFromContext($question),
                     ]);
                 }
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 Log::warning('Gemini API call failed, falling back to smart rule engine: ' . $e->getMessage());
             }
         }
 
-        // 3. Fallback cerdas: Smart Rule & Database Retrieval Engine
+        // 3. Fallback cerdas: Smart Rule Engine
         $localReply = $this->smartRuleEngine($question, $context);
 
         return response()->json([
@@ -63,73 +64,71 @@ class PublicChatbotController extends Controller
     /**
      * Memanggil Google Gemini API dengan prompt konteks database.
      */
-    private function askGemini(string $question, array $history, array $context, string $apiKey): ?string
+    private function askGemini(string $question, array $context, string $apiKey): ?string
     {
-        $systemInstruction = "Anda adalah PakuBot, asisten virtual pintar dan ramah dari Pakuan Food Court (Universitas Pakuan, Bogor).
-Tugas Anda adalah melayani pengunjung, mahasiswa, dosen, dan calon mitra tenant dengan ramah, informatif, dan santun dalam bahasa Indonesia.
-Gunakan emoji yang relevan dan format teks yang rapi (bold, bullet points jika diperlukan).
-
-Berikut adalah Kumpulan Data & Pengetahuan Resmi Pakuan Food Court:
-- Lokasi: Gedung Graha Pakuan Siliwangi Lantai 3, Universitas Pakuan, Jl. Pakuan No. 1, Ciheuleut, Kota Bogor.
-- Jam Buka: Buka setiap hari (Senin - Minggu) pukul 09.00 - 21.00 WIB.
-- Fasilitas: Area Luas, WiFi Gratis, Banyak Stopkontak, Area Smoking (Oranye) & Area Non-Smoking (Hijau), Toilet Pria & Wanita, Tangga & Lift ke Lt.3, Toko Minimarket, Gudang, dan Denah Interaktif 3D.
-- Prosedur Sewa Kios / Kemitraan: Menggunakan Sistem Waiting List 3 Tahap (Registrasi -> Seleksi SPV/MO/GM -> ACC & Kontrak Kios). Formulir proposal online dapat diisi di menu Proposal atau langsung hubungi Admin WA 0813-9808-2771.
-- Kontak Admin CS WhatsApp: 0813-9808-2771 (https://wa.me/6281398082771)
-- Email Resmi: pkm.office@unpak.ac.id
-- Tenant & Kios Aktif: " . implode(', ', $context['tenants_list']) . "
-- Rekomendasi Menu Favorit: " . implode(', ', $context['recommended_menus']) . "
-- Sampel Menu & Harga: " . implode('; ', array_slice($context['menu_samples'], 0, 25)) . "
-
-Aturan Menjawab:
-1. Jika pengunjung mencari menu makanan/minuman, rekomendasikan menu dari data di atas beserta nama tenant dan harganya.
-2. Jika bertanya seputar sewa kios, jelaskan sistem antrean waiting list dan berikan tautan/info kontak WhatsApp admin.
-3. Jika pengunjung bertanya hal di luar Pakuan Food Court, jawab dengan sopan bahwa Anda dikhususkan untuk memandu informasi seputar Pakuan Food Court.
-4. Jawab secara ringkas, padat, dan nyaman dibaca di layar HP.";
-
-        $contents = [];
-        // Masukkan riwayat percakapan sebelumnya (jika ada)
-        if (!empty($history) && is_array($history)) {
-            foreach (array_slice($history, -4) as $h) {
-                if (isset($h['role']) && isset($h['text'])) {
-                    $role = ($h['role'] === 'user') ? 'user' : 'model';
-                    $contents[] = [
-                        'role' => $role,
-                        'parts' => [['text' => $h['text']]],
-                    ];
-                }
-            }
-        }
-
-        $contents[] = [
-            'role' => 'user',
-            'parts' => [['text' => $question]],
-        ];
+        $prompt = "Anda adalah PakuBot, asisten virtual resmi Pakuan Food Court di Universitas Pakuan Bogor.\n"
+            . "Tugas Anda adalah melayani pengunjung, mahasiswa, dosen, dan calon mitra dengan ramah, informatif, dan santun dalam bahasa Indonesia.\n\n"
+            . "Data Resmi Pakuan Food Court:\n"
+            . "- Lokasi: Gedung Graha Pakuan Siliwangi (GPS) Lantai 3, Universitas Pakuan, Jl. Pakuan No. 1, Ciheuleut, Bogor.\n"
+            . "- Jam Operasional: Buka setiap hari (Senin - Minggu) pukul 09.00 - 21.00 WIB.\n"
+            . "- Fasilitas: Area Smoking & Area Non-Smoking, Toilet Pria/Wanita, Tangga & Lift ke Lt.3, Toko Minimarket, Gudang logistik, Stopkontak & WiFi gratis, Mushola kampus terdekat.\n"
+            . "- Prosedur Sewa Kios: Sistem Waiting List 3 Tahap (1. Pengajuan proposal online di /formulir-proposal -> 2. Seleksi kurasi SPV, MO, GM -> 3. Food testing & kontrak sewa). Bisa juga langsung konsultasi ke Admin WA.\n"
+            . "- Kontak CS & Admin WhatsApp: 0813-9808-2771 (https://wa.me/6281398082771)\n"
+            . "- Email Resmi: pkm.office@unpak.ac.id\n"
+            . "- Halaman Saran & Kritik: /saran\n"
+            . "- Halaman Denah 3D: /info-sewa#denah-3d-section\n"
+            . "- Daftar Tenant Kuliner: " . implode(', ', $context['tenants_list']) . "\n"
+            . "- Rekomendasi Menu: " . implode(', ', $context['recommended_menus']) . "\n"
+            . "- Sampel Menu & Harga: " . implode('; ', array_slice($context['menu_samples'], 0, 25)) . "\n\n"
+            . "Panduan Gaya Menjawab:\n"
+            . "1. Jawab secara ringkas, luwes, dan nyaman dibaca (hindari paragraf terlalu panjang).\n"
+            . "2. Gunakan emoji yang cocok dan tebalkan (bold) poin penting.\n"
+            . "3. Jika pengunjung bertanya rekomendasi makanan/minuman, berikan saran spesifik dari data di atas beserta nama stan dan harganya.\n"
+            . "4. Jika bertanya di luar topik Pakuan Food Court, tanggapi dengan sopan bahwa Anda adalah asisten khusus Pakuan Food Court.\n\n"
+            . "Pertanyaan Pengunjung:\n" . $question;
 
         $payload = [
-            'systemInstruction' => [
-                'parts' => [['text' => $systemInstruction]],
+            'contents' => [
+                [
+                    'parts' => [
+                        ['text' => $prompt]
+                    ]
+                ]
             ],
-            'contents' => $contents,
             'generationConfig' => [
-                'temperature' => 0.65,
-                'maxOutputTokens' => 600,
-            ],
+                'temperature' => 0.7,
+                'maxOutputTokens' => 800,
+            ]
         ];
 
-        $endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=' . $apiKey;
+        // Coba model gemini-1.5-flash terlebih dahulu, jika gagal coba gemini-2.0-flash atau gemini-pro
+        $models = ['gemini-1.5-flash', 'gemini-2.0-flash', 'gemini-1.5-pro'];
 
-        $response = Http::timeout(10)->post($endpoint, $payload);
+        foreach ($models as $model) {
+            $endpoint = "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent?key={$apiKey}";
+            
+            try {
+                $response = Http::timeout(8)->post($endpoint, $payload);
 
-        if ($response->successful()) {
-            $data = $response->json();
-            return $data['candidates'][0]['content']['parts'][0]['text'] ?? null;
+                if ($response->successful()) {
+                    $data = $response->json();
+                    $reply = $data['candidates'][0]['content']['parts'][0]['text'] ?? null;
+                    if (!empty($reply)) {
+                        return trim($reply);
+                    }
+                } else {
+                    Log::warning("Gemini {$model} returned status: " . $response->status() . " Body: " . substr($response->body(), 0, 200));
+                }
+            } catch (\Throwable $err) {
+                Log::warning("Gemini {$model} request exception: " . $err->getMessage());
+            }
         }
 
         return null;
     }
 
     /**
-     * Smart Rule & Database Search Engine (Bekerja 100% tanpa API eksternal).
+     * Smart Rule Engine (Selalu aktif 100% jika Gemini tidak merespons atau offline).
      */
     private function smartRuleEngine(string $question, array $context): array
     {
@@ -138,7 +137,6 @@ Aturan Menjawab:
         // 1. Salam / Sapaan
         if (preg_match('/\b(halo|hai|pagi|siang|sore|malam|assalamualaikum|ass|bot|tes|test|paku|pakubot)\b/i', $q)) {
             $hour = (int) date('H');
-            $waktu = 'Halo';
             if ($hour >= 5 && $hour < 11) $waktu = 'Selamat pagi';
             elseif ($hour >= 11 && $hour < 15) $waktu = 'Selamat siang';
             elseif ($hour >= 15 && $hour < 18) $waktu = 'Selamat sore';
@@ -166,15 +164,15 @@ Aturan Menjawab:
             ];
         }
 
-        // 4. Fasilitas (Toilet, Mushola, Smoking Area, WiFi, Lift, Tangga, Minimarket)
+        // 4. Fasilitas
         if (preg_match('/\b(toilet|wc|mushola|sholat|solat|smoking|merokok|rokok|non smoking|wifi|colokan|stopkontak|lift|tangga|minimarket|gudang|fasilitas)\b/i', $q)) {
             return [
-                'text' => "✨ **Fasilitas di Pakuan Food Court (Lt. 3)**:\n\n• 🚻 **Toilet Pria & Wanita**: Terletak dekat lorong lift & tangga.\n• 🚬 **Area Smoking**: Tersedia di sisi terbuka/outdoor semi-terbuka.\n• 🚭 **Area Non-Smoking (AC)**: Area utama bersantap yang nyaman & sejuk.\n• 🪜 **Tangga & 🛗 Lift**: Akses mudah langsung dari lantai dasar.\n• 🛒 **Toko Minimarket & Gudang**: Belanja kebutuhan ringan & logistik.\n• 🔌 **Stopkontak & WiFi**: Banyak tersedia di area meja untuk kenyamanan nugas/bekerja.\n• 🕌 **Mushola**: Tersedia di gedung utama kampus berjarak dekat dari food court.\n\nAnda dapat melihat posisi presisi fasilitas di [**Denah 3D Interaktif**](/info-sewa#denah-3d-section).",
+                'text' => "✨ **Fasilitas di Pakuan Food Court (Lt. 3)**:\n\n• 🚻 **Toilet Pria & Wanita**: Terletak dekat lorong lift & tangga.\n• 🚬 **Area Smoking**: Tersedia di sisi terbuka/semi-outdoor.\n• 🚭 **Area Non-Smoking (AC)**: Area utama bersantap yang nyaman & sejuk.\n• 🪜 **Tangga & 🛗 Lift**: Akses mudah langsung dari lantai dasar.\n• 🛒 **Toko Minimarket & Gudang**: Belanja kebutuhan ringan & logistik.\n• 🔌 **Stopkontak & WiFi**: Banyak tersedia di area meja untuk kenyamanan nugas/bekerja.\n• 🕌 **Mushola**: Tersedia di gedung utama kampus berjarak dekat dari food court.\n\nAnda dapat melihat posisi presisi fasilitas di [**Denah 3D Interaktif**](/info-sewa#denah-3d-section).",
                 'suggestions' => ['🗺️ Buka Denah 3D', '🍽️ Rekomendasi Menu', '🏪 Daftar Tenant'],
             ];
         }
 
-        // 5. Pencarian Menu Hemat / Murah / Budget Spesifik
+        // 5. Menu Hemat / Murah
         if (preg_match('/\b(murah|hemat|budget|terjangkau|harga|di bawah 20|di bawah 15|di bawah 25|10 ribu|20 ribu)\b/i', $q)) {
             $cheapMenus = collect();
             try {
@@ -183,9 +181,7 @@ Aturan Menjawab:
                     ->inRandomOrder()
                     ->limit(5)
                     ->get();
-            } catch (\Throwable $e) {
-                Log::info('Menu query skipped: ' . $e->getMessage());
-            }
+            } catch (\Throwable $e) {}
 
             if ($cheapMenus->isNotEmpty()) {
                 $list = "";
@@ -202,7 +198,7 @@ Aturan Menjawab:
             }
         }
 
-        // 6. Pencarian Menu Berdasarkan Kata Kunci (Ayam, Kopi, Mie, Bakso, Es, Pedas, dll)
+        // 6. Pencarian Menu Berdasarkan Kata Kunci
         $foodKeywords = ['ayam', 'bebek', 'mie', 'bakso', 'nasi', 'kopi', 'coffee', 'teh', 'tea', 'es', 'juice', 'jus', 'pedas', 'goreng', 'bakar', 'soto', 'burger', 'dimsum', 'snack', 'roti', 'seblak'];
         $matchedKeyword = null;
         foreach ($foodKeywords as $kw) {
@@ -221,9 +217,7 @@ Aturan Menjawab:
                     ->with('tenant')
                     ->limit(5)
                     ->get();
-            } catch (\Throwable $e) {
-                Log::info('Menu keyword query skipped: ' . $e->getMessage());
-            }
+            } catch (\Throwable $e) {}
 
             if ($foundMenus->isNotEmpty()) {
                 $list = "";
@@ -248,9 +242,7 @@ Aturan Menjawab:
                 if ($tenants->isEmpty()) {
                     $tenants = TenantMasuk::limit(8)->get();
                 }
-            } catch (\Throwable $e) {
-                Log::info('Tenant query skipped: ' . $e->getMessage());
-            }
+            } catch (\Throwable $e) {}
 
             if ($tenants->isNotEmpty()) {
                 $list = "";
@@ -266,7 +258,7 @@ Aturan Menjawab:
             }
         }
 
-        // 8. Komplain / Saran / Masukan
+        // 8. Komplain / Saran
         if (preg_match('/\b(komplain|keluhan|saran|kritik|kecewa|masukan|lapor)\b/i', $q)) {
             return [
                 'text' => "🙏 **Kami Sangat Menghargai Masukan Anda**\n\nUntuk menyampaikan kritik, saran fasilitas, atau keluhan pelayanan stan secara resmi kepada manajemen, Anda dapat:\n1. Mengisi [**Formulir Saran & Masukan**](/saran).\n2. Menghubungi langsung Customer Service via WhatsApp di **[0813-9808-2771](https://wa.me/6281398082771)**.\n\nSetiap masukan akan segera ditindaklanjuti untuk kenyamanan bersama.",
@@ -274,7 +266,7 @@ Aturan Menjawab:
             ];
         }
 
-        // 9. Default / Fallback Answer
+        // 9. Default Fallback
         return [
             'text' => "Terima kasih atas pertanyaannya! 😊\n\nSebagai asisten virtual Pakuan Food Court, saya dapat membantu Anda mengetahui:\n• 🍽️ **Rekomendasi menu & kisaran harga**\n• 🏪 **Daftar tenant kuliner aktif**\n• 📍 **Jam operasional (09.00 - 21.00 WIB) & lokasi Lt. 3**\n• 🏢 **Informasi antrean sewa kios & proposal kemitraan**\n\nAtau jika Anda membutuhkan bantuan staf langsung, silakan klik tombol di bawah untuk terhubung ke WhatsApp Admin pengelola ya!",
             'suggestions' => ['🍽️ Rekomendasi Menu', '🏪 Daftar Tenant', '📋 Info Sewa Kios', '💬 Chat Admin WhatsApp'],
@@ -282,53 +274,55 @@ Aturan Menjawab:
     }
 
     /**
-     * Mengumpulkan ringkasan data dari database lokal.
+     * Ringkasan data dari database dengan caching ringan.
      */
     private function buildFoodCourtContext(): array
     {
-        $tenants = [];
-        $recommended = [];
-        $menuSamples = [];
+        return Cache::remember('pfc_chatbot_context', 300, function () {
+            $tenants = [];
+            $recommended = [];
+            $menuSamples = [];
 
-        try {
-            $tenants = TenantMasuk::select('nama_tenant', 'is_open', 'kode_tenant')
-                ->limit(20)
-                ->get()
-                ->map(fn($t) => $t->nama_tenant . ($t->is_open ? ' (Buka)' : ''))
-                ->toArray();
+            try {
+                $tenants = TenantMasuk::select('nama_tenant', 'is_open', 'kode_tenant')
+                    ->limit(20)
+                    ->get()
+                    ->map(fn($t) => $t->nama_tenant . ($t->is_open ? ' (Buka)' : ''))
+                    ->toArray();
 
-            $recommended = MenuRekomendasi::select('nama_menu', 'harga_menu', 'asal_tenant_nama')
-                ->limit(10)
-                ->get()
-                ->map(fn($m) => "{$m->nama_menu} (Rp " . number_format($m->harga_menu, 0, ',', '.') . " - {$m->asal_tenant_nama})")
-                ->toArray();
+                $recommended = MenuRekomendasi::select('nama_menu', 'harga_menu', 'asal_tenant_nama')
+                    ->limit(10)
+                    ->get()
+                    ->map(fn($m) => "{$m->nama_menu} (Rp " . number_format($m->harga_menu, 0, ',', '.') . " - {$m->asal_tenant_nama})")
+                    ->toArray();
 
-            $menuSamples = MenuTenant::with('tenant:id,nama_tenant')
-                ->select('nama_menu', 'harga_menu', 'tenant_masuk_id')
-                ->inRandomOrder()
-                ->limit(30)
-                ->get()
-                ->map(function ($m) {
-                    $tName = $m->tenant ? $m->tenant->nama_tenant : 'Tenant FC';
-                    return "{$m->nama_menu} (Rp " . number_format($m->harga_menu, 0, ',', '.') . " di {$tName})";
-                })
-                ->toArray();
-        } catch (\Throwable $e) {
-            Log::info('Database context fetch bypassed: ' . $e->getMessage());
-        }
+                $menuSamples = MenuTenant::with('tenant:id,nama_tenant')
+                    ->select('nama_menu', 'harga_menu', 'tenant_masuk_id')
+                    ->inRandomOrder()
+                    ->limit(30)
+                    ->get()
+                    ->map(function ($m) {
+                        $tName = $m->tenant ? $m->tenant->nama_tenant : 'Tenant FC';
+                        return "{$m->nama_menu} (Rp " . number_format($m->harga_menu, 0, ',', '.') . " di {$tName})";
+                    })
+                    ->toArray();
+            } catch (\Throwable $e) {
+                Log::info('Context build bypassed: ' . $e->getMessage());
+            }
 
-        if (empty($tenants)) {
-            $tenants = ['Ayam Geprek Sambal Korek', 'Kopi Pakuan & Minuman Segar', 'Bakso & Mie Ayam Siliwangi', 'Nasi Goreng Spesial', 'Snack & Dimsum Corner'];
-        }
-        if (empty($recommended)) {
-            $recommended = ['Ayam Geprek Spesial (Rp 18.000)', 'Kopi Susu Gula Aren (Rp 15.000)', 'Mie Ayam Bakso Komplit (Rp 20.000)'];
-        }
+            if (empty($tenants)) {
+                $tenants = ['Ayam Geprek Sambal Korek', 'Kopi Pakuan & Minuman Segar', 'Bakso & Mie Ayam Siliwangi', 'Nasi Goreng Spesial', 'Snack & Dimsum Corner'];
+            }
+            if (empty($recommended)) {
+                $recommended = ['Ayam Geprek Spesial (Rp 18.000)', 'Kopi Susu Gula Aren (Rp 15.000)', 'Mie Ayam Bakso Komplit (Rp 20.000)'];
+            }
 
-        return [
-            'tenants_list' => $tenants,
-            'recommended_menus' => $recommended,
-            'menu_samples' => $menuSamples,
-        ];
+            return [
+                'tenants_list' => $tenants,
+                'recommended_menus' => $recommended,
+                'menu_samples' => $menuSamples,
+            ];
+        });
     }
 
     private function getDefaultSuggestions(): array
