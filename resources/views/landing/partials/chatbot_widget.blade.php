@@ -24,9 +24,9 @@
             
             {{-- Icon Container: Animasi Robot Bergerak & AI Nadia --}}
             <div class="fab-character-box">
-                {{-- Robot Avatar Gambar Karakter Animasi Bergerak --}}
+                {{-- Robot Avatar Gambar Karakter 3D Animasi Bergerak --}}
                 <div class="avatar-icon-mode avatar-robot-icon">
-                    <img src="{{ asset('images/pakubot-character.png') }}" alt="PakuBot" class="pakubot-character-img">
+                    <img src="{{ asset('images/robot-3d.svg') }}" alt="PakuBot 3D" class="pakubot-character-img">
                 </div>
                 {{-- AI Female Persona Icon --}}
                 <div class="avatar-icon-mode avatar-female-icon">
@@ -47,7 +47,7 @@
                 <div class="pakubot-avatar-wrap">
                     <div class="pakubot-avatar" id="headerAvatarBox">
                         <span class="header-avatar-robot">
-                            <img src="{{ asset('images/pakubot-character.png') }}" alt="PakuBot" class="header-robot-img">
+                            <img src="{{ asset('images/robot-3d.svg') }}" alt="PakuBot 3D" class="header-robot-img">
                         </span>
                         <span class="header-avatar-female">👩‍💼</span>
                     </div>
@@ -101,7 +101,7 @@
             <div class="chat-msg bot-msg">
                 <div class="chat-avatar-mini" id="msgAvatarMini">
                     <span class="msg-avatar-robot">
-                        <img src="{{ asset('images/pakubot-character.png') }}" alt="PakuBot" class="mini-robot-img">
+                        <img src="{{ asset('images/robot-3d.svg') }}" alt="PakuBot 3D" class="mini-robot-img">
                     </span>
                     <span class="msg-avatar-female">👩‍💼</span>
                 </div>
@@ -133,7 +133,7 @@
         <div id="pakubotTyping" class="pakubot-typing-box" style="display: none;">
             <div class="chat-avatar-mini" id="typingAvatarMini">
                 <span class="msg-avatar-robot">
-                    <img src="{{ asset('images/pakubot-character.png') }}" alt="PakuBot" class="mini-robot-img">
+                    <img src="{{ asset('images/robot-3d.svg') }}" alt="PakuBot 3D" class="mini-robot-img">
                 </span>
                 <span class="msg-avatar-female">👩‍💼</span>
             </div>
@@ -992,9 +992,6 @@
         if (!widget || !handle) return;
 
         function onPointerDown(e) {
-            // Jika di mobile layar kecil, jangan aktifkan dragging agar tidak bentrok dengan tap/scroll
-            if (window.innerWidth <= 767) return;
-
             if (widget.classList.contains('open') && !e.target.closest('#pakubotPanelHeader')) return;
 
             isWidgetDragging = false;
@@ -1059,19 +1056,17 @@
             panelHeader.addEventListener('touchstart', onPointerDown, { passive: true });
         }
 
-        // Restore posisi sebelumnya jika ada (hanya untuk desktop)
-        if (window.innerWidth > 767) {
-            const savedX = localStorage.getItem('pakubot_pos_x');
-            const savedY = localStorage.getItem('pakubot_pos_y');
-            if (savedX && savedY) {
-                const posX = parseInt(savedX, 10);
-                const posY = parseInt(savedY, 10);
-                if (posX >= 0 && posX < window.innerWidth - 60 && posY >= 0 && posY < window.innerHeight - 60) {
-                    widget.style.right = 'auto';
-                    widget.style.bottom = 'auto';
-                    widget.style.left = posX + 'px';
-                    widget.style.top = posY + 'px';
-                }
+        // Restore posisi sebelumnya jika ada (di desktop maupun mobile)
+        const savedX = localStorage.getItem('pakubot_pos_x');
+        const savedY = localStorage.getItem('pakubot_pos_y');
+        if (savedX && savedY) {
+            const posX = parseInt(savedX, 10);
+            const posY = parseInt(savedY, 10);
+            if (posX >= 0 && posX < window.innerWidth - 60 && posY >= 0 && posY < window.innerHeight - 60) {
+                widget.style.right = 'auto';
+                widget.style.bottom = 'auto';
+                widget.style.left = posX + 'px';
+                widget.style.top = posY + 'px';
             }
         }
     }
