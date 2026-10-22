@@ -3,12 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Http;
 
 class FoodCourtAIController extends Controller
 {
-    private $pythonAIApiUrl = 'http://127.0.0.1:5000/api/ask';
-
     public function viewChat()
     {
         return view('admin.ai.chat');
@@ -22,20 +19,17 @@ class FoodCourtAIController extends Controller
             return response()->json(['response' => 'Silakan ajukan pertanyaan.'], 400);
         }
 
-        try {
-            $response = Http::timeout(15)->post($this->pythonAIApiUrl, [
-                'question' => $question
-            ]);
+        // Gunakan engine AI Gemini 3.8 Flash dari PublicChatbotController
+        $botController = new PublicChatbotController();
+        $botResponse = $botController->ask($request);
+        $data = $botResponse->getData(true);
 
-            if ($response->successful()) {
-                $aiResponse = $response->json()['response'];
-            } else {
-                $aiResponse = 'Terjadi kesalahan saat menghubungi AI.';
-            }
-        } catch (\Exception $e) {
-            $aiResponse = 'Tidak dapat menghubungi AI server: ' . $e->getMessage();
-        }
+        $replyText = $data['reply'] ?? 'Maaf, belum dapat merespons saat ini.';
 
-        return response()->json(['response' => $aiResponse]);
+        return response()->json([
+            'response' => $replyText,
+            'source' => $data['source'] ?? 'ai',
+            'suggestions' => $data['suggestions'] ?? [],
+        ]);
     }
 }

@@ -1300,9 +1300,6 @@
 
         document.addEventListener('DOMContentLoaded', initTiltEffect);
     </script>
-
-    {{-- PakuBot AI Concierge Floating Widget --}}
-    @include('landing.partials.chatbot_widget')
 </body>
 
 </html>

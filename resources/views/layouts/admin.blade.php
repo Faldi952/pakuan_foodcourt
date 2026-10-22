@@ -699,7 +699,6 @@
         </div>
 
         <!-- AI Button -->
-        @if(\App\Models\AppFeature::isActive('ai-chat'))
         <a href="{{ route('admin.ai.chat.view') }}" class="ai-button">
             <div class="ai-icon">
                 <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
@@ -710,7 +709,6 @@
             </div>
             <div class="ai-pulse"></div>
         </a>
-        @endif
 
         <!-- Navigation -->
         <nav class="nav-scroll">
@@ -1225,5 +1223,8 @@
             }
         });
 </script>
+
+{{-- PakuBot AI Concierge Floating Widget (Admin Test Mode) --}}
+@include('landing.partials.chatbot_widget')
 </body>
 </html>

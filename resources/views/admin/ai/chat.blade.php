@@ -115,7 +115,19 @@
                     ? 'bg-indigo-600 text-white rounded-br-none'
                     : 'bg-white text-gray-800 rounded-bl-none shadow-sm border border-gray-200'
             }`;
-            bubble.textContent = text;
+
+            if (sender === 'ai') {
+                let formatted = text
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" class="text-indigo-600 font-semibold underline">$1</a>')
+                    .replace(/\n/g, '<br>');
+                bubble.innerHTML = formatted;
+            } else {
+                bubble.textContent = text;
+            }
 
             messageDiv.appendChild(bubble);
             chatMessages.appendChild(messageDiv);
