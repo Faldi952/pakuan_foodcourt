@@ -551,8 +551,9 @@
                 <span>
                     Selamat Datang di Pakuan Food Court! &nbsp;&bull;&nbsp;
                     Pusat jajanan dan kuliner dengan aneka pilihan makanan dan minuman favorit. &nbsp;&bull;&nbsp;
-                    <strong>Jam Operasional:</strong> Buka Setiap Hari | 08.00 – 21.00 WIB &nbsp;&bull;&nbsp;
-                    <strong>Kemitraan & Iklan:</strong> Hubungi WhatsApp 0813-9808-2771 &nbsp;&bull;&nbsp;
+                    <strong>Food Court:</strong> Senin – Sabtu (07.00 – 18.00 WIB | Tgl Merah Libur) &nbsp;&bull;&nbsp;
+                    <strong>Office Management:</strong> Senin – Jumat (08.00 – 17.00 WIB) &nbsp;&bull;&nbsp;
+                    <strong>Kemitraan & Sewa:</strong> Hubungi WhatsApp 0813-9808-2771 &nbsp;&bull;&nbsp;
                     Area Luas, Bersih, dan Tersedia Free Wi-Fi.
                 </span>
             </div>

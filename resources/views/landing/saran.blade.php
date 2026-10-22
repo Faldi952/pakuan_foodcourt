@@ -238,11 +238,25 @@
                                     <i class="bi bi-clock-fill"></i>
                                 </div>
                                 <div class="flex-grow-1">
-                                    <h6 class="fw-bold mb-1" style="color: #1e1b4b;">Jam Buka Food Court</h6>
-                                    <p class="text-muted small mb-2">Buka setiap hari melayani civitas akademika & umum:</p>
-                                    <div class="d-flex align-items-center justify-content-between p-2 rounded-3" style="background: #f8fafc; border: 1px solid #e2e8f0; font-size: 0.84rem;">
-                                        <span class="fw-bold text-dark"><i class="bi bi-calendar-week me-1 text-primary"></i> Senin – Minggu</span>
-                                        <span class="badge bg-success bg-opacity-15 text-success fw-bold px-2.5 py-1">09.00 – 21.00 WIB</span>
+                                    <h6 class="fw-bold mb-1" style="color: #1e1b4b;">Jam Buka & Operasional</h6>
+                                    <p class="text-muted small mb-2">Jadwal layanan Food Court dan Kantor Manajemen:</p>
+                                    
+                                    {{-- Jadwal Food Court --}}
+                                    <div class="p-2.5 rounded-3 mb-2" style="background: #f8fafc; border: 1px solid #e2e8f0; font-size: 0.83rem;">
+                                        <div class="d-flex align-items-center justify-content-between mb-1">
+                                            <span class="fw-bold text-dark"><i class="bi bi-shop me-1 text-primary"></i> Pakuan Food Court</span>
+                                            <span class="badge bg-success bg-opacity-15 text-success fw-bold px-2 py-0.5">07.00 – 18.00 WIB</span>
+                                        </div>
+                                        <small class="text-muted d-block" style="font-size: 0.74rem;">Senin – Sabtu (Tanggal Merah Libur)</small>
+                                    </div>
+
+                                    {{-- Jadwal Office Management --}}
+                                    <div class="p-2.5 rounded-3" style="background: #f8fafc; border: 1px solid #e2e8f0; font-size: 0.83rem;">
+                                        <div class="d-flex align-items-center justify-content-between mb-1">
+                                            <span class="fw-bold text-dark"><i class="bi bi-building me-1 text-primary"></i> Office Management</span>
+                                            <span class="badge bg-primary bg-opacity-15 text-primary fw-bold px-2 py-0.5">08.00 – 17.00 WIB</span>
+                                        </div>
+                                        <small class="text-muted d-block" style="font-size: 0.74rem;">Senin – Jumat (Administrasi & Kemitraan)</small>
                                     </div>
                                 </div>
                             </div>

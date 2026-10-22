@@ -134,19 +134,24 @@ class PublicChatbotController extends Controller
                     . "• 🏢 **Info ketersediaan kios & sewa tenant**\n"
                     . "• 🍽️ **Rekomendasi makanan & minuman enak**\n"
                     . "• 🏪 **Daftar tenant yang sedang buka**\n"
-                    . "• 📍 **Jam operasional (09.00 - 21.00 WIB) & lokasi Lt. 3**\n"
-                    . "• 🗺️ **Denah 3D & fasilitas food court**",
+                    . "• 📍 **Jam operasional (Senin – Sabtu 07.00 - 18.00 WIB | Tgl Merah Libur)**\n"
+                    . "• 🏢 **Jam kantor pengelola (Senin – Jumat 08.00 - 17.00 WIB)**",
                 'suggestions' => ['🏢 Ada Tenant Kosong?', '🍽️ Rekomendasi Menu Enak', '🏪 Daftar Tenant Buka', '📍 Jam Buka & Lokasi'],
             ];
         }
 
         // 4. Jam Operasional & Lokasi
-        if (preg_match('/\b(jam buka|jam operasional|jam berapa buka|buka sampai jam|tutup jam berapa|lokasi dimana|alamat dimana|gedung apa)\b/i', $q)) {
+        if (preg_match('/\b(jam buka|jam operasional|jam berapa buka|buka sampai jam|tutup jam berapa|lokasi dimana|alamat dimana|gedung apa|jam kantor|jam office)\b/i', $q)) {
             return [
-                'text' => "📍 **Lokasi & Jam Operasional Pakuan Food Court**:\n\n"
-                    . "• **Lokasi**: Gedung Graha Pakuan Siliwangi (GPS) **Lantai 3**, Universitas Pakuan, Jl. Pakuan No. 1, Ciheuleut, Kota Bogor.\n"
-                    . "• **Jam Buka**: Buka setiap hari (**Senin – Minggu**) pukul **09.00 – 21.00 WIB**.\n"
-                    . "• **Akses**: Tersedia lift dan tangga utama langsung menuju lantai 3.",
+                'text' => "📍 **Jadwal Operasional Pakuan Food Court**:\n\n"
+                    . "🍴 **Pakuan Food Court (Tenant & Kuliner)**:\n"
+                    . "• Hari: **Senin – Sabtu** (Tanggal Merah / Libur Nasional Libur)\n"
+                    . "• Jam: **07.00 – 18.00 WIB**\n\n"
+                    . "🏢 **Office / Kantor Pengelola (Administrasi & Kemitraan)**:\n"
+                    . "• Hari: **Senin – Jumat**\n"
+                    . "• Jam: **08.00 – 17.00 WIB**\n\n"
+                    . "📍 **Lokasi**: Gedung Graha Pakuan Siliwangi (GPS) **Lantai 3**, Universitas Pakuan, Jl. Pakuan No. 1, Ciheuleut, Kota Bogor.\n"
+                    . "• Akses: Tersedia lift dan tangga utama langsung menuju lantai 3.",
                 'suggestions' => ['🗺️ Lihat Denah 3D', '🍽️ Rekomendasi Menu', '🏢 Info Sewa Kios'],
             ];
         }
@@ -178,7 +183,8 @@ class PublicChatbotController extends Controller
         $prompt = "Anda adalah PakuBot, asisten resmi Pakuan Food Court di Universitas Pakuan Bogor.\n"
             . "Konteks Resmi:\n"
             . "- Lokasi: Gedung Graha Pakuan Siliwangi Lantai 3, Universitas Pakuan Bogor.\n"
-            . "- Jam Buka: Setiap hari (Senin-Minggu) 09.00 - 21.00 WIB.\n"
+            . "- Jam Operasional Food Court (Tenant & Kuliner): Senin – Sabtu pukul 07.00 - 18.00 WIB (Tanggal Merah / Libur Nasional Libur).\n"
+            . "- Jam Operasional Office Management (Administrasi & Sewa): Senin – Jumat pukul 08.00 - 17.00 WIB.\n"
             . "- Sewa Kios: Sistem Waiting List 3 Tahap (Formulir Proposal Online di /formulir-proposal). Hubungi Admin WA: 0813-9808-2771 jika ingin tanya slot kosong.\n"
             . "- Fasilitas: Area Smoking/Non-Smoking, Toilet, Lift, Tangga, Minimarket, WiFi & Stopkontak, Denah 3D di /info-sewa#denah-3d-section.\n"
             . "- Tenant: " . implode(', ', array_slice($context['tenants_list'], 0, 10)) . ".\n"
@@ -285,7 +291,7 @@ class PublicChatbotController extends Controller
         }
 
         return [
-            'text' => "Terima kasih atas pertanyaannya! 😊\n\nSebagai asisten virtual Pakuan Food Court, saya dapat membantu Anda mengetahui:\n• 🏢 **Informasi ketersediaan kios & sewa tenant**\n• 🍽️ **Rekomendasi menu makanan & minuman**\n• 🏪 **Daftar tenant kuliner yang buka**\n• 📍 **Jam operasional (09.00 - 21.00 WIB) & denah 3D**\n\nAtau langsung terhubung ke staf pengelola kami via WhatsApp: **[0813-9808-2771](https://wa.me/6281398082771)**.",
+            'text' => "Terima kasih atas pertanyaannya! 😊\n\nSebagai asisten virtual Pakuan Food Court, saya dapat membantu Anda mengetahui:\n• 🏢 **Informasi ketersediaan kios & sewa tenant**\n• 🍽️ **Rekomendasi menu makanan & minuman**\n• 🏪 **Daftar tenant kuliner yang buka**\n• 📍 **Jam operasional Food Court (Senin – Sabtu 07.00 - 18.00 WIB | Tgl Merah Libur)**\n• 🏢 **Jam kantor pengelola (Senin – Jumat 08.00 - 17.00 WIB)**\n\nAtau langsung terhubung ke staf pengelola kami via WhatsApp: **[0813-9808-2771](https://wa.me/6281398082771)**.",
             'suggestions' => ['🏢 Ada Tenant Kosong?', '🍽️ Rekomendasi Menu', '🏪 Daftar Tenant Buka', '💬 Chat WhatsApp Admin'],
         ];
     }
