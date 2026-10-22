@@ -1,5 +1,5 @@
 {{-- ══════════════════════════════════════════════════════════════
-     PAKUBOT AI CONCIERGE WIDGET (CLEAN CIRCULAR FAB & COMPACT)
+     PAKUBOT AI CONCIERGE WIDGET (ANIMATED ROBOT & MOBILE FULLSCREEN)
 ══════════════════════════════════════════════════════════════ --}}
 
 <div id="pakubot-widget" class="pakubot-wrapper avatar-robot" data-avatar="robot">
@@ -17,36 +17,38 @@
         </div>
     </div>
 
-    {{-- Tombol Mengambang Bulat Minimalis (Clean Circular Icon FAB) --}}
+    {{-- Tombol Mengambang (Animated Character FAB) --}}
     <div id="pakubot-drag-handle" class="pakubot-drag-container">
-        <button type="button" id="pakubot-launcher" class="pakubot-fab-circle" onclick="togglePakubot()" aria-label="Buka Chat AI" title="Chat dengan AI Assistant">
+        <button type="button" id="pakubot-launcher" class="pakubot-fab-character" onclick="togglePakubot()" aria-label="Buka Chat AI" title="Chat dengan AI Assistant">
             <div class="fab-pulse-ring"></div>
             
-            {{-- Icon Avatar Bulat --}}
-            <div class="fab-circle-icon">
-                {{-- Robot Avatar Icon --}}
+            {{-- Icon Container: Animasi Robot Bergerak & AI Nadia --}}
+            <div class="fab-character-box">
+                {{-- Robot Avatar Gambar Karakter Animasi Bergerak --}}
                 <div class="avatar-icon-mode avatar-robot-icon">
-                    <i class="bi bi-robot fab-icon-open"></i>
+                    <img src="{{ asset('images/pakubot-character.png') }}" alt="PakuBot" class="pakubot-character-img">
                 </div>
                 {{-- AI Female Persona Icon --}}
                 <div class="avatar-icon-mode avatar-female-icon">
                     <span class="female-avatar-emoji">👩‍💼</span>
                 </div>
-                <i class="bi bi-chevron-down fab-icon-close"></i>
+                <i class="bi bi-x-lg fab-icon-close"></i>
             </div>
 
             <span class="fab-online-dot"></span>
         </button>
     </div>
 
-    {{-- Modal / Panel Chatbot --}}
+    {{-- Modal / Panel Chatbot (Fullscreen di Layar Mobile) --}}
     <div id="pakubot-panel" class="pakubot-card">
         {{-- Header Chatbot --}}
         <div class="pakubot-header" id="pakubotPanelHeader">
             <div class="d-flex align-items-center gap-2.5">
                 <div class="pakubot-avatar-wrap">
                     <div class="pakubot-avatar" id="headerAvatarBox">
-                        <span class="header-avatar-robot"><i class="bi bi-robot"></i></span>
+                        <span class="header-avatar-robot">
+                            <img src="{{ asset('images/pakubot-character.png') }}" alt="PakuBot" class="header-robot-img">
+                        </span>
                         <span class="header-avatar-female">👩‍💼</span>
                     </div>
                     <span class="avatar-status-dot"></span>
@@ -71,8 +73,8 @@
                 <button type="button" class="pakubot-header-btn" onclick="resetPakubotChat()" title="Reset Percakapan">
                     <i class="bi bi-arrow-counterclockwise"></i>
                 </button>
-                <button type="button" class="pakubot-header-btn" onclick="togglePakubot()" title="Tutup Chat">
-                    <i class="bi bi-dash-lg"></i>
+                <button type="button" class="pakubot-header-btn btn-close-chat" onclick="togglePakubot()" title="Tutup Chat">
+                    <i class="bi bi-x-lg"></i>
                 </button>
             </div>
         </div>
@@ -98,7 +100,9 @@
             {{-- Pesan Sambutan Awal dari Bot --}}
             <div class="chat-msg bot-msg">
                 <div class="chat-avatar-mini" id="msgAvatarMini">
-                    <span class="msg-avatar-robot"><i class="bi bi-robot"></i></span>
+                    <span class="msg-avatar-robot">
+                        <img src="{{ asset('images/pakubot-character.png') }}" alt="PakuBot" class="mini-robot-img">
+                    </span>
                     <span class="msg-avatar-female">👩‍💼</span>
                 </div>
                 <div class="chat-bubble">
@@ -128,7 +132,9 @@
         {{-- Typing Indicator --}}
         <div id="pakubotTyping" class="pakubot-typing-box" style="display: none;">
             <div class="chat-avatar-mini" id="typingAvatarMini">
-                <span class="msg-avatar-robot"><i class="bi bi-robot"></i></span>
+                <span class="msg-avatar-robot">
+                    <img src="{{ asset('images/pakubot-character.png') }}" alt="PakuBot" class="mini-robot-img">
+                </span>
                 <span class="msg-avatar-female">👩‍💼</span>
             </div>
             <div class="typing-bubble">
@@ -208,7 +214,7 @@
         display: inline-block !important;
     }
 
-    /* Circular Floating Action Button (FAB) */
+    /* Animated Floating Action Button (Character FAB) */
     .pakubot-drag-container {
         cursor: grab;
         display: inline-block;
@@ -217,15 +223,15 @@
         cursor: grabbing;
     }
 
-    .pakubot-fab-circle {
+    .pakubot-fab-character {
         position: relative;
-        width: 58px;
-        height: 58px;
+        width: 64px;
+        height: 64px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #5116d0 0%, #059669 100%);
+        background: linear-gradient(135deg, #4318ff 0%, #3b82f6 50%, #06b6d4 100%);
         color: #ffffff;
-        border: 2px solid rgba(255, 255, 255, 0.4);
-        box-shadow: 0 10px 28px rgba(81, 22, 208, 0.42);
+        border: 2.5px solid rgba(255, 255, 255, 0.9);
+        box-shadow: 0 10px 28px rgba(67, 24, 255, 0.42), 0 0 20px rgba(59, 130, 246, 0.35);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -233,53 +239,101 @@
         touch-action: none;
     }
     @media (max-width: 575px) {
-        .pakubot-fab-circle {
-            width: 52px;
-            height: 52px;
+        .pakubot-fab-character {
+            width: 56px;
+            height: 56px;
         }
     }
 
-    .pakubot-wrapper.avatar-female .pakubot-fab-circle {
+    .pakubot-wrapper.avatar-female .pakubot-fab-character {
         background: linear-gradient(135deg, #86198f 0%, #c026d3 50%, #4338ca 100%);
         box-shadow: 0 10px 28px rgba(192, 38, 211, 0.42);
     }
 
-    .pakubot-fab-circle:hover {
+    .pakubot-fab-character:hover {
         transform: scale(1.08) translateY(-2px);
-        box-shadow: 0 14px 34px rgba(81, 22, 208, 0.52);
+        box-shadow: 0 14px 34px rgba(67, 24, 255, 0.52);
     }
-    .pakubot-fab-circle:active {
+    .pakubot-fab-character:active {
         transform: scale(0.95);
     }
 
     .fab-pulse-ring {
         position: absolute;
-        inset: -5px;
+        inset: -6px;
         border-radius: 50%;
-        border: 2px solid rgba(81, 22, 208, 0.5);
-        animation: fabPulse 2.2s infinite;
+        border: 2px solid rgba(67, 24, 255, 0.45);
+        animation: fabPulse 2.4s infinite ease-out;
         pointer-events: none;
     }
     @keyframes fabPulse {
-        0% { transform: scale(1); opacity: 0.8; }
-        50% { transform: scale(1.15); opacity: 0.2; }
-        100% { transform: scale(1.25); opacity: 0; }
+        0% { transform: scale(0.95); opacity: 0.9; }
+        50% { transform: scale(1.2); opacity: 0.3; }
+        100% { transform: scale(1.35); opacity: 0; }
     }
 
-    .fab-circle-icon {
+    .fab-character-box {
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.6rem;
+        width: 100%;
+        height: 100%;
     }
+
+    /* ANIMASI ROBOT BERGERAK-GERAK (BOUNCING + FLOATING + WOBBLE) */
+    .pakubot-character-img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+        display: block;
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
+        animation: robotFloating 2.8s ease-in-out infinite;
+        transform-origin: center bottom;
+    }
+    @media (max-width: 575px) {
+        .pakubot-character-img {
+            width: 38px;
+            height: 38px;
+        }
+    }
+
+    @keyframes robotFloating {
+        0% {
+            transform: translateY(0px) rotate(0deg) scale(1);
+        }
+        20% {
+            transform: translateY(-4px) rotate(-3deg) scale(1.02);
+        }
+        40% {
+            transform: translateY(-6px) rotate(3deg) scale(1.04);
+        }
+        60% {
+            transform: translateY(-2px) rotate(-2deg) scale(1.02);
+        }
+        80% {
+            transform: translateY(2px) rotate(1deg) scale(0.98);
+        }
+        100% {
+            transform: translateY(0px) rotate(0deg) scale(1);
+        }
+    }
+
     .female-avatar-emoji {
-        font-size: 1.65rem;
+        font-size: 1.75rem;
         line-height: 1;
+        display: inline-block;
+        animation: femaleWaving 2.5s ease-in-out infinite;
+    }
+    @keyframes femaleWaving {
+        0%, 100% { transform: rotate(0deg); }
+        25% { transform: rotate(-8deg) scale(1.05); }
+        75% { transform: rotate(8deg) scale(1.05); }
     }
 
     .fab-icon-close { 
         display: none; 
         font-size: 1.35rem;
+        font-weight: bold;
     }
     .pakubot-wrapper.open .avatar-icon-mode { display: none !important; }
     .pakubot-wrapper.open .fab-icon-close { display: inline-block !important; }
@@ -288,8 +342,8 @@
         position: absolute;
         top: 2px;
         right: 2px;
-        width: 13px;
-        height: 13px;
+        width: 14px;
+        height: 14px;
         border-radius: 50%;
         background: #10b981;
         border: 2.5px solid #ffffff;
@@ -299,7 +353,7 @@
     /* Welcome Tooltip */
     .pakubot-welcome-tooltip {
         position: absolute;
-        bottom: 68px;
+        bottom: 74px;
         right: 0;
         width: 270px;
         background: #ffffff;
@@ -326,47 +380,109 @@
     }
     .btn-close-tooltip:hover { color: #1e1b4b; }
 
-    /* Chat Card / Modal */
+    /* Chat Card / Modal (Desktop: floating card; Mobile: full-screen native app) */
     .pakubot-card {
         display: none;
         position: absolute;
-        bottom: 72px;
+        bottom: 76px;
         right: 0;
-        width: 385px;
-        height: 560px;
+        width: 400px;
+        height: 590px;
         max-height: calc(100vh - 120px);
         background: #ffffff;
         border-radius: 26px;
         border: 1px solid rgba(81, 22, 208, 0.12);
-        box-shadow: 0 22px 55px rgba(30, 27, 75, 0.18);
+        box-shadow: 0 24px 60px rgba(30, 27, 75, 0.2);
         flex-direction: column;
         overflow: hidden;
-        animation: chatOpen 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        animation: chatOpenDesktop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         user-select: text;
     }
-    @media (max-width: 480px) {
-        .pakubot-card {
-            width: calc(100vw - 28px);
-            right: 0;
-            height: 510px;
-            max-height: calc(100vh - 140px);
-            border-radius: 22px;
-        }
-    }
-    @keyframes chatOpen {
+    @keyframes chatOpenDesktop {
         from { opacity: 0; transform: translateY(16px) scale(0.96); }
         to { opacity: 1; transform: translateY(0) scale(1); }
     }
+
+    /* MODE MOBILE: SATU LAYAR PENUH (FULLSCREEN NATIVE APP EXPERIENCE) */
+    @media (max-width: 767px) {
+        .pakubot-card {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            width: 100vw !important;
+            height: 100% !important;
+            height: 100dvh !important;
+            max-height: 100dvh !important;
+            border-radius: 0 !important;
+            border: none !important;
+            box-shadow: none !important;
+            z-index: 100000 !important;
+            animation: chatOpenMobile 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+
+        /* Hilangkan launcher saat fullscreen agar tidak mengganggu */
+        .pakubot-wrapper.open .pakubot-drag-container {
+            display: none !important;
+        }
+    }
+    @keyframes chatOpenMobile {
+        from { opacity: 0; transform: translateY(100%); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
     .pakubot-wrapper.open .pakubot-card {
         display: flex;
     }
 
     /* Header */
     .pakubot-header {
-        padding: 13px 18px;
-        background: linear-gradient(135deg, #32107d 0%, #5116d0 55%, #065f46 100%);
+        padding: 14px 18px;
+        background: linear-gradient(135deg, #1e1b4b 0%, #31107f 40%, #065f46 100%);
         color: #ffffff;
         display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-shrink: 0;
+        cursor: move;
+    }
+    @media (max-width: 767px) {
+        .pakubot-header {
+            padding-top: calc(14px + env(safe-area-inset-top, 0px));
+            cursor: default;
+        }
+    }
+    .pakubot-wrapper.avatar-female .pakubot-header {
+        background: linear-gradient(135deg, #581c87 0%, #a21caf 55%, #be123c 100%);
+    }
+
+    .pakubot-avatar-wrap {
+        position: relative;
+    }
+    .pakubot-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(6px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        color: #ffffff;
+        overflow: hidden;
+    }
+    .header-robot-img {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+    }
+    .mini-robot-img {
+        width: 22px;
+        height: 22px;
+        object-fit: contain;
+    }
         align-items: center;
         justify-content: space-between;
         flex-shrink: 0;
@@ -876,6 +992,9 @@
         if (!widget || !handle) return;
 
         function onPointerDown(e) {
+            // Jika di mobile layar kecil, jangan aktifkan dragging agar tidak bentrok dengan tap/scroll
+            if (window.innerWidth <= 767) return;
+
             if (widget.classList.contains('open') && !e.target.closest('#pakubotPanelHeader')) return;
 
             isWidgetDragging = false;
@@ -940,16 +1059,19 @@
             panelHeader.addEventListener('touchstart', onPointerDown, { passive: true });
         }
 
-        const savedX = localStorage.getItem('pakubot_pos_x');
-        const savedY = localStorage.getItem('pakubot_pos_y');
-        if (savedX && savedY) {
-            const posX = parseInt(savedX, 10);
-            const posY = parseInt(savedY, 10);
-            if (posX >= 0 && posX < window.innerWidth - 60 && posY >= 0 && posY < window.innerHeight - 60) {
-                widget.style.right = 'auto';
-                widget.style.bottom = 'auto';
-                widget.style.left = posX + 'px';
-                widget.style.top = posY + 'px';
+        // Restore posisi sebelumnya jika ada (hanya untuk desktop)
+        if (window.innerWidth > 767) {
+            const savedX = localStorage.getItem('pakubot_pos_x');
+            const savedY = localStorage.getItem('pakubot_pos_y');
+            if (savedX && savedY) {
+                const posX = parseInt(savedX, 10);
+                const posY = parseInt(savedY, 10);
+                if (posX >= 0 && posX < window.innerWidth - 60 && posY >= 0 && posY < window.innerHeight - 60) {
+                    widget.style.right = 'auto';
+                    widget.style.bottom = 'auto';
+                    widget.style.left = posX + 'px';
+                    widget.style.top = posY + 'px';
+                }
             }
         }
     }
