@@ -1,91 +1,135 @@
 {{-- Desktop View --}}
-<div class="d-none d-md-block reveal-3d">
-    <div class="table-card-3d">
-        <div class="table-responsive" style="max-height: 380px; overflow-y: auto;">
-            <table class="table-3d">
+<div class="d-none d-md-block">
+    <div class="prop-table-card">
+        <div class="table-responsive" style="max-height: 440px; overflow-y: auto;">
+            <table class="prop-modern-table">
                 <thead>
                     <tr>
-                        <th style="width: 20%">Tanggal</th>
-                        <th style="width: 25%">Judul Proposal</th>
-                        <th style="width: 20%">Jenis Usaha</th>
-                        <th style="width: 20%">Lokasi Kios</th>
-                        <th style="width: 15%" class="text-center">Status Akhir</th>
+                        <th style="width: 17%">Tanggal Masuk</th>
+                        <th style="width: 30%">Proposal & Pengaju</th>
+                        <th style="width: 18%">Kategori Usaha</th>
+                        <th style="width: 17%">Target Kios</th>
+                        <th style="width: 18%" class="text-center">Tahap & Status</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($proposalItems as $proposal)
                         @php
-                            $finalStatus = 'Menunggu Konfirmasi';
-                            $badgeClass = 'status-pending';
+                            $finalStatus = 'Menunggu Antrean';
+                            $badgeClass = 'p-status-submitted';
+                            $badgeIcon = 'bi-hourglass-split';
+                            $stepLevel = 1;
 
                             if (in_array($proposal->status, ['disetujui', 'approved'])) {
-                                $finalStatus = 'DISETUJUI';
-                                $badgeClass = 'status-approved';
+                                $finalStatus = 'Disetujui';
+                                $badgeClass = 'p-status-approved';
+                                $badgeIcon = 'bi-patch-check-fill';
+                                $stepLevel = 3;
                             } elseif (in_array($proposal->status, ['ditolak', 'rejected'])) {
-                                $finalStatus = 'DITOLAK';
-                                $badgeClass = 'status-rejected';
+                                $finalStatus = 'Ditolak';
+                                $badgeClass = 'p-status-rejected';
+                                $badgeIcon = 'bi-x-octagon-fill';
+                                $stepLevel = 3;
                             } else {
                                 if (
                                     $proposal->status_spv == 'rejected' ||
                                     $proposal->status_mo == 'rejected' ||
                                     $proposal->status_gm == 'rejected'
                                 ) {
-                                    $finalStatus = 'DITOLAK (SELEKSI)';
-                                    $badgeClass = 'status-rejected';
+                                    $finalStatus = 'Ditolak Seleksi';
+                                    $badgeClass = 'p-status-rejected';
+                                    $badgeIcon = 'bi-x-octagon-fill';
+                                    $stepLevel = 3;
                                 } elseif ($proposal->di_seleksi || $proposal->status == 'diproses') {
-                                    $finalStatus = 'DALAM SELEKSI';
-                                    $badgeClass = 'status-process';
+                                    $finalStatus = 'Dalam Seleksi';
+                                    $badgeClass = 'p-status-process';
+                                    $badgeIcon = 'bi-arrow-repeat';
+                                    $stepLevel = 2;
                                 } else {
-                                    $finalStatus = 'BELUM DIPROSES';
-                                    $badgeClass = 'status-submitted';
+                                    $finalStatus = 'Belum Diproses';
+                                    $badgeClass = 'p-status-submitted';
+                                    $badgeIcon = 'bi-clock-history';
+                                    $stepLevel = 1;
                                 }
                             }
+
+                            $initial = strtoupper(substr(trim($proposal->nama_pengaju ?? 'P'), 0, 1));
+                            $parsedDate = \Carbon\Carbon::parse($proposal->tanggal_pengajuan ?? $proposal->created_at);
                         @endphp
 
-                        <tr class="proposal-row" data-search="{{ strtolower($proposal->judul_proposal . ' ' . $proposal->nama_pengaju . ' ' . $proposal->jenis_usaha . ' ' . ($proposal->lokasi_diinginkan ?? '')) }}">
+                        <tr class="proposal-row"
+                            data-jenis="{{ strtolower($proposal->jenis_usaha ?? '') }}"
+                            data-lokasi="{{ strtolower($proposal->lokasi_diinginkan ?? '') }}"
+                            data-search="{{ strtolower($proposal->judul_proposal . ' ' . $proposal->nama_pengaju . ' ' . $proposal->jenis_usaha . ' ' . ($proposal->lokasi_diinginkan ?? '')) }}">
                             <td>
-                                <div class="fw-bold" style="color: #000000 !important;">
-                                    {{ \Carbon\Carbon::parse($proposal->tanggal_pengajuan ?? $proposal->created_at)->format('d M Y') }}
+                                <div class="prop-date-main">
+                                    <i class="bi bi-calendar3 me-1 text-primary"></i>
+                                    {{ $parsedDate->format('d M Y') }}
                                 </div>
-                                <small style="color: #000000 !important; opacity: 0.7;">
-                                    {{ \Carbon\Carbon::parse($proposal->tanggal_pengajuan ?? $proposal->created_at)->diffForHumans() }}
-                                </small>
-                            </td>
-                            <td>
-                                <span class="fw-bold d-block"
-                                    style="color: #000000 !important;">{{ $proposal->judul_proposal }}</span>
-                                <small style="color: #000000 !important; opacity: 0.7;">
-                                    <i class="bi bi-person me-1"></i> {{ $proposal->nama_pengaju }}
-                                </small>
-                            </td>
-                            <td>
-                                <span class="jenis-badge-3d" style="color: #000000 !important; border-color: rgba(0, 0, 0, 0.12); background: rgba(0, 0, 0, 0.04);">
-                                    <i class="bi bi-shop me-1" style="color: #000000 !important;"></i> {{ $proposal->jenis_usaha }}
+                                <span class="prop-date-sub">
+                                    {{ $parsedDate->diffForHumans() }}
                                 </span>
                             </td>
                             <td>
-                                <span class="jenis-badge-3d" style="color: #000000 !important; border-color: rgba(0, 0, 0, 0.12); background: rgba(0, 0, 0, 0.04);">
-                                    <i class="bi bi-geo-alt-fill me-1" style="color: #000000 !important;"></i> {{ $proposal->lokasi_diinginkan ?? '-' }}
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="prop-avatar-circle">
+                                        {{ $initial }}
+                                    </div>
+                                    <div>
+                                        <span class="prop-title-text">{{ $proposal->judul_proposal }}</span>
+                                        <div class="prop-author-text">
+                                            <i class="bi bi-person-check-fill me-1"></i> {{ $proposal->nama_pengaju }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="prop-pill-category">
+                                    <i class="bi bi-shop me-1"></i> {{ $proposal->jenis_usaha }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="prop-pill-location">
+                                    <i class="bi bi-geo-alt-fill me-1"></i> {{ $proposal->lokasi_diinginkan ?? 'Fleksibel' }}
                                 </span>
                             </td>
                             <td class="text-center">
-                                <span class="status-badge-3d {{ $badgeClass }}">
-                                    {{ $finalStatus }}
-                                </span>
+                                <div class="d-inline-flex flex-column align-items-center gap-1">
+                                    <span class="prop-status-badge {{ $badgeClass }}">
+                                        <i class="bi {{ $badgeIcon }} me-1"></i> {{ $finalStatus }}
+                                    </span>
+                                    <div class="prop-mini-steps" title="Tahap {{ $stepLevel }} dari 3">
+                                        <span class="step-dot {{ $stepLevel >= 1 ? 'active' : '' }}"></span>
+                                        <span class="step-line {{ $stepLevel >= 2 ? 'active' : '' }}"></span>
+                                        <span class="step-dot {{ $stepLevel >= 2 ? 'active' : '' }}"></span>
+                                        <span class="step-line {{ $stepLevel >= 3 ? 'active' : '' }}"></span>
+                                        <span class="step-dot {{ $stepLevel >= 3 ? ($badgeClass === 'p-status-rejected' ? 'rejected' : 'approved') : '' }}"></span>
+                                    </div>
+                                </div>
                             </td>
                         </tr>
                     @empty
                         <tr class="empty-row">
-                            <td colspan="5" class="text-center py-5 text-muted">
-                                <i class="bi bi-inbox mb-2 d-block" style="font-size: 2rem;"></i>
-                                {{ $emptyText }}
+                            <td colspan="5" class="text-center py-5">
+                                <div class="prop-empty-state">
+                                    <div class="prop-empty-icon">
+                                        <i class="bi bi-folder2-open"></i>
+                                    </div>
+                                    <h6 class="fw-bold mb-1" style="color: #1e1b4b;">Belum Ada Data</h6>
+                                    <p class="small text-muted mb-0">{{ $emptyText }}</p>
+                                </div>
                             </td>
                         </tr>
                     @endforelse
                     <tr class="no-results-row" style="display: none;">
-                        <td colspan="5" class="text-center py-5 text-muted">
-                            <i class="bi bi-search mb-2 d-block" style="font-size: 2rem;"></i>
-                            Tidak ada proposal yang cocok dengan pencarian Anda.
+                        <td colspan="5" class="text-center py-5">
+                            <div class="prop-empty-state">
+                                <div class="prop-empty-icon">
+                                    <i class="bi bi-search"></i>
+                                </div>
+                                <h6 class="fw-bold mb-1" style="color: #1e1b4b;">Proposal Tidak Ditemukan</h6>
+                                <p class="small text-muted mb-0">Tidak ada proposal di kategori ini yang cocok dengan filter pencarian Anda.</p>
+                            </div>
                         </td>
                     </tr>
                 </tbody>
@@ -95,71 +139,94 @@
 </div>
 
 {{-- Mobile View --}}
-<div class="d-block d-md-none" style="max-height: 380px; overflow-y: auto; padding: 2px;">
+<div class="d-block d-md-none" style="max-height: 460px; overflow-y: auto; padding: 4px 2px;">
     @forelse($proposalItems as $proposal)
         @php
-            $finalStatus = 'Menunggu Konfirmasi';
-            $badgeClass = 'status-pending';
+            $finalStatus = 'Menunggu Antrean';
+            $badgeClass = 'p-status-submitted';
+            $badgeIcon = 'bi-clock-history';
 
             if (in_array($proposal->status, ['disetujui', 'approved'])) {
-                $finalStatus = 'DISETUJUI';
-                $badgeClass = 'status-approved';
+                $finalStatus = 'Disetujui';
+                $badgeClass = 'p-status-approved';
+                $badgeIcon = 'bi-patch-check-fill';
             } elseif (in_array($proposal->status, ['ditolak', 'rejected'])) {
-                $finalStatus = 'DITOLAK';
-                $badgeClass = 'status-rejected';
+                $finalStatus = 'Ditolak';
+                $badgeClass = 'p-status-rejected';
+                $badgeIcon = 'bi-x-octagon-fill';
             } else {
                 if (
                     $proposal->status_spv == 'rejected' ||
                     $proposal->status_mo == 'rejected' ||
                     $proposal->status_gm == 'rejected'
                 ) {
-                    $finalStatus = 'DITOLAK (SELEKSI)';
-                    $badgeClass = 'status-rejected';
+                    $finalStatus = 'Ditolak Seleksi';
+                    $badgeClass = 'p-status-rejected';
+                    $badgeIcon = 'bi-x-octagon-fill';
                 } elseif ($proposal->di_seleksi || $proposal->status == 'diproses') {
-                    $finalStatus = 'DALAM SELEKSI';
-                    $badgeClass = 'status-process';
+                    $finalStatus = 'Dalam Seleksi';
+                    $badgeClass = 'p-status-process';
+                    $badgeIcon = 'bi-arrow-repeat';
                 } else {
-                    $finalStatus = 'BELUM DIPROSES';
-                    $badgeClass = 'status-submitted';
+                    $finalStatus = 'Belum Diproses';
+                    $badgeClass = 'p-status-submitted';
+                    $badgeIcon = 'bi-clock-history';
                 }
             }
+
+            $initial = strtoupper(substr(trim($proposal->nama_pengaju ?? 'P'), 0, 1));
+            $parsedDate = \Carbon\Carbon::parse($proposal->tanggal_pengajuan ?? $proposal->created_at);
         @endphp
 
-        <div class="mobile-proposal-card proposal-card-mobile reveal" data-search="{{ strtolower($proposal->judul_proposal . ' ' . $proposal->nama_pengaju . ' ' . $proposal->jenis_usaha . ' ' . ($proposal->lokasi_diinginkan ?? '')) }}">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="small" style="color: #000000 !important; opacity: 0.7;">
-                    <i class="bi bi-calendar3 me-1"></i>
-                    {{ \Carbon\Carbon::parse($proposal->tanggal_pengajuan ?? $proposal->created_at)->format('d M Y') }}
-                </div>
-                <span class="status-badge-3d {{ $badgeClass }}" style="font-size: 0.7rem;">
-                    {{ $finalStatus }}
+        <div class="prop-mobile-card proposal-card-mobile"
+            data-jenis="{{ strtolower($proposal->jenis_usaha ?? '') }}"
+            data-lokasi="{{ strtolower($proposal->lokasi_diinginkan ?? '') }}"
+            data-search="{{ strtolower($proposal->judul_proposal . ' ' . $proposal->nama_pengaju . ' ' . $proposal->jenis_usaha . ' ' . ($proposal->lokasi_diinginkan ?? '')) }}">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="prop-date-sub">
+                    <i class="bi bi-calendar3 me-1 text-primary"></i>
+                    {{ $parsedDate->format('d M Y') }} • {{ $parsedDate->diffForHumans() }}
+                </span>
+                <span class="prop-status-badge {{ $badgeClass }}">
+                    <i class="bi {{ $badgeIcon }} me-1"></i> {{ $finalStatus }}
                 </span>
             </div>
 
-            <h5 class="fw-bold mb-1" style="color: #000000 !important;">{{ $proposal->judul_proposal }}</h5>
-            <p class="small mb-3" style="color: #000000 !important; opacity: 0.7;">
-                <i class="bi bi-person me-1"></i> {{ $proposal->nama_pengaju }}
-            </p>
+            <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="prop-avatar-circle">
+                    {{ $initial }}
+                </div>
+                <div>
+                    <h6 class="prop-title-text mb-1">{{ $proposal->judul_proposal }}</h6>
+                    <div class="prop-author-text">
+                        <i class="bi bi-person-check-fill me-1"></i> {{ $proposal->nama_pengaju }}
+                    </div>
+                </div>
+            </div>
 
-            <div class="d-flex align-items-center gap-2 flex-wrap">
-                <span class="jenis-badge-3d small" style="color: #000000 !important; border-color: rgba(0, 0, 0, 0.12); background: rgba(0, 0, 0, 0.04);">
-                    <i class="bi bi-shop me-1" style="color: #000000 !important;"></i> {{ $proposal->jenis_usaha }}
+            <div class="d-flex align-items-center gap-2 flex-wrap pt-2 border-top" style="border-color: rgba(81,22,208,0.08) !important;">
+                <span class="prop-pill-category">
+                    <i class="bi bi-shop me-1"></i> {{ $proposal->jenis_usaha }}
                 </span>
-                @if($proposal->lokasi_diinginkan)
-                    <span class="jenis-badge-3d small" style="color: #000000 !important; border-color: rgba(0, 0, 0, 0.12); background: rgba(0, 0, 0, 0.04);">
-                        <i class="bi bi-geo-alt-fill me-1" style="color: #000000 !important;"></i> {{ $proposal->lokasi_diinginkan }}
-                    </span>
-                @endif
+                <span class="prop-pill-location">
+                    <i class="bi bi-geo-alt-fill me-1"></i> {{ $proposal->lokasi_diinginkan ?? 'Fleksibel' }}
+                </span>
             </div>
         </div>
     @empty
-        <div class="text-center py-5 text-muted">
-            <i class="bi bi-inbox mb-2 d-block" style="font-size: 2rem;"></i>
-            <p>{{ $emptyText }}</p>
+        <div class="prop-empty-state py-4 text-center">
+            <div class="prop-empty-icon">
+                <i class="bi bi-folder2-open"></i>
+            </div>
+            <h6 class="fw-bold mb-1" style="color: #1e1b4b;">Belum Ada Data</h6>
+            <p class="small text-muted mb-0">{{ $emptyText }}</p>
         </div>
     @endforelse
-    <div class="no-results-mobile text-center py-5 text-muted" style="display: none;">
-        <i class="bi bi-search mb-2 d-block" style="font-size: 2rem;"></i>
-        <p>Tidak ada proposal yang cocok dengan pencarian Anda.</p>
+    <div class="no-results-mobile prop-empty-state py-4 text-center" style="display: none;">
+        <div class="prop-empty-icon">
+            <i class="bi bi-search"></i>
+        </div>
+        <h6 class="fw-bold mb-1" style="color: #1e1b4b;">Proposal Tidak Ditemukan</h6>
+        <p class="small text-muted mb-0">Tidak ada proposal yang cocok dengan filter pencarian Anda.</p>
     </div>
 </div>

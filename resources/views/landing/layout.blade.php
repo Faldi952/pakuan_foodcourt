@@ -1157,12 +1157,6 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('info.event') ? 'active' : '' }}"
-                            href="{{ route('info.event') }}">
-                            <i class="bi bi-calendar-event-fill me-2"></i>Event
-                        </a>
-                    </li>
-                    <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('saran.index') ? 'active' : '' }}"
                             href="{{ route('saran.index') }}">
                             <i class="bi bi-chat-heart-fill me-2"></i>Saran
@@ -1197,11 +1191,11 @@
             </div>
             <span>Info Sewa</span>
         </a>
-        <a href="{{ route('info.sewa') }}#denah-3d-section" class="bottom-nav-item">
+        <a href="{{ route('info.proposal') }}" class="bottom-nav-item {{ request()->routeIs('info.proposal') ? 'active' : '' }}">
             <div class="nav-icon-wrap">
-                <i class="bi bi-box-fill"></i>
+                <i class="bi bi-file-earmark-text{{ request()->routeIs('info.proposal') ? '-fill' : '' }}"></i>
             </div>
-            <span>Denah 3D</span>
+            <span>Proposal</span>
         </a>
         <a href="{{ route('saran.index') }}" class="bottom-nav-item {{ request()->routeIs('saran.index') ? 'active' : '' }}">
             <div class="nav-icon-wrap">

@@ -862,14 +862,6 @@ Route::delete('/admin/saran-kritik/{id}', [SaranKritikController::class, 'destro
     ->middleware('auth', 'admin.or.mo.or.gm')
     ->name('admin.saran.destroy');
 
-use App\Http\Controllers\JadwalEventController;
-// MANAJEMEN JADWAL EVENT
-Route::get('/admin/jadwal-event', [JadwalEventController::class, 'indexAdmin'])
-    ->middleware('auth', 'admin.or.mo.or.gm')
-    ->name('admin.jadwal-event.index');
-Route::delete('/admin/jadwal-event/{id}', [JadwalEventController::class, 'destroy'])
-    ->middleware('auth', 'admin.or.mo.or.gm')
-    ->name('admin.jadwal-event.destroy');
 // --- ROUTE PUBLIK ---
 Route::controller(LandingPageController::class)->group(function () {
     Route::get('/', 'index')->name('home');
@@ -877,7 +869,6 @@ Route::controller(LandingPageController::class)->group(function () {
     Route::get('/tenant/{id}', 'show')->name('tenant.show');
     Route::get('/info-sewa', 'infoSewa')->name('info.sewa');
     Route::get('/info-proposal', 'infoProposal')->name('info.proposal');
-    Route::get('/info-event', 'infoEvent')->name('info.event');
 
     Route::get('/saran', 'saran')->name('saran.index');
 
@@ -889,8 +880,9 @@ Route::controller(LandingPageController::class)->group(function () {
     Route::get('/download-menu-rekomendasi', 'downloadRecommendedMenu')->name('download.menu.rekomendasi');
 });
 
-Route::post('/event/store', [JadwalEventController::class, 'storePublic'])->name('event.store');
-Route::get('/event/booked-dates', [JadwalEventController::class, 'getBookedDates'])->name('event.booked_dates');
+// Redirect legacy event URLs to home
+Route::redirect('/info-event', '/');
+Route::redirect('/admin/jadwal-event', '/admin/dashboard');
 
 // Route Publik (Bisa diakses siapa saja)
 Route::get('/lelang', [PublicLelangController::class, 'index'])->name('public.lelang.index');
