@@ -884,6 +884,10 @@ Route::controller(LandingPageController::class)->group(function () {
 Route::redirect('/info-event', '/');
 Route::redirect('/admin/jadwal-event', '/admin/dashboard');
 
+use App\Http\Controllers\PublicChatbotController;
+// AI Chatbot Concierge Publik (24 Jam)
+Route::post('/chatbot/ask', [PublicChatbotController::class, 'ask'])->name('chatbot.ask');
+
 // Route Publik (Bisa diakses siapa saja)
 Route::get('/lelang', [PublicLelangController::class, 'index'])->name('public.lelang.index');
 Route::get('/lelang/activity', [PublicLelangController::class, 'activity'])->name('public.lelang.activity');
