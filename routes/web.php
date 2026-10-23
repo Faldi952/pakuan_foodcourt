@@ -695,7 +695,7 @@ Route::controller(LandingPageController::class)->group(function () {
     Route::get('/tenant/{id}', 'show')->name('tenant.show');
     Route::get('/info-sewa', 'infoSewa')->name('info.sewa');
     Route::get('/info-proposal', 'infoProposal')->name('info.proposal');
-    Route::get('/formulir-proposal', 'showProposalForm')->name('landing.formulir-proposal');
+    Route::redirect('/formulir-proposal', '/#form-proposal')->name('landing.formulir-proposal');
     Route::post('/formulir-proposal', 'storeProposal')->name('landing.store-proposal');
 });
 
@@ -872,7 +872,7 @@ Route::controller(LandingPageController::class)->group(function () {
 
     Route::get('/saran', 'saran')->name('saran.index');
 
-    Route::get('/formulir-proposal', 'showProposalForm')->name('landing.formulir-proposal');
+    Route::redirect('/formulir-proposal', '/#form-proposal')->name('landing.formulir-proposal');
     Route::post('/store-proposal', 'storeProposal')->name('landing.store-proposal');
 
     // Download Menu

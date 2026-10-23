@@ -33,7 +33,7 @@
                             Pantau antrean evaluasi proposal kuliner Anda mulai dari tahap verifikasi berkas, kurasi manajemen, hingga persetujuan penempatan kios di Pakuan Food Court.
                         </p>
                         <div class="d-flex flex-wrap gap-3 mt-4">
-                            <a href="{{ route('landing.formulir-proposal') }}" class="btn-hero-primary">
+                            <a href="{{ route('home') }}#form-proposal" class="btn-hero-primary">
                                 <i class="bi bi-file-earmark-plus-fill me-2"></i> Ajukan Proposal Baru
                             </a>
                             <a href="{{ route('info.sewa') }}#denah-3d-section" class="btn-hero-outline">
@@ -325,7 +325,7 @@
                     </div>
                     <div class="col-lg-4 text-lg-end">
                         <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
-                            <a href="{{ route('landing.formulir-proposal') }}" class="btn-cta-gold">
+                            <a href="{{ route('home') }}#form-proposal" class="btn-cta-gold">
                                 <i class="bi bi-send-check-fill me-2"></i> Kirim Proposal
                             </a>
                             <a href="{{ $linkWa }}" target="_blank" class="btn-cta-wa">

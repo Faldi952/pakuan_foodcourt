@@ -99,10 +99,10 @@ class PublicChatbotController extends Controller
                     . "• Seluruh pengisian stan dikurasi secara berkala oleh manajemen (Supervisor, MO, dan General Manager) untuk memastikan variasi menu tidak saling bentrok.\n"
                     . "• Ketersediaan stan bersifat dinamis sesuai periode sewa aktif dan kategori produk kuliner yang Anda ajukan.\n\n"
                     . "👉 **Langkah Cepat Bergabung**:\n"
-                    . "1. Isi berkas & konsep menu via [**Formulir Proposal Online**](/formulir-proposal).\n"
+                    . "1. Isi berkas & konsep menu via [**Formulir Pengajuan Kemitraan Stan**](/#form-proposal).\n"
                     . "2. Cek tata letak stan di [**Denah 3D Interaktif**](/info-sewa#denah-3d-section).\n"
                     . "3. Atau konfirmasi langsung ketersediaan slot terkini dengan **Admin Kemitraan via WhatsApp di [0813-9808-2771](https://wa.me/6281398082771?text=Halo%20Admin,%20apakah%20ada%20slot%20kios%20kosong%20di%20Pakuan%20Food%20Court?)**.",
-                'suggestions' => ['📝 Isi Formulir Proposal', '🗺️ Cek Denah 3D Kios', '💬 Chat WhatsApp Admin'],
+                'suggestions' => ['📝 Formulir Kemitraan Stan', '🗺️ Cek Denah 3D Kios', '💬 Chat WhatsApp Admin'],
             ];
         }
 
@@ -113,11 +113,11 @@ class PublicChatbotController extends Controller
             return [
                 'text' => "📋 **Alur & Syarat Pengajuan Sewa Kios Kemitraan**:\n\n"
                     . "Pakuan Food Court menerapkan **3 Tahapan Seleksi Kemitraan**:\n"
-                    . "1. **Registrasi & Kirim Berkas**: Lengkapi data pengaju, konsep menu, perkiraan harga, dan foto produk via [**Formulir Proposal Online**](/formulir-proposal).\n"
+                    . "1. **Registrasi & Kirim Berkas**: Lengkapi data pengaju, konsep menu, perkiraan harga, dan foto produk via [**Formulir Pengajuan Kemitraan Stan**](/#form-proposal).\n"
                     . "2. **Kurasi Manajemen**: Penilaian oleh tim SPV, MO, dan General Manager terkait kelayakan rasa, keunikan, dan slot yang tersedia.\n"
                     . "3. **Food Testing & Kontrak**: Pengumuman hasil kurasi, jadwal uji rasa, dan penandatanganan kontrak sewa stan.\n\n"
                     . "💬 Butuh panduan format proposal? Hubungi Admin di **[0813-9808-2771](https://wa.me/6281398082771)**.",
-                'suggestions' => ['📝 Formulir Proposal Online', '🏢 Ada Tenant Kosong?', '💬 Hubungi Admin WhatsApp'],
+                'suggestions' => ['📝 Formulir Kemitraan Stan', '🏢 Ada Tenant Kosong?', '💬 Hubungi Admin WhatsApp'],
             ];
         }
 
@@ -185,7 +185,7 @@ class PublicChatbotController extends Controller
             . "- Lokasi: Gedung Graha Pakuan Siliwangi Lantai 3, Universitas Pakuan Bogor.\n"
             . "- Jam Operasional Food Court (Tenant & Kuliner): Senin – Sabtu pukul 07.00 - 18.00 WIB (Tanggal Merah / Libur Nasional Libur).\n"
             . "- Jam Operasional Office Management (Administrasi & Sewa): Senin – Jumat pukul 08.00 - 17.00 WIB.\n"
-            . "- Sewa Kios: Sistem Waiting List 3 Tahap (Formulir Proposal Online di /formulir-proposal). Hubungi Admin WA: 0813-9808-2771 jika ingin tanya slot kosong.\n"
+            . "- Sewa Kios: Sistem Waiting List 3 Tahap (Formulir Pengajuan Kemitraan Stan di /#form-proposal). Hubungi Admin WA: 0813-9808-2771 jika ingin tanya slot kosong.\n"
             . "- Fasilitas: Area Smoking/Non-Smoking, Toilet, Lift, Tangga, Minimarket, WiFi & Stopkontak, Denah 3D di /info-sewa#denah-3d-section.\n"
             . "- Tenant: " . implode(', ', array_slice($context['tenants_list'], 0, 10)) . ".\n"
             . "- Menu Pilihan: " . implode(', ', array_slice($context['recommended_menus'], 0, 6)) . ".\n\n"

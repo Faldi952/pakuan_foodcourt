@@ -313,8 +313,7 @@ class LandingPageController extends Controller
 
     public function showProposalForm()
     {
-        $jenisTenants = JenisTenant::all();
-        return view('landing.formulir_proposal', compact('jenisTenants'));
+        return redirect()->to(route('home') . '#form-proposal');
     }
 
     public function storeProposal(Request $request)
