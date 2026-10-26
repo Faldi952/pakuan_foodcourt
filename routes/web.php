@@ -683,21 +683,7 @@ Route::middleware(['auth', 'feature:md-galeri'])->group(function () {
     Route::resource('admin/gallery', \App\Http\Controllers\Admin\GalleryController::class, ['names' => 'admin.gallery']);
 });
 
-use App\Http\Controllers\LandingPageController;
 
-// --- ROUTE ADMIN (Biarkan seperti yang Anda punya) ---
-// ... codingan admin anda ...
-
-// --- ROUTE WEBSITE PUBLIK (Frontend) ---
-Route::controller(LandingPageController::class)->group(function () {
-    Route::get('/', 'index')->name('home');
-    Route::get('/tenants', 'daftarTenant')->name('daftar.tenant');
-    Route::get('/tenant/{id}', 'show')->name('tenant.show');
-    Route::get('/info-sewa', 'infoSewa')->name('info.sewa');
-    Route::get('/info-proposal', 'infoProposal')->name('info.proposal');
-    Route::redirect('/formulir-proposal', '/#form-proposal')->name('landing.formulir-proposal');
-    Route::post('/formulir-proposal', 'storeProposal')->name('landing.store-proposal');
-});
 
 // =====================
 // FORM PUBLIK PENGAJUAN MENU OLEH TENANT
@@ -862,6 +848,8 @@ Route::delete('/admin/saran-kritik/{id}', [SaranKritikController::class, 'destro
     ->middleware('auth', 'admin.or.mo.or.gm')
     ->name('admin.saran.destroy');
 
+use App\Http\Controllers\LandingPageController;
+
 // --- ROUTE PUBLIK ---
 Route::controller(LandingPageController::class)->group(function () {
     Route::get('/', 'index')->name('home');
@@ -872,7 +860,8 @@ Route::controller(LandingPageController::class)->group(function () {
 
     Route::get('/saran', 'saran')->name('saran.index');
 
-    Route::redirect('/formulir-proposal', '/#form-proposal')->name('landing.formulir-proposal');
+    Route::get('/formulir-proposal', fn() => redirect('/#form-proposal'))->name('landing.formulir-proposal');
+    Route::post('/formulir-proposal', 'storeProposal');
     Route::post('/store-proposal', 'storeProposal')->name('landing.store-proposal');
 
     // Download Menu

@@ -225,7 +225,7 @@ class LandingPageController extends Controller
                 $query->where('lokasi_diinginkan', $filterLokasi);
             }
 
-            return $query->orderBy('created_at', 'asc');
+            return $query->orderBy('created_at', 'desc');
         };
 
         // 1. Query & Get: Disetujui
@@ -247,10 +247,15 @@ class LandingPageController extends Controller
         $dalamSeleksi = $baseQuery()
             ->whereNotIn('status', ['disetujui', 'approved', 'ditolak', 'rejected'])
             ->where(function($q) {
-                $q->where('status_spv', '!=', 'rejected')
-                  ->where('status_mo', '!=', 'rejected')
-                  ->where('status_gm', '!=', 'rejected')
-                  ->orWhereNull('status_spv');
+                $q->where(function($sub) {
+                    $sub->whereNull('status_spv')->orWhere('status_spv', '!=', 'rejected');
+                })
+                ->where(function($sub) {
+                    $sub->whereNull('status_mo')->orWhere('status_mo', '!=', 'rejected');
+                })
+                ->where(function($sub) {
+                    $sub->whereNull('status_gm')->orWhere('status_gm', '!=', 'rejected');
+                });
             })
             ->where(function($q) {
                 $q->where('di_seleksi', true)
@@ -262,12 +267,20 @@ class LandingPageController extends Controller
         $belumDiproses = $baseQuery()
             ->whereNotIn('status', ['disetujui', 'approved', 'ditolak', 'rejected'])
             ->where(function($q) {
-                $q->where('status_spv', '!=', 'rejected')
-                  ->where('status_mo', '!=', 'rejected')
-                  ->where('status_gm', '!=', 'rejected')
-                  ->orWhereNull('status_spv');
+                $q->where(function($sub) {
+                    $sub->whereNull('status_spv')->orWhere('status_spv', '!=', 'rejected');
+                })
+                ->where(function($sub) {
+                    $sub->whereNull('status_mo')->orWhere('status_mo', '!=', 'rejected');
+                })
+                ->where(function($sub) {
+                    $sub->whereNull('status_gm')->orWhere('status_gm', '!=', 'rejected');
+                });
             })
-            ->where('di_seleksi', false)
+            ->where(function($q) {
+                $q->where('di_seleksi', false)
+                  ->orWhereNull('di_seleksi');
+            })
             ->where('status', '!=', 'diproses')
             ->get();
 
@@ -321,18 +334,26 @@ class LandingPageController extends Controller
         $request->validate([
             'nama_pengaju' => 'required|string|max:255',
             'email_pengaju' => 'required|email|max:255',
-            'no_telepon' => 'required|string|max:15',
+            'no_telepon' => 'required|string|max:30',
             'jenis_usaha' => 'required|string|max:255',
             'judul_proposal' => 'required|string|max:255',
             'deskripsi_usaha' => 'required|string',
             'lokasi_diinginkan' => 'required|string|max:255',
-            'modal_usaha' => 'nullable|numeric|min:0',
+            'modal_usaha' => 'nullable',
             'menu_names' => 'required|array|min:1',
             'menu_names.*' => 'required|string|max:255',
             'menu_photos' => 'nullable|array',
             'menu_photos.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
             'file_proposal' => 'nullable|file|mimes:pdf,doc,docx|max:10240',
         ]);
+
+        // Bersihkan format angka modal usaha jika user menginput pemisah titik/koma
+        $rawModal = $request->input('modal_usaha');
+        $cleanModal = 0;
+        if (!empty($rawModal)) {
+            $cleaned = preg_replace('/[^0-9]/', '', (string)$rawModal);
+            $cleanModal = !empty($cleaned) ? (float)$cleaned : 0;
+        }
 
         $menuNames = $request->input('menu_names', []);
         $menuPhotos = $request->file('menu_photos', []);
@@ -448,10 +469,14 @@ class LandingPageController extends Controller
             'no_telepon' => $request->no_telepon,
             'deskripsi_usaha' => $request->deskripsi_usaha,
             'jenis_usaha' => $request->jenis_usaha,
-            'modal_usaha' => $request->modal_usaha ?? 0,
+            'modal_usaha' => $cleanModal,
             'lokasi_diinginkan' => $request->lokasi_diinginkan,
             'tanggal_pengajuan' => now(),
             'status' => 'diajukan',
+            'di_seleksi' => false,
+            'status_spv' => 'pending',
+            'status_mo' => 'pending',
+            'status_gm' => 'pending',
             'is_landing' => true,
             'nama_menu' => json_encode($menuNames),
             'foto_menu_path' => json_encode($photoPaths),

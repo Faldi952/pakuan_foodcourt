@@ -258,6 +258,20 @@
                     <form action="{{ route('landing.store-proposal') }}" method="POST" enctype="multipart/form-data">
                         @csrf
 
+                        @if($errors->any())
+                            <div class="alert alert-danger rounded-3 py-2 px-3 mb-3 small">
+                                <div class="fw-bold mb-1 d-flex align-items-center gap-1">
+                                    <i class="bi bi-exclamation-triangle-fill text-danger"></i>
+                                    <span>Mohon periksa data pengajuan Anda:</span>
+                                </div>
+                                <ul class="mb-0 ps-3">
+                                    @foreach($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
                         {{-- Section 1: Data Pengaju --}}
                         <div class="mb-4">
                             <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
