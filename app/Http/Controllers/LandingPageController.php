@@ -188,44 +188,26 @@ class LandingPageController extends Controller
     public function infoProposal(Request $request)
     {
         // Get dropdown lists
-        $jenisUsahaList = Cache::remember('landing.jenis_usaha_list', 600, function () {
-            return Proposal::whereNotNull('jenis_usaha')
+        $jenisUsahaList = Cache::remember('landing.public_jenis_usaha_list.v2', 600, function () {
+            return Proposal::where('is_landing', true)
+                ->whereNotNull('jenis_usaha')
                 ->distinct()
                 ->pluck('jenis_usaha');
         });
 
-        $lokasiList = Cache::remember('landing.lokasi_list', 600, function () {
-            return Proposal::whereNotNull('lokasi_diinginkan')
+        $lokasiList = Cache::remember('landing.public_lokasi_list.v2', 600, function () {
+            return Proposal::where('is_landing', true)
+                ->whereNotNull('lokasi_diinginkan')
                 ->distinct()
                 ->pluck('lokasi_diinginkan');
         });
 
-        // Filters
-        $filterJenis = $request->get('jenis', 'all');
-        $filterLokasi = $request->get('lokasi', 'all');
-        $search = $request->get('search', '');
-
-        // Helper untuk membuat query dasar ter-filter
-        $baseQuery = function() use ($filterJenis, $filterLokasi, $search) {
-            $query = Proposal::query();
-
-            // Filter Search
-            if ($search) {
-                $query->where(function ($q) use ($search) {
-                    $q->where('judul_proposal', 'like', "%{$search}%")
-                      ->orWhere('nama_pengaju', 'like', "%{$search}%");
-                });
-            }
-
-            if ($filterJenis && $filterJenis !== 'all') {
-                $query->where('jenis_usaha', $filterJenis);
-            }
-
-            if ($filterLokasi && $filterLokasi !== 'all') {
-                $query->where('lokasi_diinginkan', $filterLokasi);
-            }
-
-            return $query->orderBy('created_at', 'desc');
+        // Kirim semua data publik sekali agar filter instan dan tombol reset
+        // dapat mengembalikan seluruh daftar tanpa request ulang.
+        $baseQuery = function() {
+            return Proposal::query()
+                ->where('is_landing', true)
+                ->orderBy('created_at', 'desc');
         };
 
         // 1. Query & Get: Disetujui

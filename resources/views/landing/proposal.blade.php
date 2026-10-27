@@ -47,7 +47,7 @@
                         <div class="proposal-flow-card">
                             <div class="d-flex align-items-center justify-content-between mb-3">
                                 <span class="badge rounded-pill px-3 py-2 fw-bold" style="background: rgba(255,255,255,0.16); color: #fff; font-size: 0.75rem;">
-                                    <i class="bi bi-Milestone me-1"></i> Sistem Waiting List
+                                    <i class="bi bi-signpost-split-fill me-1"></i> Sistem Waiting List
                                 </span>
                                 <span class="text-white-50 small fw-semibold">3 Tahap Kurasi</span>
                             </div>
@@ -83,7 +83,7 @@
             <div class="proposal-summary-dock">
                 <button type="button" class="dock-stat-item active" onclick="switchStatusTab('all', this)">
                     <div class="dock-stat-icon" style="background: rgba(81, 22, 208, 0.1); color: #5116d0;">
-                        <i class="bi bi-Layers-fill bi-collection-fill"></i>
+                        <i class="bi bi-collection-fill"></i>
                     </div>
                     <div>
                         <div class="dock-stat-num">{{ $totalProposal }}</div>
@@ -149,6 +149,17 @@
 
             {{-- ══════════════ FILTER & SEARCH CONTROL BAR ══════════════ --}}
             <div class="proposal-control-card mb-4">
+                <div class="proposal-control-heading">
+                    <div>
+                        <span class="proposal-eyebrow">TEMUKAN PROPOSAL</span>
+                        <h2>Pelacakan status kemitraan</h2>
+                        <p>Cari berdasarkan nama, brand, kategori usaha, atau lokasi kios.</p>
+                    </div>
+                    <div class="proposal-live-result" id="proposalLiveResult" aria-live="polite">
+                        <i class="bi bi-list-check"></i>
+                        <span><strong>{{ $totalProposal }}</strong> proposal ditampilkan</span>
+                    </div>
+                </div>
                 <form action="" method="GET" id="proposalFilterForm" onsubmit="event.preventDefault(); filterProposals();">
                     <div class="row g-3 align-items-center">
                         {{-- Live Search --}}
@@ -156,7 +167,7 @@
                             <div class="prop-input-box">
                                 <i class="bi bi-search prop-input-icon"></i>
                                 <input type="text" name="search" id="proposalSearch" class="prop-input-field"
-                                    placeholder="Ketik judul proposal, nama pengaju, atau kategori..."
+                                    placeholder="Cari nama brand, pengaju, kategori..."
                                     value="{{ request('search') }}" oninput="filterProposals()">
                                 @if(request('search'))
                                     <button type="button" class="btn btn-sm text-muted border-0" onclick="document.getElementById('proposalSearch').value=''; filterProposals();">
@@ -562,6 +573,44 @@
             border: 1px solid rgba(81, 22, 208, 0.1);
             box-shadow: 0 10px 28px rgba(30, 27, 75, 0.05);
         }
+        .proposal-control-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 18px;
+        }
+        .proposal-eyebrow {
+            display: block;
+            color: #5116d0;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            margin-bottom: 4px;
+        }
+        .proposal-control-heading h2 {
+            color: #1e1b4b;
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin: 0 0 3px;
+        }
+        .proposal-control-heading p {
+            color: #64748b;
+            font-size: 0.86rem;
+            margin: 0;
+        }
+        .proposal-live-result {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 13px;
+            border-radius: 12px;
+            background: #f3f0ff;
+            color: #5116d0;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
         .prop-input-box {
             display: flex;
             align-items: center;
@@ -880,6 +929,32 @@
             color: #ffffff !important;
             transform: translateY(-2px);
         }
+        @media (max-width: 575px) {
+            .proposal-hero-section { padding: 2.5rem 0 4.5rem; }
+            .proposal-summary-dock {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                scrollbar-width: none;
+                margin-inline: -12px;
+                padding-inline: 12px;
+                border-radius: 0;
+                background: transparent;
+                border: 0;
+                box-shadow: none;
+            }
+            .proposal-summary-dock::-webkit-scrollbar { display: none; }
+            .dock-stat-item {
+                min-width: 168px;
+                scroll-snap-align: start;
+                background: #ffffff;
+            }
+            .proposal-control-card { padding: 18px 16px; border-radius: 18px; }
+            .proposal-control-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+            .proposal-live-result { width: 100%; justify-content: center; }
+            .prop-section-header > div { align-items: flex-start !important; }
+            .prop-section-header h5 { font-size: 1rem; }
+        }
     </style>
 
     <script>
@@ -897,6 +972,7 @@
             const dockMap = ['all', 'belum', 'seleksi', 'disetujui', 'ditolak'];
             document.querySelectorAll('.dock-stat-item').forEach((card, idx) => {
                 card.classList.toggle('active', dockMap[idx] === tabKey);
+                card.setAttribute('aria-pressed', dockMap[idx] === tabKey ? 'true' : 'false');
             });
 
             // Show/hide status sections
@@ -908,6 +984,29 @@
                     sec.style.display = 'none';
                 }
             });
+
+            updateProposalResultCount();
+        }
+
+        function updateProposalResultCount() {
+            const sectionSelector = currentStatusTab === 'all'
+                ? '.proposal-status-section'
+                : `.proposal-status-section[data-status-group="${currentStatusTab}"]`;
+            const itemSelector = window.matchMedia('(max-width: 767.98px)').matches
+                ? '.proposal-card-mobile'
+                : '.proposal-row';
+            let count = 0;
+
+            document.querySelectorAll(sectionSelector).forEach(section => {
+                section.querySelectorAll(itemSelector).forEach(item => {
+                    if (item.style.display !== 'none') count++;
+                });
+            });
+
+            const output = document.getElementById('proposalLiveResult');
+            if (output) {
+                output.innerHTML = `<i class="bi bi-list-check"></i><span><strong>${count}</strong> proposal ditampilkan</span>`;
+            }
         }
 
         function filterProposals() {
@@ -986,6 +1085,8 @@
                     }
                 }
             });
+
+            updateProposalResultCount();
         }
 
         function resetAllProposalFilters() {
@@ -1000,5 +1101,10 @@
             switchStatusTab('all');
             filterProposals();
         }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            filterProposals();
+            window.addEventListener('resize', updateProposalResultCount);
+        });
     </script>
 @endsection
