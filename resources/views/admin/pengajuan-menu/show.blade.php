@@ -5,6 +5,7 @@
 @section('content')
 @php
     $firstAct = $menus[0]['action_type'] ?? 'full_sync';
+    $isRelocation = $firstAct === 'pindah_lokasi';
 @endphp
 <div class="page-header">
     <div>
@@ -14,7 +15,7 @@
             <span style="color:#818cf8;font-weight:600">Review #SUB-{{ str_pad($submission->id, 5, '0', STR_PAD_LEFT) }}</span>
         </div>
         <h1>Review Pengajuan: {{ $submission->tenant->nama_tenant ?? '-' }}</h1>
-        <p>Periksa detail pengajuan menu dari tenant dan tentukan status: Pending, Test Food, Di-ACC, atau Tidak ACC.</p>
+        <p>Periksa pengajuan tenant. Pengajuan pindah lokasi ditinjau berdasarkan jenis tenant tujuan dan ketersediaan unit.</p>
     </div>
     <div style="display:flex;align-items:center;gap:10px">
         <a href="{{ route('admin.pengajuan-menu.index') }}" class="btn-secondary" style="padding:8px 16px;font-size:0.82rem">
@@ -66,7 +67,9 @@
 
                 <div>
                     <span style="color:var(--text-muted);display:block;font-size:0.75rem">Jenis Aksi</span>
-                    @if($firstAct === 'tambah_menu')
+                    @if($isRelocation)
+                        <span class="badge">&#128205; Pindah Lokasi Sewa</span>
+                    @elseif($firstAct === 'tambah_menu')
                         <span class="badge" style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);margin-top:4px">+ Tambah Menu Baru</span>
                     @elseif($firstAct === 'ganti_menu')
                         <span class="badge" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);margin-top:4px">🔄 Ganti Menu</span>
@@ -145,19 +148,20 @@
                 </h3>
 
                 {{-- 1. FORM APPROVE (ACC) --}}
-                <form method="POST" action="{{ route('admin.pengajuan-menu.approve', $submission->id) }}" onsubmit="return confirm('Setujui (ACC) pengajuan ini? Perubahan akan langsung diterapkan ke menu resmi tenant.')">
+                <form method="POST" action="{{ route('admin.pengajuan-menu.approve', $submission->id) }}" onsubmit="return confirm('Setujui pengajuan ini?')">
                     @csrf
                     <div style="margin-bottom:10px">
-                        <label style="font-size:0.75rem;color:var(--text-muted);display:block;margin-bottom:4px">Catatan ACC (Opsional)</label>
-                        <input type="text" name="catatan_admin" class="input-3d" placeholder="Misal: Menu lolos & disetujui...">
+                        <label style="font-size:0.75rem;color:var(--text-muted);display:block;margin-bottom:4px">Catatan ACC {{ $isRelocation ? '(wajib, sertakan tindak lanjut penempatan)' : '(opsional)' }}</label>
+                        <input type="text" name="catatan_admin" class="input-3d" placeholder="Catatan keputusan dan tindak lanjut" maxlength="500" @required($isRelocation)>
                     </div>
                     <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:12px;background:linear-gradient(135deg,#10b981,#059669)">
-                        ✅ ACC & Terapkan Menu
+                        {{ $isRelocation ? 'Setujui Pengajuan Pindah Lokasi' : 'ACC & Terapkan Menu' }}
                     </button>
                 </form>
 
                 <div class="glow-divider" style="margin:16px 0"></div>
 
+                @unless($isRelocation)
                 {{-- 2. FORM TEST FOOD --}}
                 <form method="POST" action="{{ route('admin.pengajuan-menu.test-food', $submission->id) }}">
                     @csrf
@@ -172,6 +176,7 @@
 
                 <div class="glow-divider" style="margin:16px 0"></div>
 
+                @endunless
                 {{-- 3. FORM REJECT (TIDAK ACC) --}}
                 <form method="POST" action="{{ route('admin.pengajuan-menu.reject', $submission->id) }}" onsubmit="return confirm('Apakah Anda yakin menolak (Tidak ACC) pengajuan ini?')">
                     @csrf
@@ -187,6 +192,17 @@
         @endif
     </div>
 
+    @if($isRelocation)
+    <div class="card-3d" style="padding:24px">
+        <h2>Pengajuan pindah lokasi sewa</h2>
+        <dl style="display:grid;gap:18px;margin-top:20px">
+            <div><dt>Unit asal</dt><dd>{{ $menus[0]['kode_tenant_asal'] ?? '-' }}</dd></div>
+            <div><dt>Jenis tenant tujuan</dt><dd>{{ $menus[0]['jenis_tenant'] ?? '-' }} ({{ $menus[0]['kode_jenis_tujuan'] ?? '-' }})</dd></div>
+            <div><dt>Harga sewa jenis tujuan saat diajukan</dt><dd>Rp {{ number_format($menus[0]['harga_sewa'] ?? 0, 0, ',', '.') }} / bulan</dd></div>
+        </dl>
+        <p style="margin-top:20px">Persetujuan ini mencatat keputusan pengajuan. Konfirmasikan ketersediaan dan atur unit tujuan beserta kontrak di administrasi tenant. Lokasi, kontrak, tagihan, dan katalog menu belum berubah otomatis.</p>
+    </div>
+    @else
     {{-- KOLOM KANAN: DAFTAR MENU & VARIAN YANG DIAJUKAN --}}
     <div>
         <div class="card-3d" style="padding:24px">
@@ -344,6 +360,7 @@
             </div>
         </div>
     </div>
+    @endif
 </div>
 
 <style>

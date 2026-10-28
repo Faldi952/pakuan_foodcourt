@@ -626,6 +626,9 @@ Route::middleware('auth:tenant')->group(function () {
     Route::put('/tenant/menu/{menu}/quick-update', [TenantAuthController::class, 'quickUpdateMenu'])
         ->name('tenant.menu.quick-update');
 
+    Route::post('/tenant/relocation-submission', [TenantAuthController::class, 'submitRelocationRequest'])
+        ->name('tenant.relocation.submit');
+
     // Pengajuan Menu dengan Persetujuan Admin (Tambah, Ganti, Hapus Menu)
     Route::post('/tenant/menu-submission', [TenantAuthController::class, 'submitMenuRequest'])
         ->name('tenant.menu.submit-request');
@@ -1104,6 +1107,3 @@ Route::get('/db-sync', function () {
         return "Error: " . $e->getMessage();
     }
 });
-
-
-

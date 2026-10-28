@@ -111,6 +111,10 @@ class AdminMenuSubmissionController extends Controller
 
         $submission = MenuSubmission::findOrFail($id);
 
+        if (($submission->payload_json[0]['action_type'] ?? null) === 'pindah_lokasi') {
+            return back()->with('error', 'Pengajuan pindah lokasi tidak menggunakan tahap Test Food.');
+        }
+
         if ($submission->status === 'approved') {
             return back()->with('error', 'Pengajuan ini sudah disetujui (ACC) sebelumnya.');
         }
@@ -135,6 +139,19 @@ class AdminMenuSubmissionController extends Controller
 
         if ($submission->status === 'approved') {
             return back()->with('error', 'Pengajuan ini sudah pernah disetujui (ACC) sebelumnya.');
+        }
+
+        if (($submission->payload_json[0]['action_type'] ?? null) === 'pindah_lokasi') {
+            $request->validate(['catatan_admin' => 'required|string|max:500']);
+            $submission->update([
+                'status' => 'approved',
+                'catatan_admin' => $request->catatan_admin,
+                'reviewed_by' => Auth::id(),
+                'reviewed_at' => now(),
+            ]);
+
+            return redirect()->route('admin.pengajuan-menu.show', $submission->id)
+                ->with('success', 'Pengajuan pindah lokasi disetujui. Atur penempatan unit dan kontrak melalui administrasi tenant.');
         }
 
         $tenant = TenantMasuk::findOrFail($submission->tenant_masuk_id);

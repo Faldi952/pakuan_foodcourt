@@ -526,6 +526,33 @@
         @media (max-width: 1150px) { .dashboard-welcome { padding: 28px; grid-template-columns: 1.25fr 1fr; gap: 10px; } .stat-box { padding-right: 60px; } .stat-icon { right: 14px; width: 32px; height: 32px; } .stat-box .val { font-size: 21px; } }
         @media (max-width: 650px) { .app-header { padding: 0 16px; gap: 8px; } .header-left { gap: 9px; min-width: 0; } .header-title { font-size: 12px; } .header-right .btn { font-size: 10px; padding: 8px; } .app-content { padding: 20px 16px; } .dashboard-welcome { grid-template-columns: 1fr; padding: 25px; gap: 10px; } .welcome-copy h2 { font-size: 29px; } .hero-visual { height: 225px; max-width: 310px; } .stats-row { grid-template-columns: 1fr; gap: 15px; } .stat-box { padding: 20px; } .stat-box .val { font-size: 25px; } .stat-icon { width: 39px; height: 39px; top: 22px; right: 22px; } .card { padding: 19px; border-radius: 17px; } .app-footer { padding: 18px; line-height: 1.8; } }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+        [hidden] { display: none !important; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+        .finance-overview { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-bottom: 24px; }
+        .finance-tile { padding: 19px; border: 1px solid var(--border); border-radius: 16px; text-align: left; background: #fff; color: var(--text-main); cursor: pointer; box-shadow: 0 4px 0 #e8eee3; }
+        .finance-tile span { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 9px; }
+        .finance-tile strong { display: block; font: 600 clamp(18px,2vw,25px)/1.4 'Space Grotesk',sans-serif; overflow-wrap: anywhere; }
+        .finance-tile small { font-size: 10px; color: var(--text-muted); display: block; margin-top: 6px; }
+        .finance-tile:hover { border-color: #91b69a; }
+        .amount-due { color: #a86d30; }.amount-paid { color: #20836b; }
+        .muted-copy { color: var(--text-muted); font-size: 11px; line-height: 1.7; margin: 7px 0; overflow-wrap: anywhere; }
+        .finance-row { padding: 16px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+        .finance-row-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; overflow-wrap: anywhere; }
+        .finance-values { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 12px; font-size: 10px; color: var(--text-muted); }
+        .finance-values strong { display: block; font-size: 12px; margin-top: 4px; color: var(--text-main); }.finance-values .amount-due { color: #a86d30; }
+        .empty-state { padding: 25px 0; color: var(--text-muted); font-size: 12px; text-align: center; }
+        .list-pagination { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; color: var(--text-muted); font-size: 10px; }
+        .list-pagination > div { display: flex; gap: 8px; }.list-pagination .btn { font-size: 10px; padding: 8px 10px; min-height: 36px; }
+        .btn:disabled { opacity: .45; cursor: default; }
+        .menu-toolbar { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; font-size: 11px; }.menu-toolbar .form-input { max-width: 370px; }
+        .menu-grid { display: grid; grid-template-columns: 1fr; gap: 0; }
+        .menu-item-card { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; padding: 12px 0; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; box-shadow: none; background: transparent; }
+        .menu-row-main { min-width: 0; }.menu-row-main > div:last-child { overflow-wrap: anywhere; }
+        .menu-editor summary { cursor: pointer; padding: 8px 14px; border: 1px solid #dce7d7; border-radius: 8px; background: #f3f8ee; color: #397858; font-size: 11px; list-style: none; }.menu-editor summary::-webkit-details-marker { display: none; }
+        .menu-editor[open] { grid-column: 1/-1; background: #f9fbf6; padding: 14px; border-radius: 12px; }.menu-editor[open] summary { width: fit-content; margin: 0 0 14px auto; }
+        .relocation-card { max-width: 720px; }.relocation-card form > .btn { margin-top: 12px; }
+        @media(max-width:650px) { .finance-overview { grid-template-columns: 1fr; gap: 12px; }.finance-tile { padding: 15px 18px; }.finance-tile strong { font-size: 23px; }.menu-toolbar { flex-direction: column; align-items: stretch; gap: 6px; }.menu-toolbar .form-input { max-width: none; }.menu-row-main { gap: 9px !important; }.menu-row-main > div:last-child > div:first-child { font-size: 12px !important; }.menu-row-main > div:last-child > div:nth-child(2) { font-size: 10px !important; }.menu-row-main > div:last-child > div:last-child { font-size: 13px !important; }.menu-editor summary { padding: 9px 10px; } }
     </style>
 </head>
 <body>
@@ -579,7 +606,7 @@
                 <span class="badge badge-green">{{ $tenant->menus->count() }}</span>
             </button>
 
-            <div class="nav-group-label">Pengajuan Menu</div>
+            <div class="nav-group-label">Pengajuan Tenant</div>
             <button type="button" class="nav-link" id="nav-tambah-menu" onclick="openPage('tambah-menu', 'Ajukan Tambah Menu')">
                 <span class="nav-link-left"><span>➕</span> <span>Tambah Menu</span></span>
             </button>
@@ -589,6 +616,9 @@
             <button type="button" class="nav-link" id="nav-hapus-menu" onclick="openPage('hapus-menu', 'Ajukan Hapus Menu')">
                 <span class="nav-link-left"><span>🗑️</span> <span>Hapus Menu</span></span>
             </button>
+            <button type="button" class="nav-link" id="nav-pindah-lokasi" onclick="openPage('pindah-lokasi', 'Pengajuan Pindah Lokasi Sewa')">
+                <span class="nav-link-left"><span>&#128205;</span> <span>Pindah Lokasi Sewa</span></span>
+            </button>
             <button type="button" class="nav-link" id="nav-status-pengajuan" onclick="openPage('status-pengajuan', 'Status Pengajuan Admin')">
                 <span class="nav-link-left"><span>📋</span> <span>Status Pengajuan</span></span>
                 @if($pendingSubCount > 0)
@@ -597,8 +627,11 @@
             </button>
 
             <div class="nav-group-label">Administrasi</div>
-            <button type="button" class="nav-link" id="nav-tagihan" onclick="openPage('tagihan', 'Tagihan & Inventaris')">
-                <span class="nav-link-left"><span>🧾</span> <span>Tagihan & Inventaris</span></span>
+            <button type="button" class="nav-link" id="nav-tagihan" onclick="openPage('tagihan', 'Piutang & Inventaris')">
+                <span class="nav-link-left"><span>🧾</span> <span>Piutang & Inventaris</span></span>
+            </button>
+            <button type="button" class="nav-link" id="nav-pembayaran" onclick="openPage('pembayaran', 'Riwayat Pembayaran')">
+                <span class="nav-link-left"><span>&#128205;</span> <span>Riwayat Pembayaran</span></span>
             </button>
         </nav>
 
@@ -670,6 +703,7 @@
                     </div>
                 </section>
 
+                @include('tenant.partials.finance-summary')
                 <div class="stats-row">
                     <div class="stat-box">
                         <span class="stat-icon stat-mint" aria-hidden="true">&#9776;</span><div class="label">Menu aktif</div>
@@ -728,9 +762,9 @@
                 <div class="card">
                     <div class="card-head">
                         <div>
-                            <h2>🍽️ Info Menu Tenant ({{ $tenant->menus->count() }})</h2>
+                            <h2>Menu tenant <span class="badge badge-green">{{ $tenant->menus->count() }}</span></h2>
                             <p style="font-size:0.78rem;color:var(--text-muted);margin-top:2px">
-                                Edit <strong>Foto Menu</strong> & <strong>Harga Menu</strong> di sini langsung aktif tanpa perlu ACC Admin.
+                                Cari menu, lalu pilih Edit untuk mengubah harga atau foto.
                             </p>
                         </div>
                         <button type="button" class="btn btn-primary" onclick="openPage('tambah-menu', 'Ajukan Tambah Menu')">
@@ -739,11 +773,12 @@
                     </div>
 
                     @if($tenant->menus->count() > 0)
-                        <div class="menu-grid">
+                        <div class="menu-toolbar"><label for="menuSearch">Cari menu</label><input type="search" id="menuSearch" class="form-input" placeholder="Nama atau kategori menu..." autocomplete="off"></div>
+                        <div class="menu-grid" id="compactMenuList">
                             @foreach($tenant->menus as $menu)
-                                <div class="menu-item-card">
-                                    <div style="display:flex;gap:12px;align-items:center">
-                                        <div style="width:68px;height:68px;border-radius:10px;overflow:hidden;background:#f1f5ee;border:1px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center">
+                                <div class="menu-item-card" data-search="{{ $menu->nama_menu }} {{ $menu->jenis_menu }} {{ $menu->kategori_menu }}">
+                                    <div class="menu-row-main" style="display:flex;gap:12px;align-items:center">
+                                        <div style="width:48px;height:48px;border-radius:10px;overflow:hidden;background:#f1f5ee;border:1px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center">
                                             @if($menu->foto_menu_path)
                                                 <img src="{{ asset('storage/' . $menu->foto_menu_path) }}" alt="{{ $menu->nama_menu }}" style="width:100%;height:100%;object-fit:cover">
                                             @else
@@ -759,6 +794,8 @@
                                         </div>
                                     </div>
 
+                                    <details class="menu-editor">
+                                        <summary>Edit <span class="sr-only">{{ $menu->nama_menu }}</span></summary>
                                     <!-- Form Edit Langsung Harga & Foto Menu -->
                                     <form action="{{ route('tenant.menu.quick-update', $menu->id) }}" method="POST" enctype="multipart/form-data"
                                         style="background:rgba(255,255,255,0.02);padding:12px;border-radius:10px;border:1px solid var(--border)">
@@ -798,9 +835,12 @@
                                             🗑️ Hapus Menu
                                         </button>
                                     </div>
+                                    </details>
                                 </div>
                             @endforeach
                         </div>
+                        <p id="menuEmpty" class="empty-state" hidden>Tidak ada menu yang cocok.</p>
+                        <div class="list-pagination"><span id="menuPageLabel" aria-live="polite"></span><div><button type="button" class="btn btn-outline" id="menuPrev">Sebelumnya</button><button type="button" class="btn btn-outline" id="menuNext">Berikutnya</button></div></div>
                     @else
                         <p style="text-align:center;color:var(--text-muted);padding:30px 0">Belum ada menu aktif.</p>
                     @endif
@@ -961,11 +1001,33 @@
                 </div>
             </div>
 
+            <div id="page-pindah-lokasi" class="page-panel" style="display:none">
+                <div class="card relocation-card">
+                    <div class="card-head"><div><h2>Pengajuan pindah lokasi sewa</h2><p class="muted-copy">Pilih jenis tenant tujuan. Admin akan meninjau ketersediaan dan penempatan unit.</p></div><span class="badge badge-amber">Persetujuan admin</span></div>
+                    <form method="POST" action="{{ route('tenant.relocation.submit') }}">
+                        <input type="hidden" name="return_panel" value="pindah-lokasi">
+                        @csrf
+                        <div class="form-group"><label for="jenisTenantTujuan" class="form-label">Jenis tenant tujuan *</label>
+                            <select id="jenisTenantTujuan" name="jenis_tenant_id" class="form-input" required>
+                                <option value="">Pilih jenis tenant</option>
+                                @foreach($jenisTenants as $jenis)
+                                    <option value="{{ $jenis->id }}" @selected(old('jenis_tenant_id') == $jenis->id)>{{ $jenis->jenis_tenant }} ? Rp {{ number_format($jenis->harga_sewa, 0, ',', '.') }} / bulan</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="form-group"><label for="alasanPindah" class="form-label">Alasan pindah lokasi *</label><textarea id="alasanPindah" name="catatan_tenant" class="form-input" rows="3" maxlength="500" required placeholder="Jelaskan kebutuhan lokasi sewa Anda">{{ old('catatan_tenant') }}</textarea></div>
+                        <p class="muted-copy">Lokasi saat ini: <strong>{{ $tenant->kode_tenant }}</strong>. Pengajuan belum mengubah lokasi, kontrak, atau tagihan. Penempatan akhir dikonfirmasi admin.</p>
+                        <button type="submit" class="btn btn-primary" @disabled($jenisTenants->isEmpty())>Kirim pengajuan pindah lokasi</button>
+                        @if($jenisTenants->isEmpty())<p class="muted-copy">Pilihan jenis tenant belum tersedia. Hubungi admin.</p>@endif
+                    </form>
+                </div>
+            </div>
+
             <!-- 6. PAGE: STATUS PENGAJUAN ADMIN (PENDING, TEST FOOD, ACC, TIDAK ACC) -->
             <div id="page-status-pengajuan" class="page-panel" style="display:none">
                 <div class="card">
                     <div class="card-head">
-                        <h2>📋 Status Pengajuan Menu ke Admin</h2>
+                        <h2>Status pengajuan ke admin</h2>
                     </div>
 
                     @forelse($submissions as $sub)
@@ -977,7 +1039,9 @@
                         <div style="padding:14px;border-radius:12px;background:#f7faf4;border:1px solid var(--border);margin-bottom:12px">
                             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px">
                                 <div style="display:flex;align-items:center;gap:8px">
-                                    @if($act === 'tambah_menu')
+                                    @if($act === 'pindah_lokasi')
+                                        <span class="badge badge-purple">&#128205; Pindah Lokasi</span>
+                                    @elseif($act === 'tambah_menu')
                                         <span class="badge badge-green">+ Tambah Menu</span>
                                     @elseif($act === 'ganti_menu')
                                         <span class="badge badge-blue">🔄 Ganti Menu</span>
@@ -986,7 +1050,7 @@
                                     @else
                                         <span class="badge badge-blue">📦 Paket Menu</span>
                                     @endif
-                                    <strong style="font-size:0.9rem;color:var(--text-main)">{{ $first['nama_menu'] ?? 'Pengajuan Menu' }}</strong>
+                                    <strong style="font-size:0.9rem;color:var(--text-main)">{{ $act === 'pindah_lokasi' ? ($first['jenis_tenant'] ?? 'Jenis tenant tujuan') : ($first['nama_menu'] ?? 'Pengajuan Menu') }}</strong>
                                     <span style="font-size:0.75rem;color:var(--text-muted)">• {{ $sub->created_at->format('d M Y H:i') }}</span>
                                 </div>
 
@@ -1021,22 +1085,21 @@
 
             <!-- 7. PAGE: TAGIHAN & INVENTARIS -->
             <div id="page-tagihan" class="page-panel" style="display:none">
+                @include('tenant.partials.finance-summary')
                 <div class="grid-2">
                     <div class="card">
-                        <div class="card-head"><h2>🧾 Riwayat Invoice</h2></div>
+                        <div class="card-head"><h2>Piutang &amp; invoice</h2></div>
                         @forelse($invoices as $inv)
-                            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">
-                                <div>
-                                    <div style="font-weight:700;font-size:0.85rem">{{ $inv->kode_invoice ?? ('INV-'.$inv->id) }}</div>
-                                    <div style="font-size:0.78rem;color:var(--text-muted)">Rp {{ number_format($inv->jumlah_tagihan ?? 0, 0, ',', '.') }}</div>
-                                </div>
-                                <span class="badge {{ strtolower($inv->status ?? '') === 'lunas' ? 'badge-green' : 'badge-amber' }}">
-                                    {{ ucfirst($inv->status ?? 'Pending') }}
-                                </span>
+                            @php($remaining = $finance->remaining($inv))
+                            <div class="finance-row">
+                                <div class="finance-row-heading"><strong>{{ $inv->kode_invoice ?? ('INV-'.$inv->id) }}</strong><span class="badge {{ $remaining <= 0 ? 'badge-green' : 'badge-amber' }}">{{ $remaining <= 0 ? 'Lunas' : 'Belum lunas' }}</span></div>
+                                <div class="finance-values"><span>Tagihan <strong>Rp {{ number_format($inv->jumlah_tagihan, 0, ',', '.') }}</strong></span><span>Dibayar <strong>Rp {{ number_format($inv->pembayarans_sum_jumlah_dibayar ?? 0, 0, ',', '.') }}</strong></span><span>Sisa piutang <strong class="amount-due">Rp {{ number_format($remaining, 0, ',', '.') }}</strong></span></div>
+                                <p class="muted-copy">Jatuh tempo: {{ $inv->tanggal_jatuh_tempo?->format('d M Y') ?? 'Belum ditentukan' }} @if($remaining > 0 && $inv->tanggal_jatuh_tempo?->lt(today()))<span class="badge badge-red">Lewat jatuh tempo</span>@endif</p>
                             </div>
                         @empty
-                            <p style="color:var(--text-muted);font-size:0.84rem">Belum ada tagihan.</p>
+                            <p class="empty-state">Belum ada tagihan.</p>
                         @endforelse
+                        @include('tenant.partials.pagination', ['paginator' => $invoices])
                     </div>
 
                     <div class="card">
@@ -1053,6 +1116,20 @@
                             <p style="color:var(--text-muted);font-size:0.84rem">Belum ada data inventaris.</p>
                         @endforelse
                     </div>
+                </div>
+            </div>
+
+            <div id="page-pembayaran" class="page-panel" style="display:none">
+                <div class="card">
+                    <div class="card-head"><div><h2>Riwayat pembayaran</h2><p class="muted-copy">Pembayaran yang sudah dicatat admin, dari yang terbaru.</p></div><span class="badge badge-green">{{ $pembayarans->total() }} catatan</span></div>
+                    @forelse($pembayarans as $bayar)
+                        <div class="finance-row">
+                            <div class="finance-row-heading"><strong>{{ $bayar->kode_pembayaran ?: 'Pembayaran #'.$bayar->id }}</strong><strong class="amount-paid">Rp {{ number_format($bayar->jumlah_dibayar, 0, ',', '.') }}</strong></div>
+                            <p class="muted-copy">{{ $bayar->tanggal_pembayaran?->format('d M Y') ?? '-' }} &middot; {{ $bayar->metode_pembayaran ?: 'Metode belum dicatat' }} &middot; {{ $bayar->invoice->kode_invoice ?? 'Tanpa invoice' }}</p>
+                            @if($bayar->keterangan)<p class="muted-copy">{{ $bayar->keterangan }}</p>@endif
+                        </div>
+                    @empty<p class="empty-state">Belum ada riwayat pembayaran.</p>@endforelse
+                    @include('tenant.partials.pagination', ['paginator' => $pembayarans])
                 </div>
             </div>
 
@@ -1089,6 +1166,9 @@
             if (navBtn) navBtn.classList.add('active');
 
             document.getElementById('pageHeaderTitle').textContent = title;
+            const url = new URL(window.location.href);
+            url.searchParams.set('panel', pageId);
+            window.history.replaceState(null, '', url);
 
             if (window.innerWidth <= 900) {
                 document.body.classList.remove('sidebar-mobile-open');
@@ -1119,6 +1199,35 @@
             document.getElementById('gantiJenis').value = opt.dataset.jenis || '';
             document.getElementById('gantiKategori').value = opt.dataset.kategori || '';
         }
+
+        // Search and paginate compact menu rows, keeping only one editor expanded.
+        const menuRows = Array.from(document.querySelectorAll('#compactMenuList .menu-item-card'));
+        let menuPage = 1;
+        function renderMenuRows() {
+            if (!menuRows.length) return;
+            const term = (document.getElementById('menuSearch').value || '').toLocaleLowerCase('id').trim();
+            const filtered = menuRows.filter(row => row.dataset.search.toLocaleLowerCase('id').includes(term));
+            const size = 5;
+            const pages = Math.max(1, Math.ceil(filtered.length / size));
+            menuPage = Math.max(1, Math.min(menuPage, pages));
+            const visible = new Set(filtered.slice((menuPage - 1) * size, menuPage * size));
+            menuRows.forEach(row => { row.hidden = !visible.has(row); if (row.hidden) row.querySelector('details').open = false; });
+            document.getElementById('menuEmpty').hidden = filtered.length > 0;
+            document.getElementById('menuPageLabel').textContent = filtered.length ? `${(menuPage - 1) * size + 1} - ${Math.min(menuPage * size, filtered.length)} dari ${filtered.length} menu` : '0 menu';
+            document.getElementById('menuPrev').disabled = menuPage <= 1;
+            document.getElementById('menuNext').disabled = menuPage >= pages;
+        }
+        document.getElementById('menuSearch')?.addEventListener('input', () => { menuPage = 1; renderMenuRows(); });
+        document.getElementById('menuPrev')?.addEventListener('click', () => { menuPage--; renderMenuRows(); });
+        document.getElementById('menuNext')?.addEventListener('click', () => { menuPage++; renderMenuRows(); });
+        document.querySelectorAll('.menu-editor').forEach(editor => editor.addEventListener('toggle', () => {
+            if (editor.open) document.querySelectorAll('.menu-editor').forEach(other => { if (other !== editor) other.open = false; });
+        }));
+        renderMenuRows();
+        const panelTitles = { profil: 'Dashboard & Foto Stan', 'info-menu': 'Info Menu Tenant', 'tambah-menu': 'Ajukan Tambah Menu', 'ganti-menu': 'Ajukan Ganti Menu', 'hapus-menu': 'Ajukan Hapus Menu', 'pindah-lokasi': 'Pengajuan Pindah Lokasi Sewa', 'status-pengajuan': 'Status Pengajuan', tagihan: 'Piutang & Inventaris', pembayaran: 'Riwayat Pembayaran' };
+        @php($initialPanel = $errors->any() && old('return_panel') === 'pindah-lokasi' ? 'pindah-lokasi' : request('panel', 'profil'))
+        const initialPanel = @json($initialPanel);
+        if (Object.hasOwn(panelTitles, initialPanel)) openPage(initialPanel, panelTitles[initialPanel]);
     </script>
 </body>
 </html>

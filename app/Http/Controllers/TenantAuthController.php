@@ -8,6 +8,9 @@ use App\Models\MenuTenant;
 use App\Models\MenuVariant;
 use App\Models\MenuSubmission;
 use App\Models\JenisMenu;
+use App\Models\JenisTenant;
+use App\Services\TenantFinance;
+use Illuminate\Support\Facades\DB;
 use App\Models\Invoice;
 use App\Models\Pembayaran;
 use App\Models\KontrakSewa;
@@ -99,7 +102,7 @@ class TenantAuthController extends Controller
         return redirect()->intended(route('tenant.dashboard'));
     }
 
-    public function dashboard()
+    public function dashboard(Request $request, TenantFinance $finance)
     {
         $account = Auth::guard('tenant')->user();
         $tenant = $account ? $account->tenantMasuk()->with(['menus.variants', 'barangs'])->first() : null;
@@ -118,22 +121,12 @@ class TenantAuthController extends Controller
             ->take(25)
             ->get();
 
-        $invoices = Invoice::where('tenant_masuk_id', $tenant->id)
-            ->orWhere(function ($q) use ($tenant) {
-                $q->whereNull('tenant_masuk_id')
-                  ->where('nama_tenant', $tenant->nama_tenant);
-            })
-            ->orderByDesc('created_at')
-            ->take(10)
-            ->get();
-
-        $pembayarans = Pembayaran::whereHas('invoice', function ($q) use ($tenant) {
-                $q->where('tenant_masuk_id', $tenant->id);
-            })
-            ->orWhere('nama_tenant', $tenant->nama_tenant)
-            ->orderByDesc('tanggal_pembayaran')
-            ->take(10)
-            ->get();
+        $financialSummary = $finance->summary($tenant);
+        $invoices = $finance->invoices($tenant)->orderByDesc('created_at')->orderByDesc('id')
+            ->paginate(8, ['*'], 'invoice_page')->withQueryString()->appends(['panel' => 'tagihan']);
+        $pembayarans = $finance->payments($tenant)->with('invoice')->orderByDesc('tanggal_pembayaran')->orderByDesc('id')
+            ->paginate(8, ['*'], 'payment_page')->withQueryString()->appends(['panel' => 'pembayaran']);
+        $jenisTenants = JenisTenant::orderBy('jenis_tenant')->get();
 
         $kontrak = KontrakSewa::where('tenant_masuk_id', $tenant->id)
             ->latest()
@@ -146,7 +139,10 @@ class TenantAuthController extends Controller
             'submissions',
             'invoices',
             'pembayarans',
-            'kontrak'
+            'kontrak',
+            'financialSummary',
+            'jenisTenants',
+            'finance'
         ));
     }
 
@@ -408,6 +404,48 @@ class TenantAuthController extends Controller
             : 'Pengajuan GANTI menu "' . ($targetMenu->nama_menu ?? '') . '" menjadi "' . trim($request->nama_menu) . '" berhasil dikirim ke Admin!';
 
         return back()->with('success', $msg);
+    }
+
+    public function submitRelocationRequest(Request $request)
+    {
+        $tenant = Auth::guard('tenant')->user()?->tenantMasuk;
+        abort_unless($tenant, 403, 'Data tenant tidak ditemukan.');
+        $data = $request->validate([
+            'jenis_tenant_id' => 'required|integer|exists:jenis_tenants,id',
+            'catatan_tenant' => 'required|string|max:500',
+        ], [
+            'jenis_tenant_id.required' => 'Pilih jenis tenant tujuan.',
+            'catatan_tenant.required' => 'Isi alasan pengajuan pindah lokasi.',
+        ]);
+
+        DB::transaction(function () use ($tenant, $data) {
+            TenantMasuk::whereKey($tenant->id)->lockForUpdate()->firstOrFail();
+            $pending = MenuSubmission::where('tenant_masuk_id', $tenant->id)
+                ->whereIn('status', ['pending', 'test_food'])
+                ->where('payload_json->[0]->action_type', 'pindah_lokasi')->exists();
+            if ($pending) {
+                throw ValidationException::withMessages(['jenis_tenant_id' => 'Pengajuan pindah lokasi Anda masih diproses. Tunggu keputusan admin.']);
+            }
+            $jenis = JenisTenant::findOrFail($data['jenis_tenant_id']);
+            MenuSubmission::create([
+                'tenant_masuk_id' => $tenant->id,
+                'nama_pengaju' => $tenant->nama_pemilik,
+                'no_whatsapp' => $tenant->no_whatsapp,
+                'catatan_tenant' => $data['catatan_tenant'],
+                'status' => 'pending',
+                'payload_json' => [[
+                    'action_type' => 'pindah_lokasi',
+                    'jenis_tenant_id' => $jenis->id,
+                    'jenis_tenant' => $jenis->jenis_tenant,
+                    'kode_tenant_asal' => $tenant->kode_tenant,
+                    'kode_jenis_tujuan' => $jenis->kode_tenant,
+                    'harga_sewa' => $jenis->harga_sewa,
+                ]],
+            ]);
+        });
+
+        return redirect()->route('tenant.dashboard', ['panel' => 'status-pengajuan'])
+            ->with('success', 'Pengajuan pindah lokasi terkirim. Admin akan meninjau jenis tenant dan ketersediaan lokasi.');
     }
 
     public function logout(Request $request)

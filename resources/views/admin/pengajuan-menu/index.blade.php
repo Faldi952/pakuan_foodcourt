@@ -10,8 +10,8 @@
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             <span style="color:#818cf8;font-weight:600">Pengajuan Menu Tenant</span>
         </div>
-        <h1>Review Pengajuan Menu Tenant</h1>
-        <p>Moderasi pengajuan Tambah Menu, Ganti Menu, Hapus Menu, serta tahapan Test Food dari portal tenant.</p>
+        <h1>Review Pengajuan Tenant</h1>
+        <p>Tinjau pengajuan menu dan pindah lokasi sewa dari portal tenant.</p>
     </div>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         @if($pendingCount > 0)
@@ -93,7 +93,10 @@
                             <span style="font-size:0.75rem;color:var(--text-muted)">Kode: {{ $sub->tenant->kode_tenant ?? '-' }}</span>
                         </td>
                         <td style="padding:14px 18px">
-                            @if($firstAct === 'tambah_menu')
+                            @if($firstAct === 'pindah_lokasi')
+                                <span class="badge">&#128205; Pindah Lokasi Sewa</span>
+                                <div>{{ $payload[0]['jenis_tenant'] ?? '-' }}</div>
+                            @elseif($firstAct === 'tambah_menu')
                                 <span class="badge" style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);margin-bottom:4px">+ Tambah Menu</span>
                                 <div style="font-size:0.8rem;color:#fff;font-weight:600">{{ $firstMenuName }}</div>
                             @elseif($firstAct === 'ganti_menu')
@@ -137,7 +140,7 @@
                         </td>
                         <td style="padding:14px 18px;text-align:right">
                             <a href="{{ route('admin.pengajuan-menu.show', $sub->id) }}" class="btn-primary" style="padding:6px 14px;font-size:0.8rem">
-                                Periksa Menu <i class="bi bi-arrow-right ms-1"></i>
+                                Periksa Pengajuan <i class="bi bi-arrow-right ms-1"></i>
                             </a>
                         </td>
                     </tr>
