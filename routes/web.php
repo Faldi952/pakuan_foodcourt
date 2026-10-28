@@ -612,12 +612,8 @@ Route::middleware('auth:tenant')->group(function () {
     Route::post('/tenant/logout', [TenantAuthController::class, 'logout'])
         ->name('tenant.logout');
 
-    // Nanti: dashboard, profil, dll
-    Route::get('/tenant/dashboard', function () {
-        return view('tenant.dashboard', [
-            'tenant' => auth('tenant')->user()->tenantMasuk
-        ]);
-    })->name('tenant.dashboard');
+    Route::get('/tenant/dashboard', [TenantAuthController::class, 'dashboard'])
+        ->name('tenant.dashboard');
 });
 
 Route::get('/tenant/import/template', [TenantImportController::class, 'template'])->name('tenant.import.template');

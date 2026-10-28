@@ -47,8 +47,10 @@ class TenantAccountController extends Controller
 
     public function edit(TenantAccount $tenantAccount)
     {
-        $availableTenants = TenantMasuk::whereDoesntHave('account')
-            ->orWhere('id', $tenantAccount->tenant_masuk_id)
+        $availableTenants = TenantMasuk::where(function ($query) use ($tenantAccount) {
+                $query->whereDoesntHave('account')
+                      ->orWhere('id', $tenantAccount->tenant_masuk_id);
+            })
             ->whereDoesntHave('tenantKeluar')
             ->get(['id', 'nama_tenant']);
 

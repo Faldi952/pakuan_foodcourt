@@ -83,8 +83,8 @@
                     <tr class="hover:bg-gray-50 transition-colors duration-150">
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $loop->iteration }}</td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 max-w-xs truncate"
-                            title="{{ $account->tenantMasuk->nama_tenant }}">
-                            {{ $account->tenantMasuk->nama_tenant }}
+                            title="{{ optional($account->tenantMasuk)->nama_tenant ?? '-' }}">
+                            {{ optional($account->tenantMasuk)->nama_tenant ?? 'Tenant Tidak Ditemukan' }}
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap">
                             <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full
@@ -103,7 +103,7 @@
                             </a>
                             |
                             <form action="{{ route('admin.tenant-accounts.destroy', $account) }}" method="POST" class="inline"
-                                  onsubmit="return confirm('Yakin ingin menghapus akun {{ $account->tenantMasuk->nama_tenant }}?')">
+                                  onsubmit="return confirm('Yakin ingin menghapus akun {{ optional($account->tenantMasuk)->nama_tenant ?? 'ini' }}?')">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-red-600 hover:text-red-800 font-medium transition-colors">
