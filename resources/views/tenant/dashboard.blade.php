@@ -11,24 +11,24 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
             --sidebar-w: 265px;
             --header-h: 64px;
-            --bg-body: #0f172a;
-            --bg-sidebar: #111827;
-            --bg-card: #1e293b;
-            --bg-input: #0f172a;
-            --border: rgba(148, 163, 184, 0.16);
-            --primary: #6366f1;
-            --primary-hover: #4f46e5;
-            --emerald: #10b981;
+            --bg-body: #f6f8f5;
+            --bg-sidebar: #ffffff;
+            --bg-card: #ffffff;
+            --bg-input: #fbfcfa;
+            --border: #e3eae2;
+            --primary: #20836b;
+            --primary-hover: #196b57;
+            --emerald: #20836b;
             --amber: #f59e0b;
             --danger: #ef4444;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
+            --text-main: #293f34;
+            --text-muted: #738176;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -120,7 +120,7 @@
             height: 44px;
             border-radius: 10px;
             overflow: hidden;
-            background: #1e293b;
+            background: #edf3e9;
             border: 1px solid rgba(99, 102, 241, 0.4);
             flex-shrink: 0;
             display: flex;
@@ -162,7 +162,7 @@
             border-radius: 10px;
             border: none;
             background: transparent;
-            color: #cbd5e1;
+            color: #526559;
             font-size: 0.85rem;
             font-weight: 600;
             text-align: left;
@@ -172,12 +172,12 @@
 
         .nav-link:hover {
             background: rgba(255, 255, 255, 0.05);
-            color: #fff;
+            color: var(--text-main);
         }
 
         .nav-link.active {
             background: var(--primary);
-            color: #fff;
+            color: var(--text-main);
             box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
         }
 
@@ -211,7 +211,7 @@
             top: 0;
             z-index: 80;
             height: var(--header-h);
-            background: rgba(17, 24, 39, 0.92);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
             padding: 0 22px;
@@ -234,7 +234,7 @@
             border-radius: 10px;
             border: 1px solid var(--border);
             background: var(--bg-card);
-            color: #fff;
+            color: var(--text-main);
             cursor: pointer;
             display: inline-flex;
             flex-direction: column;
@@ -251,14 +251,14 @@
         .hamburger-line {
             width: 18px;
             height: 2px;
-            background: #f8fafc;
+            background: #466451;
             border-radius: 2px;
         }
 
         .header-title {
             font-size: 1rem;
             font-weight: 700;
-            color: #fff;
+            color: var(--text-main);
         }
 
         .header-right {
@@ -313,7 +313,7 @@
         .card-head h2 {
             font-size: 1.05rem;
             font-weight: 700;
-            color: #fff;
+            color: var(--text-main);
         }
 
         .stats-row {
@@ -341,7 +341,7 @@
         .stat-box .val {
             font-size: 1.4rem;
             font-weight: 800;
-            color: #fff;
+            color: var(--text-main);
         }
 
         /* BUTTONS */
@@ -360,11 +360,11 @@
             transition: opacity 0.15s;
         }
         .btn:hover { opacity: 0.92; }
-        .btn-primary { background: var(--primary); color: #fff; }
-        .btn-emerald { background: var(--emerald); color: #fff; }
-        .btn-amber { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
-        .btn-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
-        .btn-outline { background: rgba(255, 255, 255, 0.05); color: #e2e8f0; border: 1px solid var(--border); }
+        .btn-primary { background: var(--primary); color: var(--text-main); }
+        .btn-emerald { background: var(--emerald); color: var(--text-main); }
+        .btn-amber { background: rgba(245, 158, 11, 0.18); color: #94691d; border: 1px solid rgba(245, 158, 11, 0.4); }
+        .btn-danger { background: rgba(239, 68, 68, 0.18); color: #bc4545; border: 1px solid rgba(239, 68, 68, 0.4); }
+        .btn-outline { background: rgba(255, 255, 255, 0.05); color: #526559; border: 1px solid var(--border); }
 
         /* FORMS */
         .form-group { margin-bottom: 14px; }
@@ -372,7 +372,7 @@
             display: block;
             font-size: 0.78rem;
             font-weight: 600;
-            color: #cbd5e1;
+            color: #526559;
             margin-bottom: 6px;
         }
         .form-input {
@@ -381,12 +381,13 @@
             border: 1px solid var(--border);
             border-radius: 9px;
             padding: 9px 12px;
-            color: #fff;
+            color: var(--text-main);
             font-size: 0.85rem;
             outline: none;
         }
         .form-input:focus { border-color: var(--primary); }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .grid-2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 20px; }
+        .grid-2 > * { min-width: 0; overflow-wrap: anywhere; }
 
         /* MENU LIST */
         .menu-grid {
@@ -396,7 +397,7 @@
         }
 
         .menu-item-card {
-            background: rgba(15, 23, 42, 0.6);
+            background: #ffffff;
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 14px;
@@ -414,11 +415,11 @@
             font-size: 0.7rem;
             font-weight: 700;
         }
-        .badge-green { background: rgba(16, 185, 129, 0.16); color: #34d399; }
-        .badge-amber { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
-        .badge-purple { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
-        .badge-red { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
-        .badge-blue { background: rgba(59, 130, 246, 0.16); color: #93c5fd; }
+        .badge-green { background: rgba(16, 185, 129, 0.16); color: #238568; }
+        .badge-amber { background: rgba(245, 158, 11, 0.16); color: #94691d; }
+        .badge-purple { background: rgba(168, 85, 247, 0.2); color: #8358ad; }
+        .badge-red { background: rgba(239, 68, 68, 0.16); color: #bc4545; }
+        .badge-blue { background: rgba(59, 130, 246, 0.16); color: #3975a5; }
 
         .alert {
             padding: 12px 16px;
@@ -427,8 +428,8 @@
             font-size: 0.85rem;
             font-weight: 600;
         }
-        .alert-ok { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7; }
-        .alert-err { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; }
+        .alert-ok { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.4); color: #287956; }
+        .alert-err { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.4); color: #bc4545; }
 
         @media (max-width: 900px) {
             .sidebar { transform: translateX(-100%); }
@@ -436,6 +437,95 @@
             .layout-main { margin-left: 0 !important; }
             .grid-2 { grid-template-columns: 1fr; }
         }
+
+        /* White and sage tenant workspace. */
+        :root { color-scheme: light; --sidebar-w: 256px; --header-h: 76px; }
+        body { -webkit-font-smoothing: antialiased; }
+        button, input, select, textarea { font-family: inherit; }
+        :focus-visible { outline: 3px solid #6cac93; outline-offset: 3px; }
+        .sidebar { box-shadow: 5px 0 30px #294f3103; }
+        .sidebar-brand { padding-inline: 24px; }
+        .brand-logo { background: #f6f9f1; border-color: #e1e9d9; border-radius: 12px; width: 40px; height: 40px; }
+        .sidebar-user { margin: 20px 14px 10px; border: 1px solid var(--border); border-radius: 15px; padding: 14px 12px; background: linear-gradient(135deg, #fff, #f4f8ee); }
+        .sidebar-user-avatar { background: #edf3e7; border-color: #dae6d2; border-radius: 13px; }
+        .sidebar-nav { padding: 4px 14px 16px; gap: 6px; }
+        .nav-group-label { color: #879582; font-size: 10px; letter-spacing: .12em; padding: 19px 12px 7px; }
+        .nav-link { padding: 12px; font-size: 12px; color: #70806f; font-weight: 500; border-radius: 12px; }
+        .nav-link:hover { background: #f0f5ec; color: #327155; }
+        .nav-link.active { background: #eaf3e5; color: #2d7459; box-shadow: inset 3px 0 0 #3e8c6b; font-weight: 700; }
+        .nav-link-left > span:first-child { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 7px; background: #ffffff88; }
+        .sidebar-footer { padding: 18px; }
+        .app-header { padding-inline: 32px; }
+        .header-title { font-size: 14px; letter-spacing: -.025em; }
+        .hamburger-btn { border-radius: 12px; background: #fff; }
+        .hamburger-btn:hover { background: #edf4e8; }
+        .hamburger-line { background: #56705c; }
+        .app-content { max-width: 1360px; padding: 30px 32px; }
+        .dashboard-welcome { position: relative; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 20px; min-height: 270px; margin-bottom: 26px; padding: 32px 36px; border: 1px solid #e0e9d9; border-radius: 24px; background: linear-gradient(115deg, #f1f7eb, #f9fbf4); overflow: hidden; }
+        .welcome-copy { position: relative; z-index: 2; }
+        .welcome-eyebrow { display: flex; align-items: center; gap: 8px; color: #6c8861; font-size: 9px; letter-spacing: .14em; font-weight: 700; }
+        .welcome-eyebrow > span { height: 6px; width: 6px; background: #6d9e56; border-radius: 50%; }
+        .welcome-copy h2 { margin: 16px 0 12px; font: 600 clamp(23px, 2.5vw, 35px)/1.22 'Space Grotesk', sans-serif; letter-spacing: -.045em; overflow-wrap: anywhere; }
+        .welcome-copy h2 em { font-style: normal; color: #3d8162; }
+        .welcome-copy p { max-width: 390px; font-size: 12px; line-height: 1.85; color: #7c8a74; }
+        .welcome-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 22px; }
+        .welcome-unit { font-size: 10px; color: #7f8d74; }
+        .hero-visual { height: 240px; position: relative; max-width: 360px; width: 100%; margin: auto; perspective: 900px; }
+        .scene-halo { position: absolute; width: 230px; height: 230px; left: 50%; top: 0; translate: -50% 0; background: radial-gradient(circle, #dde9cf, #eaf1df 65%, transparent 66%); border-radius: 50%; }
+        .platform { position: absolute; width: 237px; height: 130px; left: 50%; bottom: 8px; transform: translateX(-50%) rotateX(62deg) rotateZ(-24deg); border-radius: 25px; background: linear-gradient(135deg,#fff,#e0e7d6); box-shadow: 0 13px 0 #d1dcc2, 0 30px 28px #607c4126; }
+        .shop { position: absolute; width: 177px; height: 173px; top: 19px; left: 50%; margin-left: -82px; transform: rotateY(-20deg) rotateX(5deg); transform-style: preserve-3d; }
+        .shop-side { position: absolute; top: 24px; left: -27px; width: 30px; height: 145px; background: linear-gradient(90deg,#d6deca,#e9eddf); transform-origin: right; transform: skewY(-27deg); border-radius: 4px 0 0 4px; }
+        .shop-front { position: absolute; inset: 25px 0 0; background: linear-gradient(130deg,#fffef7,#edeedc); border: 1px solid #e6e7d9; border-radius: 6px; box-shadow: 8px 12px 22px #536c4426; }
+        .shop-sign { position: absolute; top: -6px; left: -6px; right: -6px; height: 34px; display: grid; place-items: center; background: linear-gradient(#fffefa,#efeedf); border-radius: 7px; border: 1px solid white; box-shadow: 0 4px 8px #4c623c14; color: #477258; font-size: 11px; font-weight: 800; letter-spacing: .1em; }
+        .awning { position: absolute; top: 30px; left: -10px; right: -10px; height: 37px; background: repeating-linear-gradient(90deg,#6e9c75 0 24px,#fffcef 24px 48px); transform: perspective(120px) rotateX(25deg); border-radius: 4px 4px 9px 9px; box-shadow: 0 7px 0 #536c4420, inset 0 -8px 9px #405c3322; z-index: 2; }
+        .shop-window { position: absolute; left: 16px; right: 16px; top: 73px; height: 54px; background: linear-gradient(135deg,#b9cdc0,#dce5d8); border: 5px solid #fffef4; border-radius: 3px; box-shadow: inset 0 3px 9px #53694e21; }
+        .shop-window::after { content: ''; position: absolute; left: 48%; height: 100%; width: 4px; background: #f9f9ed; }
+        .counter { position: absolute; top: 124px; left: -5px; right: -5px; height: 12px; background: linear-gradient(#b49674,#9c7e5c); border-radius: 3px; }
+        .shop-base { position: absolute; left: 14px; right: 14px; bottom: 7px; height: 25px; background: repeating-linear-gradient(90deg,#e4ddc8 0 2px,#f2ecd9 2px 12px); }
+        .plant { position: absolute; bottom: 25px; right: 36px; width: 28px; height: 35px; background: linear-gradient(90deg,#d6bb91,#f2dfbc,#cfb48b); border-radius: 3px 3px 11px 11px; }
+        .plant::before { content: ''; position: absolute; width: 41px; height: 56px; left: -7px; top: -44px; border-radius: 60% 40% 55% 45%; background: radial-gradient(ellipse at 30% 25%,#a8c98c,#6e9d64 70%); box-shadow: inset -6px -7px 10px #4f78452b; }
+        .floating-card { position: absolute; bottom: 21px; left: 0; display: flex; gap: 8px; align-items: center; border: 1px solid #fff; border-radius: 12px; padding: 12px; background: #ffffffee; box-shadow: 0 8px 22px #426b3520; font-size: 10px; color: #607553; transform: rotate(-5deg); animation: levitate 6s ease-in-out infinite; }
+        .floating-card span { background: #e9f3df; border-radius: 7px; padding: 5px 8px; color: #498757; }
+        .orb { position: absolute; border-radius: 50%; background: radial-gradient(circle at 28% 25%,#fff,#dfe8cd 55%,#bdcba8); box-shadow: 3px 8px 14px #82916a14; }
+        .orb-one { width: 24px; height: 24px; right: 12px; top: 17px; }
+        .orb-two { width: 14px; height: 14px; left: 22px; top: 45px; }
+        .stats-row { gap: 20px; margin-bottom: 26px; }
+        .stat-box { position: relative; padding: 23px 20px; padding-right: 72px; border-radius: 18px; box-shadow: 0 5px 0 #e9eee5, 0 12px 22px #3a513908; background: linear-gradient(125deg,#fff,#fcfdfb); }
+        .stat-box .label { text-transform: none; font-size: 11px; font-weight: 500; margin-bottom: 10px; }
+        .stat-box .val { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -.04em; }
+        .stat-icon { position: absolute; right: 20px; top: 25px; width: 39px; height: 39px; display: grid; place-items: center; border-radius: 13px; font-size: 20px; transform: rotate(-8deg); border: 1px solid #ffffff; }
+        .stat-mint { background: linear-gradient(135deg,#edf7e6,#d6eac9); color: #638b51; box-shadow: 2px 4px 0 #c7dab9; }
+        .stat-peach { background: linear-gradient(135deg,#fff4e2,#f3dfc2); color: #b98e51; box-shadow: 2px 4px 0 #e8d1ac; }
+        .stat-blue { background: linear-gradient(135deg,#edf6fa,#d2e7ee); color: #628d9d; box-shadow: 2px 4px 0 #bed6df; }
+        .card { border-radius: 20px; padding: 24px; box-shadow: 0 8px 28px #2a4b3005; }
+        .card-head { padding-bottom: 18px; margin-bottom: 22px; }
+        .card-head h2 { font-size: 15px; letter-spacing: -.025em; }
+        .btn { border-radius: 10px; padding: 11px 15px; font-size: 12px; min-height: 40px; }
+        .btn-primary, .btn-emerald { color: #fff; background: #20836b; box-shadow: 0 3px 0 #176b55, 0 5px 10px #20836b14; }
+        .btn-primary:hover, .btn-emerald:hover { background: #1b755f; opacity: 1; }
+        .btn-amber { background: #fff7e8; border-color: #efdfbe; color: #94702d; }
+        .btn-danger { background: #fff3f1; border-color: #f1d8d3; color: #b45d51; }
+        .btn-outline { background: #fff; color: #5d775d; border-color: var(--border); }
+        .form-label { color: #566b59; line-height: 1.5; }
+        .form-input { padding: 11px 13px; color: #2f4738; background: #fcfdfb; border-radius: 10px; min-height: 42px; }
+        .form-input:focus { outline: none; box-shadow: 0 0 0 3px #20836b10; }
+        .form-input::file-selector-button { background: #edf4e7; color: #4d7850; border: 1px solid #d9e6d0; border-radius: 6px; padding: 5px 8px; margin-right: 8px; cursor: pointer; }
+        .menu-grid { grid-template-columns: repeat(auto-fill,minmax(min(100%,290px),1fr)); gap: 20px; }
+        .menu-item-card { border-radius: 17px; padding: 18px; box-shadow: 0 4px 0 #eef2e9; }
+        .badge { font-size: 10px; padding: 5px 9px; }
+        .badge-green { background: #edf5e8; color: #4e8151; }
+        .badge-amber { background: #fcf2df; color: #98702d; }
+        .badge-blue { background: #eaf2f6; color: #4e7f96; }
+        .badge-purple { background: #f1eaf7; color: #895da2; }
+        .badge-red { background: #fbecea; color: #ad5c51; }
+        .alert-ok { color: #31754d; background: #eff7eb; border-color: #d4e7c7; }
+        .alert-err { color: #a65044; background: #fff3ee; border-color: #efd5cd; }
+        .app-footer { background: transparent; font-size: 10px; padding: 20px 32px; color: #8b9785; }
+        @keyframes levitate { 0%,100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+        @media (min-width: 901px) { .layout-main { min-width: 0; } }
+        @media (max-width: 1150px) { .dashboard-welcome { padding: 28px; grid-template-columns: 1.25fr 1fr; gap: 10px; } .stat-box { padding-right: 60px; } .stat-icon { right: 14px; width: 32px; height: 32px; } .stat-box .val { font-size: 21px; } }
+        @media (max-width: 650px) { .app-header { padding: 0 16px; gap: 8px; } .header-left { gap: 9px; min-width: 0; } .header-title { font-size: 12px; } .header-right .btn { font-size: 10px; padding: 8px; } .app-content { padding: 20px 16px; } .dashboard-welcome { grid-template-columns: 1fr; padding: 25px; gap: 10px; } .welcome-copy h2 { font-size: 29px; } .hero-visual { height: 225px; max-width: 310px; } .stats-row { grid-template-columns: 1fr; gap: 15px; } .stat-box { padding: 20px; } .stat-box .val { font-size: 25px; } .stat-icon { width: 39px; height: 39px; top: 22px; right: 22px; } .card { padding: 19px; border-radius: 17px; } .app-footer { padding: 18px; line-height: 1.8; } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
     </style>
 </head>
 <body>
@@ -455,7 +545,7 @@
                     <img src="{{ asset('images/Logo FC.png') }}" alt="Logo">
                 </div>
                 <div>
-                    <div style="font-weight:800;font-size:0.9rem;color:#fff">Portal Tenant</div>
+                    <div style="font-weight:800;font-size:0.9rem;color:var(--text-main)">Portal Tenant</div>
                     <div style="font-size:0.7rem;color:var(--text-muted)">Pakuan Food Court</div>
                 </div>
             </div>
@@ -470,17 +560,17 @@
                 @endif
             </div>
             <div style="min-width:0">
-                <div style="font-weight:700;font-size:0.86rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+                <div style="font-weight:700;font-size:0.86rem;color:var(--text-main);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
                     {{ $tenant->nama_tenant }}
                 </div>
-                <div style="font-size:0.72rem;color:#38bdf8;font-family:monospace">
+                <div style="font-size:0.72rem;color:#2e7e83;font-family:monospace">
                     Unit: {{ $tenant->kode_tenant }}
                 </div>
             </div>
         </div>
 
         <nav class="sidebar-nav">
-            <div class="nav-group-label">Menu Utama (Tanpa ACC)</div>
+            <div class="nav-group-label">Ruang Mitra</div>
             <button type="button" class="nav-link active" id="nav-profil" onclick="openPage('profil', 'Profil & Foto Tenant')">
                 <span class="nav-link-left"><span>🏠</span> <span>Dashboard & Foto Stan</span></span>
             </button>
@@ -489,7 +579,7 @@
                 <span class="badge badge-green">{{ $tenant->menus->count() }}</span>
             </button>
 
-            <div class="nav-group-label">Pengajuan Menu (ACC Admin)</div>
+            <div class="nav-group-label">Pengajuan Menu</div>
             <button type="button" class="nav-link" id="nav-tambah-menu" onclick="openPage('tambah-menu', 'Ajukan Tambah Menu')">
                 <span class="nav-link-left"><span>➕</span> <span>Tambah Menu</span></span>
             </button>
@@ -537,7 +627,7 @@
             </div>
 
             <div class="header-right">
-                <a href="{{ url('/tenants/' . $tenant->id) }}" target="_blank" class="btn btn-outline">
+                <a href="{{ url('/tenants/' . $tenant->id) }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
                     🌐 Lihat Stan Publik
                 </a>
             </div>
@@ -563,18 +653,35 @@
 
             <!-- 1. PAGE: PROFIL & EDIT FOTO TENANT -->
             <div id="page-profil" class="page-panel">
+                <section class="dashboard-welcome" aria-labelledby="welcome-title">
+                    <div class="welcome-copy">
+                        <span class="welcome-eyebrow"><span></span> RUANG MITRA PAKUAN</span>
+                        <h2 id="welcome-title">Halo, {{ $tenant->nama_tenant }}.<br><em>Siap bertumbuh hari ini?</em></h2>
+                        <p>Kelola menu, pantau pengajuan, dan lihat informasi stan Anda. Semua lebih mudah dari satu tempat.</p>
+                        <div class="welcome-actions">
+                            <button type="button" class="btn btn-primary" onclick="openPage('info-menu', 'Info Menu Tenant')">Kelola menu <span aria-hidden="true">&#8599;</span></button>
+                            <span class="welcome-unit">Unit {{ $tenant->kode_tenant }} &middot; Pakuan Food Court</span>
+                        </div>
+                    </div>
+                    <div class="hero-visual" aria-hidden="true">
+                        <div class="scene-halo"></div><div class="orb orb-one"></div><div class="platform"></div>
+                        <div class="shop"><div class="shop-side"></div><div class="shop-front"></div><div class="shop-sign">PAKUAN &nbsp; FOOD</div><div class="awning"></div><div class="shop-window"></div><div class="counter"></div><div class="shop-base"></div></div>
+                        <div class="plant"></div><div class="floating-card"><span>&#10003;</span> Satu portal, lebih praktis.</div><div class="orb orb-two"></div>
+                    </div>
+                </section>
+
                 <div class="stats-row">
                     <div class="stat-box">
-                        <div class="label">Total Menu Aktif</div>
-                        <div class="val" style="color:#38bdf8">{{ $tenant->menus->count() }} Menu</div>
+                        <span class="stat-icon stat-mint" aria-hidden="true">&#9776;</span><div class="label">Menu aktif</div>
+                        <div class="val" style="color:#2e7e83">{{ $tenant->menus->count() }} Menu</div>
                     </div>
                     <div class="stat-box">
-                        <div class="label">Pengajuan Diproses Admin</div>
-                        <div class="val" style="color:#fbbf24">{{ $pendingSubCount }} Pengajuan</div>
+                        <span class="stat-icon stat-peach" aria-hidden="true">&#9201;</span><div class="label">Pengajuan diproses</div>
+                        <div class="val" style="color:#a17427">{{ $pendingSubCount }} Pengajuan</div>
                     </div>
                     <div class="stat-box">
-                        <div class="label">Peralatan & Listrik</div>
-                        <div class="val" style="color:#34d399">{{ number_format($tenant->barangs->sum('listrik'), 0, ',', '.') }} W</div>
+                        <span class="stat-icon stat-blue" aria-hidden="true">&#9889;</span><div class="label">Daya peralatan</div>
+                        <div class="val" style="color:#238568">{{ number_format($tenant->barangs->sum('listrik'), 0, ',', '.') }} W</div>
                     </div>
                 </div>
 
@@ -585,7 +692,7 @@
                     </div>
                     <div class="grid-2" style="align-items:center">
                         <div style="display:flex;align-items:center;gap:16px">
-                            <div style="width:110px;height:110px;border-radius:14px;overflow:hidden;background:#0f172a;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center">
+                            <div style="width:110px;height:110px;border-radius:14px;overflow:hidden;background:#f1f5ee;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center">
                                 @if($tenant->foto_tenant_path)
                                     <img src="{{ asset('storage/' . $tenant->foto_tenant_path) }}" alt="{{ $tenant->nama_tenant }}" style="width:100%;height:100%;object-fit:cover">
                                 @else
@@ -593,16 +700,16 @@
                                 @endif
                             </div>
                             <div>
-                                <div style="font-size:1.15rem;font-weight:800;color:#fff">{{ $tenant->nama_tenant }}</div>
+                                <div style="font-size:1.15rem;font-weight:800;color:var(--text-main)">{{ $tenant->nama_tenant }}</div>
                                 <div style="font-size:0.82rem;color:var(--text-muted);margin-top:4px">
-                                    Kode Unit: <strong style="color:#fff">{{ $tenant->kode_tenant }}</strong><br>
-                                    Pemilik: <strong style="color:#fff">{{ $tenant->nama_pemilik }}</strong><br>
-                                    WhatsApp: <strong style="color:#fff">{{ $tenant->no_whatsapp ?: '-' }}</strong>
+                                    Kode Unit: <strong style="color:var(--text-main)">{{ $tenant->kode_tenant }}</strong><br>
+                                    Pemilik: <strong style="color:var(--text-main)">{{ $tenant->nama_pemilik }}</strong><br>
+                                    WhatsApp: <strong style="color:var(--text-main)">{{ $tenant->no_whatsapp ?: '-' }}</strong>
                                 </div>
                             </div>
                         </div>
 
-                        <form action="{{ route('tenant.update-foto') }}" method="POST" enctype="multipart/form-data" style="background:rgba(15,23,42,0.5);padding:16px;border-radius:12px;border:1px solid var(--border)">
+                        <form action="{{ route('tenant.update-foto') }}" method="POST" enctype="multipart/form-data" style="background:#f7faf4;padding:16px;border-radius:12px;border:1px solid var(--border)">
                             @csrf
                             <div class="form-group">
                                 <label class="form-label">Upload Foto Gerai / Tenant Baru (JPG, PNG, WEBP)</label>
@@ -636,7 +743,7 @@
                             @foreach($tenant->menus as $menu)
                                 <div class="menu-item-card">
                                     <div style="display:flex;gap:12px;align-items:center">
-                                        <div style="width:68px;height:68px;border-radius:10px;overflow:hidden;background:#0f172a;border:1px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center">
+                                        <div style="width:68px;height:68px;border-radius:10px;overflow:hidden;background:#f1f5ee;border:1px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center">
                                             @if($menu->foto_menu_path)
                                                 <img src="{{ asset('storage/' . $menu->foto_menu_path) }}" alt="{{ $menu->nama_menu }}" style="width:100%;height:100%;object-fit:cover">
                                             @else
@@ -644,9 +751,9 @@
                                             @endif
                                         </div>
                                         <div style="min-width:0;flex:1">
-                                            <div style="font-weight:700;font-size:0.92rem;color:#fff">{{ $menu->nama_menu }}</div>
+                                            <div style="font-weight:700;font-size:0.92rem;color:var(--text-main)">{{ $menu->nama_menu }}</div>
                                             <div style="font-size:0.74rem;color:var(--text-muted)">{{ $menu->jenis_menu ?: 'Umum' }} • {{ $menu->kategori_menu ?: '-' }}</div>
-                                            <div style="font-weight:800;font-size:1rem;color:#fbbf24;margin-top:4px">
+                                            <div style="font-weight:800;font-size:1rem;color:#a17427;margin-top:4px">
                                                 Rp {{ number_format($menu->harga_menu ?? 0, 0, ',', '.') }}
                                             </div>
                                         </div>
@@ -671,7 +778,7 @@
                                                 <div style="font-size:0.7rem;color:#94a3b8;margin-bottom:4px;font-weight:600">Harga Varian/Topping:</div>
                                                 @foreach($menu->variants as $v)
                                                     <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px">
-                                                        <span style="font-size:0.74rem;color:#cbd5e1">{{ $v->nama_varian }}</span>
+                                                        <span style="font-size:0.74rem;color:#526559">{{ $v->nama_varian }}</span>
                                                         <input type="number" name="variant_prices[{{ $v->id }}]" value="{{ (int) $v->harga }}" min="0" class="form-input" style="width:105px;padding:4px 8px;font-size:0.75rem">
                                                     </div>
                                                 @endforeach
@@ -847,7 +954,7 @@
                             <textarea name="catatan_tenant" rows="3" required placeholder="Jelaskan alasan menu ini dihapus..." class="form-input"></textarea>
                         </div>
 
-                        <button type="submit" class="btn btn-danger" style="width:100%;padding:12px;background:#ef4444;color:#fff">
+                        <button type="submit" class="btn btn-danger" style="width:100%;padding:12px;background:#b94e48;color:#fff">
                             🗑️ Kirim Pengajuan Hapus Menu ke Admin
                         </button>
                     </form>
@@ -867,7 +974,7 @@
                             $first = $items[0] ?? [];
                             $act = $first['action_type'] ?? 'full_sync';
                         @endphp
-                        <div style="padding:14px;border-radius:12px;background:rgba(15,23,42,0.55);border:1px solid var(--border);margin-bottom:12px">
+                        <div style="padding:14px;border-radius:12px;background:#f7faf4;border:1px solid var(--border);margin-bottom:12px">
                             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px">
                                 <div style="display:flex;align-items:center;gap:8px">
                                     @if($act === 'tambah_menu')
@@ -879,7 +986,7 @@
                                     @else
                                         <span class="badge badge-blue">📦 Paket Menu</span>
                                     @endif
-                                    <strong style="font-size:0.9rem;color:#fff">{{ $first['nama_menu'] ?? 'Pengajuan Menu' }}</strong>
+                                    <strong style="font-size:0.9rem;color:var(--text-main)">{{ $first['nama_menu'] ?? 'Pengajuan Menu' }}</strong>
                                     <span style="font-size:0.75rem;color:var(--text-muted)">• {{ $sub->created_at->format('d M Y H:i') }}</span>
                                 </div>
 
@@ -897,11 +1004,11 @@
                             </div>
 
                             @if($sub->catatan_tenant)
-                                <div style="font-size:0.8rem;color:#cbd5e1">Catatan Anda: {{ $sub->catatan_tenant }}</div>
+                                <div style="font-size:0.8rem;color:#526559">Catatan Anda: {{ $sub->catatan_tenant }}</div>
                             @endif
 
                             @if($sub->catatan_admin || $sub->status === 'test_food')
-                                <div style="margin-top:8px;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.04);font-size:0.8rem;color:#fcd34d">
+                                <div style="margin-top:8px;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.04);font-size:0.8rem;color:#94691d">
                                     <strong>Respon Admin:</strong> {{ $sub->catatan_admin ?: 'Silakan siapkan sampel menu untuk Test Food bersama Admin.' }}
                                 </div>
                             @endif
@@ -940,7 +1047,7 @@
                                     <div style="font-weight:600;font-size:0.85rem">{{ $brg->nama_barang }}</div>
                                     <div style="font-size:0.75rem;color:var(--text-muted)">{{ $brg->jumlah_barang }} unit</div>
                                 </div>
-                                <span style="font-weight:700;color:#34d399;font-size:0.82rem">{{ $brg->listrik ?? 0 }} W</span>
+                                <span style="font-weight:700;color:#238568;font-size:0.82rem">{{ $brg->listrik ?? 0 }} W</span>
                             </div>
                         @empty
                             <p style="color:var(--text-muted);font-size:0.84rem">Belum ada data inventaris.</p>

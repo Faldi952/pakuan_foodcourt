@@ -270,20 +270,6 @@
                 </button>
             </form>
 
-            <div class="quick-links-box">
-                <a href="{{ route('pengajuan-menu.index') }}" class="menu-shortcut-btn">
-                    <div style="display:flex;align-items:center;gap:10px">
-                        <span style="font-size:1.1rem">🍽️</span>
-                        <div>
-                            <div class="shortcut-title">Form Pengajuan / Update Menu</div>
-                            <div class="shortcut-description">Ajukan perubahan menu & harga tanpa perlu login</div>
-                        </div>
-                    </div>
-                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/>
-                    </svg>
-                </a>
-            </div>
         </div>
 
         <!-- Decorative storefront is made with CSS, so no image download is needed. -->
