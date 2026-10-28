@@ -203,6 +203,10 @@ Route::post('/admin/pengajuan-menu/{id}/approve', [\App\Http\Controllers\Admin\A
     ->middleware('auth', 'admin.or.mo.or.gm')
     ->name('admin.pengajuan-menu.approve');
 
+Route::post('/admin/pengajuan-menu/{id}/test-food', [\App\Http\Controllers\Admin\AdminMenuSubmissionController::class, 'testFood'])
+    ->middleware('auth', 'admin.or.mo.or.gm')
+    ->name('admin.pengajuan-menu.test-food');
+
 Route::post('/admin/pengajuan-menu/{id}/reject', [\App\Http\Controllers\Admin\AdminMenuSubmissionController::class, 'reject'])
     ->middleware('auth', 'admin.or.mo.or.gm')
     ->name('admin.pengajuan-menu.reject');
@@ -614,6 +618,17 @@ Route::middleware('auth:tenant')->group(function () {
 
     Route::get('/tenant/dashboard', [TenantAuthController::class, 'dashboard'])
         ->name('tenant.dashboard');
+
+    // Update langsung tanpa ACC Admin (Foto Tenant, Harga Menu, Foto Menu)
+    Route::post('/tenant/profile/foto', [TenantAuthController::class, 'updateFotoTenant'])
+        ->name('tenant.update-foto');
+
+    Route::put('/tenant/menu/{menu}/quick-update', [TenantAuthController::class, 'quickUpdateMenu'])
+        ->name('tenant.menu.quick-update');
+
+    // Pengajuan Menu dengan Persetujuan Admin (Tambah, Ganti, Hapus Menu)
+    Route::post('/tenant/menu-submission', [TenantAuthController::class, 'submitMenuRequest'])
+        ->name('tenant.menu.submit-request');
 });
 
 Route::get('/tenant/import/template', [TenantImportController::class, 'template'])->name('tenant.import.template');

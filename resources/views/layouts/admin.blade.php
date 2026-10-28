@@ -809,7 +809,7 @@
                     @php
                         $sidebarPendingCount = 0;
                         if (\Illuminate\Support\Facades\Schema::hasTable('menu_submissions')) {
-                            $sidebarPendingCount = \App\Models\MenuSubmission::where('status', 'pending')->count();
+                            $sidebarPendingCount = \App\Models\MenuSubmission::whereIn('status', ['pending', 'test_food'])->count();
                         }
                     @endphp
                     <a href="{{ route('admin.pengajuan-menu.index') }}" class="nav-link submenu-item" style="display:flex;justify-content:space-between;align-items:center">

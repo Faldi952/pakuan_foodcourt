@@ -3,6 +3,9 @@
 @section('title', 'Detail Pengajuan Menu • ' . ($submission->tenant->nama_tenant ?? 'Tenant'))
 
 @section('content')
+@php
+    $firstAct = $menus[0]['action_type'] ?? 'full_sync';
+@endphp
 <div class="page-header">
     <div>
         <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">
@@ -11,7 +14,7 @@
             <span style="color:#818cf8;font-weight:600">Review #SUB-{{ str_pad($submission->id, 5, '0', STR_PAD_LEFT) }}</span>
         </div>
         <h1>Review Pengajuan: {{ $submission->tenant->nama_tenant ?? '-' }}</h1>
-        <p>Periksa detail nama menu, harga, varian rasa, dan foto sebelum disetujui.</p>
+        <p>Periksa detail pengajuan menu dari tenant dan tentukan status: Pending, Test Food, Di-ACC, atau Tidak ACC.</p>
     </div>
     <div style="display:flex;align-items:center;gap:10px">
         <a href="{{ route('admin.pengajuan-menu.index') }}" class="btn-secondary" style="padding:8px 16px;font-size:0.82rem">
@@ -31,7 +34,7 @@
     </div>
 @endif
 
-<div style="display:grid;grid-template-columns:320px 1fr;gap:24px;align-items:start">
+<div style="display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:start">
     {{-- KOLOM KIRI: INFO PENGAJUAN & ACTION --}}
     <div>
         <div class="card-3d" style="padding:22px;margin-bottom:20px">
@@ -44,16 +47,33 @@
                     <span style="color:var(--text-muted);display:block;font-size:0.75rem">Status Saat Ini</span>
                     @if($submission->status == 'pending')
                         <span class="badge" style="background:rgba(245,158,11,0.15);color:#fbbf24;border:1px solid rgba(245,158,11,0.3);padding:6px 12px;border-radius:8px;font-weight:700;display:inline-block;margin-top:4px">
-                            <i class="bi bi-clock me-1"></i> Menunggu Persetujuan
+                            ⏳ Pending (Menunggu Review)
+                        </span>
+                    @elseif($submission->status == 'test_food')
+                        <span class="badge" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.35);padding:6px 12px;border-radius:8px;font-weight:700;display:inline-block;margin-top:4px">
+                            🍽️ Tahap Test Food
                         </span>
                     @elseif($submission->status == 'approved')
                         <span class="badge" style="background:rgba(16,185,129,0.15);color:#10b981;border:1px solid rgba(16,185,129,0.3);padding:6px 12px;border-radius:8px;font-weight:700;display:inline-block;margin-top:4px">
-                            <i class="bi bi-check2-circle me-1"></i> Telah Disetujui
+                            ✅ Di-ACC (Disetujui)
                         </span>
                     @else
                         <span class="badge" style="background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3);padding:6px 12px;border-radius:8px;font-weight:700;display:inline-block;margin-top:4px">
-                            <i class="bi bi-x-circle me-1"></i> Ditolak
+                            ❌ Tidak ACC (Ditolak)
                         </span>
+                    @endif
+                </div>
+
+                <div>
+                    <span style="color:var(--text-muted);display:block;font-size:0.75rem">Jenis Aksi</span>
+                    @if($firstAct === 'tambah_menu')
+                        <span class="badge" style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);margin-top:4px">+ Tambah Menu Baru</span>
+                    @elseif($firstAct === 'ganti_menu')
+                        <span class="badge" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);margin-top:4px">🔄 Ganti Menu</span>
+                    @elseif($firstAct === 'hapus_menu')
+                        <span class="badge" style="background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3);margin-top:4px">🗑️ Hapus Menu</span>
+                    @else
+                        <span class="badge" style="background:rgba(108,71,255,0.15);color:#a89ce0;border:1px solid rgba(108,71,255,0.3);margin-top:4px">📋 Sinkronisasi Katalog Menu</span>
                     @endif
                 </div>
 
@@ -93,16 +113,16 @@
 
                 @if($submission->reviewed_at)
                     <div style="border-top:1px dashed var(--dark-border);padding-top:10px;margin-top:4px">
-                        <span style="color:var(--text-muted);display:block;font-size:0.75rem">Direview oleh</span>
+                        <span style="color:var(--text-muted);display:block;font-size:0.75rem">Diperbarui oleh</span>
                         <span style="color:#fff">{{ $submission->reviewer->name ?? 'Admin' }}</span>
                         <span style="color:var(--text-muted);display:block;font-size:0.72rem">{{ $submission->reviewed_at->format('d M Y H:i') }}</span>
                     </div>
                 @endif
 
                 @if($submission->catatan_admin)
-                    <div style="background:rgba(239,68,68,0.05);border:1px solid rgba(239,68,68,0.2);padding:10px;border-radius:10px">
-                        <span style="color:#f87171;display:block;font-size:0.75rem;font-weight:700">Catatan Admin:</span>
-                        <p style="color:#fca5a5;margin:4px 0 0;font-size:0.8rem">{{ $submission->catatan_admin }}</p>
+                    <div style="background:rgba(56,189,248,0.06);border:1px solid rgba(56,189,248,0.25);padding:10px;border-radius:10px">
+                        <span style="color:#38bdf8;display:block;font-size:0.75rem;font-weight:700">Catatan Admin:</span>
+                        <p style="color:#e2e8f0;margin:4px 0 0;font-size:0.8rem">{{ $submission->catatan_admin }}</p>
                     </div>
                 @endif
             </div>
@@ -117,36 +137,50 @@
             @endif
         </div>
 
-        {{-- PANEL TOMBOL AKSI MODERASI --}}
-        @if($submission->status == 'pending')
+        {{-- PANEL TOMBOL AKSI MODERASI (Tampil jika status masih pending atau test_food) --}}
+        @if(in_array($submission->status, ['pending', 'test_food']))
             <div class="card-3d" style="padding:22px">
                 <h3 style="font-size:0.95rem;font-weight:700;color:var(--text-primary);margin-bottom:14px">
-                    Keputusan Moderasi
+                    Keputusan Moderasi Admin
                 </h3>
 
-                {{-- FORM APPROVE --}}
-                <form method="POST" action="{{ route('admin.pengajuan-menu.approve', $submission->id) }}" onsubmit="return confirm('Apakah Anda yakin menyetujui menu ini? Menu lama tenant akan disinkronkan dengan menu yang diajukan ini.')">
+                {{-- 1. FORM APPROVE (ACC) --}}
+                <form method="POST" action="{{ route('admin.pengajuan-menu.approve', $submission->id) }}" onsubmit="return confirm('Setujui (ACC) pengajuan ini? Perubahan akan langsung diterapkan ke menu resmi tenant.')">
                     @csrf
-                    <div style="margin-bottom:12px">
-                        <label style="font-size:0.75rem;color:var(--text-muted);display:block;margin-bottom:4px">Catatan Persetujuan (Opsional)</label>
-                        <input type="text" name="catatan_admin" class="input-3d" placeholder="Misal: Sudah sesuai...">
+                    <div style="margin-bottom:10px">
+                        <label style="font-size:0.75rem;color:var(--text-muted);display:block;margin-bottom:4px">Catatan ACC (Opsional)</label>
+                        <input type="text" name="catatan_admin" class="input-3d" placeholder="Misal: Menu lolos & disetujui...">
                     </div>
                     <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:12px;background:linear-gradient(135deg,#10b981,#059669)">
-                        <i class="bi bi-check2-circle me-1"></i> Setujui & Terapkan Menu
+                        ✅ ACC & Terapkan Menu
                     </button>
                 </form>
 
                 <div class="glow-divider" style="margin:16px 0"></div>
 
-                {{-- FORM REJECT --}}
-                <form method="POST" action="{{ route('admin.pengajuan-menu.reject', $submission->id) }}" onsubmit="return confirm('Apakah Anda yakin ingin menolak pengajuan ini?')">
+                {{-- 2. FORM TEST FOOD --}}
+                <form method="POST" action="{{ route('admin.pengajuan-menu.test-food', $submission->id) }}">
                     @csrf
-                    <div style="margin-bottom:12px">
-                        <label style="font-size:0.75rem;color:#f87171;display:block;margin-bottom:4px">Alasan Penolakan <span style="color:#ef4444">*</span></label>
-                        <textarea name="catatan_admin" class="input-3d" rows="2" placeholder="Tulis alasan mengapa menu ditolak..." required></textarea>
+                    <div style="margin-bottom:10px">
+                        <label style="font-size:0.75rem;color:#38bdf8;display:block;margin-bottom:4px">Instruksi / Jadwal Test Food</label>
+                        <input type="text" name="catatan_admin" class="input-3d" value="{{ $submission->status == 'test_food' ? $submission->catatan_admin : '' }}" placeholder="Misal: Harap bawa sampel ke ruang manajemen pukul 14:00...">
                     </div>
-                    <button type="submit" class="icon-btn-red" style="width:100%;height:auto;padding:10px;border-radius:12px;font-weight:600;font-size:0.82rem;display:flex;align-items:center;justify-content:center;gap:6px">
-                        <i class="bi bi-x-circle me-1"></i> Tolak Pengajuan
+                    <button type="submit" class="btn-secondary" style="width:100%;justify-content:center;padding:11px;background:rgba(56,189,248,0.14);border-color:rgba(56,189,248,0.35);color:#38bdf8;font-weight:700">
+                        🍽️ Set Status: Test Food
+                    </button>
+                </form>
+
+                <div class="glow-divider" style="margin:16px 0"></div>
+
+                {{-- 3. FORM REJECT (TIDAK ACC) --}}
+                <form method="POST" action="{{ route('admin.pengajuan-menu.reject', $submission->id) }}" onsubmit="return confirm('Apakah Anda yakin menolak (Tidak ACC) pengajuan ini?')">
+                    @csrf
+                    <div style="margin-bottom:10px">
+                        <label style="font-size:0.75rem;color:#f87171;display:block;margin-bottom:4px">Alasan Tidak ACC / Penolakan <span style="color:#ef4444">*</span></label>
+                        <textarea name="catatan_admin" class="input-3d" rows="2" placeholder="Tulis alasan mengapa menu tidak di-ACC..." required></textarea>
+                    </div>
+                    <button type="submit" class="icon-btn-red" style="width:100%;height:auto;padding:11px;border-radius:12px;font-weight:700;font-size:0.82rem;display:flex;align-items:center;justify-content:center;gap:6px">
+                        ❌ Tidak ACC (Tolak Pengajuan)
                     </button>
                 </form>
             </div>
@@ -159,16 +193,27 @@
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;border-bottom:1px solid var(--dark-border);padding-bottom:14px">
                 <div>
                     <h2 style="font-size:1.15rem;font-weight:700;color:var(--text-primary);margin:0">
-                        Daftar Menu yang Diajukan ({{ count($menus) }} Item)
+                        Detail Item Pengajuan ({{ count($menus) }} Item)
                     </h2>
                     <p style="font-size:0.8rem;color:var(--text-muted);margin:4px 0 0">
-                        Menu-menu di bawah ini yang akan menggantikan katalog menu tenant saat disetujui.
+                        @if($firstAct === 'tambah_menu')
+                            Menu baru di bawah ini akan ditambahkan ke daftar menu aktif tenant setelah di-ACC.
+                        @elseif($firstAct === 'ganti_menu')
+                            Menu lama akan digantikan dengan detail menu baru di bawah ini setelah di-ACC.
+                        @elseif($firstAct === 'hapus_menu')
+                            Menu di bawah ini diajukan oleh tenant untuk dihapus dari daftar menu aktif.
+                        @else
+                            Menu-menu di bawah ini yang akan menggantikan katalog menu tenant saat di-ACC.
+                        @endif
                     </p>
                 </div>
             </div>
 
             <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:16px">
                 @forelse($menus as $m)
+                    @php
+                        $act = $m['action_type'] ?? 'full_sync';
+                    @endphp
                     <div style="background:rgba(10,11,20,0.5);border:1px solid var(--dark-border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
                         @if(!empty($m['foto_path']))
                             <div style="height:140px;border-bottom:1px solid var(--dark-border);position:relative">
@@ -186,6 +231,17 @@
                         @endif
 
                         <div style="padding:16px;flex:1;display:flex;flex-direction:column">
+                            @if($act === 'ganti_menu' && !empty($m['old_nama_menu']))
+                                <div style="background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.25);padding:8px 10px;border-radius:8px;margin-bottom:10px;font-size:0.76rem">
+                                    <span style="color:#38bdf8;font-weight:700;display:block">Menu Sebelumnya:</span>
+                                    <span style="color:#cbd5e1">{{ $m['old_nama_menu'] }} (Rp {{ number_format($m['old_harga_menu'] ?? 0, 0, ',', '.') }})</span>
+                                </div>
+                            @elseif($act === 'hapus_menu')
+                                <div style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);padding:8px 10px;border-radius:8px;margin-bottom:10px;font-size:0.76rem;color:#fca5a5;font-weight:700">
+                                    🗑️ Diajukan untuk DIHAPUS
+                                </div>
+                            @endif
+
                             <h4 style="font-size:0.95rem;font-weight:700;color:#fff;margin-bottom:6px">
                                 {{ $m['nama_menu'] ?? '-' }}
                             </h4>
@@ -194,7 +250,6 @@
                                 $hasVariants = (!empty($m['variants']) && count($m['variants']) > 0);
                                 $hasToppings = (!empty($m['toppings']) && count($m['toppings']) > 0);
 
-                                // Kumpulkan semua harga ukuran / varian untuk rentang harga
                                 $allPrices = [];
                                 if ($hasVariants) {
                                     foreach ($m['variants'] as $v) {
@@ -224,7 +279,6 @@
 
                             @if($hasVariants || $hasToppings)
                                 <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:10px;margin-top:auto;display:flex;flex-direction:column;gap:8px">
-                                    {{-- Varian Rasa & Ukurannya --}}
                                     @if($hasVariants)
                                         <div>
                                             <span style="font-size:0.72rem;font-weight:700;color:#c084fc;display:block;margin-bottom:4px">
@@ -257,7 +311,6 @@
                                         </div>
                                     @endif
 
-                                    {{-- Topping Ekstra --}}
                                     @if($hasToppings)
                                         <div>
                                             <span style="font-size:0.72rem;font-weight:700;color:#00ff94;display:block;margin-bottom:4px">
@@ -295,7 +348,7 @@
 
 <style>
     @media (max-width: 991px) {
-        div[style*="grid-template-columns:320px 1fr"] {
+        div[style*="grid-template-columns:340px 1fr"] {
             grid-template-columns: 1fr !important;
         }
     }

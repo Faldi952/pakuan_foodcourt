@@ -11,12 +11,17 @@
             <span style="color:#818cf8;font-weight:600">Pengajuan Menu Tenant</span>
         </div>
         <h1>Review Pengajuan Menu Tenant</h1>
-        <p>Moderasi dan setujui daftar menu yang diajukan langsung oleh para tenant.</p>
+        <p>Moderasi pengajuan Tambah Menu, Ganti Menu, Hapus Menu, serta tahapan Test Food dari portal tenant.</p>
     </div>
-    <div style="display:flex;align-items:center;gap:10px">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         @if($pendingCount > 0)
             <span class="badge" style="background:rgba(245,158,11,0.2);color:#fbbf24;border:1px solid rgba(245,158,11,0.4);padding:8px 14px;border-radius:10px;font-weight:700">
-                <i class="bi bi-clock-history me-1"></i> {{ $pendingCount }} Menunggu Review
+                <i class="bi bi-clock-history me-1"></i> {{ $pendingCount }} Pending
+            </span>
+        @endif
+        @if(($testFoodCount ?? 0) > 0)
+            <span class="badge" style="background:rgba(56,189,248,0.18);color:#38bdf8;border:1px solid rgba(56,189,248,0.35);padding:8px 14px;border-radius:10px;font-weight:700">
+                🍽️ {{ $testFoodCount }} Test Food
             </span>
         @endif
         <a href="{{ route('pengajuan-menu.index') }}" target="_blank" class="btn-secondary" style="padding:8px 16px;font-size:0.82rem">
@@ -42,13 +47,16 @@
         Semua Pengajuan
     </a>
     <a href="{{ route('admin.pengajuan-menu.index', ['status' => 'pending']) }}" class="filter-tab {{ $status == 'pending' ? 'active' : '' }}">
-        Pending ({{ $pendingCount }})
+        ⏳ Pending ({{ $pendingCount }})
+    </a>
+    <a href="{{ route('admin.pengajuan-menu.index', ['status' => 'test_food']) }}" class="filter-tab {{ $status == 'test_food' ? 'active' : '' }}">
+        🍽️ Test Food ({{ $testFoodCount ?? 0 }})
     </a>
     <a href="{{ route('admin.pengajuan-menu.index', ['status' => 'approved']) }}" class="filter-tab {{ $status == 'approved' ? 'active' : '' }}">
-        Disetujui
+        ✅ Di-ACC
     </a>
     <a href="{{ route('admin.pengajuan-menu.index', ['status' => 'rejected']) }}" class="filter-tab {{ $status == 'rejected' ? 'active' : '' }}">
-        Ditolak
+        ❌ Tidak ACC
     </a>
 </div>
 
@@ -59,14 +67,20 @@
                 <tr style="background:rgba(255,255,255,0.02);border-bottom:1px solid var(--dark-border);color:var(--text-muted);text-align:left">
                     <th style="padding:14px 18px">ID & Waktu</th>
                     <th style="padding:14px 18px">Tenant</th>
+                    <th style="padding:14px 18px">Jenis Pengajuan</th>
                     <th style="padding:14px 18px">Pengisi / Kontak</th>
-                    <th style="padding:14px 18px;text-align:center">Jml Menu</th>
                     <th style="padding:14px 18px">Status</th>
                     <th style="padding:14px 18px;text-align:right">Aksi</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse($submissions as $sub)
+                    @php
+                        $payload = $sub->payload_json ?? [];
+                        $firstAct = $payload[0]['action_type'] ?? 'full_sync';
+                        $firstMenuName = $payload[0]['nama_menu'] ?? '-';
+                        $oldMenuName = $payload[0]['old_nama_menu'] ?? null;
+                    @endphp
                     <tr style="border-bottom:1px solid rgba(255,255,255,0.05);transition:background 0.2s" onmouseover="this.style.background='rgba(255,255,255,0.02)'" onmouseout="this.style.background='transparent'">
                         <td style="padding:14px 18px">
                             <span style="font-family:monospace;font-weight:700;color:var(--accent-light)">#SUB-{{ str_pad($sub->id, 5, '0', STR_PAD_LEFT) }}</span>
@@ -79,6 +93,22 @@
                             <span style="font-size:0.75rem;color:var(--text-muted)">Kode: {{ $sub->tenant->kode_tenant ?? '-' }}</span>
                         </td>
                         <td style="padding:14px 18px">
+                            @if($firstAct === 'tambah_menu')
+                                <span class="badge" style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);margin-bottom:4px">+ Tambah Menu</span>
+                                <div style="font-size:0.8rem;color:#fff;font-weight:600">{{ $firstMenuName }}</div>
+                            @elseif($firstAct === 'ganti_menu')
+                                <span class="badge" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);margin-bottom:4px">🔄 Ganti Menu</span>
+                                <div style="font-size:0.78rem;color:#cbd5e1"><s style="color:#94a3b8">{{ $oldMenuName }}</s> → <strong style="color:#fff">{{ $firstMenuName }}</strong></div>
+                            @elseif($firstAct === 'hapus_menu')
+                                <span class="badge" style="background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3);margin-bottom:4px">🗑️ Hapus Menu</span>
+                                <div style="font-size:0.8rem;color:#fca5a5;font-weight:600">{{ $firstMenuName }}</div>
+                            @else
+                                <span class="badge" style="background:rgba(108,71,255,0.15);color:#a89ce0;border:1px solid rgba(108,71,255,0.3)">
+                                    📋 Update Katalog ({{ count($payload) }} Menu)
+                                </span>
+                            @endif
+                        </td>
+                        <td style="padding:14px 18px">
                             <div style="color:var(--text-primary)">{{ $sub->nama_pengaju ?: '-' }}</div>
                             @if($sub->no_whatsapp)
                                 <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $sub->no_whatsapp) }}" target="_blank" style="font-size:0.75rem;color:#00ff94;text-decoration:none">
@@ -86,23 +116,22 @@
                                 </a>
                             @endif
                         </td>
-                        <td style="padding:14px 18px;text-align:center">
-                            <span class="badge" style="background:rgba(108,71,255,0.15);color:#a89ce0;border:1px solid rgba(108,71,255,0.3);padding:4px 10px;border-radius:8px">
-                                {{ count($sub->payload_json ?? []) }} Menu
-                            </span>
-                        </td>
                         <td style="padding:14px 18px">
                             @if($sub->status == 'pending')
                                 <span class="badge" style="background:rgba(245,158,11,0.15);color:#fbbf24;border:1px solid rgba(245,158,11,0.3);padding:4px 10px;border-radius:8px;font-weight:700">
-                                    <i class="bi bi-clock me-1"></i> Pending
+                                    ⏳ Pending
+                                </span>
+                            @elseif($sub->status == 'test_food')
+                                <span class="badge" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.35);padding:4px 10px;border-radius:8px;font-weight:700">
+                                    🍽️ Test Food
                                 </span>
                             @elseif($sub->status == 'approved')
                                 <span class="badge" style="background:rgba(16,185,129,0.15);color:#10b981;border:1px solid rgba(16,185,129,0.3);padding:4px 10px;border-radius:8px;font-weight:700">
-                                    <i class="bi bi-check2-circle me-1"></i> Disetujui
+                                    ✅ Di-ACC
                                 </span>
                             @else
                                 <span class="badge" style="background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3);padding:4px 10px;border-radius:8px;font-weight:700">
-                                    <i class="bi bi-x-circle me-1"></i> Ditolak
+                                    ❌ Tidak ACC
                                 </span>
                             @endif
                         </td>
