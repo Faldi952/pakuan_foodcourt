@@ -5,9 +5,16 @@
 @section('content')
 
 @if ($errors->any())
-    <div class="alert alert-error">
-        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-        <span>Terjadi kesalahan input, mohon periksa form.</span>
+    <div class="alert alert-error" style="flex-direction:column;align-items:flex-start;gap:6px">
+        <div style="display:flex;align-items:center;gap:10px">
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            <span>Terjadi kesalahan input, mohon periksa form:</span>
+        </div>
+        <ul style="margin:0 0 0 28px;font-size:0.8rem">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
     </div>
 @endif
 
@@ -200,10 +207,8 @@
         }
     }
     
-    @media (max-width: 768px) {
-        .mobile-bottom-space {
-            padding-bottom: 80px !important;
-        }
+    .mobile-bottom-space {
+        padding-bottom: 110px !important;
     }
 </style>
 
@@ -220,7 +225,7 @@
 </div>
 
 <div class="card-3d edit-card">
-    <form method="POST" action="{{ route('admin.tenant-masuk.update', $tenantMasuk) }}" enctype="multipart/form-data">
+    <form id="form-edit-tenant" method="POST" action="{{ route('admin.tenant-masuk.update', $tenantMasuk) }}" enctype="multipart/form-data" novalidate>
         @csrf @method('PUT')
         
         <h2 style="font-size:1.1rem;font-weight:700;color:var(--text-primary);margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--dark-border)">1. Informasi Tenant</h2>
@@ -359,8 +364,8 @@
                             $rasaVariants = $menu->variants->where('tipe', '===', 'varian');
                             // Fallback jika ada data legacy
                             $legacyVariants = $menu->variants->whereNotIn('tipe', ['ukuran', 'addon', 'varian']);
-                            $allRasaVariants = $rasaVariants->merge($legacyVariants);
-                            $toppingVariants = $menu->variants->where('tipe', '===', 'addon');
+                            $allRasaVariants = $rasaVariants->merge($legacyVariants)->values();
+                            $toppingVariants = $menu->variants->where('tipe', '===', 'addon')->values();
                         @endphp
 
                         <!-- Sub-section 1: Pilihan Varian Rasa & Ukuran Tiap Rasa (Model B) -->
@@ -485,9 +490,9 @@
 
         <div class="glow-divider" style="margin:40px 0 24px"></div>
 
-        <div style="display:flex;justify-content:flex-end;gap:12px">
+        <div style="display:flex;justify-content:flex-end;gap:12px;position:relative;z-index:30;flex-wrap:wrap">
             <a href="{{ route('admin.tenant-masuk.index') }}" class="btn-secondary" style="padding:12px 32px">Batal</a>
-            <button type="submit" class="btn-primary" style="padding:12px 32px">Simpan Perubahan</button>
+            <button type="submit" id="btn-submit-tenant" class="btn-primary" style="padding:12px 32px;cursor:pointer">Simpan Perubahan</button>
         </div>
     </form>
 </div>
@@ -499,6 +504,7 @@
     jenisMenus.forEach(j => { jenisOptions += `<option value="${j.jenis_menu}">${j.jenis_menu}</option>`; });
 
     let menuCount = {{ $tenantMasuk->menus->count() + 10 }};
+    let variantCounter = 1000;
 
     document.getElementById('add-menu').addEventListener('click', () => {
         const mIdx = menuCount++;
@@ -538,7 +544,7 @@
                         <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Harga Dasar</label>
                         <div style="position:relative">
                             <span style="position:absolute;left:10px;top:9px;font-size:0.8rem;color:var(--text-muted)">Rp</span>
-                            <input type="number" name="harga_menu[${mIdx}]" class="input-3d admin-input-harga" 
+                            <input type="number" name="harga_menu[${mIdx}]" value="0" class="input-3d admin-input-harga" 
                                    oninput="updateAdminMenuSummary(${mIdx})"
                                    style="padding:8px 8px 8px 32px" placeholder="0 jika pakai varian">
                         </div>
@@ -632,7 +638,8 @@
         const container = document.getElementById(`variant-list-${mIdx}`);
         if (!container) return;
 
-        const vIdx = container.children.length;
+        const vIdx = variantCounter++;
+        const displayNum = container.children.length + 1;
         const box = document.createElement('div');
         box.id = `admin-vbox-${mIdx}-${vIdx}`;
         box.style.cssText = "background:rgba(168,85,247,0.06);border:1px solid rgba(168,85,247,0.25);border-radius:10px;padding:12px";
@@ -640,7 +647,7 @@
         box.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
                 <span class="badge" style="background:rgba(168,85,247,0.2);color:#c084fc;font-size:0.72rem;font-weight:700">
-                    Varian Rasa #${vIdx + 1}
+                    Varian Rasa #${displayNum}
                 </span>
                 <button type="button" onclick="this.closest('#admin-vbox-${mIdx}-${vIdx}').remove()" class="icon-btn icon-btn-red" style="padding:2px 8px;height:24px;font-size:0.75rem" title="Hapus Rasa">&times; Hapus Rasa</button>
             </div>
@@ -651,7 +658,7 @@
                 </div>
                 <div>
                     <label style="display:block;font-size:0.72rem;color:#d8b4fe;margin-bottom:3px">Harga Satuan (Rp)</label>
-                    <input type="number" name="varian_harga[${mIdx}][${vIdx}]" value="${defaultHarga || 0}" class="input-3d" style="padding:6px 10px;font-size:0.8rem;color:#c084fc;font-weight:bold" placeholder="0">
+                    <input type="number" name="varian_harga[${mIdx}][${vIdx}]" value="${defaultHarga !== '' ? defaultHarga : 0}" class="input-3d" style="padding:6px 10px;font-size:0.8rem;color:#c084fc;font-weight:bold" placeholder="0">
                 </div>
             </div>
             <div style="background:rgba(0,216,255,0.03);border:1px dashed rgba(0,216,255,0.25);border-radius:8px;padding:8px">
@@ -679,7 +686,7 @@
             </div>
             <div style="position:relative">
                 <span style="position:absolute;left:6px;top:5px;font-size:0.72rem;color:#00d8ff;font-weight:bold">Rp</span>
-                <input type="number" name="ukuran_harga[${mIdx}][${vIdx}][]" value="${defaultHarga}" class="input-3d" style="padding:5px 5px 5px 26px;font-size:0.78rem;color:#00d8ff;font-weight:bold" placeholder="Harga" required>
+                <input type="number" name="ukuran_harga[${mIdx}][${vIdx}][]" value="${defaultHarga !== '' ? defaultHarga : 0}" class="input-3d" style="padding:5px 5px 5px 26px;font-size:0.78rem;color:#00d8ff;font-weight:bold" placeholder="Harga">
             </div>
             <button type="button" onclick="this.closest('.variant-row').remove()" class="icon-btn icon-btn-red" style="padding:2px 6px;height:28px;line-height:1">&times;</button>
         `;
@@ -697,7 +704,7 @@
             </div>
             <div style="position:relative">
                 <span style="position:absolute;left:8px;top:6px;font-size:0.75rem;color:#00ff94;font-weight:bold">+Rp</span>
-                <input type="number" name="topping_harga[${mIdx}][]" value="${defaultHarga}" class="input-3d" style="padding:6px 6px 6px 34px;font-size:0.8rem;color:#00ff94;font-weight:bold" placeholder="Tambahan (+Rp)" required>
+                <input type="number" name="topping_harga[${mIdx}][]" value="${defaultHarga !== '' ? defaultHarga : 0}" class="input-3d" style="padding:6px 6px 6px 34px;font-size:0.8rem;color:#00ff94;font-weight:bold" placeholder="Tambahan (+Rp)">
             </div>
             <button type="button" onclick="this.closest('.variant-row').remove()" class="icon-btn icon-btn-red" style="padding:4px 8px;height:30px;line-height:1" title="Hapus Topping">&times;</button>
         `;
@@ -715,6 +722,78 @@
             <button type="button" onclick="this.parentElement.remove()" class="icon-btn icon-btn-red" style="padding:8px;height:38px">&times;</button>
         `;
         document.getElementById('barang-fields').appendChild(div);
+    });
+
+    // Validasi & pembersihan otomatis sebelum submit agar accordion tertutup / input file kosong tidak memblokir tombol Simpan
+    document.getElementById('form-edit-tenant').addEventListener('submit', function(e) {
+        const form = this;
+
+        // 1. Bersihkan baris ukuran/topping/varian kosong yang tidak sengaja ditambahkan
+        form.querySelectorAll('input[name^="ukuran_nama"]').forEach(input => {
+            if (!input.value.trim()) {
+                const row = input.closest('.variant-row');
+                if (row) row.remove();
+            }
+        });
+        form.querySelectorAll('input[name^="topping_nama"]').forEach(input => {
+            if (!input.value.trim()) {
+                const row = input.closest('.variant-row');
+                if (row) row.remove();
+            }
+        });
+        form.querySelectorAll('input[name^="varian_nama"]').forEach(input => {
+            if (!input.value.trim()) {
+                const vbox = input.closest('[id^="admin-vbox-"]');
+                if (vbox) vbox.remove();
+            }
+        });
+
+        // 2. Pastikan semua harga yang kosong bernilai 0
+        form.querySelectorAll('input[type="number"]').forEach(numInput => {
+            if (numInput.value === '' && (
+                numInput.name.startsWith('harga_menu') ||
+                numInput.name.startsWith('varian_harga') ||
+                numInput.name.startsWith('ukuran_harga') ||
+                numInput.name.startsWith('topping_harga')
+            )) {
+                numInput.value = '0';
+            }
+        });
+
+        // 3. Periksa field utama & nama_menu (buka accordion otomatis jika ada yang kosong)
+        const requiredFields = form.querySelectorAll('[required]');
+        for (const field of requiredFields) {
+            if (!field.value.trim()) {
+                e.preventDefault();
+                const menuCard = field.closest('.menu-card-block');
+                if (menuCard && !menuCard.classList.contains('open')) {
+                    menuCard.classList.add('open');
+                    const head = menuCard.querySelector('.menu-accordion-head-admin');
+                    if (head) head.classList.add('active');
+                }
+                field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => {
+                    field.focus();
+                    if (typeof field.reportValidity === 'function') {
+                        field.reportValidity();
+                    }
+                }, 150);
+                return false;
+            }
+        }
+
+        // 4. Nonaktifkan input file yang kosong agar tidak terkena limit max_file_uploads (20) di PHP saat menu banyak
+        form.querySelectorAll('input[type="file"]').forEach(fileInput => {
+            if (!fileInput.files || fileInput.files.length === 0) {
+                fileInput.disabled = true;
+            }
+        });
+
+        const submitBtn = document.getElementById('btn-submit-tenant');
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Menyimpan...';
+        }
     });
 </script>
 @endsection

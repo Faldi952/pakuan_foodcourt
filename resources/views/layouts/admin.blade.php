@@ -1215,13 +1215,15 @@
 
 <!-- Real-time Refresh -->
 <script type="module">
-    window.Echo.channel('global-updates')
-        .listen('.data.changed', (e) => {
-            const tag = document.activeElement.tagName;
-            if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
-                window.location.reload();
-            }
-        });
+    if (window.Echo && typeof window.Echo.channel === 'function') {
+        window.Echo.channel('global-updates')
+            .listen('.data.changed', (e) => {
+                const tag = document.activeElement ? document.activeElement.tagName : '';
+                if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+                    window.location.reload();
+                }
+            });
+    }
 </script>
 
 {{-- PakuBot AI Concierge Floating Widget (Admin Test Mode) --}}

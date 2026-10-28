@@ -89,7 +89,7 @@ class TenantMasukController extends Controller
     {
         $request->validate([
             'nama_pemilik' => 'required|string|max:255',
-            'no_whatsapp' => 'required|string|max:15',
+            'no_whatsapp' => 'required|string|max:30',
             'ktp' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
             'nama_tenant' => 'required|string|max:255',
             'kode_tenant' => 'required|string|max:255',
@@ -280,7 +280,7 @@ class TenantMasukController extends Controller
     {
         $request->validate([
             'nama_pemilik' => 'required|string|max:255',
-            'no_whatsapp' => 'required|string|max:15',
+            'no_whatsapp' => 'required|string|max:30',
             'ktp' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
             'nama_tenant' => 'required|string|max:255',
             'kode_tenant' => 'required|string|max:255',
@@ -490,6 +490,14 @@ class TenantMasukController extends Controller
 
         // 3. Update Data Barang
         $barangIds = $request->barang_id ?? [];
+
+        // Hapus barang yang sudah dihapus oleh user di form
+        $currentBarangIdsInDb = $tenantMasuk->barangs()->pluck('id')->toArray();
+        $submittedBarangIds = array_filter(array_values($barangIds));
+        $barangsToDelete = array_diff($currentBarangIdsInDb, $submittedBarangIds);
+        if (!empty($barangsToDelete)) {
+            BarangTenant::whereIn('id', $barangsToDelete)->delete();
+        }
 
         // A. Update Barang Lama
         foreach ($barangIds as $index => $id) {

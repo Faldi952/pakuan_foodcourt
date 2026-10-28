@@ -24,7 +24,7 @@
 </div>
 
 <div class="card-3d" style="padding:32px">
-    <form method="POST" action="{{ route('admin.tenant-masuk.store') }}" enctype="multipart/form-data">
+    <form id="form-create-tenant" method="POST" action="{{ route('admin.tenant-masuk.store') }}" enctype="multipart/form-data" novalidate>
         @csrf
         
         <h2 style="font-size:1.1rem;font-weight:700;color:var(--text-primary);margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--dark-border)">1. Informasi Tenant</h2>
@@ -86,9 +86,9 @@
 
         <div class="glow-divider" style="margin:40px 0 24px"></div>
 
-        <div style="display:flex;justify-content:flex-end;gap:12px">
+        <div style="display:flex;justify-content:flex-end;gap:12px;position:relative;z-index:30;flex-wrap:wrap">
             <a href="{{ route('admin.tenant-masuk.index') }}" class="btn-secondary" style="padding:12px 32px">Batal</a>
-            <button type="submit" class="btn-primary" style="padding:12px 32px">Simpan Tenant</button>
+            <button type="submit" id="btn-submit-tenant" class="btn-primary" style="padding:12px 32px;cursor:pointer">Simpan Tenant</button>
         </div>
     </form>
 </div>
@@ -261,10 +261,8 @@
         }
     }
     
-    @media (max-width: 768px) {
-        .mobile-bottom-space {
-            padding-bottom: 85px !important;
-        }
+    .mobile-bottom-space {
+        padding-bottom: 110px !important;
     }
 </style>
 
@@ -274,6 +272,7 @@
     jenisMenus.forEach(j => { jenisOptions += `<option value="${j.jenis_menu}">${j.jenis_menu}</option>`; });
 
     let menuCount = 0;
+    let variantCounter = 1000;
 
     document.getElementById('add-menu').addEventListener('click', () => {
         const mIdx = menuCount++;
@@ -407,7 +406,8 @@
         const container = document.getElementById(`variant-list-${mIdx}`);
         if (!container) return;
 
-        const vIdx = container.children.length;
+        const vIdx = variantCounter++;
+        const displayNum = container.children.length + 1;
         const box = document.createElement('div');
         box.id = `admin-vbox-${mIdx}-${vIdx}`;
         box.style.cssText = "background:rgba(168,85,247,0.06);border:1px solid rgba(168,85,247,0.25);border-radius:10px;padding:12px";
@@ -415,7 +415,7 @@
         box.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
                 <span class="badge" style="background:rgba(168,85,247,0.2);color:#c084fc;font-size:0.72rem;font-weight:700">
-                    Varian Rasa #${vIdx + 1}
+                    Varian Rasa #${displayNum}
                 </span>
                 <button type="button" onclick="this.closest('#admin-vbox-${mIdx}-${vIdx}').remove()" class="icon-btn icon-btn-red" style="padding:2px 8px;height:24px;font-size:0.75rem" title="Hapus Rasa">&times; Hapus Rasa</button>
             </div>
@@ -426,7 +426,7 @@
                 </div>
                 <div>
                     <label style="display:block;font-size:0.72rem;color:#d8b4fe;margin-bottom:3px">Harga Satuan (Rp)</label>
-                    <input type="number" name="varian_harga[${mIdx}][${vIdx}]" value="${defaultHarga || 0}" class="input-3d" style="padding:6px 10px;font-size:0.8rem;color:#c084fc;font-weight:bold" placeholder="0">
+                    <input type="number" name="varian_harga[${mIdx}][${vIdx}]" value="${defaultHarga !== '' ? defaultHarga : 0}" class="input-3d" style="padding:6px 10px;font-size:0.8rem;color:#c084fc;font-weight:bold" placeholder="0">
                 </div>
             </div>
             <div style="background:rgba(0,216,255,0.03);border:1px dashed rgba(0,216,255,0.25);border-radius:8px;padding:8px">
@@ -454,7 +454,7 @@
             </div>
             <div style="position:relative">
                 <span style="position:absolute;left:6px;top:5px;font-size:0.72rem;color:#00d8ff;font-weight:bold">Rp</span>
-                <input type="number" name="ukuran_harga[${mIdx}][${vIdx}][]" value="${defaultHarga}" class="input-3d" style="padding:5px 5px 5px 26px;font-size:0.78rem;color:#00d8ff;font-weight:bold" placeholder="Harga" required>
+                <input type="number" name="ukuran_harga[${mIdx}][${vIdx}][]" value="${defaultHarga !== '' ? defaultHarga : 0}" class="input-3d" style="padding:5px 5px 5px 26px;font-size:0.78rem;color:#00d8ff;font-weight:bold" placeholder="Harga">
             </div>
             <button type="button" onclick="this.closest('.variant-row').remove()" class="icon-btn icon-btn-red" style="padding:2px 6px;height:28px;line-height:1">&times;</button>
         `;
@@ -472,7 +472,7 @@
             </div>
             <div style="position:relative">
                 <span style="position:absolute;left:8px;top:6px;font-size:0.75rem;color:#00ff94;font-weight:bold">+Rp</span>
-                <input type="number" name="topping_harga[${mIdx}][]" value="${defaultHarga}" class="input-3d" style="padding:6px 6px 6px 34px;font-size:0.8rem;color:#00ff94;font-weight:bold" placeholder="Tambahan (+Rp)" required>
+                <input type="number" name="topping_harga[${mIdx}][]" value="${defaultHarga !== '' ? defaultHarga : 0}" class="input-3d" style="padding:6px 6px 6px 34px;font-size:0.8rem;color:#00ff94;font-weight:bold" placeholder="Tambahan (+Rp)">
             </div>
             <button type="button" onclick="this.closest('.variant-row').remove()" class="icon-btn icon-btn-red" style="padding:4px 8px;height:30px;line-height:1" title="Hapus Topping">&times;</button>
         `;
@@ -495,5 +495,72 @@
     // Add first item by default
     document.getElementById('add-menu').click();
     document.getElementById('add-barang').click();
+
+    document.getElementById('form-create-tenant').addEventListener('submit', function(e) {
+        const form = this;
+
+        form.querySelectorAll('input[name^="ukuran_nama"]').forEach(input => {
+            if (!input.value.trim()) {
+                const row = input.closest('.variant-row');
+                if (row) row.remove();
+            }
+        });
+        form.querySelectorAll('input[name^="topping_nama"]').forEach(input => {
+            if (!input.value.trim()) {
+                const row = input.closest('.variant-row');
+                if (row) row.remove();
+            }
+        });
+        form.querySelectorAll('input[name^="varian_nama"]').forEach(input => {
+            if (!input.value.trim()) {
+                const vbox = input.closest('[id^="admin-vbox-"]');
+                if (vbox) vbox.remove();
+            }
+        });
+
+        form.querySelectorAll('input[type="number"]').forEach(numInput => {
+            if (numInput.value === '' && (
+                numInput.name.startsWith('harga_menu') ||
+                numInput.name.startsWith('varian_harga') ||
+                numInput.name.startsWith('ukuran_harga') ||
+                numInput.name.startsWith('topping_harga')
+            )) {
+                numInput.value = '0';
+            }
+        });
+
+        const requiredFields = form.querySelectorAll('[required]');
+        for (const field of requiredFields) {
+            if (!field.value.trim()) {
+                e.preventDefault();
+                const menuCard = field.closest('.menu-card-block');
+                if (menuCard && !menuCard.classList.contains('open')) {
+                    menuCard.classList.add('open');
+                    const head = menuCard.querySelector('.menu-accordion-head-admin');
+                    if (head) head.classList.add('active');
+                }
+                field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => {
+                    field.focus();
+                    if (typeof field.reportValidity === 'function') {
+                        field.reportValidity();
+                    }
+                }, 150);
+                return false;
+            }
+        }
+
+        form.querySelectorAll('input[type="file"]').forEach(fileInput => {
+            if (!fileInput.files || fileInput.files.length === 0) {
+                fileInput.disabled = true;
+            }
+        });
+
+        const submitBtn = document.getElementById('btn-submit-tenant');
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Menyimpan...';
+        }
+    });
 </script>
 @endsection
