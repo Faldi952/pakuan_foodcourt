@@ -98,12 +98,19 @@ class TenantAuthController extends Controller
         }
 
         $invoices = Invoice::where('tenant_masuk_id', $tenant->id)
+            ->orWhere(function ($q) use ($tenant) {
+                $q->whereNull('tenant_masuk_id')
+                  ->where('nama_tenant', $tenant->nama_tenant);
+            })
             ->orderByDesc('created_at')
             ->take(10)
             ->get();
 
-        $pembayarans = Pembayaran::where('tenant_masuk_id', $tenant->id)
-            ->orderByDesc('tanggal_bayar')
+        $pembayarans = Pembayaran::whereHas('invoice', function ($q) use ($tenant) {
+                $q->where('tenant_masuk_id', $tenant->id);
+            })
+            ->orWhere('nama_tenant', $tenant->nama_tenant)
+            ->orderByDesc('tanggal_pembayaran')
             ->take(10)
             ->get();
 

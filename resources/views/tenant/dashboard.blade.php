@@ -343,9 +343,9 @@
                         @foreach($invoices as $inv)
                             <div class="menu-item-row">
                                 <div>
-                                    <div style="font-weight:700;color:#fff;font-size:0.86rem">{{ $inv->nomor_invoice ?? ('INV-' . $inv->id) }}</div>
+                                    <div style="font-weight:700;color:#fff;font-size:0.86rem">{{ $inv->kode_invoice ?? ('INV-' . $inv->id) }}</div>
                                     <div style="font-size:0.75rem;color:var(--text-muted)">
-                                        Rp {{ number_format($inv->jumlah_tagihan ?? $inv->total_tagihan ?? 0, 0, ',', '.') }}
+                                        Rp {{ number_format($inv->jumlah_tagihan ?? 0, 0, ',', '.') }}
                                     </div>
                                 </div>
                                 <span class="badge {{ strtolower($inv->status ?? '') === 'lunas' ? 'badge-paid' : 'badge-unpaid' }}">
