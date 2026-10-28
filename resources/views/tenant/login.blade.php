@@ -14,693 +14,109 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
     <style>
-        :root {
-            --accent: #6c47ff;
-            --accent-light: #8b6dff;
-            --accent-glow: rgba(108, 71, 255, 0.38);
-            --emerald: #00e599;
-            --emerald-glow: rgba(0, 229, 153, 0.28);
-            --cyan: #00d8ff;
-            --gold: #fbbf24;
-            --dark-bg: #080913;
-            --dark-surface: #111327;
-            --dark-card: rgba(19, 22, 44, 0.78);
-            --dark-border: rgba(108, 71, 255, 0.22);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--dark-bg);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 24px 16px;
-            position: relative;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Ambient Orbs & Perspective Grid */
-        .bg-orb-1 {
-            position: fixed;
-            top: -12%;
-            left: -8%;
-            width: 52vw;
-            height: 52vw;
-            background: radial-gradient(circle, rgba(108, 71, 255, 0.18) 0%, transparent 65%);
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .bg-orb-2 {
-            position: fixed;
-            bottom: -18%;
-            right: -10%;
-            width: 55vw;
-            height: 55vw;
-            background: radial-gradient(circle, rgba(0, 229, 153, 0.12) 0%, transparent 65%);
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .grid-bg {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            opacity: 0.14;
-            pointer-events: none;
-            background-image:
-                linear-gradient(var(--dark-border) 1px, transparent 1px),
-                linear-gradient(90deg, var(--dark-border) 1px, transparent 1px);
-            background-size: 44px 44px;
-            transform: perspective(550px) rotateX(58deg) translateY(-80px) translateZ(-180px);
-            animation: gridMove 22s linear infinite;
-        }
-
-        @keyframes gridMove {
-            0% { transform: perspective(550px) rotateX(58deg) translateY(0) translateZ(-180px); }
-            100% { transform: perspective(550px) rotateX(58deg) translateY(44px) translateZ(-180px); }
-        }
-
-        /* Top Navigation Bar */
-        .top-nav {
-            position: relative;
-            z-index: 10;
-            width: 100%;
-            max-width: 980px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 20px;
-            gap: 12px;
-        }
-
-        .back-home-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 8px 14px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            transition: all 0.25s ease;
-        }
-
-        .back-home-link:hover {
-            color: #fff;
-            background: rgba(108, 71, 255, 0.15);
-            border-color: rgba(108, 71, 255, 0.35);
-            transform: translateX(-2px);
-        }
-
-        .top-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: var(--emerald);
-            background: rgba(0, 229, 153, 0.1);
-            border: 1px solid rgba(0, 229, 153, 0.25);
-            padding: 6px 14px;
-            border-radius: 999px;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
-
-        .pulse-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--emerald);
-            box-shadow: 0 0 8px var(--emerald);
-            animation: pulseDot 2s infinite;
-        }
-
-        @keyframes pulseDot {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.45; transform: scale(0.75); }
-        }
-
-        /* Main Card Container */
-        .login-shell {
-            position: relative;
-            z-index: 10;
-            width: 100%;
-            max-width: 980px;
-            display: grid;
-            grid-template-columns: 1.08fr 0.92fr;
-            border-radius: 28px;
-            overflow: hidden;
-            background: var(--dark-card);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid var(--dark-border);
-            box-shadow:
-                0 28px 90px rgba(0, 0, 0, 0.6),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1);
-        }
-
-        .login-shell::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--accent), var(--cyan), var(--emerald), var(--accent));
-            background-size: 200% 100%;
-            animation: auroraBar 5s linear infinite;
-        }
-
-        @keyframes auroraBar {
-            0% { background-position: 0% 0%; }
-            100% { background-position: 200% 0%; }
-        }
-
-        /* Left Column: Form */
-        .form-pane {
-            padding: 44px 44px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .brand-row {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 26px;
-        }
-
-        .brand-logo-box {
-            width: 54px;
-            height: 54px;
-            border-radius: 16px;
-            background: linear-gradient(135deg, rgba(108, 71, 255, 0.25), rgba(0, 216, 255, 0.15));
-            border: 1px solid rgba(108, 71, 255, 0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8px;
-            box-shadow: 0 8px 24px var(--accent-glow);
-            flex-shrink: 0;
-        }
-
-        .brand-logo-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .brand-meta span {
-            display: block;
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: var(--cyan);
-            margin-bottom: 2px;
-        }
-
-        .brand-meta h1 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.65rem;
-            font-weight: 700;
-            color: #fff;
-            letter-spacing: -0.02em;
-            line-height: 1.2;
-        }
-
-        .subtitle {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            line-height: 1.55;
-            margin-bottom: 26px;
-        }
-
-        /* Alerts */
-        .alert-box {
-            padding: 13px 16px;
-            border-radius: 14px;
-            font-size: 0.84rem;
-            margin-bottom: 22px;
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            line-height: 1.45;
-        }
-
-        .alert-error {
-            background: rgba(239, 68, 68, 0.12);
-            border: 1px solid rgba(239, 68, 68, 0.35);
-            color: #fca5a5;
-        }
-
-        .alert-success {
-            background: rgba(0, 229, 153, 0.12);
-            border: 1px solid rgba(0, 229, 153, 0.35);
-            color: #6ee7b7;
-        }
-
-        /* Form Controls */
-        .field-group {
-            margin-bottom: 20px;
-            position: relative;
-        }
-
-        .field-label {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: #cbd5e1;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .field-hint {
-            font-size: 0.72rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            text-transform: none;
-            letter-spacing: 0;
-        }
-
-        .input-wrap {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-
-        .input-icon {
-            position: absolute;
-            left: 15px;
-            color: #64748b;
-            pointer-events: none;
-            transition: color 0.2s ease;
-        }
-
-        .input-3d {
-            width: 100%;
-            padding: 14px 44px 14px 44px;
-            background: rgba(8, 9, 19, 0.65);
-            border: 1.5px solid rgba(108, 71, 255, 0.22);
-            border-radius: 14px;
-            color: #fff;
-            font-size: 0.94rem;
-            font-family: inherit;
-            outline: none;
-            transition: all 0.25s ease;
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
-        }
-
-        .input-3d::placeholder {
-            color: #64748b;
-        }
-
-        .input-3d:focus {
-            border-color: var(--accent);
-            background: rgba(8, 9, 19, 0.9);
-            box-shadow: 0 0 0 3.5px var(--accent-glow), inset 0 2px 4px rgba(0, 0, 0, 0.25);
-        }
-
-        .input-wrap:focus-within .input-icon {
-            color: var(--cyan);
-        }
-
-        .toggle-pass-btn {
-            position: absolute;
-            right: 12px;
-            background: none;
-            border: none;
-            color: #64748b;
-            cursor: pointer;
-            padding: 6px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s ease;
-        }
-
-        .toggle-pass-btn:hover {
-            color: #fff;
-            background: rgba(255, 255, 255, 0.06);
-        }
-
-        /* Tenant Quick Picker Dropdown */
-        .tenant-suggestions {
-            position: absolute;
-            top: calc(100% + 6px);
-            left: 0;
-            right: 0;
-            background: #141730;
-            border: 1px solid rgba(108, 71, 255, 0.38);
-            border-radius: 14px;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
-            max-height: 210px;
-            overflow-y: auto;
-            z-index: 50;
-            display: none;
-        }
-
-        .tenant-suggestions.open {
-            display: block;
-        }
-
-        .tenant-option {
-            padding: 10px 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            cursor: pointer;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-            transition: background 0.15s ease;
-            font-size: 0.86rem;
-        }
-
-        .tenant-option:last-child {
-            border-bottom: none;
-        }
-
-        .tenant-option:hover {
-            background: rgba(108, 71, 255, 0.2);
-        }
-
-        .tenant-option-name {
-            font-weight: 600;
-            color: #f8fafc;
-        }
-
-        .tenant-option-code {
-            font-size: 0.72rem;
-            font-weight: 700;
-            font-family: monospace;
-            color: var(--cyan);
-            background: rgba(0, 216, 255, 0.12);
-            border: 1px solid rgba(0, 216, 255, 0.25);
-            padding: 2px 8px;
-            border-radius: 6px;
-        }
-
-        /* Options Row */
-        .form-options {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-            font-size: 0.84rem;
-        }
-
-        .checkbox-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: #cbd5e1;
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .checkbox-label input {
-            appearance: none;
-            width: 18px;
-            height: 18px;
-            border: 1.5px solid rgba(108, 71, 255, 0.4);
-            border-radius: 6px;
-            background: rgba(8, 9, 19, 0.6);
-            cursor: pointer;
-            position: relative;
-            transition: all 0.2s ease;
-        }
-
-        .checkbox-label input:checked {
-            background: var(--accent);
-            border-color: var(--accent);
-        }
-
-        .checkbox-label input:checked::after {
-            content: '✓';
-            position: absolute;
-            color: #fff;
-            font-size: 12px;
-            left: 3px;
-            top: -1px;
-            font-weight: 800;
-        }
-
-        .wa-help-link {
-            color: var(--cyan);
-            text-decoration: none;
-            font-weight: 600;
-            transition: opacity 0.2s;
-        }
-
-        .wa-help-link:hover {
-            text-decoration: underline;
-        }
-
-        /* Submit Button */
-        .btn-submit {
-            width: 100%;
-            padding: 15px 20px;
-            background: linear-gradient(135deg, var(--accent) 0%, #4f46e5 55%, #0ea5e9 100%);
-            color: #fff;
-            border: none;
-            border-radius: 14px;
-            font-weight: 700;
-            font-size: 0.96rem;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            box-shadow: 0 10px 28px var(--accent-glow);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn-submit:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 14px 36px var(--accent-glow);
-        }
-
-        .btn-submit:active {
-            transform: scale(0.98);
-        }
-
-        .btn-submit:disabled {
-            opacity: 0.7;
-            cursor: not-allowed;
-        }
-
-        /* Quick Action Footer inside Form */
-        .quick-links-box {
-            margin-top: 26px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .menu-shortcut-btn {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 11px 15px;
-            border-radius: 12px;
-            background: rgba(0, 229, 153, 0.08);
-            border: 1px solid rgba(0, 229, 153, 0.24);
-            color: #e2e8f0;
-            text-decoration: none;
-            font-size: 0.82rem;
-            font-weight: 600;
-            transition: all 0.2s ease;
-        }
-
-        .menu-shortcut-btn:hover {
-            background: rgba(0, 229, 153, 0.16);
-            border-color: rgba(0, 229, 153, 0.45);
-            color: #fff;
-            transform: translateY(-1px);
-        }
-
-        /* Right Column: Visual Showcase */
-        .showcase-pane {
-            background: linear-gradient(155deg, rgba(108, 71, 255, 0.16) 0%, rgba(11, 15, 32, 0.92) 100%);
-            border-left: 1px solid var(--dark-border);
-            padding: 44px 38px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .showcase-pane::after {
-            content: '';
-            position: absolute;
-            width: 280px;
-            height: 280px;
-            border-radius: 50%;
-            background: var(--accent);
-            opacity: 0.14;
-            filter: blur(65px);
-            top: 45%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            pointer-events: none;
-        }
-
-        .showcase-content {
-            position: relative;
-            z-index: 2;
-        }
-
-        .showcase-tag {
-            display: inline-block;
-            font-size: 0.72rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            color: var(--gold);
-            background: rgba(251, 191, 36, 0.12);
-            border: 1px solid rgba(251, 191, 36, 0.28);
-            padding: 5px 12px;
-            border-radius: 8px;
-            margin-bottom: 16px;
-        }
-
-        .showcase-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: #fff;
-            line-height: 1.25;
-            margin-bottom: 12px;
-        }
-
-        .showcase-desc {
-            color: var(--text-muted);
-            font-size: 0.88rem;
-            line-height: 1.6;
-            margin-bottom: 28px;
-        }
-
-        /* 3D Feature Cards */
-        .feature-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .feature-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-            padding: 14px 16px;
-            border-radius: 16px;
-            background: rgba(15, 18, 38, 0.72);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            transition: transform 0.25s ease, border-color 0.25s ease;
-        }
-
-        .feature-item:hover {
-            transform: translateX(4px);
-            border-color: rgba(108, 71, 255, 0.4);
-        }
-
-        .feature-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 11px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            font-size: 1.1rem;
-        }
-
-        .feature-text h4 {
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 3px;
-        }
-
-        .feature-text p {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            line-height: 1.45;
-        }
-
-        .showcase-footer {
-            position: relative;
-            z-index: 2;
-            margin-top: 28px;
-            padding-top: 18px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 0.78rem;
-            color: var(--text-muted);
-        }
-
-        .page-copyright {
-            position: relative;
-            z-index: 10;
-            margin-top: 20px;
-            text-align: center;
-            color: #64748b;
-            font-size: 0.78rem;
-        }
-
-        @media (max-width: 860px) {
-            .login-shell {
-                grid-template-columns: 1fr;
-                max-width: 480px;
-            }
-            .top-nav {
-                max-width: 480px;
-            }
-            .showcase-pane {
-                border-left: none;
-                border-top: 1px solid var(--dark-border);
-                padding: 32px 28px;
-            }
-            .form-pane {
-                padding: 34px 26px;
-            }
-        }
+        :root { color-scheme: light; --accent: #20836b; --accent-light: #2e967e; --text-main: #243c34; --text-muted: #718078; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background: #fff; color: var(--text-main); min-height: 100vh; padding: 32px 6vw 22px; -webkit-font-smoothing: antialiased; }
+        a { color: inherit; text-decoration: none; }
+        button, input { font: inherit; }
+        button, a, input { -webkit-tap-highlight-color: transparent; }
+        :focus-visible { outline: 3px solid #72b6a3; outline-offset: 4px; }
+        .top-nav { max-width: 1180px; margin: 0 auto 40px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+        .back-home-link { display: inline-flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 500; color: #67756f; padding: 10px 0; }
+        .back-home-link:hover { color: var(--accent); }
+        .top-badge { display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #536e61; border: 1px solid #e3ece6; padding: 9px 14px; border-radius: 30px; }
+        .pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: #3c9c78; }
+        .login-shell { max-width: 1120px; margin: auto; display: grid; grid-template-columns: 1fr 1.05fr; align-items: stretch; gap: 64px; }
+        .form-pane { padding: 28px 8px 22px; max-width: 460px; width: 100%; margin: auto; }
+        .brand-row { display: flex; align-items: center; gap: 11px; margin-bottom: 36px; }
+        .brand-logo-box { width: 48px; height: 48px; padding: 5px; background: #fff; border: 1px solid #e5ece7; border-radius: 14px; box-shadow: 0 4px 12px #283c3408; flex-shrink: 0; }
+        .brand-logo-box img { width: 100%; height: 100%; object-fit: contain; }
+        .brand-meta span { display: block; font-size: 12px; font-weight: 700; letter-spacing: -.02em; }
+        .brand-meta p { font-size: 10px; color: var(--text-muted); margin-top: 4px; }
+        .welcome-label { display: inline-flex; gap: 7px; align-items: center; color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 13px; }
+        h1 { font-family: 'Space Grotesk', 'Inter', sans-serif; font-size: clamp(30px, 3vw, 40px); letter-spacing: -.055em; line-height: 1.15; font-weight: 700; margin-bottom: 14px; }
+        .subtitle { font-size: 13px; line-height: 1.85; color: var(--text-muted); margin-bottom: 30px; max-width: 380px; }
+        .subtitle strong { color: #52635a; font-weight: 500; }
+        .alert-box { padding: 13px 15px; border: 1px solid; border-radius: 12px; font-size: 12px; display: flex; align-items: flex-start; gap: 10px; line-height: 1.6; margin-bottom: 20px; }
+        .alert-error { background: #fff5f4; border-color: #f3cec9; color: #aa4035; }
+        .alert-success { background: #f0faf4; border-color: #cce9d8; color: #276c49; }
+        .field-group { margin-bottom: 21px; position: relative; }
+        .field-label { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 9px; gap: 8px; }
+        .field-hint { font-size: 10px; font-weight: 400; color: var(--text-muted); }
+        .input-wrap { position: relative; display: flex; align-items: center; }
+        .input-icon { position: absolute; left: 15px; color: #8b9b92; pointer-events: none; }
+        .input-3d { width: 100%; min-height: 52px; padding: 15px 44px; background: #fff; border: 1px solid #dfe7e1; border-radius: 11px; color: #243c34; font-size: 12px; transition: border-color .2s, box-shadow .2s; }
+        .input-3d::placeholder { color: #98a49d; }
+        .input-3d:focus { outline: none; border-color: #39977e; box-shadow: 0 0 0 4px #20836b0d; }
+        .input-wrap:focus-within .input-icon { color: var(--accent); }
+        .toggle-pass-btn { position: absolute; right: 9px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border: none; background: transparent; color: #87988d; cursor: pointer; border-radius: 7px; }
+        .toggle-pass-btn:hover { background: #f0f6f2; color: var(--accent); }
+        .tenant-suggestions { display: none; position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 50; max-height: 210px; overflow-y: auto; border: 1px solid #dfe7e1; border-radius: 12px; background: white; padding: 5px; box-shadow: 0 12px 30px #274d361a; }
+        .tenant-suggestions.open { display: block; }
+        .tenant-option { width: 100%; border: 0; background: white; text-align: left; padding: 11px 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; border-radius: 7px; font-size: 12px; color: #354b3e; }
+        .tenant-option:hover, .tenant-option:focus-visible { background: #eff7f1; }
+        .tenant-option-code { color: #277256; background: #edf5ef; padding: 3px 7px; border-radius: 4px; font-size: 10px; white-space: nowrap; }
+        .form-options { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 24px; font-size: 11px; }
+        .checkbox-label { display: flex; align-items: center; gap: 7px; color: #6f7e75; cursor: pointer; }
+        .checkbox-label input { width: 15px; height: 15px; accent-color: var(--accent); }
+        .wa-help-link { color: var(--accent); font-size: 10px; font-weight: 600; text-align: right; }
+        .wa-help-link:hover { text-decoration: underline; }
+        .btn-submit { width: 100%; min-height: 52px; padding: 14px 20px; display: flex; align-items: center; justify-content: center; gap: 15px; border: 1px solid #24765f; background: var(--accent); color: white; border-radius: 11px; font-weight: 600; font-size: 12px; cursor: pointer; box-shadow: 0 5px 12px #20836b17, inset 0 1px 0 #ffffff21; transition: background .2s, transform .2s; }
+        .btn-submit:hover { background: #196f5a; transform: translateY(-1px); }
+        .btn-submit:disabled { opacity: .7; cursor: wait; transform: none; }
+        .quick-links-box { border-top: 1px solid #edf0ec; margin-top: 28px; padding-top: 22px; }
+        .menu-shortcut-btn { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid #e9eee8; background: #fbfcfa; border-radius: 12px; padding: 14px; }
+        .menu-shortcut-btn:hover { background: #f1f7ef; border-color: #c6d9ca; }
+        .shortcut-icon { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; color: var(--accent); background: #edf4e8; border-radius: 9px; }
+        .shortcut-title { font-size: 11px; font-weight: 600; color: #415747; }
+        .shortcut-description { font-size: 10px; color: var(--text-muted); margin-top: 4px; line-height: 1.5; }
+        .showcase-pane { position: relative; overflow: hidden; border-radius: 28px; background: #f5f8f2; border: 1px solid #eef2e9; padding: 32px 36px 27px; display: flex; flex-direction: column; justify-content: space-between; }
+        .showcase-tag { display: inline-flex; align-items: center; gap: 7px; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: #73886b; }
+        .showcase-tag::before { content: ''; width: 15px; height: 1px; background: #8fa780; }
+        .showcase-title { font-family: 'Space Grotesk', sans-serif; font-size: 30px; letter-spacing: -.045em; line-height: 1.2; font-weight: 600; margin: 15px 0 12px; }
+        .showcase-title span { color: var(--accent); }
+        .showcase-desc { color: #7c8877; font-size: 11px; line-height: 1.85; max-width: 330px; }
+        .scene { position: relative; height: 263px; margin: 12px -10px 6px; perspective: 900px; isolation: isolate; }
+        .scene-halo { position: absolute; width: 240px; height: 240px; left: 50%; top: 0; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, #e0ebd6, #eaf0e1 65%, transparent 66%); }
+        .platform { position: absolute; width: 248px; height: 130px; left: 50%; bottom: 13px; background: linear-gradient(135deg, #fff, #e2e9db); transform: translateX(-50%) rotateX(62deg) rotateZ(-24deg); border-radius: 28px; box-shadow: 0 14px 0 #d4dec9, 0 32px 32px #85997626; }
+        .shop { position: absolute; width: 177px; height: 173px; top: 31px; left: 50%; margin-left: -82px; transform: rotateY(-20deg) rotateX(5deg); transform-style: preserve-3d; }
+        .shop-side { position: absolute; top: 24px; left: -27px; width: 30px; height: 145px; background: linear-gradient(90deg, #d6deca, #e9eddf); transform-origin: right; transform: skewY(-27deg); border-radius: 4px 0 0 4px; }
+        .shop-front { position: absolute; inset: 25px 0 0; background: linear-gradient(130deg, #fffef7, #edeedc); border: 1px solid #e6e7d9; border-radius: 6px; box-shadow: 8px 12px 22px #536c4426; }
+        .shop-sign { position: absolute; top: -6px; left: -6px; right: -6px; height: 34px; display: flex; align-items: center; justify-content: center; background: linear-gradient(#fffefa, #efeedf); border-radius: 7px; border: 1px solid white; box-shadow: 0 4px 8px #4c623c14; color: #477258; font-size: 11px; font-weight: 800; letter-spacing: .1em; }
+        .awning { position: absolute; top: 30px; left: -10px; right: -10px; height: 37px; background: repeating-linear-gradient(90deg, #6e9c75 0 24px, #fffcef 24px 48px); transform: perspective(120px) rotateX(25deg); border-radius: 4px 4px 9px 9px; box-shadow: 0 7px 0 #536c4420, inset 0 -8px 9px #405c3322; z-index: 2; }
+        .shop-window { position: absolute; left: 16px; right: 16px; top: 73px; height: 54px; background: linear-gradient(135deg, #b9cdc0, #dce5d8); border: 5px solid #fffef4; border-radius: 3px; box-shadow: inset 0 3px 9px #53694e21; }
+        .shop-window::after { content: ''; position: absolute; left: 48%; height: 100%; width: 4px; background: #f9f9ed; }
+        .counter { position: absolute; top: 124px; left: -5px; right: -5px; height: 12px; background: linear-gradient(#b49674, #9c7e5c); border-radius: 3px; box-shadow: 0 4px 7px #5c503d1a; }
+        .shop-base { position: absolute; left: 14px; right: 14px; bottom: 7px; height: 25px; background: repeating-linear-gradient(90deg, #e4ddc8 0 2px, #f2ecd9 2px 12px); border-radius: 2px; }
+        .plant { position: absolute; bottom: 37px; right: 45px; width: 28px; height: 35px; background: linear-gradient(90deg, #d6bb91, #f2dfbc, #cfb48b); border-radius: 3px 3px 11px 11px; box-shadow: 4px 6px 8px #7b835421; }
+        .plant::before { content: ''; position: absolute; width: 41px; height: 56px; left: -7px; top: -44px; border-radius: 60% 40% 55% 45%; background: radial-gradient(ellipse at 30% 25%, #a8c98c, #6e9d64 70%); box-shadow: inset -6px -7px 10px #4f78452b; transform: rotate(-8deg); }
+        .floating-card { position: absolute; z-index: 4; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid #ffffff; background: #fffffff2; border-radius: 12px; box-shadow: 0 10px 25px #56794713; animation: float 6s ease-in-out infinite; }
+        .floating-card strong { display: block; color: #4d6452; font-size: 10px; font-weight: 600; }
+        .floating-card small { display: block; color: #8a9785; font-size: 8px; margin-top: 4px; }
+        .float-menu { left: 0; top: 76px; transform: rotate(-6deg); }
+        .float-invoice { right: -1px; bottom: 43px; transform: rotate(5deg); animation-delay: -3s; }
+        .card-symbol { display: grid; place-items: center; width: 27px; height: 29px; border-radius: 7px; background: #edf6e6; color: #579169; font-size: 15px; }
+        .orb { position: absolute; border-radius: 50%; background: radial-gradient(circle at 28% 25%, #fff, #dfe8cd 55%, #bdcba8); box-shadow: 3px 8px 14px #82916a14; }
+        .orb-one { width: 25px; height: 25px; right: 25px; top: 19px; }
+        .orb-two { width: 14px; height: 14px; left: 46px; bottom: 30px; }
+        .feature-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 21px; border-top: 1px solid #e3e9dc; }
+        .feature-item { text-align: center; }
+        .feature-icon { display: grid; place-items: center; width: 31px; height: 31px; margin: 0 auto 9px; border: 1px solid #dce6d4; border-radius: 10px; color: #64865a; background: #ffffff8c; }
+        .feature-text h3 { font-size: 10px; font-weight: 600; color: #5a7053; }
+        .feature-text p { font-size: 9px; color: #8b9781; margin-top: 4px; line-height: 1.5; }
+        .showcase-footer { margin-top: 25px; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 9px; color: #8a9681; }
+        .showcase-footer a { color: #5d8053; font-weight: 600; }
+        .page-copyright { max-width: 1120px; margin: 30px auto 0; border-top: 1px solid #f0f2ed; padding-top: 17px; font-size: 9px; color: #9aa49c; text-align: center; letter-spacing: .015em; }
+        @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+        @media (min-width: 1500px) { body { padding-top: 6vh; } .top-nav { margin-bottom: 6vh; } }
+        @media (max-width: 1000px) { body { padding: 24px 4vw; } .login-shell { gap: 32px; } .showcase-pane { padding: 28px 23px; } .showcase-title { font-size: 27px; } .form-pane { padding: 24px 0; } .float-menu { left: -7px; } .float-invoice { right: -7px; } }
+        @media (max-width: 760px) { .top-nav { margin-bottom: 10px; } .login-shell { grid-template-columns: 1fr; gap: 30px; max-width: 460px; } .form-pane { padding: 23px 4px 0; } .brand-row { margin-bottom: 28px; } .showcase-pane { padding: 28px; } .showcase-title { max-width: 300px; } .scene { max-width: 360px; width: 100%; margin-inline: auto; } .page-copyright { line-height: 1.8; } }
+        @media (max-width: 380px) { body { padding-inline: 18px; } .top-badge { font-size: 9px; padding: 8px 10px; } .back-home-link { font-size: 10px; } .field-label { font-size: 11px; } .form-options { gap: 8px; } .wa-help-link { max-width: 145px; } .showcase-pane { padding: 22px 18px; } .floating-card { padding: 8px; } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
     </style>
 </head>
 <body>
 
-    <div class="bg-orb-1"></div>
-    <div class="bg-orb-2"></div>
-    <div class="grid-bg"></div>
 
     <!-- Top Bar -->
     <div class="top-nav">
@@ -717,7 +133,7 @@
     </div>
 
     <!-- Main Login Shell -->
-    <div class="login-shell">
+    <main class="login-shell">
 
         <!-- Left: Login Form -->
         <div class="form-pane">
@@ -727,16 +143,18 @@
                 </div>
                 <div class="brand-meta">
                     <span>Pakuan Food Court</span>
-                    <h1>Login Mitra Tenant</h1>
+                    <p>Portal Mitra Tenant</p>
                 </div>
             </div>
 
+            <span class="welcome-label">Ruang untuk mitra bertumbuh</span>
+            <h1>Selamat datang kembali.</h1>
             <p class="subtitle">
                 Masuk menggunakan <strong>Nama Tenant</strong> atau <strong>Kode Stan</strong> Anda untuk memantau menu, inventaris, dan informasi sewa.
             </p>
 
             @if (session('status'))
-                <div class="alert-box alert-success">
+                <div class="alert-box alert-success" role="status">
                     <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:1px">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
@@ -745,7 +163,7 @@
             @endif
 
             @if ($errors->any())
-                <div class="alert-box alert-error">
+                <div class="alert-box alert-error" role="alert">
                     <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:1px">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                     </svg>
@@ -779,7 +197,7 @@
                             required
                             autocomplete="off"
                             class="input-3d"
-                            placeholder="Ketik nama tenant atau kode stan (misal: TB 01)..."
+                            placeholder="Nama tenant atau kode stan, contoh: TB 01"
                         >
                         @if(isset($activeTenants) && $activeTenants->count() > 0)
                             <button type="button" id="toggleTenantDropdown" class="toggle-pass-btn" title="Pilih dari daftar tenant">
@@ -793,13 +211,13 @@
                     @if(isset($activeTenants) && $activeTenants->count() > 0)
                         <div id="tenantSuggestions" class="tenant-suggestions">
                             @foreach($activeTenants as $t)
-                                <div class="tenant-option"
+                                <button type="button" class="tenant-option"
                                      data-nama="{{ $t->nama_tenant }}"
                                      data-kode="{{ $t->kode_tenant }}"
-                                     onclick="selectTenantOption('{{ addslashes($t->nama_tenant) }}')">
+                                     onclick="selectTenantOption(this.dataset.nama)">
                                     <span class="tenant-option-name">{{ $t->nama_tenant }}</span>
                                     <span class="tenant-option-code">{{ $t->kode_tenant }}</span>
-                                </div>
+                                </button>
                             @endforeach
                         </div>
                     @endif
@@ -822,7 +240,7 @@
                             class="input-3d"
                             placeholder="Masukkan password akun tenant"
                         >
-                        <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility()" title="Tampilkan / Sembunyikan Password">
+                        <button type="button" class="toggle-pass-btn" id="togglePasswordBtn" aria-label="Tampilkan password" aria-pressed="false" onclick="togglePasswordVisibility()" title="Tampilkan / Sembunyikan Password">
                             <svg id="eyeOpenIcon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
@@ -839,8 +257,8 @@
                         <input type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
                         <span>Ingat sesi saya</span>
                     </label>
-                    <a href="https://wa.me/6281398082771?text=Halo%20Admin%20Pakuan%20Food%20Court,%20saya%20butuh%20bantuan%20login%20akun%20Tenant" target="_blank" class="wa-help-link">
-                        Lupa Password / Belum Punya Akun?
+                    <a href="https://wa.me/6281398082771?text=Halo%20Admin%20Pakuan%20Food%20Court,%20saya%20butuh%20bantuan%20login%20akun%20Tenant" target="_blank" rel="noopener noreferrer" class="wa-help-link">
+                        Lupa password / Belum punya akun?
                     </a>
                 </div>
 
@@ -857,68 +275,50 @@
                     <div style="display:flex;align-items:center;gap:10px">
                         <span style="font-size:1.1rem">🍽️</span>
                         <div>
-                            <div style="font-weight:700;color:#fff">Form Pengajuan / Update Menu</div>
-                            <div style="font-size:0.73rem;color:var(--text-muted)">Ajukan perubahan menu & harga tanpa perlu login</div>
+                            <div class="shortcut-title">Form Pengajuan / Update Menu</div>
+                            <div class="shortcut-description">Ajukan perubahan menu & harga tanpa perlu login</div>
                         </div>
                     </div>
-                    <svg width="16" height="16" fill="none" stroke="#00e599" viewBox="0 0 24 24">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/>
                     </svg>
                 </a>
             </div>
         </div>
 
-        <!-- Right: Information & Benefits -->
-        <div class="showcase-pane">
+        <!-- Decorative storefront is made with CSS, so no image download is needed. -->
+        <aside class="showcase-pane" aria-labelledby="showcase-title">
             <div class="showcase-content">
-                <span class="showcase-tag">✨ Ekosistem Digital Mitra</span>
-                <h2 class="showcase-title">Kelola Stan Kuliner Lebih Praktis</h2>
-                <p class="showcase-desc">
-                    Portal resmi mitra penyewa Pakuan Food Court untuk memantau informasi unit, katalog menu digital, hingga status tagihan bulanan secara transparan.
-                </p>
-
+                <span class="showcase-tag">Bersama Pakuan Food Court</span>
+                <h2 class="showcase-title" id="showcase-title">Bisnis kuliner Anda.<br><span>Lebih mudah dikelola.</span></h2>
+                <p class="showcase-desc">Dari menu favorit hingga urusan sewa. Semua kebutuhan stan Anda, dalam satu tempat.</p>
+                <div class="scene" aria-hidden="true">
+                    <div class="scene-halo"></div>
+                    <div class="orb orb-one"></div>
+                    <div class="platform"></div>
+                    <div class="shop">
+                        <div class="shop-side"></div>
+                        <div class="shop-front"></div>
+                        <div class="shop-sign">PAKUAN &nbsp; FOOD</div>
+                        <div class="awning"></div>
+                        <div class="shop-window"></div>
+                        <div class="counter"></div>
+                        <div class="shop-base"></div>
+                    </div>
+                    <div class="plant"></div>
+                    <div class="floating-card float-menu"><span class="card-symbol">&#9776;</span><div><strong>Menu digital</strong><small>Rapi &amp; mudah diperbarui</small></div></div>
+                    <div class="floating-card float-invoice"><span class="card-symbol">&#10003;</span><div><strong>Tagihan &amp; sewa</strong><small>Pantau dalam satu portal</small></div></div>
+                    <div class="orb orb-two"></div>
+                </div>
                 <div class="feature-list">
-                    <div class="feature-item">
-                        <div class="feature-icon" style="background:rgba(108,71,255,0.18);color:#a78bfa;border:1px solid rgba(108,71,255,0.35)">
-                            📋
-                        </div>
-                        <div class="feature-text">
-                            <h4>Katalog Menu & Varian Real-Time</h4>
-                            <p>Lihat daftar menu aktif, varian rasa, ukuran, dan ekstra topping yang tampil di halaman publik.</p>
-                        </div>
-                    </div>
-
-                    <div class="feature-item">
-                        <div class="feature-icon" style="background:rgba(0,216,255,0.14);color:#38bdf8;border:1px solid rgba(0,216,255,0.3)">
-                            🧾
-                        </div>
-                        <div class="feature-text">
-                            <h4>Transparansi Tagihan & Pembayaran</h4>
-                            <p>Cek riwayat invoice sewa dan status pembayaran unit Anda kapan saja dengan mudah.</p>
-                        </div>
-                    </div>
-
-                    <div class="feature-item">
-                        <div class="feature-icon" style="background:rgba(0,229,153,0.14);color:#34d399;border:1px solid rgba(0,229,153,0.3)">
-                            ⚡
-                        </div>
-                        <div class="feature-text">
-                            <h4>Data Inventaris & Kontrak Sewa</h4>
-                            <p>Informasi daya listrik peralatan, daftar inventaris stan, dan masa berlaku sewa tercatat rapi.</p>
-                        </div>
-                    </div>
+                    <div class="feature-item"><div class="feature-icon" aria-hidden="true">&#9776;</div><div class="feature-text"><h3>Menu digital</h3><p>Menu &amp; varian tenant</p></div></div>
+                    <div class="feature-item"><div class="feature-icon" aria-hidden="true">&#10003;</div><div class="feature-text"><h3>Tagihan transparan</h3><p>Invoice &amp; pembayaran</p></div></div>
+                    <div class="feature-item"><div class="feature-icon" aria-hidden="true">&#9638;</div><div class="feature-text"><h3>Stan terkelola</h3><p>Inventaris &amp; kontrak</p></div></div>
                 </div>
             </div>
-
-            <div class="showcase-footer">
-                <span>Butuh bantuan manajemen?</span>
-                <a href="https://wa.me/6281398082771" target="_blank" style="color:#00e599;font-weight:700;text-decoration:none">
-                    💬 Hubungi Admin Food Court
-                </a>
-            </div>
-        </div>
-
-    </div>
+            <div class="showcase-footer"><span>Ada yang bisa kami bantu?</span><a href="https://wa.me/6281398082771" target="_blank" rel="noopener noreferrer">Hubungi admin &#8599;</a></div>
+        </aside>
+    </main>
 
     <div class="page-copyright">
         &copy; {{ date('Y') }} Pakuan Food Court Management System • All rights reserved.
@@ -929,6 +329,10 @@
             const passInput = document.getElementById('password');
             const eyeOpen = document.getElementById('eyeOpenIcon');
             const eyeClosed = document.getElementById('eyeClosedIcon');
+            const toggle = document.getElementById('togglePasswordBtn');
+            const showing = passInput.type === 'password';
+            toggle.setAttribute('aria-pressed', String(showing));
+            toggle.setAttribute('aria-label', showing ? 'Sembunyikan password' : 'Tampilkan password');
 
             if (passInput.type === 'password') {
                 passInput.type = 'text';
@@ -989,11 +393,24 @@
                 if (suggestionsBox.classList.contains('open')) {
                     suggestionsBox.classList.remove('open');
                 } else {
-                    filterTenantSuggestions(true);
                     tenantInput.focus();
+                    filterTenantSuggestions(true);
                 }
             });
         }
+
+        fieldGroup?.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                suggestionsBox?.classList.remove('open');
+                tenantInput.focus();
+                suggestionsBox?.classList.remove('open');
+            }
+        });
+
+        window.addEventListener('pageshow', () => {
+            document.getElementById('submitLoginBtn').disabled = false;
+            document.getElementById('submitLoginText').textContent = 'Masuk ke Dashboard Tenant';
+        });
 
         document.addEventListener('click', (e) => {
             if (suggestionsBox && fieldGroup && !fieldGroup.contains(e.target)) {
