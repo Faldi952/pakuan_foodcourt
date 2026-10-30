@@ -48,7 +48,7 @@ class TenantAuthController extends Controller
             ->orderBy('nama_tenant')
             ->get(['id', 'nama_tenant', 'kode_tenant']);
 
-        return view('tenant.login', compact('activeTenants'));
+        return response()->view('tenant.login', compact('activeTenants'))->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')->header('Pragma', 'no-cache');
     }
 
     public function login(Request $request)
@@ -99,7 +99,7 @@ class TenantAuthController extends Controller
         Auth::guard('tenant')->login($matchedAccount, $request->boolean('remember'));
         $request->session()->regenerate();
 
-        return redirect()->intended(route('tenant.dashboard'));
+        return redirect()->route('tenant.dashboard');
     }
 
     public function dashboard(Request $request, TenantFinance $finance)

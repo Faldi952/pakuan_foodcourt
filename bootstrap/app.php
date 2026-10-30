@@ -23,6 +23,20 @@ return Application::configure(basePath: dirname(__DIR__))
             'chatbot/ask',
         ]);
 
+        $middleware->redirectGuestsTo(function (\Illuminate\Http\Request $request) {
+            if ($request->is('tenant') || $request->is('tenant/*')) {
+                return route('tenant.login');
+            }
+            return route('login');
+        });
+
+        $middleware->redirectUsersTo(function (\Illuminate\Http\Request $request) {
+            if ($request->is('tenant') || $request->is('tenant/*') || \Illuminate\Support\Facades\Auth::guard('tenant')->check()) {
+                return route('tenant.dashboard');
+            }
+            return route('admin.dashboard');
+        });
+
         $middleware->alias([
             'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class,
             'admin.or.mo' => \App\Http\Middleware\EnsureUserIsAdminOrMO::class,
@@ -32,5 +46,20 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        $exceptions->render(function (\Illuminate\Session\TokenMismatchException $e, \Illuminate\Http\Request $request) {
+            if ($request->is('tenant') || $request->is('tenant/*')) {
+                if (\Illuminate\Support\Facades\Auth::guard('tenant')->check()) {
+                    return redirect()->route('tenant.dashboard');
+                }
+                return redirect()->route('tenant.login')
+                    ->with('status', 'Sesi halaman telah diperbarui otomatis. Silakan klik Masuk kembali.');
+            }
+            if ($request->is('admin') || $request->is('admin/*')) {
+                if (\Illuminate\Support\Facades\Auth::guard('web')->check()) {
+                    return redirect()->route('admin.dashboard');
+                }
+                return redirect()->route('login')
+                    ->with('status', 'Sesi halaman telah diperbarui. Silakan login kembali.');
+            }
+        });
     })->create();

@@ -393,7 +393,7 @@
             }
         });
 
-        window.addEventListener('pageshow', () => {
+        window.addEventListener('pageshow', (event) => { if (event.persisted) { window.location.reload(); return; }
             document.getElementById('submitLoginBtn').disabled = false;
             document.getElementById('submitLoginText').textContent = 'Masuk ke Dashboard Tenant';
         });
