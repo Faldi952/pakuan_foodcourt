@@ -289,7 +289,7 @@ class TenantAuthController extends Controller
         $rules = [
             'nama_menu'      => 'required|string|max:150',
             'harga_menu'     => 'required|numeric|min:0',
-            'jenis_menu'     => 'nullable|string|max:100',
+            'jenis_menu'     => 'required|string|max:100',
             'kategori_menu'  => 'nullable|string|max:100',
             'foto_menu'      => 'nullable|image|mimes:jpg,jpeg,png,webp|max:3072',
             'catatan_tenant' => 'nullable|string|max:500',
@@ -303,6 +303,7 @@ class TenantAuthController extends Controller
             'target_menu_id.required' => 'Pilih menu lama yang ingin diganti.',
             'nama_menu.required'      => 'Nama menu wajib diisi.',
             'harga_menu.required'     => 'Harga menu wajib diisi.',
+            'jenis_menu.required'     => 'Jenis menu wajib dipilih.',
         ]);
 
         $targetMenu = null;

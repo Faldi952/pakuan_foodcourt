@@ -873,7 +873,17 @@
                         <div class="grid-2">
                             <div class="form-group">
                                 <label class="form-label">Jenis Menu</label>
-                                <input type="text" name="jenis_menu" placeholder="Contoh: Makanan / Minuman" class="form-input">
+                                <select name="jenis_menu" required class="form-input">
+                                    <option value="">-- Pilih Jenis Menu --</option>
+                                    @php
+                                        $defaultJenisList = ['Makanan Berat', 'Makanan Ringan', 'Minuman'];
+                                        $dbJenisList = isset($jenisMenus) ? $jenisMenus->pluck('jenis_menu')->filter()->toArray() : [];
+                                        $allJenisList = array_values(array_unique(array_merge($defaultJenisList, $dbJenisList)));
+                                    @endphp
+                                    @foreach($allJenisList as $jm)
+                                        <option value="{{ $jm }}" {{ old('jenis_menu') == $jm ? 'selected' : '' }}>{{ $jm }}</option>
+                                    @endforeach
+                                </select>
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Kategori Menu</label>
@@ -941,7 +951,12 @@
                         <div class="grid-2">
                             <div class="form-group">
                                 <label class="form-label">Jenis Menu</label>
-                                <input type="text" name="jenis_menu" id="gantiJenis" class="form-input">
+                                <select name="jenis_menu" id="gantiJenis" required class="form-input">
+                                    <option value="">-- Pilih Jenis Menu --</option>
+                                    @foreach($allJenisList as $jm)
+                                        <option value="{{ $jm }}">{{ $jm }}</option>
+                                    @endforeach
+                                </select>
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Kategori Menu</label>
@@ -1196,7 +1211,22 @@
             if (!opt || !opt.value) return;
             document.getElementById('gantiNama').value = opt.dataset.nama || '';
             document.getElementById('gantiHarga').value = opt.dataset.harga || '';
-            document.getElementById('gantiJenis').value = opt.dataset.jenis || '';
+            const gantiJenis = document.getElementById('gantiJenis');
+            if (gantiJenis) {
+                const targetJenis = (opt.dataset.jenis || '').trim();
+                let found = false;
+                for (let i = 0; i < gantiJenis.options.length; i++) {
+                    if (gantiJenis.options[i].value.toLowerCase() === targetJenis.toLowerCase()) {
+                        gantiJenis.selectedIndex = i;
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found && targetJenis) {
+                    const newOpt = new Option(targetJenis, targetJenis, true, true);
+                    gantiJenis.add(newOpt);
+                }
+            }
             document.getElementById('gantiKategori').value = opt.dataset.kategori || '';
         }
 

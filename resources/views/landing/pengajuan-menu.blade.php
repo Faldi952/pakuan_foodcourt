@@ -642,10 +642,13 @@
 </div>
 
 <script>
-    const jenisMenus = {!! json_encode($jenisMenus) !!};
+    const defaultJenis = ['Makanan Berat', 'Makanan Ringan', 'Minuman'];
+    const rawJenisMenus = {!! json_encode($jenisMenus) !!} || [];
+    const dbJenis = rawJenisMenus.map(j => j.jenis_menu).filter(Boolean);
+    const combinedJenis = Array.from(new Set([...defaultJenis, ...dbJenis]));
     let jenisOptionsHtml = '<option value="">-- Pilih Jenis --</option>';
-    jenisMenus.forEach(j => {
-        jenisOptionsHtml += `<option value="${j.jenis_menu}">${j.jenis_menu}</option>`;
+    combinedJenis.forEach(j => {
+        jenisOptionsHtml += `<option value="${j}">${j}</option>`;
     });
 
     let menuIndexCounter = 0;
@@ -797,10 +800,13 @@
         const displayBadge = variantCount > 0 ? `<span class="badge" style="background:rgba(0,255,148,0.15);color:#00ff94;font-size:0.7rem;padding:2px 8px;border-radius:6px">${variantCount} Varian</span>` : '';
 
         let jenisSelectedOptions = '<option value="">-- Pilih Jenis --</option>';
-        jenisMenus.forEach(j => {
-            const isSel = (jenisVal.toLowerCase() === j.jenis_menu.toLowerCase()) ? 'selected' : '';
-            jenisSelectedOptions += `<option value="${j.jenis_menu}" ${isSel}>${j.jenis_menu}</option>`;
+        combinedJenis.forEach(j => {
+            const isSel = (jenisVal.toLowerCase() === j.toLowerCase()) ? 'selected' : '';
+            jenisSelectedOptions += `<option value="${j}" ${isSel}>${j}</option>`;
         });
+        if (jenisVal && !combinedJenis.some(j => j.toLowerCase() === jenisVal.toLowerCase())) {
+            jenisSelectedOptions += `<option value="${jenisVal}" selected>${jenisVal}</option>`;
+        }
 
         // Buka accordion secara otomatis jika ini menu baru yang ditambahkan manual
         const isOpenByDefault = initialData ? false : true;
