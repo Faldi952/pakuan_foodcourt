@@ -162,7 +162,7 @@
                         <th style="padding: 12px 14px; width: 110px;">Tipe</th>
                         <th style="padding: 12px 14px;">Isi Teks / URL</th>
                         <th style="padding: 12px 14px; width: 130px;">Dibuat Pada</th>
-                        <th style="padding: 12px 14px; width: 180px; text-align: center;">Aksi</th>
+                        <th style="padding: 12px 14px; width: 280px; text-align: center;">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -202,12 +202,18 @@
                                 {{ $item->created_at ? $item->created_at->format('d M Y, H:i') : '-' }}
                             </td>
                             <td style="padding: 14px; text-align: center;">
-                                <div style="display: flex; gap: 6px; justify-content: center; align-items: center;">
+                                <div style="display: flex; gap: 6px; justify-content: center; align-items: center; flex-wrap: wrap;">
                                     <!-- CETAK -->
                                     <a href="{{ route('admin.barcode-generator.print', $item->id) }}" target="_blank" title="Cetak Label" style="padding: 6px 10px; background: rgba(99, 102, 241, 0.15); color: #818cf8; border-radius: 8px; font-size: 0.75rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
                                         <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
                                         Cetak
                                     </a>
+
+                                    <!-- DOWNLOAD -->
+                                    <button type="button" onclick="downloadBarcodeItem('{{ $item->type }}', '{{ addslashes($item->content) }}', '{{ addslashes($item->title) }}')" title="Download Gambar" style="padding: 6px 10px; background: rgba(16, 185, 129, 0.15); color: #34d399; border: none; border-radius: 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
+                                        <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                        Download
+                                    </button>
 
                                     <!-- EDIT -->
                                     <button type="button" onclick="openEditModal({{ $item->id }}, '{{ addslashes($item->title) }}', '{{ $item->type }}', '{{ addslashes($item->content) }}', '{{ addslashes($item->notes ?? '') }}')" title="Edit" style="padding: 6px 10px; background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: none; border-radius: 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
@@ -283,6 +289,23 @@
                 <button type="submit" class="btn-primary" style="padding: 10px 18px; font-weight: 700;">Simpan Perubahan</button>
             </div>
         </form>
+    </div>
+</div>
+
+<!-- MODAL PREVIEW BESAR -->
+<div id="preview-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); z-index: 9999; align-items: center; justify-content: center; padding: 20px;">
+    <div class="card-3d" style="width: 100%; max-width: 400px; padding: 24px; position: relative; text-align: center;">
+        <button onclick="closePreviewModal()" style="position: absolute; top: 16px; right: 16px; background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1.25rem;">&times;</button>
+        <h3 id="modal-preview-title" style="font-size: 1.1rem; font-weight: 700; color: var(--text-main); margin-bottom: 16px;">Pratinjau Kode</h3>
+        <div style="background: white; padding: 16px; border-radius: 12px; display: inline-flex; justify-content: center; align-items: center; margin-bottom: 16px; max-width: 100%;">
+            <img id="modal-preview-img" src="" alt="QR" style="max-width: 220px; max-height: 220px; display: none;">
+            <svg id="modal-preview-svg" style="display: none; max-width: 100%;"></svg>
+        </div>
+        <div id="modal-preview-content" style="font-size: 0.8rem; color: var(--text-muted); font-family: monospace; word-break: break-all; margin-bottom: 16px;"></div>
+        <button type="button" id="modal-preview-download" class="btn-primary" style="padding: 10px 20px; font-size: 0.85rem; font-weight: 700; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <svg style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+            Download Gambar (PNG)
+        </button>
     </div>
 </div>
 
@@ -390,6 +413,82 @@
 
     function closeEditModal() {
         document.getElementById('edit-modal').style.display = 'none';
+    }
+
+    // Modal Preview Thumbnail
+    function previewModal(title, type, content) {
+        document.getElementById('modal-preview-title').innerText = title;
+        document.getElementById('modal-preview-content').innerText = content;
+        const img = document.getElementById('modal-preview-img');
+        const svg = document.getElementById('modal-preview-svg');
+
+        if (type === 'barcode') {
+            img.style.display = 'none';
+            svg.style.display = 'block';
+            try {
+                JsBarcode(svg, content, {
+                    format: "CODE128",
+                    width: 2,
+                    height: 60,
+                    displayValue: true
+                });
+            } catch(e) {}
+        } else {
+            svg.style.display = 'none';
+            img.style.display = 'block';
+            img.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(content)}`;
+        }
+
+        document.getElementById('modal-preview-download').onclick = function() {
+            downloadBarcodeItem(type, content, title);
+        };
+
+        document.getElementById('preview-modal').style.display = 'flex';
+    }
+
+    function closePreviewModal() {
+        document.getElementById('preview-modal').style.display = 'none';
+    }
+
+    // Download item langsung dari tabel
+    function downloadBarcodeItem(type, content, title) {
+        const cleanTitle = (title || 'code').replace(/[^a-zA-Z0-9_-]/g, '_');
+        if (type === 'barcode') {
+            const canvas = document.createElement('canvas');
+            try {
+                JsBarcode(canvas, content, {
+                    format: "CODE128",
+                    width: 2,
+                    height: 80,
+                    displayValue: true,
+                    fontSize: 14,
+                    margin: 10,
+                    background: "#ffffff"
+                });
+                const link = document.createElement('a');
+                link.download = `Barcode_${cleanTitle}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            } catch(e) {
+                alert('Gagal mendownload barcode: ' + e.message);
+            }
+        } else {
+            const url = `https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(content)}`;
+            fetch(url)
+                .then(res => res.blob())
+                .then(blob => {
+                    const blobUrl = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.download = `QR_${cleanTitle}.png`;
+                    link.href = blobUrl;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                })
+                .catch(() => {
+                    window.open(url, '_blank');
+                });
+        }
     }
 
     // Render table barcodes on load
