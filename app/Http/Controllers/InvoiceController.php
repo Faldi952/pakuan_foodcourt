@@ -77,7 +77,7 @@ class InvoiceController extends Controller
         $nomor = $last ? (int)substr($last->kode_invoice, -4) + 1 : 1;
         $kode = 'INV-' . str_pad($nomor, 4, '0', STR_PAD_LEFT);
 
-        $tanggalJatuhTempo = \Carbon\Carbon::create($request->tahun, $request->bulan, 20);
+        $tanggalJatuhTempo = \Carbon\Carbon::create($request->tahun, $request->bulan, 7);
 
         Invoice::create([
             'kode_invoice' => $kode,
@@ -205,7 +205,7 @@ class InvoiceController extends Controller
                     $last = \App\Models\Invoice::orderBy('id', 'desc')->first();
                     $nomor = $last ? (int)substr($last->kode_invoice, -4) + 1 : 1;
                     $kode = 'INV-' . str_pad($nomor, 4, '0', STR_PAD_LEFT);
-                    $tanggalJatuhTempo = \Carbon\Carbon::create($request->tahun, $request->bulan, 20);
+                    $tanggalJatuhTempo = \Carbon\Carbon::create($request->tahun, $request->bulan, 7);
 
                     \App\Models\Invoice::create([
                         'kode_invoice' => $kode,
@@ -414,11 +414,10 @@ class InvoiceController extends Controller
             $periodeStr = "{$periodeName} {$invoice->tahun}";
             $jatuhTempo = $invoice->tanggal_jatuh_tempo->format('d/m/Y');
             
-            $perHari = $invoice->jumlah_tagihan / $request->jml_hari;
-            $perMinggu = $invoice->jumlah_tagihan / $request->jml_minggu;
-            $perBulan = $invoice->jumlah_tagihan / $request->jml_bulan;
-
-            $message = "Saya mau mengirim invoice periode {$periodeStr} untuk tanggal jatuh tempo adalah {$jatuhTempo} dengan opsi pembayaran per hari Rp " . number_format($perHari, 0, ',', '.') . ", per minggu Rp " . number_format($perMinggu, 0, ',', '.') . " dan per bulan Rp " . number_format($perBulan, 0, ',', '.') . ".";
+            $message = "Halo Bapak/Ibu *{$invoice->nama_tenant}*,\n\n" .
+                       "Saya mau mengirim invoice periode *{$periodeStr}* untuk tanggal jatuh tempo adalah *{$jatuhTempo}*.\n\n" .
+                       "Total Tagihan: *Rp " . number_format($invoice->jumlah_tagihan, 0, ',', '.') . "*\n\n" .
+                       "Terima kasih.";
 
             $curl = curl_init();
             curl_setopt_array($curl, array(

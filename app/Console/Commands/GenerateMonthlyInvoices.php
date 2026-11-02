@@ -47,8 +47,8 @@ class GenerateMonthlyInvoices extends Command
                     $nomor = $last ? (int)substr($last->kode_invoice, -4) + 1 : 1;
                     $kode = 'INV-' . str_pad($nomor, 4, '0', STR_PAD_LEFT);
 
-                    // Hitung tanggal jatuh tempo
-                    $tanggalJatuhTempo = now()->addDays(7);
+                    // Hitung tanggal jatuh tempo (tanggal 7 setiap bulan)
+                    $tanggalJatuhTempo = \Carbon\Carbon::create($tahun, $bulan, 7);
 
                     Invoice::create([
                         'kode_invoice' => $kode,
