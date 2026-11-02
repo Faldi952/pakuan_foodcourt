@@ -99,9 +99,6 @@
         .signature-container { margin-top: 40px; width: 100%; page-break-inside: avoid; }
         .signature-box { float: right; width: 200px; text-align: center; }
         .signature-img { height: 70px; margin-bottom: 5px; }
-
-        .simulation-header { margin-top: 25px; color: #4c1d95; font-size: 14px; font-weight: bold; text-transform: uppercase; }
-        .simulation-wrapper { page-break-inside: avoid; margin-bottom: 20px; }
     </style>
 </head>
 <body>
@@ -209,15 +206,6 @@
             }
 
             $totalKeseluruhan = $sisaTagihanBulanIni + $totalTunggakanLain;
-
-            // Pastikan nilai pembagi minimal 1 untuk menghindari Division by zero
-            $reqHari = (int)request('jml_hari');
-            $reqMinggu = (int)request('jml_minggu');
-            $reqBulan = (int)request('jml_bulan');
-
-            $jmlHari = $reqHari > 0 ? $reqHari : 1;
-            $jmlMinggu = $reqMinggu > 0 ? $reqMinggu : 1;
-            $jmlBulan = $reqBulan > 0 ? $reqBulan : 1;
         @endphp
 
         <!-- TAGIHAN UTAMA -->
@@ -282,37 +270,6 @@
             </tr>
         </table>
         @endif
-
-        <!-- SIMULASI PEMBAYARAN -->
-        <div class="simulation-wrapper">
-            <div class="simulation-header">Simulasi Opsi Pembayaran (Estimasi)</div>
-            <table class="tagihan-table">
-                <thead>
-                    <tr>
-                        <th width="40%">Opsi Pembayaran</th>
-                        <th width="20%" style="text-align: center;">Frekuensi</th>
-                        <th width="40%" style="text-align: right;">Estimasi Bayar / Periode</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Pembayaran per Hari</td>
-                        <td style="text-align: center;">{{ $jmlHari }} Hari</td>
-                        <td style="text-align: right; font-weight: bold;">Rp {{ number_format($totalKeseluruhan / $jmlHari, 0, ',', '.') }}</td>
-                    </tr>
-                    <tr>
-                        <td>Pembayaran per Minggu</td>
-                        <td style="text-align: center;">{{ $jmlMinggu }} Minggu</td>
-                        <td style="text-align: right; font-weight: bold;">Rp {{ number_format($totalKeseluruhan / $jmlMinggu, 0, ',', '.') }}</td>
-                    </tr>
-                    <tr>
-                        <td>Pembayaran per Bulan</td>
-                        <td style="text-align: center;">{{ $jmlBulan }} Bulan</td>
-                        <td style="text-align: right; font-weight: bold;">Rp {{ number_format($totalKeseluruhan / $jmlBulan, 0, ',', '.') }}</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
 
         <div class="catatan-kaki" style="margin-top: 30px; font-size: 11px; color: #555; border-top: 1px dashed #ccc; padding-top: 10px;">
             <p><strong>Catatan Penting:</strong></p>

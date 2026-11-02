@@ -128,9 +128,9 @@
 
             <!-- Actions Grid -->
             <div class="grid grid-cols-4 gap-2 pt-4 border-t border-gray-50">
-                <button type="button" onclick="openPdfModal('{{ $item->id }}', '{{ route('admin.invoice.print', $item->id) }}')" class="flex flex-col items-center p-2 bg-purple-50 text-purple-600 rounded-lg">
+                <a href="{{ route('admin.invoice.print', $item->id) }}" target="_blank" class="flex flex-col items-center p-2 bg-purple-50 text-purple-600 rounded-lg">
                     <span class="text-[10px] font-black uppercase">Invoice</span>
-                </button>
+                </a>
                 <form action="{{ route('admin.invoice.send_wa', $item->id) }}" method="POST" class="contents">
                     @csrf
                     <button type="submit" class="flex flex-col items-center p-2 bg-green-50 text-green-600 rounded-lg">
@@ -190,10 +190,10 @@
                         </td>
                         <td class="px-6 py-4">
                             <div class="flex justify-center items-center gap-2">
-                                <button onclick="openPdfModal('{{ $item->id }}', '{{ route('admin.invoice.print', $item->id) }}')" class="px-2 py-1.5 bg-purple-50 text-purple-600 rounded-lg flex items-center gap-1.5" title="Lihat Invoice">
+                                <a href="{{ route('admin.invoice.print', $item->id) }}" target="_blank" class="px-2 py-1.5 bg-purple-50 text-purple-600 rounded-lg flex items-center gap-1.5 hover:bg-purple-100 transition" title="Lihat Invoice">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                                     <span class="text-[10px] font-black uppercase">Invoice</span>
-                                </button>
+                                </a>
                                 <form action="{{ route('admin.invoice.send_wa', $item->id) }}" method="POST">
                                     @csrf
                                     <button type="submit" class="p-1.5 bg-green-50 text-green-600 rounded-lg" title="WhatsApp">
@@ -261,30 +261,7 @@
                         </div>
 
                         <div class="space-y-4">
-                            <h4 class="text-xs font-black text-gray-400 uppercase tracking-widest border-b pb-2">2. Simulasi Pembayaran</h4>
-                            <div class="grid grid-cols-3 gap-2">
-                                <div>
-                                    <label class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Hari</label>
-                                    <input type="number" id="wa_jml_hari" value="30" class="w-full border-gray-200 rounded-xl text-sm p-2.5">
-                                </div>
-                                <div>
-                                    <label class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Minggu</label>
-                                    <input type="number" id="wa_jml_minggu" value="4" class="w-full border-gray-200 rounded-xl text-sm p-2.5">
-                                </div>
-                                <div>
-                                    <label class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Bulan</label>
-                                    <input type="number" id="wa_jml_bulan" value="1" class="w-full border-gray-200 rounded-xl text-sm p-2.5">
-                                </div>
-                            </div>
-                            <div class="bg-yellow-50 p-3 rounded-xl border border-yellow-100">
-                                <p class="text-[10px] text-yellow-700 leading-relaxed font-medium">
-                                    * Nilai ini akan membagi total tagihan untuk ditampilkan sebagai opsi pembayaran di pesan WhatsApp.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="md:col-span-2">
-                            <h4 class="text-xs font-black text-gray-400 uppercase tracking-widest border-b pb-2 mb-3">3. Daftar Penerima (<span id="wa_count">0</span>)</h4>
+                            <h4 class="text-xs font-black text-gray-400 uppercase tracking-widest border-b pb-2 mb-3">2. Daftar Penerima (<span id="wa_count">0</span>)</h4>
                             <div id="wa_preview_list" class="max-h-40 overflow-y-auto border border-gray-100 rounded-xl p-2 space-y-2 text-xs text-gray-600 bg-gray-50 italic">
                                 Silakan klik "Cek Penerima" untuk melihat daftar tenant.
                             </div>
@@ -341,36 +318,7 @@
         </div>
     </div>
 
-    <!-- Modal PDF (Simulasi) -->
-    <div id="pdfModal" class="fixed inset-0 z-[100] hidden overflow-y-auto bg-black bg-opacity-60 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md transform transition-all overflow-hidden">
-            <div class="bg-purple-600 p-4 flex justify-between items-center text-white">
-                <h3 class="font-bold uppercase text-xs tracking-widest">Simulasi Opsi Pembayaran</h3>
-                <button onclick="closePdfModal()" class="text-2xl leading-none">&times;</button>
-            </div>
-            <div class="p-6">
-                <p class="text-[10px] text-gray-500 mb-6 italic">* Nilai ini untuk pembagian periode di dalam file PDF.</p>
-                <div class="space-y-4">
-                    <div>
-                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Jumlah Hari</label>
-                        <input type="number" id="input_hari" value="20" class="w-full border-gray-200 rounded-xl focus:ring-purple-500 p-3 text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Jumlah Minggu</label>
-                        <input type="number" id="input_minggu" value="4" class="w-full border-gray-200 rounded-xl focus:ring-purple-500 p-3 text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Jumlah Bulan</label>
-                        <input type="number" id="input_bulan" value="1" class="w-full border-gray-200 rounded-xl focus:ring-purple-500 p-3 text-sm">
-                    </div>
-                </div>
-                <div class="mt-8 flex gap-3">
-                    <button onclick="closePdfModal()" class="flex-1 px-4 py-3 border border-gray-200 rounded-xl text-gray-500 font-bold text-sm uppercase">Batal</button>
-                    <button onclick="generatePdf()" class="flex-1 px-4 py-3 bg-purple-600 text-white rounded-xl font-bold text-sm shadow-lg shadow-purple-100 uppercase">Cetak PDF</button>
-                </div>
-            </div>
-        </div>
-    </div>
+
 
     <!-- Footer -->
     <footer class="mt-12 text-center text-gray-400 text-[10px] font-bold uppercase tracking-[0.2em] pt-8 border-t border-gray-50">
@@ -448,38 +396,26 @@
         const bulanText = document.getElementById('wa_bulan').options[document.getElementById('wa_bulan').selectedIndex].text;
         const tahun = document.getElementById('wa_tahun').value;
         
-        // Ambil nilai pembagi
-        const hVal = parseFloat(document.getElementById('wa_jml_hari').value) || 1;
-        const mVal = parseFloat(document.getElementById('wa_jml_minggu').value) || 1;
-        const bVal = parseFloat(document.getElementById('wa_jml_bulan').value) || 1;
-
         // Ambil data nominal dari backend (pastikan fallback 0 jika data corrupt)
         const sisaBulanIni = parseFloat(data.sisa_tagihan_bulan_ini) || 0;
         const tunggakanLain = parseFloat(data.total_tunggakan_lain) || 0;
         const total = parseFloat(data.total_keseluruhan) || (sisaBulanIni + tunggakanLain);
-
-        // Hitung Opsi
-        const perHari = Math.round(total / hVal);
-        const perMinggu = Math.round(total / mVal);
-        const perBulan = Math.round(total / bVal);
 
         // Formatting Rupiah Sederhana
         const formatRp = (val) => 'Rp ' + Math.round(val).toLocaleString('id-ID');
 
         const periodeStr = `${bulanText} ${tahun}`;
         
-        // Template Pesan - Sangat Akurat
-        const message = `Halo Bapak/Ibu *${data.nama_tenant}*,\n\n` +
-                        `Saya mau mengirim invoice periode *${periodeStr}* untuk tanggal jatuh tempo adalah *${data.tanggal_jatuh_tempo}*.\n\n` +
-                        `*Opsi Pembayaran:* \n` +
-                        `- Per Hari: *${formatRp(perHari)}*\n` +
-                        `- Per Minggu: *${formatRp(perMinggu)}*\n` +
-                        `- Per Bulan: *${formatRp(perBulan)}*\n\n` +
-                        `*Informasi Tunggakan (Outstanding):* \n` +
-                        `- Tagihan periode ini: *${formatRp(sisaBulanIni)}*\n` +
-                        `- Tunggakan periode lainnya: *${formatRp(tunggakanLain)}*\n` +
-                        `- *Total Keseluruhan: ${formatRp(total)}*\n\n` +
-                        `Terima kasih.`;
+        // Template Pesan
+        let message = `Halo Bapak/Ibu *${data.nama_tenant}*,\n\n` +
+                      `Saya mau mengirim invoice periode *${periodeStr}* untuk tanggal jatuh tempo adalah *${data.tanggal_jatuh_tempo}*.\n\n` +
+                      `*Informasi Tagihan:* \n` +
+                      `- Tagihan periode ini: *${formatRp(sisaBulanIni)}*\n`;
+        if (tunggakanLain > 0) {
+            message += `- Tunggakan periode lainnya: *${formatRp(tunggakanLain)}*\n`;
+        }
+        message += `- *Total Keseluruhan: ${formatRp(total)}*\n\n` +
+                   `Terima kasih.`;
 
         // Update UI Card
         document.getElementById('waActiveName').innerText = data.nama_tenant;
@@ -487,8 +423,8 @@
         document.getElementById('waActiveTunggakanLain').innerText = formatRp(tunggakanLain);
         document.getElementById('waPreviewText').innerText = message;
         
-        // Link Lihat Invoice - Sertakan parameter simulasi agar PDF cocok dengan pesan WA
-        document.getElementById('waViewLink').href = `{{ url('admin/invoice') }}/${data.id}/print?jml_hari=${hVal}&jml_minggu=${mVal}&jml_bulan=${bVal}`;
+        // Link Lihat Invoice
+        document.getElementById('waViewLink').href = `{{ url('admin/invoice') }}/${data.id}/print`;
         
         // Link WhatsApp
         let noHp = data.no_whatsapp.replace(/[^0-9]/g, '');
@@ -536,21 +472,7 @@
         loadWaTenant(waCurrentIndex);
     }
 
-    let currentPdfUrl = '';
-    function openPdfModal(id, url) {
-        currentPdfUrl = url;
-        document.getElementById('pdfModal').classList.remove('hidden');
-    }
-    function closePdfModal() {
-        document.getElementById('pdfModal').classList.add('hidden');
-    }
-    function generatePdf() {
-        const h = document.getElementById('input_hari').value;
-        const m = document.getElementById('input_minggu').value;
-        const b = document.getElementById('input_bulan').value;
-        window.open(`${currentPdfUrl}?jml_hari=${h}&jml_minggu=${m}&jml_bulan=${b}`, '_blank');
-        closePdfModal();
-    }
+
 
     document.addEventListener('DOMContentLoaded', function() {
         const selAllDesk = document.getElementById('select_all_ids_desktop');
