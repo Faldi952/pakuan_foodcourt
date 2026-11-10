@@ -219,12 +219,25 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @php $grandTotal = 0; @endphp
+                        @php 
+                            $grandTotal = 0; 
+                            $itemsWithPhoto = $pengajuanProposal->items->filter(fn($i) => !empty($i->foto))->values();
+                        @endphp
                         @foreach($pengajuanProposal->items as $idx => $item)
                         @php $grandTotal += $item->total; @endphp
                         <tr>
                             <td style="text-align: center; border: 1px solid #000; padding: 5px;">{{ $idx + 1 }}</td>
-                            <td style="border: 1px solid #000; padding: 5px;">{{ $item->nama_barang }}</td>
+                            <td style="border: 1px solid #000; padding: 5px;">
+                                {{ $item->nama_barang }}
+                                @if($item->foto)
+                                    @php
+                                        $photoNum = $itemsWithPhoto->search(fn($p) => $p->id === $item->id) + 1;
+                                    @endphp
+                                    <span style="display: inline-flex; align-items: center; gap: 3px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 4px; padding: 1px 6px; font-size: 11px; font-family: sans-serif; cursor: pointer; margin-left: 6px;" onclick="previewImagePopup('{{ $item->foto }}')" title="Klik untuk lihat foto">
+                                        📷 Gbr {{ $photoNum }}
+                                    </span>
+                                @endif
+                            </td>
                             <td style="text-align: center; border: 1px solid #000; padding: 5px;">{{ $item->jumlah }}</td>
                             <td style="text-align: right; border: 1px solid #000; padding: 5px;">{{ number_format($item->harga_satuan, 0, ',', '.') }}</td>
                             <td style="text-align: right; border: 1px solid #000; padding: 5px;">{{ number_format($item->total, 0, ',', '.') }}</td>
@@ -245,11 +258,35 @@
             <span style="font-weight: bold;">Effective Periode: </span> <span style="border-bottom: 1px dotted #000; padding-bottom: 2px;">{{ $pengajuanProposal->effective_periode }}</span>
         </div>
 
+        @if($itemsWithPhoto->count() > 0)
+            <div style="margin-top: 25px; border-top: 1px dashed #000; padding-top: 15px;">
+                <div style="font-weight: bold; text-decoration: underline; margin-bottom: 12px; font-size: 13px; text-transform: uppercase;">
+                    Lampiran Foto Detail Barang (Disatukan):
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px;">
+                    @foreach($itemsWithPhoto as $pIdx => $pItem)
+                        <div style="border: 1px solid #ddd; padding: 8px; border-radius: 6px; text-align: center; background: #fafafa; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                            <div style="height: 150px; display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 4px; overflow: hidden; margin-bottom: 8px; border: 1px solid #eee; cursor: pointer;" onclick="previewImagePopup('{{ $pItem->foto }}')" title="Klik untuk lihat ukuran penuh">
+                                <img src="{{ $pItem->foto }}" style="max-height: 145px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                            </div>
+                            <div style="font-weight: bold; font-size: 12px; font-family: sans-serif; color: #111; line-height: 1.3;">
+                                Gbr {{ $pIdx + 1 }}: {{ $pItem->nama_barang }}
+                            </div>
+                            <div style="font-size: 11px; color: #555; font-family: sans-serif; margin-top: 3px;">
+                                Qty: {{ $pItem->jumlah }} unit @if($pItem->keterangan) | {{ $pItem->keterangan }} @endif
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        @endif
+
         @if($pengajuanProposal->photo_attachment)
-            <div style="margin-top: 25px; border-top: 1px solid #000; padding-top: 15px;">
-                <div style="font-weight: bold; text-decoration: underline; margin-bottom: 10px;">LAMPIRAN FOTO (KERUSAKAN / BARANG):</div>
+            <div style="margin-top: 25px; border-top: 1px dashed #000; padding-top: 15px;">
+                <div style="font-weight: bold; text-decoration: underline; margin-bottom: 10px; font-size: 13px; text-transform: uppercase;">LAMPIRAN FOTO UMUM / KERUSAKAN:</div>
                 <div style="text-align: center;">
-                    <img src="{{ $pengajuanProposal->photo_attachment }}" style="max-width: 100%; max-height: 400px; object-fit: contain; border: 1px solid #ddd; border-radius: 4px; padding: 5px; background: #fafafa; display: inline-block;">
+                    <img src="{{ $pengajuanProposal->photo_attachment }}" style="max-width: 100%; max-height: 400px; object-fit: contain; border: 1px solid #ddd; border-radius: 4px; padding: 5px; background: #fafafa; display: inline-block; cursor: pointer;" onclick="previewImagePopup(this.src)" title="Klik untuk perbesar">
                 </div>
             </div>
         @endif
@@ -450,6 +487,21 @@
     function addNewReviewerSignature() {
         openSignatureModalFor(`rev_${revSigIdx}`, `Reviewer Tambahan ${revSigIdx + 1}`);
         revSigIdx++;
+    }
+
+    // Modal / Popup Preview Gambar
+    function previewImagePopup(src) {
+        if (!src) return;
+        const modal = document.createElement('div');
+        modal.style.cssText = 'position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); z-index:99999; display:flex; align-items:center; justify-content:center; padding:20px; box-sizing:border-box; cursor:zoom-out;';
+        modal.onclick = function() { modal.remove(); };
+
+        const img = document.createElement('img');
+        img.src = src;
+        img.style.cssText = 'max-width:90%; max-height:90%; object-fit:contain; border-radius:8px; box-shadow:0 10px 40px rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.2); background:#fff; padding:4px;';
+        
+        modal.appendChild(img);
+        document.body.appendChild(modal);
     }
 </script>
 @endsection

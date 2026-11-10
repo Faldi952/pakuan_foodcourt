@@ -203,6 +203,7 @@
                             <th style="width: 100px;">Jumlah</th>
                             <th style="width: 150px;">Harga Satuan</th>
                             <th>Keterangan</th>
+                            <th style="width: 120px; text-align: center;">Foto (Opsional)</th>
                             <th style="width: 50px;">Aksi</th>
                         </tr>
                     </thead>
@@ -213,6 +214,20 @@
                             <td data-label="Jumlah"><input type="number" name="items[0][jumlah]" class="input-3d" required></td>
                             <td data-label="Harga Satuan"><input type="number" name="items[0][harga_satuan]" class="input-3d" step="0.01" required></td>
                             <td data-label="Keterangan"><input type="text" name="items[0][keterangan]" class="input-3d"></td>
+                            <td data-label="Foto (Opsional)" style="text-align: center; vertical-align: middle;">
+                                <div class="item-photo-wrapper" style="display: flex; align-items: center; justify-content: center; min-height: 42px;">
+                                    <input type="file" accept="image/*" class="item-file-input" style="display: none;" onchange="handleItemPhoto(this)">
+                                    <input type="hidden" name="items[0][foto]" class="item-foto-value" value="">
+                                    <button type="button" class="photo-placeholder btn-secondary" onclick="triggerItemPhoto(this)" style="padding: 4px 8px; font-size: 0.75rem; display: flex; align-items: center; gap: 4px;">
+                                        <svg style="width: 14px; height: 14px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                        <span>+ Foto</span>
+                                    </button>
+                                    <div class="photo-preview-wrap" style="display: none; position: relative; align-items: center;">
+                                        <img src="" class="photo-thumb" style="width: 44px; height: 44px; object-fit: cover; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;" onclick="previewImagePopup(this.src)" title="Klik untuk lihat besar">
+                                        <button type="button" onclick="removeItemPhoto(this)" title="Hapus Foto" style="position: absolute; top: -6px; right: -6px; background: #ef4444; color: white; border: none; border-radius: 50%; width: 18px; height: 18px; font-size: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; line-height: 1;">&times;</button>
+                                    </div>
+                                </div>
+                            </td>
                             <td class="action-cell" data-label="Aksi"><button type="button" class="icon-btn icon-btn-red" onclick="removeRow(this)"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button></td>
                         </tr>
                     </tbody>
@@ -447,6 +462,20 @@
             <td data-label="Jumlah"><input type="number" name="items[${rowIdx}][jumlah]" class="input-3d" required></td>
             <td data-label="Harga Satuan"><input type="number" name="items[${rowIdx}][harga_satuan]" class="input-3d" step="0.01" required></td>
             <td data-label="Keterangan"><input type="text" name="items[${rowIdx}][keterangan]" class="input-3d"></td>
+            <td data-label="Foto (Opsional)" style="text-align: center; vertical-align: middle;">
+                <div class="item-photo-wrapper" style="display: flex; align-items: center; justify-content: center; min-height: 42px;">
+                    <input type="file" accept="image/*" class="item-file-input" style="display: none;" onchange="handleItemPhoto(this)">
+                    <input type="hidden" name="items[${rowIdx}][foto]" class="item-foto-value" value="">
+                    <button type="button" class="photo-placeholder btn-secondary" onclick="triggerItemPhoto(this)" style="padding: 4px 8px; font-size: 0.75rem; display: flex; align-items: center; gap: 4px;">
+                        <svg style="width: 14px; height: 14px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span>+ Foto</span>
+                    </button>
+                    <div class="photo-preview-wrap" style="display: none; position: relative; align-items: center;">
+                        <img src="" class="photo-thumb" style="width: 44px; height: 44px; object-fit: cover; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;" onclick="previewImagePopup(this.src)" title="Klik untuk lihat besar">
+                        <button type="button" onclick="removeItemPhoto(this)" title="Hapus Foto" style="position: absolute; top: -6px; right: -6px; background: #ef4444; color: white; border: none; border-radius: 50%; width: 18px; height: 18px; font-size: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; line-height: 1;">&times;</button>
+                    </div>
+                </div>
+            </td>
             <td class="action-cell" data-label="Aksi"><button type="button" class="icon-btn icon-btn-red" onclick="removeRow(this)"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button></td>
         `;
         tbody.appendChild(tr);
@@ -472,6 +501,63 @@
             });
         });
         rowIdx = rows.length;
+    }
+
+    // Penanganan Foto Barang Per-Item
+    function triggerItemPhoto(button) {
+        const wrapper = button.closest('.item-photo-wrapper');
+        const fileInput = wrapper.querySelector('.item-file-input');
+        fileInput.click();
+    }
+
+    function handleItemPhoto(input) {
+        const file = input.files[0];
+        if (!file) return;
+
+        const wrapper = input.closest('.item-photo-wrapper');
+        const valueInput = wrapper.querySelector('.item-foto-value');
+        const placeholder = wrapper.querySelector('.photo-placeholder');
+        const previewWrap = wrapper.querySelector('.photo-preview-wrap');
+        const thumb = wrapper.querySelector('.photo-thumb');
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            valueInput.value = e.target.result;
+            thumb.src = e.target.result;
+            placeholder.style.display = 'none';
+            previewWrap.style.display = 'flex';
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function removeItemPhoto(button) {
+        const wrapper = button.closest('.item-photo-wrapper');
+        const fileInput = wrapper.querySelector('.item-file-input');
+        const valueInput = wrapper.querySelector('.item-foto-value');
+        const placeholder = wrapper.querySelector('.photo-placeholder');
+        const previewWrap = wrapper.querySelector('.photo-preview-wrap');
+        const thumb = wrapper.querySelector('.photo-thumb');
+
+        fileInput.value = '';
+        valueInput.value = '';
+        thumb.src = '';
+        previewWrap.style.display = 'none';
+        placeholder.style.display = 'flex';
+    }
+
+    // Modal / Popup Preview Gambar
+    function previewImagePopup(src) {
+        if (!src) return;
+        const modal = document.createElement('div');
+        modal.style.cssText = 'position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); z-index:99999; display:flex; align-items:center; justify-content:center; padding:20px; box-sizing:border-box; cursor:zoom-out;';
+        modal.onclick = function() { modal.remove(); };
+
+        const img = document.createElement('img');
+        img.src = src;
+        img.style.cssText = 'max-width:90%; max-height:90%; object-fit:contain; border-radius:8px; box-shadow:0 10px 40px rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.2);';
+        
+        modal.appendChild(img);
+        document.body.appendChild(modal);
     }
 
     // Penanganan Lampiran Foto

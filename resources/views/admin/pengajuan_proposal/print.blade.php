@@ -134,12 +134,23 @@
                 </tr>
             </thead>
             <tbody>
-                @php $grandTotal = 0; @endphp
+                @php 
+                    $grandTotal = 0; 
+                    $itemsWithPhoto = $pengajuanProposal->items->filter(fn($i) => !empty($i->foto))->values();
+                @endphp
                 @foreach($pengajuanProposal->items as $idx => $item)
                 @php $grandTotal += $item->total; @endphp
                 <tr>
                     <td class="text-center">{{ $idx + 1 }}</td>
-                    <td>{{ $item->nama_barang }}</td>
+                    <td>
+                        {{ $item->nama_barang }}
+                        @if($item->foto)
+                            @php
+                                $photoNum = $itemsWithPhoto->search(fn($p) => $p->id === $item->id) + 1;
+                            @endphp
+                            <span style="font-size: 11px; font-style: italic; color: #444; font-weight: normal; white-space: nowrap;"> [Lampiran Gbr {{ $photoNum }}]</span>
+                        @endif
+                    </td>
                     <td class="text-center">{{ $item->jumlah }}</td>
                     <td class="text-right">{{ number_format($item->harga_satuan, 0, ',', '.') }}</td>
                     <td class="text-right">{{ number_format($item->total, 0, ',', '.') }}</td>
@@ -159,11 +170,35 @@
         <span class="fw-bold">Effective Periode: </span> {{ $pengajuanProposal->effective_periode }}
     </div>
 
+    @if($itemsWithPhoto->count() > 0)
+        <div style="margin-top: 20px; border-top: 1px dashed #000; padding-top: 12px; page-break-inside: avoid;">
+            <div class="fw-bold" style="text-decoration: underline; margin-bottom: 10px; font-size: 13px; text-transform: uppercase;">
+                Lampiran Foto Detail Barang (Disatukan):
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                @foreach($itemsWithPhoto as $pIdx => $pItem)
+                    <div style="border: 1px solid #888; padding: 6px; border-radius: 4px; text-align: center; background: #fff; page-break-inside: avoid;">
+                        <div style="height: 140px; display: flex; align-items: center; justify-content: center; background: #fbfbfb; border-radius: 3px; overflow: hidden; margin-bottom: 6px; border: 1px solid #eee;">
+                            <img src="{{ $pItem->foto }}" style="max-height: 135px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;">
+                        </div>
+                        <div style="font-weight: bold; font-size: 11px; line-height: 1.2;">
+                            Gbr {{ $pIdx + 1 }}: {{ $pItem->nama_barang }}
+                        </div>
+                        <div style="font-size: 10px; color: #444; margin-top: 2px;">
+                            Qty: {{ $pItem->jumlah }} unit @if($pItem->keterangan) | {{ $pItem->keterangan }} @endif
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    @endif
+
     @if($pengajuanProposal->photo_attachment)
-        <div style="margin-top: 25px; border-top: 1px solid #000; padding-top: 15px; page-break-inside: avoid;">
-            <div class="fw-bold" style="text-decoration: underline; margin-bottom: 10px;">LAMPIRAN FOTO (KERUSAKAN / BARANG):</div>
+        <div style="margin-top: 20px; border-top: 1px dashed #000; padding-top: 12px; page-break-inside: avoid;">
+            <div class="fw-bold" style="text-decoration: underline; margin-bottom: 10px; font-size: 13px; text-transform: uppercase;">LAMPIRAN FOTO UMUM / KERUSAKAN:</div>
             <div style="text-align: center;">
-                <img src="{{ $pengajuanProposal->photo_attachment }}" style="max-width: 100%; max-height: 350px; object-fit: contain; border: 1px solid #000; padding: 3px; display: inline-block;">
+                <img src="{{ $pengajuanProposal->photo_attachment }}" style="max-width: 100%; max-height: 250px; object-fit: contain; border: 1px solid #000; padding: 3px; display: inline-block;">
             </div>
         </div>
     @endif

@@ -29,6 +29,8 @@ class PengajuanProposalController extends Controller
             'items.*.nama_barang' => 'required|string',
             'items.*.jumlah' => 'required|numeric',
             'items.*.harga_satuan' => 'required|numeric',
+            'items.*.keterangan' => 'nullable|string',
+            'items.*.foto' => 'nullable|string',
         ]);
 
         $proposal = PengajuanProposal::create($request->except('items'));
@@ -36,7 +38,14 @@ class PengajuanProposalController extends Controller
         if ($request->has('items')) {
             foreach ($request->items as $item) {
                 $item['total'] = $item['jumlah'] * $item['harga_satuan'];
-                $proposal->items()->create($item);
+                $proposal->items()->create([
+                    'nama_barang' => $item['nama_barang'],
+                    'jumlah' => $item['jumlah'],
+                    'harga_satuan' => $item['harga_satuan'],
+                    'total' => $item['total'],
+                    'keterangan' => $item['keterangan'] ?? null,
+                    'foto' => $item['foto'] ?? null,
+                ]);
             }
         }
 
@@ -65,6 +74,8 @@ class PengajuanProposalController extends Controller
             'items.*.nama_barang' => 'required|string',
             'items.*.jumlah' => 'required|numeric',
             'items.*.harga_satuan' => 'required|numeric',
+            'items.*.keterangan' => 'nullable|string',
+            'items.*.foto' => 'nullable|string',
         ]);
 
         $data = $request->except('items');
@@ -78,7 +89,14 @@ class PengajuanProposalController extends Controller
         if ($request->has('items')) {
             foreach ($request->items as $item) {
                 $item['total'] = $item['jumlah'] * $item['harga_satuan'];
-                $pengajuanProposal->items()->create($item);
+                $pengajuanProposal->items()->create([
+                    'nama_barang' => $item['nama_barang'],
+                    'jumlah' => $item['jumlah'],
+                    'harga_satuan' => $item['harga_satuan'],
+                    'total' => $item['total'],
+                    'keterangan' => $item['keterangan'] ?? null,
+                    'foto' => $item['foto'] ?? null,
+                ]);
             }
         }
 
