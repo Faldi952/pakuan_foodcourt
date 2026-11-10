@@ -221,7 +221,7 @@
                     <tbody>
                         @php 
                             $grandTotal = 0; 
-                            $itemsWithPhoto = $pengajuanProposal->items->filter(fn($i) => !empty($i->foto))->values();
+                            $itemsWithEvidence = $pengajuanProposal->items->filter(fn($i) => !empty($i->foto_rusak) || !empty($i->foto_beli) || !empty($i->foto))->values();
                         @endphp
                         @foreach($pengajuanProposal->items as $idx => $item)
                         @php $grandTotal += $item->total; @endphp
@@ -229,14 +229,19 @@
                             <td style="text-align: center; border: 1px solid #000; padding: 5px;">{{ $idx + 1 }}</td>
                             <td style="border: 1px solid #000; padding: 5px;">
                                 {{ $item->nama_barang }}
-                                @if($item->foto)
-                                    @php
-                                        $photoNum = $itemsWithPhoto->search(fn($p) => $p->id === $item->id) + 1;
-                                    @endphp
-                                    <span style="display: inline-flex; align-items: center; gap: 3px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 4px; padding: 1px 6px; font-size: 11px; font-family: sans-serif; cursor: pointer; margin-left: 6px;" onclick="previewImagePopup('{{ $item->foto }}')" title="Klik untuk lihat foto">
-                                        📷 Gbr {{ $photoNum }}
-                                    </span>
-                                @endif
+                                <div style="display: inline-flex; gap: 4px; margin-left: 6px; vertical-align: middle;">
+                                    @if($item->foto_rusak)
+                                        <span style="display: inline-flex; align-items: center; gap: 2px; background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; border-radius: 4px; padding: 1px 5px; font-size: 10px; font-family: sans-serif; cursor: pointer;" onclick="previewImagePopup('{{ $item->foto_rusak }}')" title="Lihat Foto Kerusakan">
+                                            ⚠️ Rusak
+                                        </span>
+                                    @endif
+                                    @php $fotoBeli = $item->foto_beli ?? $item->foto; @endphp
+                                    @if($fotoBeli)
+                                        <span style="display: inline-flex; align-items: center; gap: 2px; background: #dcfce7; color: #15803d; border: 1px solid #86efac; border-radius: 4px; padding: 1px 5px; font-size: 10px; font-family: sans-serif; cursor: pointer;" onclick="previewImagePopup('{{ $fotoBeli }}')" title="Lihat Foto Target Beli">
+                                            🛒 Beli
+                                        </span>
+                                    @endif
+                                </div>
                             </td>
                             <td style="text-align: center; border: 1px solid #000; padding: 5px;">{{ $item->jumlah }}</td>
                             <td style="text-align: right; border: 1px solid #000; padding: 5px;">{{ number_format($item->harga_satuan, 0, ',', '.') }}</td>
@@ -254,39 +259,71 @@
             </div>
         </div>
 
-        <div style="margin-top: 30px; margin-bottom: 20px;">
+        <div style="margin-top: 25px; margin-bottom: 20px;">
             <span style="font-weight: bold;">Effective Periode: </span> <span style="border-bottom: 1px dotted #000; padding-bottom: 2px;">{{ $pengajuanProposal->effective_periode }}</span>
         </div>
 
-        @if($itemsWithPhoto->count() > 0)
-            <div style="margin-top: 25px; border-top: 1px dashed #000; padding-top: 15px;">
-                <div style="font-weight: bold; text-decoration: underline; margin-bottom: 12px; font-size: 13px; text-transform: uppercase;">
-                    Lampiran Foto Detail Barang (Disatukan):
+        @if($itemsWithEvidence->count() > 0)
+            <div style="margin-top: 20px; border-top: 1px dashed #000; padding-top: 12px;">
+                <div style="font-weight: bold; text-decoration: underline; margin-bottom: 10px; font-size: 12px; text-transform: uppercase;">
+                    Lampiran Foto Bukti (Kondisi Rusak vs Rencana Beli):
                 </div>
                 
-                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px;">
-                    @foreach($itemsWithPhoto as $pIdx => $pItem)
-                        <div style="border: 1px solid #ddd; padding: 8px; border-radius: 6px; text-align: center; background: #fafafa; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-                            <div style="height: 150px; display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 4px; overflow: hidden; margin-bottom: 8px; border: 1px solid #eee; cursor: pointer;" onclick="previewImagePopup('{{ $pItem->foto }}')" title="Klik untuk lihat ukuran penuh">
-                                <img src="{{ $pItem->foto }}" style="max-height: 145px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-                            </div>
-                            <div style="font-weight: bold; font-size: 12px; font-family: sans-serif; color: #111; line-height: 1.3;">
-                                Gbr {{ $pIdx + 1 }}: {{ $pItem->nama_barang }}
-                            </div>
-                            <div style="font-size: 11px; color: #555; font-family: sans-serif; margin-top: 3px;">
-                                Qty: {{ $pItem->jumlah }} unit @if($pItem->keterangan) | {{ $pItem->keterangan }} @endif
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
+                <table style="width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 15px;">
+                    <thead>
+                        <tr style="background: #f8fafc;">
+                            <th style="width: 5%; text-align: center; border: 1px solid #000; padding: 5px;">No</th>
+                            <th style="width: 31%; border: 1px solid #000; padding: 5px;">Barang & Spesifikasi</th>
+                            <th style="width: 32%; text-align: center; border: 1px solid #000; padding: 5px; color: #dc2626;">Foto Kondisi Rusak</th>
+                            <th style="width: 32%; text-align: center; border: 1px solid #000; padding: 5px; color: #16a34a;">Foto Rencana Beli Baru</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($itemsWithEvidence as $pIdx => $pItem)
+                            <tr>
+                                <td style="text-align: center; border: 1px solid #000; padding: 6px; vertical-align: middle;">{{ $pIdx + 1 }}</td>
+                                <td style="border: 1px solid #000; padding: 6px; vertical-align: top;">
+                                    <div style="font-weight: bold;">{{ $pItem->nama_barang }}</div>
+                                    <div style="font-size: 11px; color: #555;">Qty: {{ $pItem->jumlah }} unit</div>
+                                    @if($pItem->keterangan)
+                                        <div style="font-size: 11px; color: #444; margin-top: 3px;">Ket: {{ $pItem->keterangan }}</div>
+                                    @endif
+                                </td>
+                                <!-- Foto Rusak -->
+                                <td style="text-align: center; border: 1px solid #000; padding: 6px; vertical-align: middle; background: #fffcfc;">
+                                    @if($pItem->foto_rusak)
+                                        <div style="height: 100px; display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="previewImagePopup('{{ $pItem->foto_rusak }}')" title="Klik untuk perbesar">
+                                            <img src="{{ $pItem->foto_rusak }}" style="max-height: 95px; max-width: 100%; object-fit: contain; border-radius: 4px; border: 1px solid #fca5a5; padding: 2px;">
+                                        </div>
+                                        <div style="font-size: 10px; color: #dc2626; font-weight: bold; margin-top: 3px;">Kondisi Rusak</div>
+                                    @else
+                                        <span style="color: #a1a1aa; font-size: 11px;">- Tidak Ada -</span>
+                                    @endif
+                                </td>
+                                <!-- Foto Beli -->
+                                <td style="text-align: center; border: 1px solid #000; padding: 6px; vertical-align: middle; background: #fcfdfc;">
+                                    @php $fotoBeli = $pItem->foto_beli ?? $pItem->foto; @endphp
+                                    @if($fotoBeli)
+                                        <div style="height: 100px; display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="previewImagePopup('{{ $fotoBeli }}')" title="Klik untuk perbesar">
+                                            <img src="{{ $fotoBeli }}" style="max-height: 95px; max-width: 100%; object-fit: contain; border-radius: 4px; border: 1px solid #86efac; padding: 2px;">
+                                        </div>
+                                        <div style="font-size: 10px; color: #16a34a; font-weight: bold; margin-top: 3px;">Target Rencana Beli</div>
+                                    @else
+                                        <span style="color: #a1a1aa; font-size: 11px;">- Tidak Ada -</span>
+                                    @endif
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
             </div>
         @endif
 
         @if($pengajuanProposal->photo_attachment)
-            <div style="margin-top: 25px; border-top: 1px dashed #000; padding-top: 15px;">
-                <div style="font-weight: bold; text-decoration: underline; margin-bottom: 10px; font-size: 13px; text-transform: uppercase;">LAMPIRAN FOTO UMUM / KERUSAKAN:</div>
+            <div style="margin-top: 20px; border-top: 1px dashed #000; padding-top: 10px;">
+                <div style="font-weight: bold; text-decoration: underline; margin-bottom: 8px; font-size: 12px; text-transform: uppercase;">LAMPIRAN DOKUMEN / FOTO UMUM:</div>
                 <div style="text-align: center;">
-                    <img src="{{ $pengajuanProposal->photo_attachment }}" style="max-width: 100%; max-height: 400px; object-fit: contain; border: 1px solid #ddd; border-radius: 4px; padding: 5px; background: #fafafa; display: inline-block; cursor: pointer;" onclick="previewImagePopup(this.src)" title="Klik untuk perbesar">
+                    <img src="{{ $pengajuanProposal->photo_attachment }}" style="max-width: 100%; max-height: 250px; object-fit: contain; border: 1px solid #ddd; border-radius: 4px; padding: 4px; background: #fafafa; display: inline-block; cursor: pointer;" onclick="previewImagePopup(this.src)" title="Klik untuk perbesar">
                 </div>
             </div>
         @endif

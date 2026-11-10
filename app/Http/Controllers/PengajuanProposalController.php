@@ -31,6 +31,8 @@ class PengajuanProposalController extends Controller
             'items.*.harga_satuan' => 'required|numeric',
             'items.*.keterangan' => 'nullable|string',
             'items.*.foto' => 'nullable|string',
+            'items.*.foto_rusak' => 'nullable|string',
+            'items.*.foto_beli' => 'nullable|string',
         ]);
 
         $proposal = PengajuanProposal::create($request->except('items'));
@@ -45,6 +47,8 @@ class PengajuanProposalController extends Controller
                     'total' => $item['total'],
                     'keterangan' => $item['keterangan'] ?? null,
                     'foto' => $item['foto'] ?? null,
+                    'foto_rusak' => $item['foto_rusak'] ?? null,
+                    'foto_beli' => $item['foto_beli'] ?? null,
                 ]);
             }
         }
@@ -76,6 +80,8 @@ class PengajuanProposalController extends Controller
             'items.*.harga_satuan' => 'required|numeric',
             'items.*.keterangan' => 'nullable|string',
             'items.*.foto' => 'nullable|string',
+            'items.*.foto_rusak' => 'nullable|string',
+            'items.*.foto_beli' => 'nullable|string',
         ]);
 
         $data = $request->except('items');
@@ -96,6 +102,8 @@ class PengajuanProposalController extends Controller
                     'total' => $item['total'],
                     'keterangan' => $item['keterangan'] ?? null,
                     'foto' => $item['foto'] ?? null,
+                    'foto_rusak' => $item['foto_rusak'] ?? null,
+                    'foto_beli' => $item['foto_beli'] ?? null,
                 ]);
             }
         }

@@ -220,7 +220,7 @@
                             <th style="width: 100px;">Jumlah</th>
                             <th style="width: 150px;">Harga Satuan</th>
                             <th>Keterangan</th>
-                            <th style="width: 120px; text-align: center;">Foto (Opsional)</th>
+                            <th style="width: 170px; text-align: center;">Foto Bukti (Opsional)</th>
                             <th style="width: 50px;">Aksi</th>
                         </tr>
                     </thead>
@@ -232,19 +232,34 @@
                             <td data-label="Jumlah"><input type="number" name="items[{{ $idx }}][jumlah]" class="input-3d" value="{{ $item->jumlah }}" required></td>
                             <td data-label="Harga Satuan"><input type="number" name="items[{{ $idx }}][harga_satuan]" class="input-3d" step="0.01" value="{{ $item->harga_satuan }}" required></td>
                             <td data-label="Keterangan"><input type="text" name="items[{{ $idx }}][keterangan]" class="input-3d" value="{{ $item->keterangan }}"></td>
-                            <td data-label="Foto (Opsional)" style="text-align: center; vertical-align: middle;">
-                                <div class="item-photo-wrapper" style="display: flex; align-items: center; justify-content: center; min-height: 42px;">
-                                    <input type="file" accept="image/*" class="item-file-input" style="display: none;" onchange="handleItemPhoto(this)">
-                                    <input type="hidden" name="items[{{ $idx }}][foto]" class="item-foto-value" value="{{ $item->foto }}">
-                                    
-                                    <button type="button" class="photo-placeholder btn-secondary" onclick="triggerItemPhoto(this)" style="padding: 4px 8px; font-size: 0.75rem; display: {{ $item->foto ? 'none' : 'flex' }}; align-items: center; gap: 4px;">
-                                        <svg style="width: 14px; height: 14px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                                        <span>+ Foto</span>
-                                    </button>
+                            <td data-label="Foto Bukti (Opsional)" style="text-align: center; vertical-align: middle;">
+                                <div style="display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap;">
+                                    <!-- Slot Foto Rusak -->
+                                    <div class="item-photo-slot" data-type="rusak" style="position: relative; text-align: center;">
+                                        <input type="file" accept="image/*" class="slot-file-input" style="display: none;" onchange="handleSlotPhoto(this)">
+                                        <input type="hidden" name="items[{{ $idx }}][foto_rusak]" class="slot-value-input" value="{{ $item->foto_rusak }}">
+                                        <button type="button" class="slot-btn btn-secondary" onclick="triggerSlotPhoto(this)" style="padding: 3px 6px; font-size: 0.7rem; border-color: rgba(239,68,68,0.5); color: #f87171; display: {{ $item->foto_rusak ? 'none' : 'flex' }}; align-items: center; gap: 3px;" title="Upload foto barang yang rusak">
+                                            <span>+ Rusak</span>
+                                        </button>
+                                        <div class="slot-preview" style="display: {{ $item->foto_rusak ? 'block' : 'none' }}; position: relative;">
+                                            <img src="{{ $item->foto_rusak }}" class="slot-thumb" style="width: 38px; height: 38px; object-fit: cover; border-radius: 4px; border: 2px solid #ef4444; cursor: pointer;" onclick="previewImagePopup(this.src)" title="Foto Rusak (Klik untuk perbesar)">
+                                            <span style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(239,68,68,0.85); color: #fff; font-size: 8px; font-weight: bold; line-height: 10px;">RUSAK</span>
+                                            <button type="button" onclick="removeSlotPhoto(this)" title="Hapus Foto Rusak" style="position: absolute; top: -5px; right: -5px; background: #ef4444; color: white; border: none; border-radius: 50%; width: 15px; height: 15px; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0;">&times;</button>
+                                        </div>
+                                    </div>
 
-                                    <div class="photo-preview-wrap" style="display: {{ $item->foto ? 'flex' : 'none' }}; position: relative; align-items: center;">
-                                        <img src="{{ $item->foto }}" class="photo-thumb" style="width: 44px; height: 44px; object-fit: cover; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;" onclick="previewImagePopup(this.src)" title="Klik untuk lihat besar">
-                                        <button type="button" onclick="removeItemPhoto(this)" title="Hapus Foto" style="position: absolute; top: -6px; right: -6px; background: #ef4444; color: white; border: none; border-radius: 50%; width: 18px; height: 18px; font-size: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; line-height: 1;">&times;</button>
+                                    <!-- Slot Foto Rencana Beli -->
+                                    <div class="item-photo-slot" data-type="beli" style="position: relative; text-align: center;">
+                                        <input type="file" accept="image/*" class="slot-file-input" style="display: none;" onchange="handleSlotPhoto(this)">
+                                        <input type="hidden" name="items[{{ $idx }}][foto_beli]" class="slot-value-input" value="{{ $item->foto_beli }}">
+                                        <button type="button" class="slot-btn btn-secondary" onclick="triggerSlotPhoto(this)" style="padding: 3px 6px; font-size: 0.7rem; border-color: rgba(34,197,94,0.5); color: #4ade80; display: {{ $item->foto_beli ? 'none' : 'flex' }}; align-items: center; gap: 3px;" title="Upload referensi barang baru yang akan dibeli">
+                                            <span>+ Beli</span>
+                                        </button>
+                                        <div class="slot-preview" style="display: {{ $item->foto_beli ? 'block' : 'none' }}; position: relative;">
+                                            <img src="{{ $item->foto_beli }}" class="slot-thumb" style="width: 38px; height: 38px; object-fit: cover; border-radius: 4px; border: 2px solid #22c55e; cursor: pointer;" onclick="previewImagePopup(this.src)" title="Foto Rencana Beli (Klik untuk perbesar)">
+                                            <span style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(34,197,94,0.85); color: #fff; font-size: 8px; font-weight: bold; line-height: 10px;">BELI</span>
+                                            <button type="button" onclick="removeSlotPhoto(this)" title="Hapus Foto Beli" style="position: absolute; top: -5px; right: -5px; background: #ef4444; color: white; border: none; border-radius: 50%; width: 15px; height: 15px; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0;">&times;</button>
+                                        </div>
                                     </div>
                                 </div>
                             </td>
@@ -482,17 +497,34 @@
             <td data-label="Jumlah"><input type="number" name="items[${rowIdx}][jumlah]" class="input-3d" required></td>
             <td data-label="Harga Satuan"><input type="number" name="items[${rowIdx}][harga_satuan]" class="input-3d" step="0.01" required></td>
             <td data-label="Keterangan"><input type="text" name="items[${rowIdx}][keterangan]" class="input-3d"></td>
-            <td data-label="Foto (Opsional)" style="text-align: center; vertical-align: middle;">
-                <div class="item-photo-wrapper" style="display: flex; align-items: center; justify-content: center; min-height: 42px;">
-                    <input type="file" accept="image/*" class="item-file-input" style="display: none;" onchange="handleItemPhoto(this)">
-                    <input type="hidden" name="items[${rowIdx}][foto]" class="item-foto-value" value="">
-                    <button type="button" class="photo-placeholder btn-secondary" onclick="triggerItemPhoto(this)" style="padding: 4px 8px; font-size: 0.75rem; display: flex; align-items: center; gap: 4px;">
-                        <svg style="width: 14px; height: 14px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        <span>+ Foto</span>
-                    </button>
-                    <div class="photo-preview-wrap" style="display: none; position: relative; align-items: center;">
-                        <img src="" class="photo-thumb" style="width: 44px; height: 44px; object-fit: cover; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;" onclick="previewImagePopup(this.src)" title="Klik untuk lihat besar">
-                        <button type="button" onclick="removeItemPhoto(this)" title="Hapus Foto" style="position: absolute; top: -6px; right: -6px; background: #ef4444; color: white; border: none; border-radius: 50%; width: 18px; height: 18px; font-size: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; line-height: 1;">&times;</button>
+            <td data-label="Foto Bukti (Opsional)" style="text-align: center; vertical-align: middle;">
+                <div style="display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap;">
+                    <!-- Slot Foto Rusak -->
+                    <div class="item-photo-slot" data-type="rusak" style="position: relative; text-align: center;">
+                        <input type="file" accept="image/*" class="slot-file-input" style="display: none;" onchange="handleSlotPhoto(this)">
+                        <input type="hidden" name="items[${rowIdx}][foto_rusak]" class="slot-value-input" value="">
+                        <button type="button" class="slot-btn btn-secondary" onclick="triggerSlotPhoto(this)" style="padding: 3px 6px; font-size: 0.7rem; border-color: rgba(239,68,68,0.5); color: #f87171; display: flex; align-items: center; gap: 3px;" title="Upload foto barang yang rusak">
+                            <span>+ Rusak</span>
+                        </button>
+                        <div class="slot-preview" style="display: none; position: relative;">
+                            <img src="" class="slot-thumb" style="width: 38px; height: 38px; object-fit: cover; border-radius: 4px; border: 2px solid #ef4444; cursor: pointer;" onclick="previewImagePopup(this.src)" title="Foto Rusak (Klik untuk perbesar)">
+                            <span style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(239,68,68,0.85); color: #fff; font-size: 8px; font-weight: bold; line-height: 10px;">RUSAK</span>
+                            <button type="button" onclick="removeSlotPhoto(this)" title="Hapus Foto Rusak" style="position: absolute; top: -5px; right: -5px; background: #ef4444; color: white; border: none; border-radius: 50%; width: 15px; height: 15px; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0;">&times;</button>
+                        </div>
+                    </div>
+
+                    <!-- Slot Foto Rencana Beli -->
+                    <div class="item-photo-slot" data-type="beli" style="position: relative; text-align: center;">
+                        <input type="file" accept="image/*" class="slot-file-input" style="display: none;" onchange="handleSlotPhoto(this)">
+                        <input type="hidden" name="items[${rowIdx}][foto_beli]" class="slot-value-input" value="">
+                        <button type="button" class="slot-btn btn-secondary" onclick="triggerSlotPhoto(this)" style="padding: 3px 6px; font-size: 0.7rem; border-color: rgba(34,197,94,0.5); color: #4ade80; display: flex; align-items: center; gap: 3px;" title="Upload referensi barang baru yang akan dibeli">
+                            <span>+ Beli</span>
+                        </button>
+                        <div class="slot-preview" style="display: none; position: relative;">
+                            <img src="" class="slot-thumb" style="width: 38px; height: 38px; object-fit: cover; border-radius: 4px; border: 2px solid #22c55e; cursor: pointer;" onclick="previewImagePopup(this.src)" title="Foto Rencana Beli (Klik untuk perbesar)">
+                            <span style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(34,197,94,0.85); color: #fff; font-size: 8px; font-weight: bold; line-height: 10px;">BELI</span>
+                            <button type="button" onclick="removeSlotPhoto(this)" title="Hapus Foto Beli" style="position: absolute; top: -5px; right: -5px; background: #ef4444; color: white; border: none; border-radius: 50%; width: 15px; height: 15px; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0;">&times;</button>
+                        </div>
                     </div>
                 </div>
             </td>
@@ -523,46 +555,46 @@
         rowIdx = rows.length;
     }
 
-    // Penanganan Foto Barang Per-Item
-    function triggerItemPhoto(button) {
-        const wrapper = button.closest('.item-photo-wrapper');
-        const fileInput = wrapper.querySelector('.item-file-input');
+    // Penanganan Foto Barang Slot (Rusak & Beli)
+    function triggerSlotPhoto(button) {
+        const slot = button.closest('.item-photo-slot');
+        const fileInput = slot.querySelector('.slot-file-input');
         fileInput.click();
     }
 
-    function handleItemPhoto(input) {
+    function handleSlotPhoto(input) {
         const file = input.files[0];
         if (!file) return;
 
-        const wrapper = input.closest('.item-photo-wrapper');
-        const valueInput = wrapper.querySelector('.item-foto-value');
-        const placeholder = wrapper.querySelector('.photo-placeholder');
-        const previewWrap = wrapper.querySelector('.photo-preview-wrap');
-        const thumb = wrapper.querySelector('.photo-thumb');
+        const slot = input.closest('.item-photo-slot');
+        const valueInput = slot.querySelector('.slot-value-input');
+        const btn = slot.querySelector('.slot-btn');
+        const preview = slot.querySelector('.slot-preview');
+        const thumb = slot.querySelector('.slot-thumb');
 
         const reader = new FileReader();
         reader.onload = function(e) {
             valueInput.value = e.target.result;
             thumb.src = e.target.result;
-            placeholder.style.display = 'none';
-            previewWrap.style.display = 'flex';
+            btn.style.display = 'none';
+            preview.style.display = 'block';
         };
         reader.readAsDataURL(file);
     }
 
-    function removeItemPhoto(button) {
-        const wrapper = button.closest('.item-photo-wrapper');
-        const fileInput = wrapper.querySelector('.item-file-input');
-        const valueInput = wrapper.querySelector('.item-foto-value');
-        const placeholder = wrapper.querySelector('.photo-placeholder');
-        const previewWrap = wrapper.querySelector('.photo-preview-wrap');
-        const thumb = wrapper.querySelector('.photo-thumb');
+    function removeSlotPhoto(button) {
+        const slot = button.closest('.item-photo-slot');
+        const fileInput = slot.querySelector('.slot-file-input');
+        const valueInput = slot.querySelector('.slot-value-input');
+        const btn = slot.querySelector('.slot-btn');
+        const preview = slot.querySelector('.slot-preview');
+        const thumb = slot.querySelector('.slot-thumb');
 
         fileInput.value = '';
         valueInput.value = '';
         thumb.src = '';
-        previewWrap.style.display = 'none';
-        placeholder.style.display = 'flex';
+        preview.style.display = 'none';
+        btn.style.display = 'flex';
     }
 
     // Modal / Popup Preview Gambar
