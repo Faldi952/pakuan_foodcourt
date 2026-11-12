@@ -173,20 +173,22 @@
                                 class="modern-photo-img">
                             <div class="modern-photo-pill">
                                 <span class="pulse-indicator"></span>
-                                <span>Supervisor Resmi Kawasan</span>
+                                <span>Faldi Suhandhani</span>
                             </div>
                         </div>
                     </div>
 
                     {{-- NAMA & PERNYATAAN DI BAWAH FOTO --}}
                     <div class="modern-statement-wrap">
-                        <div class="d-inline-flex align-items-center gap-2 mb-3">
-                            <h3 class="modern-spv-name mb-0">Supervisor Pakuan Food Court dan Pakuan Mart</h3>
-                            <i class="bi bi-patch-check-fill text-primary fs-5" title="Terverifikasi"></i>
+                        <div class="modern-name-container mb-3">
+                            <h3 class="modern-spv-name mb-0">
+                                Supervisor Pakuan Food Court dan Pakuan Mart
+                                <i class="bi bi-patch-check-fill text-primary align-middle ms-1" title="Terverifikasi"></i>
+                            </h3>
                         </div>
 
                         {{-- Kutipan Pernyataan (Modern Editorial Quote) --}}
-                        <div class="modern-editorial-quote mx-auto mb-5">
+                        <div class="modern-editorial-quote mx-auto mb-4 mb-md-5">
                             <div class="editorial-quote-mark">“</div>
                             <p class="editorial-quote-text">
                                 Pakuan Food Court tampil beda dengan mengedepankan digitalisasi untuk mempermudah pengunjung menikmati beragam kuliner favorit, sekaligus memberikan transparansi penuh bagi para calon mitra tenant yang ingin bergabung dan berkembang bersama kami.
@@ -195,12 +197,12 @@
 
                         {{-- 3 Bento Feature Cards (Modern Interactive Grid) --}}
                         <div class="row g-3 justify-content-center text-start">
-                            <div class="col-md-4">
+                            <div class="col-md-4 col-12">
                                 <a href="{{ route('info.sewa') }}#denah-3d-section" class="modern-bento-card text-decoration-none h-100">
                                     <div class="bento-icon-box bento-purple">
                                         <i class="bi bi-box-fill"></i>
                                     </div>
-                                    <div class="bento-content">
+                                    <div class="bento-content flex-grow-1">
                                         <div class="d-flex align-items-center justify-content-between">
                                             <h6 class="bento-title mb-1">Denah 3D Interaktif</h6>
                                             <i class="bi bi-arrow-up-right bento-arrow"></i>
@@ -210,12 +212,12 @@
                                 </a>
                             </div>
 
-                            <div class="col-md-4">
+                            <div class="col-md-4 col-12">
                                 <a href="{{ route('daftar.tenant') }}" class="modern-bento-card text-decoration-none h-100">
                                     <div class="bento-icon-box bento-orange">
                                         <i class="bi bi-qr-code-scan"></i>
                                     </div>
-                                    <div class="bento-content">
+                                    <div class="bento-content flex-grow-1">
                                         <div class="d-flex align-items-center justify-content-between">
                                             <h6 class="bento-title mb-1">Menu &amp; Tenant Digital</h6>
                                             <i class="bi bi-arrow-up-right bento-arrow"></i>
@@ -225,12 +227,12 @@
                                 </a>
                             </div>
 
-                            <div class="col-md-4">
+                            <div class="col-md-4 col-12">
                                 <div class="modern-bento-card h-100">
                                     <div class="bento-icon-box bento-emerald">
                                         <i class="bi bi-shop-window"></i>
                                     </div>
-                                    <div class="bento-content">
+                                    <div class="bento-content flex-grow-1">
                                         <div class="d-flex align-items-center justify-content-between">
                                             <h6 class="bento-title mb-1">Sinergi Pakuan Mart</h6>
                                             <span class="badge-bento-subtle">Terpadu</span>
@@ -1956,22 +1958,104 @@
         border-radius: 6px;
     }
 
-    @media (max-width: 576px) {
+    @media (max-width: 767.98px) {
+        .digital-mission-section {
+            padding-top: 2.2rem !important;
+            padding-bottom: 2.2rem !important;
+        }
+
+        .modern-capsule-badge {
+            font-size: 0.72rem;
+            padding: 5px 14px;
+        }
+
+        .modern-mission-title {
+            font-size: 1.6rem;
+            margin-bottom: 1.25rem !important;
+        }
+
+        .modern-photo-container {
+            margin-bottom: 1.25rem !important;
+        }
+
+        .modern-photo-container::before {
+            inset: -4px;
+            filter: blur(12px);
+            opacity: 0.45;
+        }
+
         .modern-photo-frame {
-            width: 270px;
-            height: 310px;
+            width: min(80vw, 270px);
+            height: min(96vw, 325px);
+            border-radius: 22px;
+            border-width: 4px;
+        }
+
+        .modern-photo-pill {
+            bottom: 12px;
+            font-size: 0.72rem;
+            padding: 4px 12px;
+            gap: 6px;
+            max-width: 90%;
+        }
+
+        .modern-photo-pill .pulse-indicator {
+            width: 6px;
+            height: 6px;
+            flex-shrink: 0;
         }
 
         .modern-spv-name {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
+            line-height: 1.35;
         }
 
         .modern-editorial-quote {
-            padding: 22px 20px;
+            padding: 16px 18px;
+            border-radius: 16px;
+            margin-bottom: 1.75rem !important;
+        }
+
+        .editorial-quote-mark {
+            font-size: 38px;
+            line-height: 0.3;
+            margin-bottom: 8px;
         }
 
         .editorial-quote-text {
-            font-size: 0.98rem;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        /* Bento cards: horizontal sleek list on mobile */
+        .modern-bento-card {
+            flex-direction: row;
+            align-items: center;
+            padding: 12px 14px;
+            gap: 12px;
+            border-radius: 14px;
+        }
+
+        .bento-icon-box {
+            width: 40px;
+            height: 40px;
+            font-size: 18px;
+            margin-bottom: 0;
+            border-radius: 10px;
+        }
+
+        .bento-title {
+            font-size: 0.88rem;
+            margin-bottom: 2px !important;
+        }
+
+        .bento-desc {
+            font-size: 0.76rem;
+            line-height: 1.35;
+        }
+
+        .bento-arrow {
+            font-size: 0.85rem;
         }
     }
 </style>
