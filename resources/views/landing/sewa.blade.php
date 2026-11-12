@@ -1668,7 +1668,7 @@
                             <div class="d-flex flex-wrap flex-sm-nowrap gap-2 align-items-center">
                                 <div class="input-group input-group-sm map-search-box flex-grow-1">
                                     <span class="input-group-text bg-transparent border-0 text-primary"><i class="bi bi-search"></i></span>
-                                    <input type="text" id="slotSearchInput" class="form-control" placeholder="Cari kode booth (TK 05)..." onkeyup="handleSlotSearch(event)">
+                                    <input type="text" id="slotSearchInput" class="form-control" placeholder="Cari tenant atau kode booth (misal: Geprek, TK 01)..." onkeyup="handleSlotSearch(event)">
                                     <button class="btn-map-search-go" type="button" onclick="executeSlotSearch()">Cari</button>
                                 </div>
                                 <div class="theme-switch-3d" title="Pilih Tema Warna Denah 3D">
@@ -3276,10 +3276,18 @@
                     backboard.position.set(0, height + 0.52, -depth * 0.34);
                     boothGroup.add(backboard);
 
-                    const sign = createTextSprite(code + (isAvail ? ' • KOSONG' : ''), '#ffffff',
+                    // 🏷️ Label Papan Nama Booth:
+                    // Jika TERISI: Tampilkan Nama Tenant, jika belum ada nama tenant baru tampilkan Kode Booth
+                    // Jika KOSONG: Tampilkan Kode Booth (misal: TK 01 • KOSONG)
+                    const tName = (boothGroup.userData.tenant_name || '').trim();
+                    const signText = isAvail
+                        ? `${code} • KOSONG`
+                        : (tName !== '' ? tName : `${code} • TERISI`);
+
+                    const sign = createTextSprite(signText, '#ffffff',
                         isAvail ? '#078451' : '#5426a8', isAvail ? '#a7f3d0' : '#d9c8ff');
                     sign.position.set(0, height + 0.55, depth * 0.34);
-                    sign.scale.set(3.3, 0.9, 1);
+                    sign.scale.set(3.4, 0.92, 1);
                     boothGroup.add(sign);
 
                     // Small warm counter lights.
@@ -3341,37 +3349,56 @@
             }
         }
 
-        // Text Sprite Helper
+        // Text Sprite Helper (Crisp 512x128 resolution + auto-fit font size)
         const textSpriteCache = {};
         function createTextSprite(text, textColor, bgColor, borderColor) {
-            const cacheKey = `${text}_${textColor}_${bgColor}_${borderColor}`;
+            const cleanText = (text || '').trim();
+            const cacheKey = `${cleanText}_${textColor}_${bgColor}_${borderColor}`;
             if (textSpriteCache[cacheKey]) {
                 return new THREE.Sprite(textSpriteCache[cacheKey].clone());
             }
 
             const cv = document.createElement('canvas');
-            cv.width = 256;
-            cv.height = 64;
+            cv.width = 512;
+            cv.height = 128;
             const ctx = cv.getContext('2d', { alpha: true });
 
+            // Background pill
             ctx.fillStyle = bgColor || '#1e293b';
             ctx.beginPath();
             if (ctx.roundRect) {
-                ctx.roundRect(4, 4, 248, 56, 12);
+                ctx.roundRect(8, 8, 496, 112, 24);
             } else {
-                ctx.rect(4, 4, 248, 56);
+                ctx.rect(8, 8, 496, 112);
             }
             ctx.fill();
 
-            ctx.lineWidth = 4;
+            // Border stroke
+            ctx.lineWidth = 6;
             ctx.strokeStyle = borderColor || '#ffffff';
             ctx.stroke();
 
+            // Dynamic font sizing to ensure tenant name fits nicely
+            let fontSize = 38;
+            ctx.font = `bold ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+            const maxTextWidth = 460;
+            while (ctx.measureText(cleanText).width > maxTextWidth && fontSize > 20) {
+                fontSize -= 2;
+                ctx.font = `bold ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+            }
+
+            let displayText = cleanText;
+            if (ctx.measureText(displayText).width > maxTextWidth) {
+                while (displayText.length > 3 && ctx.measureText(displayText + '…').width > maxTextWidth) {
+                    displayText = displayText.slice(0, -1);
+                }
+                displayText += '…';
+            }
+
             ctx.fillStyle = textColor || '#ffffff';
-            ctx.font = 'bold 22px "Plus Jakarta Sans", sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText(text, 128, 32);
+            ctx.fillText(displayText, 256, 64);
 
             const texture = new THREE.CanvasTexture(cv);
             texture.minFilter = THREE.LinearFilter;
@@ -3582,16 +3609,25 @@
         }
 
         function executeSlotSearch() {
-            const query = (document.getElementById('slotSearchInput').value || '').trim().toUpperCase();
-            if (!query) return;
+            const rawQuery = (document.getElementById('slotSearchInput').value || '').trim();
+            if (!rawQuery) return;
+            const qClean = rawQuery.replace(/\s+/g, '').toUpperCase();
 
-            const matchedKey = Object.keys(boothMeshes).find(k => k.replace(/\s+/g, '').toUpperCase() === query.replace(/\s+/g, ''));
+            // Cari berdasarkan Kode Booth (misal TK 01) ATAU Nama Tenant (misal Geprek, Kopi, dll)
+            const matchedKey = Object.keys(boothMeshes).find(k => {
+                const group = boothMeshes[k];
+                const uData = group ? group.userData : {};
+                const kClean = k.replace(/\s+/g, '').toUpperCase();
+                if (kClean === qClean || kClean.includes(qClean)) return true;
+                const tenantName = (uData.tenant_name || '').replace(/\s+/g, '').toUpperCase();
+                return tenantName.includes(qClean);
+            });
 
             if (matchedKey) {
                 focusOnBooth(matchedKey);
                 openSlotDetail(matchedKey);
             } else {
-                alert('Kode slot "' + query + '" tidak ditemukan di denah 3D.');
+                alert('Slot atau tenant "' + rawQuery + '" tidak ditemukan di denah 3D.');
             }
         }
 

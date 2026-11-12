@@ -2262,34 +2262,53 @@
     }
 
     function createAdminTextSprite(text, textColor, bgColor, borderColor) {
-        const cacheKey = `${text}_${textColor}_${bgColor}_${borderColor}`;
+        const cleanText = (text || '').trim();
+        const cacheKey = `${cleanText}_${textColor}_${bgColor}_${borderColor}`;
         if (adminTextSpriteCache[cacheKey]) {
             return new THREE.Sprite(adminTextSpriteCache[cacheKey].clone());
         }
 
         const cv = document.createElement('canvas');
-        cv.width = 256;
-        cv.height = 64;
+        cv.width = 512;
+        cv.height = 128;
         const ctx = cv.getContext('2d', { alpha: true });
 
+        // Background pill
         ctx.fillStyle = bgColor || '#1e293b';
         ctx.beginPath();
         if (ctx.roundRect) {
-            ctx.roundRect(4, 4, 248, 56, 12);
+            ctx.roundRect(8, 8, 496, 112, 24);
         } else {
-            ctx.rect(4, 4, 248, 56);
+            ctx.rect(8, 8, 496, 112);
         }
         ctx.fill();
 
-        ctx.lineWidth = 4;
+        // Border outline
+        ctx.lineWidth = 6;
         ctx.strokeStyle = borderColor || '#ffffff';
         ctx.stroke();
 
+        // Auto-fit font size for tenant names
+        let fontSize = 38;
+        ctx.font = `bold ${fontSize}px "Plus Jakarta Sans", "Inter", sans-serif`;
+        const maxTextWidth = 460;
+        while (ctx.measureText(cleanText).width > maxTextWidth && fontSize > 20) {
+            fontSize -= 2;
+            ctx.font = `bold ${fontSize}px "Plus Jakarta Sans", "Inter", sans-serif`;
+        }
+
+        let displayText = cleanText;
+        if (ctx.measureText(displayText).width > maxTextWidth) {
+            while (displayText.length > 3 && ctx.measureText(displayText + '…').width > maxTextWidth) {
+                displayText = displayText.slice(0, -1);
+            }
+            displayText += '…';
+        }
+
         ctx.fillStyle = textColor || '#ffffff';
-        ctx.font = 'bold 20px "Inter", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(text, 128, 32);
+        ctx.fillText(displayText, 256, 64);
 
         const texture = new THREE.CanvasTexture(cv);
         texture.minFilter = THREE.LinearFilter;
@@ -2809,11 +2828,14 @@
                 backboard.position.set(0, height + 0.52, -depth * 0.34);
                 boothGroup.add(backboard);
 
-                const signText = isAvail ? `${code} • KOSONG` : (t.tenant_name ? `${code} • ${t.tenant_name.substring(0, 12)}` : `${code} • TERISI`);
+                const tName = (t.tenant_name || '').trim();
+                const signText = isAvail
+                    ? `${code} • KOSONG`
+                    : (tName !== '' ? tName : `${code} • TERISI`);
                 const sign = createAdminTextSprite(signText, '#ffffff',
                     isAvail ? '#078451' : '#5426a8', isAvail ? '#a7f3d0' : '#d9c8ff');
                 sign.position.set(0, height + 0.55, depth * 0.34);
-                sign.scale.set(3.3, 0.9, 1);
+                sign.scale.set(3.4, 0.92, 1);
                 boothGroup.add(sign);
 
                 if (isAvail) {
