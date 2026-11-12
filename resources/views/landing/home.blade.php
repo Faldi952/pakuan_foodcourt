@@ -27,27 +27,32 @@
 
                         {{-- Honest, Appetizing Subtitle --}}
                         <p class="hero-lead-text mb-4">
-                            Nikmati puluhan stan makanan dan minuman pilihan khas nusantara hingga aneka jajanan kekinian. Suasana bersih, area luas, dan harga ramah untuk mahasiswa, pekerja, hingga keluarga.
+                            Nikmati puluhan stan makanan dan minuman pilihan khas nusantara hingga aneka jajanan kekinian.
+                            Suasana bersih, area luas, dan harga ramah untuk mahasiswa, pekerja, hingga keluarga.
                         </p>
 
                         {{-- Action Buttons --}}
-                        <div class="hero-cta-group d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start mb-4">
+                        <div
+                            class="hero-cta-group d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start mb-4">
                             <a href="{{ route('daftar.tenant') }}" class="btn-hero-primary">
                                 <i class="bi bi-grid-fill me-2"></i>
                                 <span>Jelajahi Stan & Menu</span>
                             </a>
-                            <a href="{{ route('info.sewa') }}#denah-3d-section" class="btn-hero-secondary text-decoration-none">
+                            <a href="{{ route('info.sewa') }}#denah-3d-section"
+                                class="btn-hero-secondary text-decoration-none">
                                 <i class="bi bi-box-fill me-2"></i>
                                 <span>Denah 3D Interaktif</span>
                             </a>
-                            <button type="button" class="btn-hero-secondary" data-bs-toggle="modal" data-bs-target="#modalFormulirProposal">
+                            <button type="button" class="btn-hero-secondary" data-bs-toggle="modal"
+                                data-bs-target="#modalFormulirProposal">
                                 <i class="bi bi-shop-window me-2"></i>
                                 <span>Kemitraan Stan</span>
                             </button>
                         </div>
 
                         {{-- Facility Trust Indicators --}}
-                        <div class="hero-trust-bar d-flex align-items-center justify-content-center justify-content-lg-start flex-wrap gap-3">
+                        <div
+                            class="hero-trust-bar d-flex align-items-center justify-content-center justify-content-lg-start flex-wrap gap-3">
                             <div class="trust-item">
                                 <i class="bi bi-check2-circle text-success me-1"></i>
                                 <span>Ragam Menu Lengkap</span>
@@ -69,14 +74,16 @@
                 <div class="col-lg-6 order-lg-2 order-1">
                     <div class="hero-video-frame">
                         <div class="video-wrapper">
-                            <video id="promoVideo" autoplay loop muted playsinline class="hero-video" poster="{{ asset('images/FC 1.jpg') }}">
+                            <video id="promoVideo" autoplay loop muted playsinline class="hero-video"
+                                poster="{{ asset('images/FC 1.jpg') }}">
                                 <source src="{{ asset('images/fcourt.mp4') }}" type="video/mp4">
                                 Browser Anda tidak mendukung pemutaran video.
                             </video>
 
                             {{-- Sound Toggle Button --}}
                             <div class="video-sound-control">
-                                <button class="btn-sound-toggle" onclick="toggleSound()" id="btnSound" title="Aktifkan / Mute Suara Video">
+                                <button class="btn-sound-toggle" onclick="toggleSound()" id="btnSound"
+                                    title="Aktifkan / Mute Suara Video">
                                     <i class="bi bi-volume-mute-fill" id="soundIcon"></i>
                                     <span id="soundText">Suara</span>
                                 </button>
@@ -85,7 +92,8 @@
 
                         {{-- Video Caption Bar --}}
                         <div class="video-caption-bar d-flex align-items-center justify-content-between px-3 py-2">
-                            <span class="small text-muted"><i class="bi bi-camera-video me-1 text-danger"></i> Suasana & Aktivitas Pakuan Food Court</span>
+                            <span class="small text-muted"><i class="bi bi-camera-video me-1 text-danger"></i> Suasana &
+                                Aktivitas Pakuan Food Court</span>
                             <span class="badge bg-light text-dark border fw-normal small">Bogor, Jawa Barat</span>
                         </div>
                     </div>
@@ -139,93 +147,109 @@
         </div>
     </section>
 
-    {{-- 2.5 TRANSFORMASI DIGITAL & PROFIL SPV PAKUAN FOOD COURT DAN PAKUAN MART --}}
+    {{-- 2.5 DIGITALISASI & STATEMENT SPV PAKUAN FOOD COURT DAN PAKUAN MART --}}
     <section class="digital-mission-section py-5" id="tentang-kami">
-        <div class="container py-2">
-            
+        <div class="container py-3">
+
             <div class="row justify-content-center">
-                <div class="col-lg-8 col-md-10">
-                    <div class="spv-showcase-card text-center">
+                <div class="col-xl-9 col-lg-10 text-center">
 
-                        {{-- Sub-Badge Atas --}}
-                        <div class="mb-4">
-                            <span class="spv-sub-badge">
-                                <i class="bi bi-patch-check-fill me-1 text-primary"></i>TRANSFORMASI DIGITAL &amp; PENGELOLA KAWASAN
-                            </span>
-                        </div>
+                    {{-- Header Kapsul --}}
+                    <div class="d-inline-flex align-items-center gap-2 modern-capsule-badge mb-3">
+                        <span class="capsule-sparkle">✨</span>
+                        <span>ERA BARU FOOD COURT DIGITAL</span>
+                    </div>
 
-                        {{-- FOTO BESAR DI ATAS --}}
-                        <div class="spv-showcase-photo-box">
-                            <img src="{{ file_exists(public_path('images/spv-foodcourt.jpg.png')) ? asset('images/spv-foodcourt.jpg.png') : (file_exists(public_path('images/spv-pakuan.jpg')) ? asset('images/spv-pakuan.jpg') : asset('images/spv-foodcourt.jpg')) }}" 
-                                 onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=SPV+Foodcourt+Mart&background=5116d0&color=fff&size=512&font-size=0.28&bold=true';" 
-                                 alt="Supervisor Pakuan Food Court dan Pakuan Mart" 
-                                 class="spv-showcase-img">
-                            <div class="spv-photo-tag">
-                                <span class="pulse-dot"></span>
-                                <span>Aktif Bertugas</span>
+                    <h2 class="modern-mission-title mb-4">
+                        Pakuan Food Court <span class="gradient-text-modern">Tampil Beda</span>
+                    </h2>
+
+                    {{-- FOTO BESAR DI ATAS DENGAN HALO GLOW --}}
+                    <div class="modern-photo-container mb-4">
+                        <div class="modern-photo-frame">
+                            <img src="{{ file_exists(public_path('images/spv-foodcourt.jpg.png')) ? asset('images/spv-foodcourt.jpg.png') : (file_exists(public_path('images/spv-pakuan.jpg')) ? asset('images/spv-pakuan.jpg') : asset('images/spv-foodcourt.jpg')) }}"
+                                onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=SPV+Foodcourt+Mart&background=5116d0&color=fff&size=512&font-size=0.28&bold=true';"
+                                alt="Supervisor Pakuan Food Court dan Pakuan Mart" 
+                                class="modern-photo-img">
+                            <div class="modern-photo-pill">
+                                <span class="pulse-indicator"></span>
+                                <span>Supervisor Resmi Kawasan</span>
                             </div>
                         </div>
+                    </div>
 
-                        {{-- KATA-KATA DI BAWAH FOTO --}}
-                        <div class="spv-showcase-content">
-                            <div class="mb-2">
-                                <span class="badge spv-role-badge badge-unified">
-                                    <i class="bi bi-shield-check me-1"></i>SPV PAKUAN FOOD COURT DAN PAKUAN MART
-                                </span>
-                            </div>
-                            <h3 class="spv-unified-name mb-1">Supervisor Pakuan Food Court dan Pakuan Mart</h3>
-                            <p class="spv-unified-role text-muted mb-4">
-                                Manajemen Operasional &amp; Pelayanan Terpadu Kawasan
+                    {{-- NAMA & PERNYATAAN DI BAWAH FOTO --}}
+                    <div class="modern-statement-wrap">
+                        <div class="d-inline-flex align-items-center gap-2 mb-3">
+                            <h3 class="modern-spv-name mb-0">Supervisor Pakuan Food Court dan Pakuan Mart</h3>
+                            <i class="bi bi-patch-check-fill text-primary fs-5" title="Terverifikasi"></i>
+                        </div>
+
+                        {{-- Kutipan Pernyataan (Modern Editorial Quote) --}}
+                        <div class="modern-editorial-quote mx-auto mb-5">
+                            <div class="editorial-quote-mark">“</div>
+                            <p class="editorial-quote-text">
+                                Pakuan Food Court tampil beda dengan mengedepankan digitalisasi untuk mempermudah pengunjung menikmati beragam kuliner favorit, sekaligus memberikan transparansi penuh bagi para calon mitra tenant yang ingin bergabung dan berkembang bersama kami.
                             </p>
+                        </div>
 
-                            {{-- Pesan Langsung SPV (Disatukan) --}}
-                            <div class="spv-speech-bubble mb-4">
-                                <i class="bi bi-quote quote-icon"></i>
-                                <p class="spv-speech-text">
-                                    "Pakuan Food Court tampil beda dengan mengedepankan transformasi digital untuk mempermudah pengunjung menikmati beragam kuliner favorit, sekaligus memberikan transparansi penuh bagi para calon mitra tenant yang ingin bergabung dan berkembang bersama kami."
-                                </p>
+                        {{-- 3 Bento Feature Cards (Modern Interactive Grid) --}}
+                        <div class="row g-3 justify-content-center text-start">
+                            <div class="col-md-4">
+                                <a href="{{ route('info.sewa') }}#denah-3d-section" class="modern-bento-card text-decoration-none h-100">
+                                    <div class="bento-icon-box bento-purple">
+                                        <i class="bi bi-box-fill"></i>
+                                    </div>
+                                    <div class="bento-content">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <h6 class="bento-title mb-1">Denah 3D Interaktif</h6>
+                                            <i class="bi bi-arrow-up-right bento-arrow"></i>
+                                        </div>
+                                        <p class="bento-desc mb-0">Cek posisi, ukuran &amp; harga sewa transparan</p>
+                                    </div>
+                                </a>
                             </div>
 
-                            {{-- 3 Poin Fitur Ringkas --}}
-                            <div class="row g-3 justify-content-center text-start">
-                                <div class="col-md-4">
-                                    <a href="{{ route('info.sewa') }}#denah-3d-section" class="spv-mini-feature-card text-decoration-none">
-                                        <div class="mini-icon icon-purple"><i class="bi bi-box-fill"></i></div>
-                                        <div>
-                                            <strong class="mini-title text-dark">Denah 3D Interaktif</strong>
-                                            <span class="mini-desc text-muted">Cek posisi &amp; harga sewa terbuka</span>
+                            <div class="col-md-4">
+                                <a href="{{ route('daftar.tenant') }}" class="modern-bento-card text-decoration-none h-100">
+                                    <div class="bento-icon-box bento-orange">
+                                        <i class="bi bi-qr-code-scan"></i>
+                                    </div>
+                                    <div class="bento-content">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <h6 class="bento-title mb-1">Menu &amp; Tenant Digital</h6>
+                                            <i class="bi bi-arrow-up-right bento-arrow"></i>
                                         </div>
-                                    </a>
-                                </div>
-                                <div class="col-md-4">
-                                    <a href="{{ route('daftar.tenant') }}" class="spv-mini-feature-card text-decoration-none">
-                                        <div class="mini-icon icon-orange"><i class="bi bi-qr-code-scan"></i></div>
-                                        <div>
-                                            <strong class="mini-title text-dark">Katalog Menu Digital</strong>
-                                            <span class="mini-desc text-muted">Eksplorasi hidangan tenant online</span>
+                                        <p class="bento-desc mb-0">Eksplorasi hidangan kuliner langsung dari HP</p>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="modern-bento-card h-100">
+                                    <div class="bento-icon-box bento-emerald">
+                                        <i class="bi bi-shop-window"></i>
+                                    </div>
+                                    <div class="bento-content">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <h6 class="bento-title mb-1">Sinergi Pakuan Mart</h6>
+                                            <span class="badge-bento-subtle">Terpadu</span>
                                         </div>
-                                    </a>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="spv-mini-feature-card">
-                                        <div class="mini-icon icon-green"><i class="bi bi-shop-window"></i></div>
-                                        <div>
-                                            <strong class="mini-title text-dark">Sinergi Pakuan Mart</strong>
-                                            <span class="mini-desc text-muted">Belanja harian &amp; kuliner menyatu</span>
-                                        </div>
+                                        <p class="bento-desc mb-0">Belanja ritel harian &amp; kuliner satu atap</p>
                                     </div>
                                 </div>
                             </div>
-
                         </div>
+
                     </div>
+
                 </div>
             </div>
 
         </div>
     </section>
 
-        </div>
+    </div>
     </section>
 
     {{-- 3. PENGAJUAN PROPOSAL KEMITRAAN (BUSINESS PARTNERSHIP) --}}
@@ -233,8 +257,9 @@
         <div class="container py-3">
 
             {{-- Alert Messages --}}
-            @if(session('success'))
-                <div class="alert alert-success border-0 shadow-sm p-4 rounded-4 mb-4" style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid #10b981 !important;">
+            @if (session('success'))
+                <div class="alert alert-success border-0 shadow-sm p-4 rounded-4 mb-4"
+                    style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid #10b981 !important;">
                     <div class="d-flex align-items-center gap-3">
                         <i class="bi bi-check-circle-fill fs-3" style="color: #10b981;"></i>
                         <div>
@@ -245,14 +270,15 @@
                 </div>
             @endif
 
-            @if($errors->any())
-                <div class="alert alert-danger border-0 shadow-sm p-4 rounded-4 mb-4" style="background: rgba(239, 68, 68, 0.1); border-left: 4px solid #ef4444 !important;">
+            @if ($errors->any())
+                <div class="alert alert-danger border-0 shadow-sm p-4 rounded-4 mb-4"
+                    style="background: rgba(239, 68, 68, 0.1); border-left: 4px solid #ef4444 !important;">
                     <div class="d-flex align-items-start gap-3">
                         <i class="bi bi-exclamation-triangle-fill fs-4 text-danger mt-1"></i>
                         <div>
                             <h5 class="fw-bold mb-1 text-danger">Terdapat Kesalahan Pengisian:</h5>
                             <ul class="mb-0 text-secondary small ps-3">
-                                @foreach($errors->all() as $error)
+                                @foreach ($errors->all() as $error)
                                     <li>{{ $error }}</li>
                                 @endforeach
                             </ul>
@@ -269,7 +295,8 @@
                         </span>
                         <h2 class="partnership-title mb-3">Buka Usaha Kuliner Anda di Pakuan Food Court</h2>
                         <p class="partnership-desc mb-4">
-                            Dapatkan akses ke ribuan pengunjung potensial setiap hari di kawasan kampus Pakuan Bogor. Fasilitas stan lengkap, tempat bersih, dan sistem manajemen kemitraan yang terpercaya.
+                            Dapatkan akses ke ribuan pengunjung potensial setiap hari di kawasan kampus Pakuan Bogor.
+                            Fasilitas stan lengkap, tempat bersih, dan sistem manajemen kemitraan yang terpercaya.
                         </p>
 
                         <div class="partnership-steps d-flex flex-wrap gap-3 mb-4">
@@ -297,10 +324,12 @@
                         </div>
 
                         <div class="d-flex flex-wrap gap-3">
-                            <button type="button" class="btn-partnership-action" data-bs-toggle="modal" data-bs-target="#modalFormulirProposal">
+                            <button type="button" class="btn-partnership-action" data-bs-toggle="modal"
+                                data-bs-target="#modalFormulirProposal">
                                 <i class="bi bi-file-earmark-plus me-2"></i> Ajukan Proposal Kemitraan
                             </button>
-                            <a href="{{ route('info.sewa') }}#denah-3d-section" class="btn btn-outline-primary rounded-pill px-4 py-2 fw-bold d-inline-flex align-items-center text-decoration-none">
+                            <a href="{{ route('info.sewa') }}#denah-3d-section"
+                                class="btn btn-outline-primary rounded-pill px-4 py-2 fw-bold d-inline-flex align-items-center text-decoration-none">
                                 <i class="bi bi-box-fill me-2"></i> Cek Slot di Denah 3D
                             </a>
                         </div>
@@ -308,12 +337,17 @@
 
                     <div class="col-lg-5">
                         <div class="partnership-highlight-box p-4 rounded-3">
-                            <h5 class="fw-bold text-dark mb-3"><i class="bi bi-patch-check-fill text-primary me-2"></i> Fasilitas Mitra Tenant:</h5>
+                            <h5 class="fw-bold text-dark mb-3"><i class="bi bi-patch-check-fill text-primary me-2"></i>
+                                Fasilitas Mitra Tenant:</h5>
                             <ul class="list-unstyled mb-0 d-flex flex-column gap-2 text-secondary small">
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i> Lokasi strategis dikelilingi mahasiswa & pekerja</li>
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i> Fasilitas air, listrik, dan kebersihan terawat</li>
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i> Terintegrasi dengan katalog menu digital online</li>
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i> Promosi berkala di kanal resmi food court</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i> Lokasi strategis dikelilingi
+                                    mahasiswa & pekerja</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i> Fasilitas air, listrik, dan
+                                    kebersihan terawat</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i> Terintegrasi dengan katalog
+                                    menu digital online</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i> Promosi berkala di kanal
+                                    resmi food court</li>
                             </ul>
                         </div>
                     </div>
@@ -324,19 +358,23 @@
     </section>
 
     {{-- MODAL FORMULIR PENGAJUAN PROPOSAL --}}
-    <div class="modal fade" id="modalFormulirProposal" tabindex="-1" aria-labelledby="modalFormulirProposalLabel" aria-hidden="true">
+    <div class="modal fade" id="modalFormulirProposal" tabindex="-1" aria-labelledby="modalFormulirProposalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
 
                 {{-- Modal Header --}}
                 <div class="modal-header px-4 py-3 border-bottom bg-white">
                     <div class="d-flex align-items-center gap-3">
-                        <div class="rounded-circle p-2 d-flex align-items-center justify-content-center" style="background: rgba(81, 22, 208, 0.1); color: #5116d0;">
+                        <div class="rounded-circle p-2 d-flex align-items-center justify-content-center"
+                            style="background: rgba(81, 22, 208, 0.1); color: #5116d0;">
                             <i class="bi bi-file-earmark-text-fill fs-5"></i>
                         </div>
                         <div>
-                            <h4 class="modal-title fw-bold text-dark fs-5 mb-0" id="modalFormulirProposalLabel">Formulir Pengajuan Kemitraan Stan</h4>
-                            <p class="text-muted mb-0 small">Lengkapi data usaha Anda untuk pengajuan pembukaan stan di Pakuan Food Court.</p>
+                            <h4 class="modal-title fw-bold text-dark fs-5 mb-0" id="modalFormulirProposalLabel">Formulir
+                                Pengajuan Kemitraan Stan</h4>
+                            <p class="text-muted mb-0 small">Lengkapi data usaha Anda untuk pengajuan pembukaan stan di
+                                Pakuan Food Court.</p>
                         </div>
                     </div>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -347,14 +385,14 @@
                     <form action="{{ route('landing.store-proposal') }}" method="POST" enctype="multipart/form-data">
                         @csrf
 
-                        @if($errors->any())
+                        @if ($errors->any())
                             <div class="alert alert-danger rounded-3 py-2 px-3 mb-3 small">
                                 <div class="fw-bold mb-1 d-flex align-items-center gap-1">
                                     <i class="bi bi-exclamation-triangle-fill text-danger"></i>
                                     <span>Mohon periksa data pengajuan Anda:</span>
                                 </div>
                                 <ul class="mb-0 ps-3">
-                                    @foreach($errors->all() as $error)
+                                    @foreach ($errors->all() as $error)
                                         <li>{{ $error }}</li>
                                     @endforeach
                                 </ul>
@@ -364,7 +402,8 @@
                         {{-- Section 1: Data Pengaju --}}
                         <div class="mb-4">
                             <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
-                                <span class="badge rounded-circle p-2" style="background: rgba(81, 22, 208, 0.1); color: #5116d0;">
+                                <span class="badge rounded-circle p-2"
+                                    style="background: rgba(81, 22, 208, 0.1); color: #5116d0;">
                                     <i class="bi bi-person-fill"></i>
                                 </span>
                                 <h5 class="fw-bold mb-0 text-dark fs-6">1. DATA DIRI PENGAJU</h5>
@@ -372,19 +411,24 @@
 
                             <div class="row g-3">
                                 <div class="col-md-6">
-                                    <label for="nama_pengaju" class="form-label-clean">Nama Lengkap <span class="text-danger">*</span></label>
-                                    <input type="text" name="nama_pengaju" id="nama_pengaju" class="form-control-clean"
-                                        placeholder="Contoh: Budi Santoso" value="{{ old('nama_pengaju') }}" required>
+                                    <label for="nama_pengaju" class="form-label-clean">Nama Lengkap <span
+                                            class="text-danger">*</span></label>
+                                    <input type="text" name="nama_pengaju" id="nama_pengaju"
+                                        class="form-control-clean" placeholder="Contoh: Budi Santoso"
+                                        value="{{ old('nama_pengaju') }}" required>
                                 </div>
 
                                 <div class="col-md-6">
-                                    <label for="email_pengaju" class="form-label-clean">Alamat Email <span class="text-danger">*</span></label>
-                                    <input type="email" name="email_pengaju" id="email_pengaju" class="form-control-clean"
-                                        placeholder="nama@email.com" value="{{ old('email_pengaju') }}" required>
+                                    <label for="email_pengaju" class="form-label-clean">Alamat Email <span
+                                            class="text-danger">*</span></label>
+                                    <input type="email" name="email_pengaju" id="email_pengaju"
+                                        class="form-control-clean" placeholder="nama@email.com"
+                                        value="{{ old('email_pengaju') }}" required>
                                 </div>
 
                                 <div class="col-md-12">
-                                    <label for="no_telepon" class="form-label-clean">Nomor WhatsApp / HP Aktif <span class="text-danger">*</span></label>
+                                    <label for="no_telepon" class="form-label-clean">Nomor WhatsApp / HP Aktif <span
+                                            class="text-danger">*</span></label>
                                     <input type="tel" name="no_telepon" id="no_telepon" class="form-control-clean"
                                         placeholder="081234567890" value="{{ old('no_telepon') }}" required>
                                 </div>
@@ -394,7 +438,8 @@
                         {{-- Section 2: Detail Usaha & Lokasi --}}
                         <div class="mb-4">
                             <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
-                                <span class="badge rounded-circle p-2" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                                <span class="badge rounded-circle p-2"
+                                    style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
                                     <i class="bi bi-shop"></i>
                                 </span>
                                 <h5 class="fw-bold mb-0 text-dark fs-6">2. DETAIL USAHA & KATEGORI STAN</h5>
@@ -403,31 +448,48 @@
                             <div class="row g-3">
                                 {{-- Kategori Proposal Dropdown --}}
                                 <div class="col-md-6 position-relative">
-                                    <label for="jenis_usaha_select" class="form-label-clean">Kategori Menu <span class="text-danger">*</span></label>
+                                    <label for="jenis_usaha_select" class="form-label-clean">Kategori Menu <span
+                                            class="text-danger">*</span></label>
                                     <div class="search-select-box">
-                                        <input type="text" id="categoryFilterInput" class="form-control-clean mb-1" style="font-size: 0.8rem;"
-                                            placeholder="Cari kategori..." autocomplete="off" onkeyup="filterCategories()">
-                                        <select name="jenis_usaha" id="jenis_usaha_select" class="form-select-clean" required>
-                                            <option value="" disabled {{ old('jenis_usaha') ? '' : 'selected' }}>-- Pilih Kategori --</option>
-                                            <option value="Minuman" {{ old('jenis_usaha') == 'Minuman' ? 'selected' : '' }}>Minuman</option>
-                                            <option value="Makanan Ringan" {{ old('jenis_usaha') == 'Makanan Ringan' ? 'selected' : '' }}>Makanan Ringan</option>
-                                            <option value="Makanan Berat" {{ old('jenis_usaha') == 'Makanan Berat' ? 'selected' : '' }}>Makanan Berat</option>
+                                        <input type="text" id="categoryFilterInput" class="form-control-clean mb-1"
+                                            style="font-size: 0.8rem;" placeholder="Cari kategori..." autocomplete="off"
+                                            onkeyup="filterCategories()">
+                                        <select name="jenis_usaha" id="jenis_usaha_select" class="form-select-clean"
+                                            required>
+                                            <option value="" disabled {{ old('jenis_usaha') ? '' : 'selected' }}>--
+                                                Pilih Kategori --</option>
+                                            <option value="Minuman"
+                                                {{ old('jenis_usaha') == 'Minuman' ? 'selected' : '' }}>Minuman</option>
+                                            <option value="Makanan Ringan"
+                                                {{ old('jenis_usaha') == 'Makanan Ringan' ? 'selected' : '' }}>Makanan
+                                                Ringan</option>
+                                            <option value="Makanan Berat"
+                                                {{ old('jenis_usaha') == 'Makanan Berat' ? 'selected' : '' }}>Makanan Berat
+                                            </option>
                                         </select>
                                     </div>
                                 </div>
 
                                 {{-- Lokasi Diinginkan Dropdown --}}
                                 <div class="col-md-6 position-relative">
-                                    <label for="lokasi_diinginkan_select" class="form-label-clean">Pilihan Tipe Stan / Lokasi <span class="text-danger">*</span></label>
+                                    <label for="lokasi_diinginkan_select" class="form-label-clean">Pilihan Tipe Stan /
+                                        Lokasi <span class="text-danger">*</span></label>
                                     <div class="search-select-box">
-                                        <input type="text" id="lokasiFilterInput" class="form-control-clean mb-1" style="font-size: 0.8rem;"
-                                            placeholder="Cari lokasi stan..." autocomplete="off" onkeyup="filterLokasi()">
-                                        <select name="lokasi_diinginkan" id="lokasi_diinginkan_select" class="form-select-clean" required>
-                                            <option value="" disabled {{ old('lokasi_diinginkan') ? '' : 'selected' }}>-- Pilih Tipe Stan --</option>
-                                            @if(isset($jenisTenants) && count($jenisTenants) > 0)
-                                                @foreach($jenisTenants as $jt)
-                                                    <option value="{{ $jt->jenis_tenant }}" {{ old('lokasi_diinginkan') == $jt->jenis_tenant ? 'selected' : '' }}>
-                                                        {{ $jt->jenis_tenant }} @if(!empty($jt->harga_sewa))(Rp {{ number_format($jt->harga_sewa, 0, ',', '.') }}/bln)@endif
+                                        <input type="text" id="lokasiFilterInput" class="form-control-clean mb-1"
+                                            style="font-size: 0.8rem;" placeholder="Cari lokasi stan..."
+                                            autocomplete="off" onkeyup="filterLokasi()">
+                                        <select name="lokasi_diinginkan" id="lokasi_diinginkan_select"
+                                            class="form-select-clean" required>
+                                            <option value="" disabled
+                                                {{ old('lokasi_diinginkan') ? '' : 'selected' }}>-- Pilih Tipe Stan --
+                                            </option>
+                                            @if (isset($jenisTenants) && count($jenisTenants) > 0)
+                                                @foreach ($jenisTenants as $jt)
+                                                    <option value="{{ $jt->jenis_tenant }}"
+                                                        {{ old('lokasi_diinginkan') == $jt->jenis_tenant ? 'selected' : '' }}>
+                                                        {{ $jt->jenis_tenant }} @if (!empty($jt->harga_sewa))
+                                                            (Rp {{ number_format($jt->harga_sewa, 0, ',', '.') }}/bln)
+                                                        @endif
                                                     </option>
                                                 @endforeach
                                             @endif
@@ -437,19 +499,23 @@
 
                                 {{-- Judul Proposal & Estimasi Modal --}}
                                 <div class="col-md-6">
-                                    <label for="judul_proposal" class="form-label-clean">Nama Brand / Usaha Kuliner <span class="text-danger">*</span></label>
-                                    <input type="text" name="judul_proposal" id="judul_proposal" class="form-control-clean"
-                                        placeholder="Contoh: Kopi Nusantara Pakuan" value="{{ old('judul_proposal') }}" required>
+                                    <label for="judul_proposal" class="form-label-clean">Nama Brand / Usaha Kuliner <span
+                                            class="text-danger">*</span></label>
+                                    <input type="text" name="judul_proposal" id="judul_proposal"
+                                        class="form-control-clean" placeholder="Contoh: Kopi Nusantara Pakuan"
+                                        value="{{ old('judul_proposal') }}" required>
                                 </div>
 
                                 <div class="col-md-6">
-                                    <label for="modal_usaha" class="form-label-clean">Estimasi Modal Awal (Rp) <span class="text-muted fw-normal">(Opsional)</span></label>
+                                    <label for="modal_usaha" class="form-label-clean">Estimasi Modal Awal (Rp) <span
+                                            class="text-muted fw-normal">(Opsional)</span></label>
                                     <input type="number" name="modal_usaha" id="modal_usaha" class="form-control-clean"
                                         placeholder="Misal: 15000000" value="{{ old('modal_usaha') }}" min="0">
                                 </div>
 
                                 <div class="col-md-12">
-                                    <label for="deskripsi_usaha" class="form-label-clean">Deskripsi Singkat Usaha <span class="text-danger">*</span></label>
+                                    <label for="deskripsi_usaha" class="form-label-clean">Deskripsi Singkat Usaha <span
+                                            class="text-danger">*</span></label>
                                     <textarea name="deskripsi_usaha" id="deskripsi_usaha" rows="3" class="form-control-clean"
                                         placeholder="Jelaskan konsep menu, keunikan rasa, dan target pengunjung usaha Anda..." required>{{ old('deskripsi_usaha') }}</textarea>
                                 </div>
@@ -459,7 +525,8 @@
                         {{-- Section 3: Menu & Lampiran --}}
                         <div class="mb-4">
                             <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
-                                <span class="badge rounded-circle p-2" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                                <span class="badge rounded-circle p-2"
+                                    style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
                                     <i class="bi bi-card-checklist"></i>
                                 </span>
                                 <h5 class="fw-bold mb-0 text-dark fs-6">3. DAFTAR MENU & DOKUMEN PROPOSAL</h5>
@@ -467,26 +534,32 @@
 
                             {{-- Dynamic Menu Inputs --}}
                             <div class="mb-3">
-                                <label class="form-label-clean">Daftar Menu Andalan <span class="text-danger">*</span></label>
+                                <label class="form-label-clean">Daftar Menu Andalan <span
+                                        class="text-danger">*</span></label>
                                 <div id="menuContainer">
                                     <div class="row g-2 mb-2 menu-item-row">
                                         <div class="col-md-7">
-                                            <input type="text" name="menu_names[]" class="form-control-clean" placeholder="Nama Menu (misal: Nasi Ayam Bakar Madu)" required>
+                                            <input type="text" name="menu_names[]" class="form-control-clean"
+                                                placeholder="Nama Menu (misal: Nasi Ayam Bakar Madu)" required>
                                         </div>
                                         <div class="col-md-5">
-                                            <input type="file" name="menu_photos[]" class="form-control-clean" accept="image/*">
+                                            <input type="file" name="menu_photos[]" class="form-control-clean"
+                                                accept="image/*">
                                         </div>
                                     </div>
                                 </div>
-                                <button type="button" class="btn btn-sm btn-outline-secondary rounded-2 mt-1" onclick="addMenuRow()">
+                                <button type="button" class="btn btn-sm btn-outline-secondary rounded-2 mt-1"
+                                    onclick="addMenuRow()">
                                     <i class="bi bi-plus-circle me-1"></i> Tambah Menu Lain
                                 </button>
                             </div>
 
                             {{-- Proposal File Upload --}}
                             <div class="mb-3">
-                                <label for="file_proposal" class="form-label-clean">Upload Berkas Proposal (PDF/DOC) <span class="text-muted fw-normal">(Opsional, Maks 10MB)</span></label>
-                                <input type="file" name="file_proposal" id="file_proposal" class="form-control-clean" accept=".pdf,.doc,.docx">
+                                <label for="file_proposal" class="form-label-clean">Upload Berkas Proposal (PDF/DOC) <span
+                                        class="text-muted fw-normal">(Opsional, Maks 10MB)</span></label>
+                                <input type="file" name="file_proposal" id="file_proposal" class="form-control-clean"
+                                    accept=".pdf,.doc,.docx">
                             </div>
                         </div>
 
@@ -505,28 +578,29 @@
     </div>
 
     {{-- 4. PARTNERS LOGO MARQUEE --}}
-    @if(isset($mitras) && $mitras->count() > 0)
-    <section class="partners-section">
-        <div class="container">
-            <div class="text-center mb-3">
-                <span class="small text-muted fw-semibold text-uppercase" style="letter-spacing: 1px;">Mitra Brand & Tenant Pendukung</span>
-            </div>
-            <div class="partners-wrapper">
-                <div class="partners-track">
-                    @foreach($mitras as $mitra)
-                    <div class="partner-item" title="{{ $mitra->nama_brand }}">
-                        <img src="{{ asset('storage/' . $mitra->logo_path) }}" alt="{{ $mitra->nama_brand }}">
+    @if (isset($mitras) && $mitras->count() > 0)
+        <section class="partners-section">
+            <div class="container">
+                <div class="text-center mb-3">
+                    <span class="small text-muted fw-semibold text-uppercase" style="letter-spacing: 1px;">Mitra Brand &
+                        Tenant Pendukung</span>
+                </div>
+                <div class="partners-wrapper">
+                    <div class="partners-track">
+                        @foreach ($mitras as $mitra)
+                            <div class="partner-item" title="{{ $mitra->nama_brand }}">
+                                <img src="{{ asset('storage/' . $mitra->logo_path) }}" alt="{{ $mitra->nama_brand }}">
+                            </div>
+                        @endforeach
+                        @foreach ($mitras as $mitra)
+                            <div class="partner-item" title="{{ $mitra->nama_brand }}">
+                                <img src="{{ asset('storage/' . $mitra->logo_path) }}" alt="{{ $mitra->nama_brand }}">
+                            </div>
+                        @endforeach
                     </div>
-                    @endforeach
-                    @foreach($mitras as $mitra)
-                    <div class="partner-item" title="{{ $mitra->nama_brand }}">
-                        <img src="{{ asset('storage/' . $mitra->logo_path) }}" alt="{{ $mitra->nama_brand }}">
-                    </div>
-                    @endforeach
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
     @endif
 
     {{-- 5. ADVERTISING / SPONSORSHIP SECTION --}}
@@ -539,7 +613,8 @@
                             <i class="bi bi-megaphone-fill text-danger me-1"></i> KERJASAMA & BRANDING
                         </span>
                         <h3 class="text-white fw-bold mb-2">Ingin Mempromosikan Brand Anda di Pakuan Food Court?</h3>
-                        <p class="text-white-50 mb-0">Tersedia titik ruang promosi, sponsorship event, dan ruang display strategis dengan ribuan pengunjung setiap minggu.</p>
+                        <p class="text-white-50 mb-0">Tersedia titik ruang promosi, sponsorship event, dan ruang display
+                            strategis dengan ribuan pengunjung setiap minggu.</p>
                     </div>
                     <div class="col-lg-4 text-center text-lg-end">
                         <a href="https://wa.me/6281398082771?text=Halo%20Admin,%20Saya%20berminat%20pasang%20iklan/buka%20tenant"
@@ -553,76 +628,83 @@
     </section>
 
     {{-- 6. GALERI FOTO SUASANA & KULINER --}}
-    @if(isset($galleries) && $galleries->count() > 0)
-    <section class="gallery-section py-5 bg-white">
-        <div class="container">
-            <div class="section-heading-clean text-center mb-5">
-                <span class="heading-chip">DOKUMENTASI</span>
-                <h2 class="section-title-main">Galeri Pakuan Food Court</h2>
-                <p class="section-desc-main mx-auto">
-                    Potret suasana kumpul, fasilitas, dan kelezatan aneka kuliner di Pakuan Food Court.
-                </p>
-            </div>
-
-            <div class="gallery-slider-container position-relative">
-                <div class="gallery-slider-track" id="galleryTrack">
-                    @foreach($galleries as $gallery)
-                    <div class="gallery-slider-item">
-                        <div class="gallery-card h-100" data-bs-toggle="modal" data-bs-target="#galleryViewModal{{ $gallery->id }}">
-                            <div class="gallery-img-box">
-                                <img src="{{ asset('storage/' . $gallery->image_path) }}" alt="{{ $gallery->title }}" class="gallery-img">
-                            </div>
-                            @if($gallery->title || $gallery->description)
-                            <div class="p-3 text-center">
-                                @if($gallery->title)
-                                    <h5 class="gallery-title-text mb-1">{{ $gallery->title }}</h5>
-                                @endif
-                                @if($gallery->description)
-                                    <p class="gallery-desc-text text-muted mb-0">{{ $gallery->description }}</p>
-                                @endif
-                            </div>
-                            @endif
-                        </div>
-                    </div>
-                    @endforeach
+    @if (isset($galleries) && $galleries->count() > 0)
+        <section class="gallery-section py-5 bg-white">
+            <div class="container">
+                <div class="section-heading-clean text-center mb-5">
+                    <span class="heading-chip">DOKUMENTASI</span>
+                    <h2 class="section-title-main">Galeri Pakuan Food Court</h2>
+                    <p class="section-desc-main mx-auto">
+                        Potret suasana kumpul, fasilitas, dan kelezatan aneka kuliner di Pakuan Food Court.
+                    </p>
                 </div>
 
-                {{-- Navigation Buttons --}}
-                <button type="button" class="gallery-nav-btn prev" onclick="slidePrev()" aria-label="Sebelumnya">
-                    <i class="bi bi-chevron-left"></i>
-                </button>
-                <button type="button" class="gallery-nav-btn next" onclick="slideNext()" aria-label="Selanjutnya">
-                    <i class="bi bi-chevron-right"></i>
-                </button>
-            </div>
-        </div>
-
-        {{-- Modals container --}}
-        @foreach($galleries as $gallery)
-        <div class="modal fade" id="galleryViewModal{{ $gallery->id }}" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered modal-lg">
-                <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
-                    <div class="modal-header border-0 pb-0 position-absolute end-0 top-0 z-3">
-                        <button type="button" class="btn-close bg-white p-2 rounded-circle shadow-sm" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="gallery-slider-container position-relative">
+                    <div class="gallery-slider-track" id="galleryTrack">
+                        @foreach ($galleries as $gallery)
+                            <div class="gallery-slider-item">
+                                <div class="gallery-card h-100" data-bs-toggle="modal"
+                                    data-bs-target="#galleryViewModal{{ $gallery->id }}">
+                                    <div class="gallery-img-box">
+                                        <img src="{{ asset('storage/' . $gallery->image_path) }}"
+                                            alt="{{ $gallery->title }}" class="gallery-img">
+                                    </div>
+                                    @if ($gallery->title || $gallery->description)
+                                        <div class="p-3 text-center">
+                                            @if ($gallery->title)
+                                                <h5 class="gallery-title-text mb-1">{{ $gallery->title }}</h5>
+                                            @endif
+                                            @if ($gallery->description)
+                                                <p class="gallery-desc-text text-muted mb-0">{{ $gallery->description }}
+                                                </p>
+                                            @endif
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+                        @endforeach
                     </div>
-                    <div class="modal-body p-0">
-                        <div class="gallery-modal-img-wrap bg-dark d-flex align-items-center justify-content-center">
-                            <img src="{{ asset('storage/' . $gallery->image_path) }}" alt="{{ $gallery->title }}" class="img-fluid" style="max-height: 70vh; object-fit: contain;">
-                        </div>
-                        <div class="p-4 bg-white">
-                            @if($gallery->title)
-                                <h4 class="fw-bold text-dark mb-2">{{ $gallery->title }}</h4>
-                            @endif
-                            @if($gallery->description)
-                                <p class="text-secondary mb-0">{{ $gallery->description }}</p>
-                            @endif
+
+                    {{-- Navigation Buttons --}}
+                    <button type="button" class="gallery-nav-btn prev" onclick="slidePrev()" aria-label="Sebelumnya">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <button type="button" class="gallery-nav-btn next" onclick="slideNext()" aria-label="Selanjutnya">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            {{-- Modals container --}}
+            @foreach ($galleries as $gallery)
+                <div class="modal fade" id="galleryViewModal{{ $gallery->id }}" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered modal-lg">
+                        <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+                            <div class="modal-header border-0 pb-0 position-absolute end-0 top-0 z-3">
+                                <button type="button" class="btn-close bg-white p-2 rounded-circle shadow-sm"
+                                    data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body p-0">
+                                <div
+                                    class="gallery-modal-img-wrap bg-dark d-flex align-items-center justify-content-center">
+                                    <img src="{{ asset('storage/' . $gallery->image_path) }}"
+                                        alt="{{ $gallery->title }}" class="img-fluid"
+                                        style="max-height: 70vh; object-fit: contain;">
+                                </div>
+                                <div class="p-4 bg-white">
+                                    @if ($gallery->title)
+                                        <h4 class="fw-bold text-dark mb-2">{{ $gallery->title }}</h4>
+                                    @endif
+                                    @if ($gallery->description)
+                                        <p class="text-secondary mb-0">{{ $gallery->description }}</p>
+                                    @endif
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-        @endforeach
-    </section>
+            @endforeach
+        </section>
     @endif
 
     {{-- FLOATING SOCIAL MEDIA --}}
@@ -637,8 +719,7 @@
             <i class="bi bi-instagram"></i>
             <span class="social-tooltip">Instagram</span>
         </a>
-        <a href="https://vt.tiktok.com/ZSQtdepSG/" target="_blank"
-            class="social-float tt" title="Follow TikTok">
+        <a href="https://vt.tiktok.com/ZSQtdepSG/" target="_blank" class="social-float tt" title="Follow TikTok">
             <i class="bi bi-tiktok"></i>
             <span class="social-tooltip">TikTok</span>
         </a>
@@ -667,30 +748,31 @@
     </div>
 
     {{-- STATUS MEJA TERSAMBUNG --}}
-    @if(session('meja_aktif'))
-    <div class="floating-meja-bar">
-        <div class="meja-active-dot"></div>
-        <span class="text-white fw-bold small">Meja Nomor {{ session('meja_aktif') }}</span>
-        <div style="width: 1px; height: 18px; background: rgba(255,255,255,0.2);"></div>
-        <form action="{{ route('dummy.order') }}" method="POST" class="mb-0">
-            @csrf
-            <button type="submit" class="btn btn-sm btn-success rounded-pill px-3 py-1 fw-bold" style="font-size: 0.8rem;">
-                Kirim Pesanan
-            </button>
-        </form>
-    </div>
+    @if (session('meja_aktif'))
+        <div class="floating-meja-bar">
+            <div class="meja-active-dot"></div>
+            <span class="text-white fw-bold small">Meja Nomor {{ session('meja_aktif') }}</span>
+            <div style="width: 1px; height: 18px; background: rgba(255,255,255,0.2);"></div>
+            <form action="{{ route('dummy.order') }}" method="POST" class="mb-0">
+                @csrf
+                <button type="submit" class="btn btn-sm btn-success rounded-pill px-3 py-1 fw-bold"
+                    style="font-size: 0.8rem;">
+                    Kirim Pesanan
+                </button>
+            </form>
+        </div>
 
-    <script>
-        setInterval(function() {
-            fetch('{{ route('ping.meja') }}', {
-                method: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                    'Content-Type': 'application/json'
-                }
-            }).catch(e => console.log('Presence update error'));
-        }, 10000);
-    </script>
+        <script>
+            setInterval(function() {
+                fetch('{{ route('ping.meja') }}', {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        'Content-Type': 'application/json'
+                    }
+                }).catch(e => console.log('Presence update error'));
+            }, 10000);
+        </script>
     @endif
 
 @endsection
@@ -780,7 +862,7 @@
         font-weight: 700;
         font-size: 0.95rem;
         transition: all 0.2s ease;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
     }
 
     .btn-hero-secondary:hover {
@@ -1134,7 +1216,7 @@
         font-weight: 700;
         font-size: 0.92rem;
         text-decoration: none !important;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
         transition: all 0.2s ease;
     }
 
@@ -1234,11 +1316,12 @@
     .partnership-highlight-box {
         background: #ffffff;
         border: 1px solid #e7e5e4;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
     }
 
     /* Modal Form Inputs */
-    .form-control-clean, .form-select-clean {
+    .form-control-clean,
+    .form-select-clean {
         background: #fafaf9;
         border: 1px solid #d6d3d1;
         border-radius: 8px;
@@ -1249,7 +1332,8 @@
         transition: all 0.2s ease;
     }
 
-    .form-control-clean:focus, .form-select-clean:focus {
+    .form-control-clean:focus,
+    .form-select-clean:focus {
         background: #ffffff;
         border-color: #5116d0;
         box-shadow: 0 0 0 3px rgba(81, 22, 208, 0.12);
@@ -1323,8 +1407,13 @@
     }
 
     @keyframes scrollMarquee {
-        0% { transform: translateX(0); }
-        100% { transform: translateX(calc(-50% - 25px)); }
+        0% {
+            transform: translateX(0);
+        }
+
+        100% {
+            transform: translateX(calc(-50% - 25px));
+        }
     }
 
     /* 6. SPONSOR BOX */
@@ -1380,7 +1469,7 @@
 
     .gallery-card:hover {
         transform: translateY(-3px);
-        box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
     }
 
     .gallery-img-box {
@@ -1436,8 +1525,13 @@
         background: #f5f5f4;
     }
 
-    .gallery-nav-btn.prev { left: 10px; }
-    .gallery-nav-btn.next { right: 10px; }
+    .gallery-nav-btn.prev {
+        left: 10px;
+    }
+
+    .gallery-nav-btn.next {
+        right: 10px;
+    }
 
     /* 8. FLOATING SOCIALS */
     .social-floats-wrapper {
@@ -1471,9 +1565,17 @@
         color: #ffffff;
     }
 
-    .social-float.wa { background: #25d366; }
-    .social-float.ig { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); }
-    .social-float.tt { background: #1c1917; }
+    .social-float.wa {
+        background: #25d366;
+    }
+
+    .social-float.ig {
+        background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+    }
+
+    .social-float.tt {
+        background: #1c1917;
+    }
 
     .social-tooltip {
         position: absolute;
@@ -1557,8 +1659,13 @@
     }
 
     @keyframes marquee {
-        0% { transform: translate(0, 0); }
-        100% { transform: translate(-100%, 0); }
+        0% {
+            transform: translate(0, 0);
+        }
+
+        100% {
+            transform: translate(-100%, 0);
+        }
     }
 
     /* 10. FLOATING MEJA BAR */
@@ -1592,7 +1699,8 @@
             padding: 35px 0 45px;
         }
 
-        .btn-hero-primary, .btn-hero-secondary {
+        .btn-hero-primary,
+        .btn-hero-secondary {
             width: 100%;
         }
 
@@ -1623,55 +1731,78 @@
         }
     }
 
-    /* 2.5 SPV & DIGITAL TRANSFORMATION SHOWCASE */
+    /* 2.5 MODERN SPV & DIGITAL TRANSFORMATION SHOWCASE */
     .digital-mission-section {
-        background: linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #ffffff 100%);
+        background: radial-gradient(circle at 50% 18%, rgba(99, 102, 241, 0.08) 0%, rgba(16, 185, 129, 0.05) 45%, #ffffff 85%);
         border-top: 1px solid #f1f5f9;
         border-bottom: 1px solid #f1f5f9;
         position: relative;
+        overflow: hidden;
     }
 
-    .spv-showcase-card {
+    .modern-capsule-badge {
         background: #ffffff;
         border: 1px solid #e2e8f0;
-        border-radius: 28px;
-        padding: 40px 32px;
-        box-shadow: 0 12px 36px rgba(15, 23, 42, 0.06);
-        transition: all 0.25s ease;
-    }
-
-    .spv-showcase-card:hover {
-        box-shadow: 0 18px 46px rgba(15, 23, 42, 0.1);
-        border-color: #cbd5e1;
-    }
-
-    .spv-sub-badge {
-        font-size: 0.76rem;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        color: #5116d0;
-        background: #f5f3ff;
-        border: 1px solid #ddd6fe;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
         padding: 6px 18px;
         border-radius: 50px;
-        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        color: #4f46e5;
     }
 
-    /* Foto Besar di Atas */
-    .spv-showcase-photo-box {
+    .modern-mission-title {
+        font-family: 'Plus Jakarta Sans', var(--bs-font-sans-serif);
+        font-weight: 800;
+        font-size: clamp(2rem, 3.5vw, 2.75rem);
+        color: #0f172a;
+        letter-spacing: -0.03em;
+        line-height: 1.2;
+    }
+
+    .gradient-text-modern {
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #059669 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* Halo Glow Photo Container */
+    .modern-photo-container {
         position: relative;
-        width: 100%;
-        max-width: 360px;
-        height: 380px;
-        margin: 0 auto 28px;
-        border-radius: 22px;
-        overflow: hidden;
-        border: 4px solid #ffffff;
-        box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
-        background: #f1f5f9;
+        display: inline-block;
+        margin: 0 auto;
     }
 
-    .spv-showcase-img {
+    .modern-photo-container::before {
+        content: '';
+        position: absolute;
+        inset: -10px;
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.4), rgba(16, 185, 129, 0.35));
+        border-radius: 36px;
+        filter: blur(20px);
+        opacity: 0.55;
+        z-index: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .modern-photo-container:hover::before {
+        opacity: 0.8;
+    }
+
+    .modern-photo-frame {
+        position: relative;
+        z-index: 1;
+        width: 340px;
+        height: 400px;
+        border-radius: 28px;
+        overflow: hidden;
+        border: 5px solid #ffffff;
+        box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.2);
+        background: #f8fafc;
+    }
+
+    .modern-photo-img {
         width: 100%;
         height: 100%;
         object-fit: cover;
@@ -1680,30 +1811,31 @@
         transition: transform 0.4s ease;
     }
 
-    .spv-showcase-card:hover .spv-showcase-img {
-        transform: scale(1.03);
+    .modern-photo-frame:hover .modern-photo-img {
+        transform: scale(1.04);
     }
 
-    .spv-photo-tag {
+    .modern-photo-pill {
         position: absolute;
-        bottom: 14px;
+        bottom: 16px;
         left: 50%;
         transform: translateX(-50%);
-        background: rgba(15, 23, 42, 0.85);
-        backdrop-filter: blur(8px);
+        background: rgba(15, 23, 42, 0.82);
+        backdrop-filter: blur(12px);
         color: #ffffff;
         font-size: 0.78rem;
         font-weight: 700;
-        padding: 5px 16px;
+        padding: 6px 16px;
         border-radius: 50px;
         display: inline-flex;
         align-items: center;
         gap: 8px;
         white-space: nowrap;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
     }
 
-    .spv-photo-tag .pulse-dot {
+    .modern-photo-pill .pulse-indicator {
         width: 8px;
         height: 8px;
         border-radius: 50%;
@@ -1711,122 +1843,135 @@
         box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.4);
     }
 
-    /* Kata-kata di Bawah Foto */
-    .spv-showcase-content {
-        max-width: 660px;
+    /* Statement & Quote */
+    .modern-statement-wrap {
+        max-width: 760px;
         margin: 0 auto;
     }
 
-    .badge-unified {
-        background: linear-gradient(135deg, #f5f3ff 0%, #ecfdf5 100%);
-        color: #4338ca;
-        border: 1px solid #c7d2fe;
-        font-size: 0.8rem;
-        font-weight: 800;
-        letter-spacing: 0.05em;
-        padding: 6px 16px;
-        border-radius: 50px;
-    }
-
-    .spv-unified-name {
+    .modern-spv-name {
         font-family: 'Plus Jakarta Sans', var(--bs-font-sans-serif);
         font-weight: 800;
-        font-size: 1.5rem;
+        font-size: 1.45rem;
         color: #0f172a;
     }
 
-    .spv-unified-role {
-        font-size: 0.92rem;
-    }
-
-    .spv-speech-bubble {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-        border-radius: 18px;
-        padding: 22px 26px;
+    .modern-editorial-quote {
         position: relative;
+        background: #ffffff;
+        border: 1px solid rgba(226, 232, 240, 0.9);
+        border-radius: 22px;
+        padding: 30px 36px;
+        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
     }
 
-    .spv-speech-bubble .quote-icon {
-        font-size: 26px;
+    .editorial-quote-mark {
+        font-size: 60px;
+        line-height: 0.5;
+        font-family: Georgia, serif;
         color: #6366f1;
-        line-height: 1;
-        display: block;
-        margin-bottom: 8px;
+        opacity: 0.45;
+        margin-bottom: 12px;
     }
 
-    .spv-speech-text {
-        font-size: 1rem;
-        line-height: 1.7;
-        color: #334155;
-        font-style: italic;
+    .editorial-quote-text {
+        font-family: 'Plus Jakarta Sans', var(--bs-font-sans-serif);
+        font-size: 1.12rem;
+        line-height: 1.75;
+        font-weight: 500;
+        color: #1e293b;
         margin-bottom: 0;
     }
 
-    /* Mini Feature Pills */
-    .spv-mini-feature-card {
+    /* Bento Feature Cards */
+    .modern-bento-card {
         background: #ffffff;
         border: 1px solid #e2e8f0;
-        border-radius: 16px;
-        padding: 14px 16px;
+        border-radius: 20px;
+        padding: 20px 22px;
         display: flex;
-        align-items: center;
-        gap: 12px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-        transition: all 0.2s ease;
-        height: 100%;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        position: relative;
     }
 
-    .spv-mini-feature-card:hover {
-        transform: translateY(-3px);
+    .modern-bento-card:hover {
+        transform: translateY(-4px);
         border-color: #cbd5e1;
-        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.07);
+        box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
     }
 
-    .mini-icon {
-        width: 38px;
-        height: 38px;
-        border-radius: 10px;
+    .bento-icon-box {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 18px;
-        flex-shrink: 0;
+        font-size: 20px;
+        margin-bottom: 14px;
+        transition: transform 0.25s ease;
     }
 
-    .mini-icon.icon-purple { background: #f5f3ff; color: #6d28d9; }
-    .mini-icon.icon-orange { background: #fff7ed; color: #ea580c; }
-    .mini-icon.icon-green  { background: #ecfdf5; color: #059669; }
+    .modern-bento-card:hover .bento-icon-box {
+        transform: scale(1.08);
+    }
 
-    .mini-title {
-        font-size: 0.86rem;
+    .bento-purple  { background: #f5f3ff; color: #6d28d9; }
+    .bento-orange  { background: #fff7ed; color: #ea580c; }
+    .bento-emerald { background: #ecfdf5; color: #059669; }
+
+    .bento-title {
+        font-family: 'Plus Jakarta Sans', var(--bs-font-sans-serif);
+        font-size: 0.95rem;
         font-weight: 700;
-        line-height: 1.25;
+        color: #0f172a;
     }
 
-    .mini-desc {
-        font-size: 0.76rem;
-        line-height: 1.35;
-        display: block;
-        margin-top: 2px;
+    .bento-arrow {
+        font-size: 0.85rem;
+        color: #94a3b8;
+        transition: all 0.2s ease;
+    }
+
+    .modern-bento-card:hover .bento-arrow {
+        color: #4f46e5;
+        transform: translate(2px, -2px);
+    }
+
+    .bento-desc {
+        font-size: 0.82rem;
+        line-height: 1.5;
+        color: #64748b;
+    }
+
+    .badge-bento-subtle {
+        background: #ecfdf5;
+        color: #059669;
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 6px;
     }
 
     @media (max-width: 576px) {
-        .spv-showcase-card {
-            padding: 28px 18px;
+        .modern-photo-frame {
+            width: 270px;
+            height: 310px;
         }
-        .spv-showcase-photo-box {
-            max-width: 270px;
-            height: 290px;
+
+        .modern-spv-name {
+            font-size: 1.2rem;
         }
-        .spv-unified-name {
-            font-size: 1.25rem;
+
+        .modern-editorial-quote {
+            padding: 22px 20px;
         }
-        .spv-speech-bubble {
-            padding: 16px;
-        }
-        .spv-speech-text {
-            font-size: 0.92rem;
+
+        .editorial-quote-text {
+            font-size: 0.98rem;
         }
     }
 </style>
@@ -1930,6 +2075,7 @@
 
     // Gallery Slider
     let currentIndex = 0;
+
     function getItemsPerView() {
         if (window.innerWidth <= 576) return 1;
         if (window.innerWidth <= 991) return 2;
@@ -1977,13 +2123,13 @@
 
     window.addEventListener('resize', updateSlider);
 
-    @if($errors->any())
-    document.addEventListener('DOMContentLoaded', function() {
-        var proposalModalElement = document.getElementById('modalFormulirProposal');
-        if (proposalModalElement) {
-            var proposalModal = new bootstrap.Modal(proposalModalElement);
-            proposalModal.show();
-        }
-    });
+    @if ($errors->any())
+        document.addEventListener('DOMContentLoaded', function() {
+            var proposalModalElement = document.getElementById('modalFormulirProposal');
+            if (proposalModalElement) {
+                var proposalModal = new bootstrap.Modal(proposalModalElement);
+                proposalModal.show();
+            }
+        });
     @endif
 </script>
