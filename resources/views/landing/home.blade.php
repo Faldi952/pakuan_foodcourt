@@ -220,79 +220,53 @@
                 </div>
             </div>
 
-            {{-- Bagian 3: Profil Tim Pengelola (SPV Food Court & SPV Pakuan Mart) --}}
+            {{-- Bagian 3: Profil Tim Pengelola (SPV Pakuan Food Court dan Pakuan Mart) --}}
             <div class="spv-leadership-wrap pt-4">
                 <div class="text-center mb-4">
-                    <span class="spv-sub-badge"><i class="bi bi-person-badge me-1"></i>TIM PENGELOLA KAWASAN</span>
-                    <h3 class="spv-section-title mt-2">Mengenal Tim Manajemen Kami</h3>
-                    <p class="text-muted small mx-auto" style="max-width: 580px;">
-                        Siap mendampingi kelancaran operasional harian mitra tenant dan memastikan kenyamanan terbaik bagi setiap pengunjung.
+                    <span class="spv-sub-badge"><i class="bi bi-person-badge me-1"></i>PENGELOLA RESMI KAWASAN</span>
+                    <h3 class="spv-section-title mt-2">Supervisor Pakuan Food Court dan Pakuan Mart</h3>
+                    <p class="text-muted small mx-auto" style="max-width: 620px;">
+                        Membimbing operasional harian, mendampingi para mitra tenant, serta memastikan kualitas layanan prima di Food Court dan Pakuan Mart.
                     </p>
                 </div>
 
-                <div class="row g-4 justify-content-center">
-                    {{-- SPV Food Court --}}
-                    <div class="col-lg-5 col-md-6">
-                        <div class="spv-card h-100">
-                            <div class="spv-card-header-bg bg-gradient-purple"></div>
-                            <div class="spv-card-body text-center">
-                                <div class="spv-avatar-wrapper">
-                                    <img src="{{ asset('images/spv-foodcourt.jpg') }}" 
-                                         onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=SPV+Food+Court&background=5116d0&color=fff&size=256&font-size=0.33&bold=true';" 
-                                         alt="Supervisor Pakuan Food Court" 
-                                         class="spv-avatar-img">
-                                    <span class="spv-status-dot" title="Aktif Bertugas"></span>
-                                </div>
-                                <span class="badge spv-role-badge badge-fc mb-2">
-                                    <i class="bi bi-cup-hot-fill me-1"></i>SPV PAKUAN FOOD COURT
-                                </span>
-                                <h4 class="spv-name mb-1">Supervisor Food Court</h4>
-                                <p class="spv-role-title text-muted mb-3">Koordinator Operasional &amp; Kemitraan Tenant</p>
-                                
-                                <div class="spv-quote-box mb-4">
-                                    <i class="bi bi-quote quote-icon"></i>
-                                    <p class="spv-quote-text">
-                                        "Kenyamanan pengunjung dan keberhasilan usaha para mitra tenant adalah prioritas utama kami. Kami selalu siap mendengar, mendampingi, dan menjaga standar kualitas terbaik."
-                                    </p>
-                                </div>
-
-                                <div class="spv-contact-action">
-                                    <a href="https://wa.me/6281398082771?text=Halo%20SPV%20Pakuan%20Food%20Court%2C%20saya%20ingin%20bertanya%20mengenai%20operasional%20atau%20kemitraan" target="_blank" class="btn-spv-wa">
-                                        <i class="bi bi-whatsapp me-2"></i>Hubungi SPV Food Court
-                                    </a>
+                <div class="row justify-content-center">
+                    <div class="col-lg-7 col-md-9">
+                        <div class="spv-single-card text-center">
+                            {{-- Foto Besar di Atas --}}
+                            <div class="spv-single-photo-box">
+                                <img src="{{ file_exists(public_path('images/spv-foodcourt.jpg.png')) ? asset('images/spv-foodcourt.jpg.png') : (file_exists(public_path('images/spv-pakuan.jpg')) ? asset('images/spv-pakuan.jpg') : asset('images/spv-foodcourt.jpg')) }}" 
+                                     onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=SPV+Foodcourt+Mart&background=5116d0&color=fff&size=512&font-size=0.28&bold=true';" 
+                                     alt="Supervisor Pakuan Food Court dan Pakuan Mart" 
+                                     class="spv-single-img">
+                                <div class="spv-photo-tag">
+                                    <span class="pulse-dot"></span>
+                                    <span>Aktif Bertugas</span>
                                 </div>
                             </div>
-                        </div>
-                    </div>
 
-                    {{-- SPV Pakuan Mart --}}
-                    <div class="col-lg-5 col-md-6">
-                        <div class="spv-card h-100">
-                            <div class="spv-card-header-bg bg-gradient-green"></div>
-                            <div class="spv-card-body text-center">
-                                <div class="spv-avatar-wrapper">
-                                    <img src="{{ asset('images/spv-mart.jpg') }}" 
-                                         onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=SPV+Pakuan+Mart&background=059669&color=fff&size=256&font-size=0.33&bold=true';" 
-                                         alt="Supervisor Pakuan Mart" 
-                                         class="spv-avatar-img">
-                                    <span class="spv-status-dot dot-green" title="Aktif Bertugas"></span>
+                            {{-- Kata-Kata di Bawah Foto --}}
+                            <div class="spv-single-content">
+                                <div class="d-inline-flex align-items-center gap-2 mb-2">
+                                    <span class="badge spv-role-badge badge-unified">
+                                        <i class="bi bi-patch-check-fill me-1 text-warning"></i>SPV PAKUAN FOOD COURT DAN PAKUAN MART
+                                    </span>
                                 </div>
-                                <span class="badge spv-role-badge badge-mart mb-2">
-                                    <i class="bi bi-cart-check-fill me-1"></i>SPV PAKUAN MART
-                                </span>
-                                <h4 class="spv-name mb-1">Supervisor Pakuan Mart</h4>
-                                <p class="spv-role-title text-muted mb-3">Koordinator Ritel &amp; Pengadaan Kebutuhan Kawasan</p>
-                                
-                                <div class="spv-quote-box mb-4">
+                                <h4 class="spv-unified-name mb-1">Supervisor Pakuan Food Court dan Pakuan Mart</h4>
+                                <p class="spv-unified-role text-muted mb-4">
+                                    Koordinator Manajemen Operasional, Hubungan Mitra Tenant &amp; Layanan Ritel Kawasan
+                                </p>
+
+                                <div class="spv-quote-box-large mx-auto mb-4">
                                     <i class="bi bi-quote quote-icon"></i>
-                                    <p class="spv-quote-text">
-                                        "Menghadirkan produk berkualitas, harga bersahabat, dan pelayanan ramah untuk melengkapi kebutuhan harian seluruh civitas akademika dan masyarakat luas."
+                                    <p class="spv-quote-text-large">
+                                        "Kami berkomitmen mengintegrasikan kelezatan kuliner lokal dan kemudahan belanja ritel harian dalam satu ekosistem kawasan yang bersih, modern, dan transparan. Keberhasilan para mitra tenant serta kepuasan setiap pengunjung adalah dedikasi utama kami."
                                     </p>
                                 </div>
 
-                                <div class="spv-contact-action">
-                                    <a href="https://wa.me/6281398082771?text=Halo%20SPV%20Pakuan%20Mart%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20ritel%20Pakuan%20Mart" target="_blank" class="btn-spv-wa btn-spv-wa-green">
-                                        <i class="bi bi-whatsapp me-2"></i>Hubungi SPV Pakuan Mart
+                                <div class="d-flex flex-wrap justify-content-center gap-3">
+                                    <a href="https://wa.me/6281398082771?text=Halo%20SPV%20Pakuan%20Food%20Court%20dan%20Pakuan%20Mart%2C%20saya%20ingin%20berkonsultasi%20mengenai%20operasional%20atau%20kemitraan" target="_blank" class="btn-spv-unified-wa">
+                                        <i class="bi bi-whatsapp me-2 fs-5"></i> Hubungi SPV Pakuan Food Court &amp; Mart
                                     </a>
                                 </div>
                             </div>
@@ -1862,162 +1836,165 @@
     .spv-section-title {
         font-family: 'Plus Jakarta Sans', var(--bs-font-sans-serif);
         font-weight: 800;
-        font-size: 1.65rem;
+        font-size: 1.75rem;
         color: #0f172a;
     }
 
-    .spv-card {
+    .spv-single-card {
         background: #ffffff;
         border: 1px solid #e2e8f0;
-        border-radius: 22px;
-        overflow: hidden;
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        border-radius: 26px;
+        padding: 38px 30px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
         transition: all 0.25s ease;
-        position: relative;
     }
 
-    .spv-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 16px 36px rgba(15, 23, 42, 0.09);
+    .spv-single-card:hover {
+        box-shadow: 0 18px 42px rgba(15, 23, 42, 0.1);
         border-color: #cbd5e1;
     }
 
-    .spv-card-header-bg {
-        height: 80px;
+    /* Foto Besar di Atas */
+    .spv-single-photo-box {
+        position: relative;
         width: 100%;
-    }
-
-    .bg-gradient-purple {
-        background: linear-gradient(135deg, #5116d0 0%, #7c3aed 100%);
-    }
-
-    .bg-gradient-green {
-        background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-    }
-
-    .spv-card-body {
-        padding: 0 26px 26px;
-        margin-top: -55px;
-        position: relative;
-    }
-
-    .spv-avatar-wrapper {
-        position: relative;
-        width: 110px;
-        height: 110px;
-        margin: 0 auto 14px;
-    }
-
-    .spv-avatar-img {
-        width: 110px;
-        height: 110px;
-        object-fit: cover;
-        border-radius: 50%;
+        max-width: 360px;
+        height: 380px;
+        margin: 0 auto 28px;
+        border-radius: 22px;
+        overflow: hidden;
         border: 4px solid #ffffff;
-        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
-        background: #f8fafc;
+        box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
+        background: #f1f5f9;
     }
 
-    .spv-status-dot {
+    .spv-single-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        display: block;
+        transition: transform 0.4s ease;
+    }
+
+    .spv-single-card:hover .spv-single-img {
+        transform: scale(1.03);
+    }
+
+    .spv-photo-tag {
         position: absolute;
-        bottom: 6px;
-        right: 8px;
-        width: 15px;
-        height: 15px;
-        background: #10b981;
-        border: 2.5px solid #ffffff;
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(15, 23, 42, 0.85);
+        backdrop-filter: blur(8px);
+        color: #ffffff;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 5px 16px;
+        border-radius: 50px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .spv-photo-tag .pulse-dot {
+        width: 8px;
+        height: 8px;
         border-radius: 50%;
+        background: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.4);
     }
 
-    .spv-status-dot.dot-green {
-        background: #059669;
+    /* Kata-kata di Bawah Foto */
+    .spv-single-content {
+        max-width: 680px;
+        margin: 0 auto;
     }
 
-    .spv-role-badge {
-        font-size: 0.72rem;
+    .badge-unified {
+        background: linear-gradient(135deg, #f5f3ff 0%, #ecfdf5 100%);
+        color: #4338ca;
+        border: 1px solid #c7d2fe;
+        font-size: 0.82rem;
         font-weight: 800;
-        letter-spacing: 0.06em;
-        padding: 5px 12px;
+        letter-spacing: 0.05em;
+        padding: 7px 18px;
         border-radius: 50px;
     }
 
-    .badge-fc {
-        background: #f5f3ff;
-        color: #5116d0;
-        border: 1px solid #ddd6fe;
-    }
-
-    .badge-mart {
-        background: #ecfdf5;
-        color: #059669;
-        border: 1px solid #a7f3d0;
-    }
-
-    .spv-name {
+    .spv-unified-name {
         font-family: 'Plus Jakarta Sans', var(--bs-font-sans-serif);
         font-weight: 800;
-        font-size: 1.25rem;
+        font-size: 1.55rem;
         color: #0f172a;
     }
 
-    .spv-role-title {
-        font-size: 0.85rem;
+    .spv-unified-role {
+        font-size: 0.95rem;
     }
 
-    .spv-quote-box {
+    .spv-quote-box-large {
         background: #f8fafc;
         border: 1px solid #e2e8f0;
-        border-radius: 14px;
-        padding: 16px 20px;
+        border-radius: 18px;
+        padding: 24px 28px;
         position: relative;
     }
 
-    .spv-quote-box .quote-icon {
-        font-size: 20px;
-        color: #94a3b8;
+    .spv-quote-box-large .quote-icon {
+        font-size: 26px;
+        color: #6366f1;
         line-height: 1;
         display: block;
-        margin-bottom: 6px;
+        margin-bottom: 8px;
     }
 
-    .spv-quote-text {
-        font-size: 0.86rem;
-        line-height: 1.6;
-        color: #475569;
+    .spv-quote-text-large {
+        font-size: 0.98rem;
+        line-height: 1.7;
+        color: #334155;
         font-style: italic;
         margin-bottom: 0;
     }
 
-    .btn-spv-wa {
+    .btn-spv-unified-wa {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 100%;
-        padding: 10px 18px;
-        border-radius: 12px;
+        padding: 13px 32px;
+        border-radius: 14px;
         font-weight: 700;
-        font-size: 0.88rem;
+        font-size: 0.96rem;
         color: #ffffff !important;
-        background: #5116d0;
+        background: linear-gradient(135deg, #059669 0%, #10b981 100%);
         text-decoration: none !important;
-        transition: all 0.2s ease;
-        box-shadow: 0 4px 12px rgba(81, 22, 208, 0.2);
+        transition: all 0.25s ease;
+        box-shadow: 0 6px 18px rgba(5, 150, 105, 0.28);
     }
 
-    .btn-spv-wa:hover {
-        background: #430fb8;
+    .btn-spv-unified-wa:hover {
+        background: linear-gradient(135deg, #047857 0%, #059669 100%);
         transform: translateY(-2px);
-        box-shadow: 0 6px 16px rgba(81, 22, 208, 0.3);
+        box-shadow: 0 10px 24px rgba(5, 150, 105, 0.38);
     }
 
-    .btn-spv-wa.btn-spv-wa-green {
-        background: #059669;
-        box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
-    }
-
-    .btn-spv-wa.btn-spv-wa-green:hover {
-        background: #047857;
-        box-shadow: 0 6px 16px rgba(5, 150, 105, 0.3);
+    @media (max-width: 576px) {
+        .spv-single-photo-box {
+            max-width: 280px;
+            height: 300px;
+        }
+        .spv-unified-name {
+            font-size: 1.3rem;
+        }
+        .spv-quote-box-large {
+            padding: 18px 18px;
+        }
+        .spv-quote-text-large {
+            font-size: 0.9rem;
+        }
     }
 </style>
 
