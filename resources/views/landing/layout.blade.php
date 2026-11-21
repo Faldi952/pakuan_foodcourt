@@ -19,52 +19,54 @@
 
     <style>
         :root {
-            --primary: #5116d0;
-            --primary-dark: #4e0ccc;
-            --primary-light: #ccbdff;
-            --primary-rgb: 81, 22, 208;
-            --secondary: #006d37;
-            --accent-green: #006d37;
-            --accent-green-rgb: 0, 109, 55;
-            --accent-yellow: #735c00;
-            --accent-yellow-rgb: 115, 92, 0;
-            --bg-dark: #f8f9fa;
-            --bg-dark-rgb: 248, 249, 250;
-            --bg-dark-2: #f3f4f5;
-            --bg-surface: #ffffff;
-            --bg-surface-rgb: 255, 255, 255;
-            --bg-glass: rgba(255, 255, 255, 0.9);
-            --text-primary: #191c1d;
-            --text-secondary: #494455;
-            --border: rgba(81, 22, 208, 0.08);
-            --border-light: rgba(81, 22, 208, 0.14);
-            --glow-primary: 0 12px 35px rgba(81, 22, 208, 0.18);
-            --glow-green: 0 12px 35px rgba(0, 109, 55, 0.18);
-            --shadow-3d: 0 20px 60px rgba(0, 0, 0, 0.05);
-            --shadow-card: 0 10px 32px rgba(81, 22, 208, 0.06);
-            --shadow-floating: 0 20px 45px rgba(81, 22, 208, 0.12);
-        }
-
-        html[data-theme='light'] {
-            --primary: #5116d0;
-            --primary-dark: #4e0ccc;
-            --primary-light: #ccbdff;
-            --primary-rgb: 81, 22, 208;
-            --secondary: #006d37;
-            --accent-green: #006d37;
-            --accent-yellow: #735c00;
-            --bg-dark: #f8f9fa;
-            --bg-dark-rgb: 248, 249, 250;
-            --bg-dark-2: #f3f4f5;
+            --primary: #0F3E36;
+            --primary-dark: #0A2E28;
+            --primary-light: #2DD4BF;
+            --primary-rgb: 15, 62, 54;
+            --accent-tosca: #0D9488;
+            --accent-tosca-rgb: 13, 148, 136;
+            --accent-tosca-light: #CCFBF1;
+            --secondary: #115E59;
+            --accent-green: #059669;
+            --accent-green-rgb: 5, 150, 105;
+            --accent-amber: #E88B2A;
+            --accent-amber-rgb: 232, 139, 42;
+            --bg-dark: #FAF9F6;
+            --bg-dark-rgb: 250, 249, 246;
+            --bg-dark-2: #F0FDF4;
             --bg-surface: #ffffff;
             --bg-surface-rgb: 255, 255, 255;
             --bg-glass: rgba(255, 255, 255, 0.92);
-            --text-primary: #191c1d;
-            --text-secondary: #494455;
-            --border: rgba(81, 22, 208, 0.08);
-            --border-light: rgba(81, 22, 208, 0.14);
-            --shadow-3d: 0 20px 60px rgba(0, 0, 0, 0.05);
-            --shadow-card: 0 10px 32px rgba(81, 22, 208, 0.06);
+            --text-primary: #1C1917;
+            --text-secondary: #475569;
+            --border: rgba(15, 62, 54, 0.08);
+            --border-light: rgba(13, 148, 136, 0.16);
+            --glow-primary: 0 10px 25px rgba(13, 148, 136, 0.16);
+            --glow-green: 0 10px 25px rgba(5, 150, 105, 0.16);
+            --shadow-3d: 0 16px 40px rgba(15, 62, 54, 0.06);
+            --shadow-card: 0 8px 24px rgba(15, 62, 54, 0.05);
+            --shadow-floating: 0 16px 36px rgba(13, 148, 136, 0.12);
+        }
+
+        html[data-theme='light'] {
+            --primary: #0F3E36;
+            --primary-dark: #0A2E28;
+            --primary-light: #2DD4BF;
+            --primary-rgb: 15, 62, 54;
+            --accent-tosca: #0D9488;
+            --accent-amber: #E88B2A;
+            --bg-dark: #FAF9F6;
+            --bg-dark-rgb: 250, 249, 246;
+            --bg-dark-2: #F0FDF4;
+            --bg-surface: #ffffff;
+            --bg-surface-rgb: 255, 255, 255;
+            --bg-glass: rgba(255, 255, 255, 0.94);
+            --text-primary: #1C1917;
+            --text-secondary: #475569;
+            --border: rgba(15, 62, 54, 0.08);
+            --border-light: rgba(13, 148, 136, 0.16);
+            --shadow-3d: 0 16px 40px rgba(15, 62, 54, 0.06);
+            --shadow-card: 0 8px 24px rgba(15, 62, 54, 0.05);
         }
 
         html[data-theme='dim'] {
@@ -237,45 +239,9 @@
             font-family: 'Plus Jakarta Sans', sans-serif !important;
         }
 
-        /* 4-Color Brand Glow Orbs Backdrop (Ungu, Hijau, Kuning, Putih) - Ringan tanpa GPU Blur berat */
+        /* Subtle Botanical Pattern Backdrop (Clean & Grounded) */
         .brand-glow-orb {
-            position: fixed;
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 0;
-            opacity: 0.45;
-        }
-
-        .orb-purple {
-            width: 520px;
-            height: 520px;
-            background: radial-gradient(circle, rgba(81, 22, 208, 0.14) 0%, rgba(81, 22, 208, 0) 70%);
-            top: -120px;
-            left: -100px;
-        }
-
-        .orb-green {
-            width: 460px;
-            height: 460px;
-            background: radial-gradient(circle, rgba(0, 109, 55, 0.12) 0%, rgba(0, 109, 55, 0) 70%);
-            top: 35%;
-            right: -120px;
-        }
-
-        .orb-yellow {
-            width: 440px;
-            height: 440px;
-            background: radial-gradient(circle, rgba(115, 92, 0, 0.1) 0%, rgba(115, 92, 0, 0) 70%);
-            bottom: 10%;
-            left: 10%;
-        }
-
-        .orb-white {
-            width: 550px;
-            height: 550px;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 70%);
-            top: 20%;
-            left: 40%;
+            display: none !important;
         }
 
         /* ========== 3D PERSPECTIVE CONTAINER ========== */
@@ -284,21 +250,21 @@
             perspective-origin: 50% 50%;
         }
 
-        /* ========== NAVBAR 3D GLASS ========== */
+        /* ========== NAVBAR BOTANICAL FRESH ========== */
         .navbar {
-            background: rgba(var(--bg-dark-rgb), 0.75);
-            backdrop-filter: blur(24px) saturate(180%);
-            -webkit-backdrop-filter: blur(24px) saturate(180%);
-            border-bottom: 1px solid var(--border);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(15, 62, 54, 0.08);
+            box-shadow: 0 2px 15px rgba(15, 62, 54, 0.04);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             padding: 0.75rem 0;
             z-index: 1000;
         }
 
         .navbar.scrolled {
-            background: rgba(var(--bg-dark-rgb), 0.95);
-            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 20px rgba(15, 62, 54, 0.08);
             padding: 0.5rem 0;
         }
 
@@ -318,22 +284,21 @@
         }
 
         .brand-icon {
-            width: 46px;
-            height: 46px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-            border-radius: 14px;
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #0F3E36 0%, #0D9488 100%);
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            font-size: 1.5rem;
-            box-shadow: var(--glow-primary);
-            transform: rotate(-5deg);
+            font-size: 1.4rem;
+            box-shadow: 0 4px 14px rgba(13, 148, 136, 0.25);
             transition: transform 0.3s ease;
         }
 
         .navbar-brand:hover .brand-icon {
-            transform: rotate(0deg) scale(1.1);
+            transform: scale(1.06);
         }
 
         .brand-text-script {
@@ -347,17 +312,17 @@
         }
 
         .brand-pakuan {
-            color: #5116d0 !important;
+            color: #0F3E36 !important;
             font-weight: 700;
         }
 
         .brand-food {
-            color: #006d37 !important;
+            color: #0D9488 !important;
             font-weight: 700;
         }
 
         .brand-court {
-            color: #735c00 !important;
+            color: #E88B2A !important;
             font-weight: 700;
         }
 
@@ -366,11 +331,11 @@
             font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-weight: 700;
             font-size: 0.95rem;
-            color: #0f172a !important;
+            color: #1c1917 !important;
             letter-spacing: 0.01em;
             padding: 0.65rem 1.1rem !important;
-            border-radius: 14px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 12px;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             overflow: hidden;
             display: inline-flex;
@@ -379,26 +344,26 @@
 
         .nav-link i {
             font-size: 1.05rem;
-            color: #5116d0;
-            transition: all 0.3s ease;
+            color: #0D9488;
+            transition: all 0.25s ease;
         }
 
         .nav-link:hover {
-            color: #5116d0 !important;
-            background: rgba(81, 22, 208, 0.08);
+            color: #0D9488 !important;
+            background: rgba(13, 148, 136, 0.08);
             transform: translateY(-2px);
         }
 
         .nav-link:hover i {
-            transform: scale(1.2) rotate(-5deg);
-            color: #5116d0;
+            transform: scale(1.15);
+            color: #0D9488;
         }
 
         .nav-link.active {
             color: #ffffff !important;
-            background: linear-gradient(135deg, #5116d0 0%, #4e0ccc 100%);
+            background: linear-gradient(135deg, #0F3E36 0%, #0D9488 100%);
             font-weight: 800;
-            box-shadow: 0 8px 25px rgba(81, 22, 208, 0.28);
+            box-shadow: 0 4px 16px rgba(13, 148, 136, 0.25);
         }
 
         .nav-link.active i {
@@ -407,19 +372,19 @@
 
         /* Modern Animated Hamburger Button */
         .modern-hamburger-btn {
-            border: 1.5px solid rgba(81, 22, 208, 0.25) !important;
+            border: 1.5px solid rgba(13, 148, 136, 0.25) !important;
             background: #ffffff !important;
             padding: 9px 12px !important;
-            border-radius: 14px !important;
-            box-shadow: 0 6px 20px rgba(81, 22, 208, 0.12) !important;
-            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            border-radius: 12px !important;
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.08) !important;
+            transition: all 0.3s ease !important;
             outline: none !important;
         }
 
         .modern-hamburger-btn:hover, .modern-hamburger-btn:focus {
-            transform: scale(1.05);
-            border-color: #5116d0 !important;
-            box-shadow: 0 8px 25px rgba(81, 22, 208, 0.22) !important;
+            transform: scale(1.04);
+            border-color: #0D9488 !important;
+            box-shadow: 0 6px 18px rgba(13, 148, 136, 0.16) !important;
         }
 
         .hamburger-box {
@@ -435,9 +400,9 @@
         .hamburger-line {
             width: 100%;
             height: 2.5px;
-            background: linear-gradient(90deg, #5116d0 0%, #006d37 100%);
+            background: linear-gradient(90deg, #0F3E36 0%, #0D9488 100%);
             border-radius: 4px;
-            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             transform-origin: center;
         }
 
@@ -566,14 +531,14 @@
             border-color: rgba(var(--primary-rgb), 0.3);
         }
 
-        /* ========== FOOTER 3D MODERN ========== */
+        /* ========== FOOTER BOTANICAL TEAL ========== */
         footer {
-            background: linear-gradient(135deg, #5116d0 0%, #4e0ccc 50%, #006d37 100%);
+            background: linear-gradient(135deg, #0A2E28 0%, #0F3E36 50%, #115E59 100%);
             color: #ffffff;
             margin-top: auto;
             position: relative;
             overflow: hidden;
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         footer::before {
@@ -1068,21 +1033,21 @@
         }
 
         .bottom-nav-item:hover, .bottom-nav-item:active {
-            color: var(--primary);
+            color: var(--accent-tosca);
         }
 
         .bottom-nav-item.active {
-            color: var(--primary);
+            color: var(--accent-tosca);
             font-weight: 800;
         }
 
         .bottom-nav-item.active .nav-icon-wrap {
-            background: linear-gradient(135deg, rgba(81, 22, 208, 0.14) 0%, rgba(0, 109, 55, 0.12) 100%);
+            background: rgba(13, 148, 136, 0.14);
             transform: translateY(-2px);
         }
 
         .bottom-nav-item.active i {
-            color: var(--primary);
+            color: var(--accent-tosca);
             transform: scale(1.1);
         }
 
@@ -1095,12 +1060,6 @@
 </head>
 
 <body>
-
-    <!-- 4-Color Floating Glow Orbs Backdrop (Ungu, Hijau, Kuning, Putih) -->
-    <div class="brand-glow-orb orb-purple"></div>
-    <div class="brand-glow-orb orb-green"></div>
-    <div class="brand-glow-orb orb-yellow"></div>
-    <div class="brand-glow-orb orb-white"></div>
 
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">

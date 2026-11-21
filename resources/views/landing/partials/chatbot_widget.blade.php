@@ -81,11 +81,11 @@
 
         {{-- Switch Banner Mini Info --}}
         <div class="avatar-switch-banner">
-            <div class="d-flex align-items-center justify-content-between px-3 py-1.5" style="font-size: 0.72rem; background: rgba(81, 22, 208, 0.06); border-bottom: 1px solid rgba(81, 22, 208, 0.08);">
+            <div class="d-flex align-items-center justify-content-between px-3 py-1.5" style="font-size: 0.72rem; background: rgba(13, 148, 136, 0.08); border-bottom: 1px solid rgba(13, 148, 136, 0.12);">
                 <span class="text-muted">
                     <i class="bi bi-palette me-1 text-primary"></i> Karakter: <strong id="currentCharLabel" class="text-dark">Robot Pintar</strong>
                 </span>
-                <button type="button" class="btn btn-link p-0 text-decoration-none fw-bold" style="font-size: 0.72rem; color: #5116d0;" onclick="toggleAvatarMode()">
+                <button type="button" class="btn btn-link p-0 text-decoration-none fw-bold" style="font-size: 0.72rem; color: #0D9488;" onclick="toggleAvatarMode()">
                     Ganti Karakter <i class="bi bi-arrow-repeat"></i>
                 </button>
             </div>
@@ -357,10 +357,10 @@
         right: 0;
         width: 270px;
         background: #ffffff;
-        border: 1px solid rgba(81, 22, 208, 0.14);
+        border: 1px solid rgba(13, 148, 136, 0.16);
         border-radius: 18px;
         padding: 10px 14px;
-        box-shadow: 0 12px 30px rgba(30, 27, 75, 0.12);
+        box-shadow: 0 12px 30px rgba(15, 62, 54, 0.1);
         margin-bottom: 8px;
         animation: tooltipFloat 0.3s ease-out;
         transition: opacity 0.3s, transform 0.3s;
@@ -391,8 +391,8 @@
         max-height: calc(100vh - 120px);
         background: #ffffff;
         border-radius: 26px;
-        border: 1px solid rgba(81, 22, 208, 0.12);
-        box-shadow: 0 24px 60px rgba(30, 27, 75, 0.2);
+        border: 1px solid rgba(13, 148, 136, 0.14);
+        box-shadow: 0 20px 50px rgba(15, 62, 54, 0.15);
         flex-direction: column;
         overflow: hidden;
         animation: chatOpenDesktop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -439,7 +439,7 @@
     /* Header */
     .pakubot-header {
         padding: 14px 18px;
-        background: linear-gradient(135deg, #1e1b4b 0%, #31107f 40%, #065f46 100%);
+        background: linear-gradient(135deg, #0A2E28 0%, #0F3E36 50%, #115E59 100%);
         color: #ffffff;
         display: flex;
         align-items: center;
@@ -515,7 +515,7 @@
         height: 11px;
         border-radius: 50%;
         background: #10b981;
-        border: 2px solid #5116d0;
+        border: 2px solid #0D9488;
     }
 
     .pakubot-header-btn {
@@ -590,8 +590,8 @@
         width: 30px;
         height: 30px;
         border-radius: 10px;
-        background: rgba(81, 22, 208, 0.12);
-        color: #5116d0;
+        background: rgba(13, 148, 136, 0.12);
+        color: #0D9488;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -614,21 +614,21 @@
         background: #ffffff;
         color: #1e293b;
         border-top-left-radius: 4px;
-        border: 1px solid rgba(81, 22, 208, 0.1);
-        box-shadow: 0 4px 12px rgba(30, 27, 75, 0.04);
+        border: 1px solid rgba(13, 148, 136, 0.12);
+        box-shadow: 0 4px 12px rgba(15, 62, 54, 0.04);
     }
     .user-msg .chat-bubble {
-        background: linear-gradient(135deg, #5116d0 0%, #6d28d9 100%);
+        background: linear-gradient(135deg, #0F3E36 0%, #0D9488 100%);
         color: #ffffff;
         border-top-right-radius: 4px;
-        box-shadow: 0 4px 14px rgba(81, 22, 208, 0.25);
+        box-shadow: 0 4px 14px rgba(13, 148, 136, 0.25);
     }
     .pakubot-wrapper.avatar-female .user-msg .chat-bubble {
-        background: linear-gradient(135deg, #9333ea 0%, #c026d3 100%);
+        background: linear-gradient(135deg, #0F3E36 0%, #0D9488 100%);
     }
 
     .chat-bubble a {
-        color: #5116d0;
+        color: #0D9488;
         font-weight: 700;
         text-decoration: underline;
     }
@@ -655,9 +655,9 @@
         text-align: left;
     }
     .quick-chip:hover {
-        background: rgba(81, 22, 208, 0.08);
-        border-color: #5116d0;
-        color: #5116d0;
+        background: rgba(13, 148, 136, 0.08);
+        border-color: #0D9488;
+        color: #0D9488;
         transform: translateY(-1px);
     }
     .highlight-chip {
@@ -683,7 +683,7 @@
         padding: 8px 12px;
         border-radius: 14px;
         background: #ffffff;
-        border: 1px solid rgba(81, 22, 208, 0.1);
+        border: 1px solid rgba(13, 148, 136, 0.12);
         display: inline-flex;
         align-items: center;
         gap: 4px;
@@ -692,7 +692,7 @@
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #8b5cf6;
+        background: #0D9488;
         animation: typingDot 1.4s infinite ease-in-out;
     }
     .typing-dot:nth-child(1) { animation-delay: 0s; }
@@ -707,7 +707,7 @@
     .pakubot-footer {
         padding: 12px 14px;
         background: #ffffff;
-        border-top: 1px solid rgba(81, 22, 208, 0.08);
+        border-top: 1px solid rgba(13, 148, 136, 0.1);
         flex-shrink: 0;
     }
     .pakubot-input-group {
@@ -720,9 +720,9 @@
         transition: all 0.2s ease;
     }
     .pakubot-input-group:focus-within {
-        border-color: #5116d0;
+        border-color: #0D9488;
         background: #ffffff;
-        box-shadow: 0 0 0 3px rgba(81, 22, 208, 0.1);
+        box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
     }
     .pakubot-input {
         flex: 1;
@@ -737,7 +737,7 @@
         width: 36px;
         height: 36px;
         border-radius: 10px;
-        background: #5116d0;
+        background: #0D9488;
         color: #ffffff;
         border: none;
         display: flex;
@@ -747,7 +747,7 @@
         transition: all 0.2s;
     }
     .pakubot-send-btn:hover {
-        background: #4312ab;
+        background: #0F3E36;
         transform: scale(1.05);
     }
     .admin-direct-link {

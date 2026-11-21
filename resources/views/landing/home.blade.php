@@ -147,7 +147,7 @@
         </div>
     </section>
 
-    {{-- 2.5 DIGITALISASI & STATEMENT SPV PAKUAN FOOD COURT DAN PAKUAN MART --}}
+    {{-- 2.5 KOMITMEN PELAYANAN & STATEMENT SPV PAKUAN FOOD COURT DAN PAKUAN MART --}}
     <section class="digital-mission-section py-5" id="tentang-kami">
         <div class="container py-3">
 
@@ -156,19 +156,19 @@
 
                     {{-- Header Kapsul --}}
                     <div class="d-inline-flex align-items-center gap-2 modern-capsule-badge mb-3">
-                        <span class="capsule-sparkle">✨</span>
-                        <span>ERA BARU FOOD COURT DIGITAL</span>
+                        <i class="bi bi-shield-check text-success"></i>
+                        <span>KOMITMEN &amp; PELAYANAN KAMI</span>
                     </div>
 
                     <h2 class="modern-mission-title mb-4">
-                        Pakuan Food Court <span class="gradient-text-modern">Tampil Beda</span>
+                        Suasana Nyaman, Kuliner Beragam &amp; <span class="gradient-text-modern">Pelayanan Ramah</span>
                     </h2>
 
-                    {{-- FOTO BESAR DI ATAS DENGAN HALO GLOW --}}
+                    {{-- FOTO MANAJEMEN / SPV FRAME BERSIH --}}
                     <div class="modern-photo-container mb-4">
                         <div class="modern-photo-frame">
                             <img src="{{ file_exists(public_path('images/spv-foodcourt.jpg.png')) ? asset('images/spv-foodcourt.jpg.png') : (file_exists(public_path('images/spv-pakuan.jpg')) ? asset('images/spv-pakuan.jpg') : asset('images/spv-foodcourt.jpg')) }}"
-                                onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=SPV+Foodcourt+Mart&background=5116d0&color=fff&size=512&font-size=0.28&bold=true';"
+                                onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=SPV+Foodcourt+Mart&background=0F3E36&color=fff&size=512&font-size=0.28&bold=true';"
                                 alt="Supervisor Pakuan Food Court dan Pakuan Mart" 
                                 class="modern-photo-img">
                             <div class="modern-photo-pill">
@@ -182,8 +182,7 @@
                     <div class="modern-statement-wrap">
                         <div class="modern-name-container mb-3">
                             <h3 class="modern-spv-name mb-0">
-                                Supervisor Pakuan Food Court dan Pakuan Mart
-                                <i class="bi bi-patch-check-fill text-primary align-middle ms-1" title="Terverifikasi"></i>
+                                Supervisor Pakuan Food Court &amp; Pakuan Mart
                             </h3>
                         </div>
 
@@ -191,46 +190,46 @@
                         <div class="modern-editorial-quote mx-auto mb-4 mb-md-5">
                             <div class="editorial-quote-mark">“</div>
                             <p class="editorial-quote-text">
-                                Pakuan Food Court tampil beda dengan mengedepankan digitalisasi untuk mempermudah pengunjung menikmati beragam kuliner favorit, sekaligus memberikan transparansi penuh bagi para calon mitra tenant yang ingin bergabung dan berkembang bersama kami.
+                                Kami berkomitmen menghadirkan area kuliner yang bersih, nyaman, dan ramah untuk seluruh civitas akademika serta masyarakat luas. Dengan kemudahan informasi stan dan keterbukaan peluang kemitraan, kami berdedikasi menjaga kualitas rasa dan kepuasan pengunjung setiap hari.
                             </p>
                         </div>
 
-                        {{-- 3 Bento Feature Cards (Modern Interactive Grid) --}}
+                        {{-- 3 Feature Cards (Modern Interactive Grid) --}}
                         <div class="row g-3 justify-content-center text-start">
                             <div class="col-md-4 col-12">
                                 <a href="{{ route('info.sewa') }}#denah-3d-section" class="modern-bento-card text-decoration-none h-100">
-                                    <div class="bento-icon-box bento-purple">
-                                        <i class="bi bi-box-fill"></i>
+                                    <div class="bento-icon-box bento-teal">
+                                        <i class="bi bi-map-fill"></i>
                                     </div>
                                     <div class="bento-content flex-grow-1">
                                         <div class="d-flex align-items-center justify-content-between">
-                                            <h6 class="bento-title mb-1">Denah 3D Interaktif</h6>
+                                            <h6 class="bento-title mb-1">Denah Stan Interaktif</h6>
                                             <i class="bi bi-arrow-up-right bento-arrow"></i>
                                         </div>
-                                        <p class="bento-desc mb-0">Cek posisi, ukuran &amp; harga sewa transparan</p>
+                                        <p class="bento-desc mb-0">Cek posisi stan, ukuran &amp; ketersediaan tempat</p>
                                     </div>
                                 </a>
                             </div>
 
                             <div class="col-md-4 col-12">
                                 <a href="{{ route('daftar.tenant') }}" class="modern-bento-card text-decoration-none h-100">
-                                    <div class="bento-icon-box bento-orange">
-                                        <i class="bi bi-qr-code-scan"></i>
+                                    <div class="bento-icon-box bento-green">
+                                        <i class="bi bi-grid-fill"></i>
                                     </div>
                                     <div class="bento-content flex-grow-1">
                                         <div class="d-flex align-items-center justify-content-between">
-                                            <h6 class="bento-title mb-1">Menu &amp; Tenant Digital</h6>
+                                            <h6 class="bento-title mb-1">Menu &amp; Stan Lengkap</h6>
                                             <i class="bi bi-arrow-up-right bento-arrow"></i>
                                         </div>
-                                        <p class="bento-desc mb-0">Eksplorasi hidangan kuliner langsung dari HP</p>
+                                        <p class="bento-desc mb-0">Eksplorasi hidangan lezat langsung dari HP</p>
                                     </div>
                                 </a>
                             </div>
 
                             <div class="col-md-4 col-12">
                                 <div class="modern-bento-card h-100">
-                                    <div class="bento-icon-box bento-emerald">
-                                        <i class="bi bi-shop-window"></i>
+                                    <div class="bento-icon-box bento-amber">
+                                        <i class="bi bi-bag-check-fill"></i>
                                     </div>
                                     <div class="bento-content flex-grow-1">
                                         <div class="d-flex align-items-center justify-content-between">
@@ -249,9 +248,6 @@
             </div>
 
         </div>
-    </section>
-
-    </div>
     </section>
 
     {{-- 3. PENGAJUAN PROPOSAL KEMITRAAN (BUSINESS PARTNERSHIP) --}}
@@ -369,7 +365,7 @@
                 <div class="modal-header px-4 py-3 border-bottom bg-white">
                     <div class="d-flex align-items-center gap-3">
                         <div class="rounded-circle p-2 d-flex align-items-center justify-content-center"
-                            style="background: rgba(81, 22, 208, 0.1); color: #5116d0;">
+                            style="background: rgba(13, 148, 136, 0.12); color: #0D9488;">
                             <i class="bi bi-file-earmark-text-fill fs-5"></i>
                         </div>
                         <div>
@@ -405,7 +401,7 @@
                         <div class="mb-4">
                             <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
                                 <span class="badge rounded-circle p-2"
-                                    style="background: rgba(81, 22, 208, 0.1); color: #5116d0;">
+                                    style="background: rgba(15, 62, 54, 0.1); color: #0F3E36;">
                                     <i class="bi bi-person-fill"></i>
                                 </span>
                                 <h5 class="fw-bold mb-0 text-dark fs-6">1. DATA DIRI PENGAJU</h5>
@@ -836,20 +832,20 @@
         align-items: center;
         justify-content: center;
         padding: 13px 28px;
-        background: #5116d0;
+        background: linear-gradient(135deg, #0F3E36 0%, #0D9488 100%);
         color: #ffffff !important;
         border-radius: 12px;
         font-weight: 700;
         font-size: 0.95rem;
         text-decoration: none !important;
-        box-shadow: 0 4px 14px rgba(81, 22, 208, 0.25);
+        box-shadow: 0 4px 14px rgba(13, 148, 136, 0.25);
         transition: all 0.2s ease;
     }
 
     .btn-hero-primary:hover {
-        background: #430fb8;
+        background: linear-gradient(135deg, #0A2E28 0%, #0F3E36 100%);
         transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(81, 22, 208, 0.35);
+        box-shadow: 0 6px 20px rgba(13, 148, 136, 0.35);
     }
 
     .btn-hero-secondary {
@@ -964,12 +960,12 @@
         width: 40px;
         height: 40px;
         border-radius: 10px;
-        background: #ffffff;
-        border: 1px solid #e7e5e4;
+        background: #F0FDFA;
+        border: 1px solid #CCFBF1;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #5116d0;
+        color: #0D9488;
         font-size: 1.2rem;
         flex-shrink: 0;
     }
@@ -995,9 +991,9 @@
 
     .section-heading-clean .heading-chip {
         display: inline-block;
-        background: rgba(81, 22, 208, 0.08);
-        border: 1px solid rgba(81, 22, 208, 0.16);
-        color: #5116d0;
+        background: rgba(13, 148, 136, 0.08);
+        border: 1px solid rgba(13, 148, 136, 0.18);
+        color: #0D9488;
         padding: 4px 14px;
         border-radius: 50px;
         font-size: 0.78rem;
@@ -1164,7 +1160,7 @@
     .menu-thumb-price {
         font-size: 0.82rem;
         font-weight: 700;
-        color: #5116d0;
+        color: #0D9488;
     }
 
     .btn-card-menu {
@@ -1172,7 +1168,7 @@
         align-items: center;
         justify-content: center;
         padding: 9px 16px;
-        background: #5116d0;
+        background: #0D9488;
         color: #ffffff !important;
         border-radius: 10px;
         font-size: 0.84rem;
@@ -1182,7 +1178,7 @@
     }
 
     .btn-card-menu:hover {
-        background: #430fb8;
+        background: #0F3E36;
     }
 
     .btn-card-wa {
@@ -1240,9 +1236,9 @@
     }
 
     .partnership-chip {
-        background: rgba(81, 22, 208, 0.08);
-        color: #5116d0;
-        border: 1px solid rgba(81, 22, 208, 0.18);
+        background: rgba(13, 148, 136, 0.08);
+        color: #0D9488;
+        border: 1px solid rgba(13, 148, 136, 0.2);
         padding: 4px 12px;
         border-radius: 50px;
         font-size: 0.74rem;
@@ -1274,7 +1270,7 @@
         width: 32px;
         height: 32px;
         border-radius: 50%;
-        background: #5116d0;
+        background: #0D9488;
         color: #ffffff;
         display: flex;
         align-items: center;
@@ -1299,19 +1295,19 @@
         display: inline-flex;
         align-items: center;
         padding: 12px 28px;
-        background: #5116d0;
+        background: linear-gradient(135deg, #0F3E36 0%, #0D9488 100%);
         color: #ffffff;
         border: none;
         border-radius: 12px;
         font-weight: 700;
         font-size: 0.92rem;
-        box-shadow: 0 4px 12px rgba(81, 22, 208, 0.25);
+        box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
         transition: all 0.2s ease;
         cursor: pointer;
     }
 
     .btn-partnership-action:hover {
-        background: #430fb8;
+        background: linear-gradient(135deg, #0A2E28 0%, #0F3E36 100%);
         transform: translateY(-2px);
     }
 
@@ -1337,8 +1333,8 @@
     .form-control-clean:focus,
     .form-select-clean:focus {
         background: #ffffff;
-        border-color: #5116d0;
-        box-shadow: 0 0 0 3px rgba(81, 22, 208, 0.12);
+        border-color: #0D9488;
+        box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
         outline: none;
     }
 
@@ -1351,20 +1347,20 @@
     }
 
     .btn-clean-submit {
-        background: #5116d0;
+        background: linear-gradient(135deg, #0F3E36 0%, #0D9488 100%);
         color: #ffffff;
         padding: 12px 32px;
         border-radius: 10px;
         border: none;
         font-weight: 700;
         font-size: 0.92rem;
-        box-shadow: 0 4px 12px rgba(81, 22, 208, 0.2);
+        box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
         cursor: pointer;
-        transition: background 0.2s ease;
+        transition: all 0.2s ease;
     }
 
     .btn-clean-submit:hover {
-        background: #430fb8;
+        background: linear-gradient(135deg, #0A2E28 0%, #0F3E36 100%);
     }
 
     /* 5. PARTNERS MARQUEE */
@@ -1425,8 +1421,8 @@
     }
 
     .cta-sponsor-box {
-        background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: linear-gradient(135deg, #0A2E28 0%, #0F3E36 50%, #115E59 100%);
+        border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     /* 7. GALLERY SECTION */
@@ -1616,7 +1612,7 @@
     }
 
     .ticker-badge {
-        background: #5116d0;
+        background: #0F3E36;
         color: #ffffff;
         height: 100%;
         display: flex;
@@ -1733,25 +1729,25 @@
         }
     }
 
-    /* 2.5 MODERN SPV & DIGITAL TRANSFORMATION SHOWCASE */
+    /* 2.5 MODERN SPV & COMMITMENT SHOWCASE */
     .digital-mission-section {
-        background: radial-gradient(circle at 50% 18%, rgba(99, 102, 241, 0.08) 0%, rgba(16, 185, 129, 0.05) 45%, #ffffff 85%);
-        border-top: 1px solid #f1f5f9;
-        border-bottom: 1px solid #f1f5f9;
+        background: linear-gradient(180deg, #F0FDF4 0%, #FAF9F6 100%);
+        border-top: 1px solid #E6ECE9;
+        border-bottom: 1px solid #E6ECE9;
         position: relative;
         overflow: hidden;
     }
 
     .modern-capsule-badge {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        background: #F0FDFA;
+        border: 1px solid #CCFBF1;
+        box-shadow: 0 2px 8px rgba(13, 148, 136, 0.06);
         padding: 6px 18px;
         border-radius: 50px;
         font-size: 0.78rem;
         font-weight: 800;
         letter-spacing: 0.06em;
-        color: #4f46e5;
+        color: #0D9488;
     }
 
     .modern-mission-title {
@@ -1764,12 +1760,12 @@
     }
 
     .gradient-text-modern {
-        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #059669 100%);
+        background: linear-gradient(135deg, #0F3E36 0%, #0D9488 50%, #059669 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
     }
 
-    /* Halo Glow Photo Container */
+    /* Clean Photo Container */
     .modern-photo-container {
         position: relative;
         display: inline-block;
@@ -1779,17 +1775,17 @@
     .modern-photo-container::before {
         content: '';
         position: absolute;
-        inset: -10px;
-        background: linear-gradient(135deg, rgba(99, 102, 241, 0.4), rgba(16, 185, 129, 0.35));
-        border-radius: 36px;
-        filter: blur(20px);
-        opacity: 0.55;
+        inset: -6px;
+        background: rgba(13, 148, 136, 0.12);
+        border-radius: 32px;
+        filter: blur(12px);
+        opacity: 0.6;
         z-index: 0;
         transition: opacity 0.3s ease;
     }
 
     .modern-photo-container:hover::before {
-        opacity: 0.8;
+        opacity: 0.85;
     }
 
     .modern-photo-frame {
@@ -1797,10 +1793,10 @@
         z-index: 1;
         width: 340px;
         height: 400px;
-        border-radius: 28px;
+        border-radius: 24px;
         overflow: hidden;
-        border: 5px solid #ffffff;
-        box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.2);
+        border: 4px solid #ffffff;
+        box-shadow: 0 16px 36px -10px rgba(15, 62, 54, 0.15);
         background: #f8fafc;
     }
 
@@ -1822,8 +1818,8 @@
         bottom: 16px;
         left: 50%;
         transform: translateX(-50%);
-        background: rgba(15, 23, 42, 0.82);
-        backdrop-filter: blur(12px);
+        background: rgba(15, 62, 54, 0.85);
+        backdrop-filter: blur(10px);
         color: #ffffff;
         font-size: 0.78rem;
         font-weight: 700;
@@ -1833,8 +1829,8 @@
         align-items: center;
         gap: 8px;
         white-space: nowrap;
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
     }
 
     .modern-photo-pill .pulse-indicator {
@@ -1861,48 +1857,48 @@
     .modern-editorial-quote {
         position: relative;
         background: #ffffff;
-        border: 1px solid rgba(226, 232, 240, 0.9);
-        border-radius: 22px;
-        padding: 30px 36px;
-        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+        border: 1px solid #E6ECE9;
+        border-radius: 20px;
+        padding: 28px 34px;
+        box-shadow: 0 6px 24px rgba(15, 62, 54, 0.04);
     }
 
     .editorial-quote-mark {
-        font-size: 60px;
+        font-size: 54px;
         line-height: 0.5;
         font-family: Georgia, serif;
-        color: #6366f1;
-        opacity: 0.45;
+        color: #0D9488;
+        opacity: 0.35;
         margin-bottom: 12px;
     }
 
     .editorial-quote-text {
         font-family: 'Plus Jakarta Sans', var(--bs-font-sans-serif);
-        font-size: 1.12rem;
-        line-height: 1.75;
+        font-size: 1.08rem;
+        line-height: 1.7;
         font-weight: 500;
-        color: #1e293b;
+        color: #1c1917;
         margin-bottom: 0;
     }
 
-    /* Bento Feature Cards */
+    /* Feature Cards */
     .modern-bento-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 20px;
+        border: 1px solid #E6ECE9;
+        border-radius: 18px;
         padding: 20px 22px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 4px 14px rgba(15, 62, 54, 0.03);
         transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         position: relative;
     }
 
     .modern-bento-card:hover {
         transform: translateY(-4px);
-        border-color: #cbd5e1;
-        box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+        border-color: #0D9488;
+        box-shadow: 0 12px 28px rgba(13, 148, 136, 0.12);
     }
 
     .bento-icon-box {
@@ -1921,9 +1917,9 @@
         transform: scale(1.08);
     }
 
-    .bento-purple  { background: #f5f3ff; color: #6d28d9; }
-    .bento-orange  { background: #fff7ed; color: #ea580c; }
-    .bento-emerald { background: #ecfdf5; color: #059669; }
+    .bento-teal    { background: #F0FDFA; color: #0D9488; }
+    .bento-green   { background: #ECFDF5; color: #059669; }
+    .bento-amber   { background: #FFFBEB; color: #D97706; }
 
     .bento-title {
         font-family: 'Plus Jakarta Sans', var(--bs-font-sans-serif);
@@ -1939,7 +1935,7 @@
     }
 
     .modern-bento-card:hover .bento-arrow {
-        color: #4f46e5;
+        color: #0D9488;
         transform: translate(2px, -2px);
     }
 
@@ -1950,8 +1946,8 @@
     }
 
     .badge-bento-subtle {
-        background: #ecfdf5;
-        color: #059669;
+        background: #F0FDFA;
+        color: #0D9488;
         font-size: 0.72rem;
         font-weight: 700;
         padding: 3px 8px;
