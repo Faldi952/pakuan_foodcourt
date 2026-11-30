@@ -3,275 +3,785 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Admin — Pakuan Food Court</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Portal Manajemen Admin — Pakuan Food Court</title>
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-
+    <link rel="icon" href="{{ asset('images/Logo FC.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <style>
         :root {
-            --accent: #6c47ff;
-            --accent-glow: rgba(108, 71, 255, 0.4);
-            --neon-cyan: #00d8ff;
-            --neon-green: #00ff94;
-            --dark-bg: #0a0b14;
-            --dark-surface: #111225;
-            --dark-border: rgba(108, 71, 255, 0.18);
+            --primary: #0F3E36;
+            --primary-dark: #0A2E28;
+            --accent-teal: #0D9488;
+            --accent-teal-light: #2DD4BF;
+            --accent-mint: #CCFBF1;
+            --text-heading: #0F172A;
+            --text-body: #475569;
+            --text-muted: #64748B;
+            --bg-page: #FAF9F6;
+            --bg-card: #FFFFFF;
+            --border-subtle: #E2E8F0;
+            --border-focus: #0D9488;
+            --focus-ring: rgba(13, 148, 136, 0.15);
+            --shadow-card: 0 20px 45px -15px rgba(15, 62, 54, 0.08), 0 0 1px 1px rgba(15, 62, 54, 0.04);
+            --shadow-button: 0 4px 14px rgba(13, 148, 136, 0.25);
         }
-        
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
-            background-color: var(--dark-bg);
-            color: #fff;
+            background-color: var(--bg-page);
+            color: var(--text-body);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            position: relative;
-            overflow: hidden;
+            padding: 24px 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
-        /* Abstract Background Elements */
-        .bg-orb-1 { position: absolute; top: -10%; left: -5%; width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(108,71,255,0.15) 0%, transparent 60%); z-index: 0; pointer-events: none; }
-        .bg-orb-2 { position: absolute; bottom: -20%; right: -10%; width: 60vw; height: 60vw; background: radial-gradient(circle, rgba(0,216,255,0.1) 0%, transparent 60%); z-index: 0; pointer-events: none; }
-        .grid-bg { 
-            position: absolute; inset: 0; z-index: 0; opacity: 0.15; pointer-events: none;
-            background-image: linear-gradient(var(--dark-border) 1px, transparent 1px), linear-gradient(90deg, var(--dark-border) 1px, transparent 1px);
-            background-size: 40px 40px;
-            transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-200px);
-            animation: gridMove 20s linear infinite;
-        }
-
-        @keyframes gridMove {
-            0% { transform: perspective(500px) rotateX(60deg) translateY(0) translateZ(-200px); }
-            100% { transform: perspective(500px) rotateX(60deg) translateY(40px) translateZ(-200px); }
-        }
-
-        .login-box {
-            position: relative;
-            z-index: 10;
+        .login-wrapper {
             width: 100%;
-            max-width: 900px;
+            max-width: 1060px;
+            margin: auto;
+        }
+
+        /* Top Header Nav */
+        .top-nav {
             display: flex;
-            border-radius: 24px;
-            overflow: hidden;
-            background: rgba(17, 18, 37, 0.6);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--dark-border);
-            box-shadow: 0 24px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
-        }
-
-        .login-box::before {
-            content: '';
-            position: absolute; top: 0; left: 0; right: 0; height: 2px;
-            background: linear-gradient(90deg, transparent, var(--accent), var(--neon-cyan), transparent);
-            animation: aurora 4s linear infinite;
-            background-size: 200% 100%;
-        }
-
-        @keyframes aurora {
-            0% { background-position: 0% 0%; }
-            100% { background-position: 200% 0%; }
-        }
-
-        .form-side {
-            width: 50%;
-            padding: 48px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .ill-side {
-            width: 50%;
-            background: linear-gradient(145deg, rgba(108,71,255,0.1), rgba(10,11,20,0.8));
-            border-left: 1px solid var(--dark-border);
-            padding: 48px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .ill-side::after {
-            content: '';
-            position: absolute; width: 300px; height: 300px; border-radius: 50%;
-            background: var(--accent); opacity: 0.15; filter: blur(60px); top: 50%; left: 50%; transform: translate(-50%, -50%);
-        }
-
-        .logo-icon {
-            width: 56px; height: 56px;
-            border-radius: 16px;
-            background: linear-gradient(135deg, var(--accent), var(--neon-cyan));
-            display: inline-flex; align-items: center; justify-content: center;
-            box-shadow: 0 8px 32px var(--accent-glow), inset 0 2px 0 rgba(255,255,255,0.3);
             margin-bottom: 24px;
+            padding: 0 8px;
         }
 
-        h1 { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.03em; }
-        p.subtitle { color: #8b8ea5; font-size: 0.9rem; margin-bottom: 32px; }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
 
-        .input-group { margin-bottom: 20px; position: relative; }
-        .input-group label { display: block; font-size: 0.8rem; font-weight: 600; color: #a1a3c6; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
-        
-        .input-3d {
+        .back-link:hover {
+            color: var(--accent-teal);
+        }
+
+        .portal-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #FFFFFF;
+            border: 1px solid var(--border-subtle);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--primary);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10B981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+
+        /* Master Card Container */
+        .login-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 28px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1.08fr;
+            box-shadow: var(--shadow-card);
+        }
+
+        /* Left Side: Form */
+        .form-panel {
+            padding: 48px 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .brand-logo-frame {
+            width: 48px;
+            height: 48px;
+            background: #FAF9F6;
+            border: 1px solid #E6ECE9;
+            border-radius: 14px;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(15, 62, 54, 0.05);
+        }
+
+        .brand-logo-frame img {
             width: 100%;
-            padding: 14px 18px;
-            background: rgba(10, 11, 20, 0.5);
-            border: 1px solid var(--dark-border);
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .brand-info h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .brand-info span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .form-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text-heading);
+            letter-spacing: -0.025em;
+            margin-bottom: 8px;
+            line-height: 1.25;
+        }
+
+        .form-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        /* Alerts */
+        .alert-error-box {
+            background: #FEF2F2;
+            border: 1px solid #FEE2E2;
+            border-left: 4px solid #EF4444;
+            color: #991B1B;
+            padding: 12px 16px;
             border-radius: 12px;
-            color: #fff;
-            font-size: 0.95rem;
-            outline: none;
-            transition: all 0.3s ease;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
-        }
-        
-        .input-3d:focus {
-            border-color: var(--accent);
-            background: rgba(10, 11, 20, 0.8);
-            box-shadow: 0 0 0 3px var(--accent-glow), inset 0 2px 4px rgba(0,0,0,0.2);
+            font-size: 0.85rem;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.5;
         }
 
-        .btn-submit {
+        .alert-error-box i {
+            font-size: 1.1rem;
+            color: #DC2626;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* Form Inputs */
+        .input-group-custom {
+            margin-bottom: 20px;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        .input-box-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-box-icon {
+            position: absolute;
+            left: 16px;
+            color: #94A3B8;
+            font-size: 1rem;
+            pointer-events: none;
+            transition: color 0.2s ease;
+        }
+
+        .custom-input {
             width: 100%;
-            padding: 16px;
-            margin-top: 12px;
-            background: linear-gradient(135deg, var(--accent), #8b6dff);
-            color: #fff;
+            padding: 13px 44px 13px 44px;
+            background: #FAF9F6;
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 12px;
+            font-size: 0.92rem;
+            color: var(--text-heading);
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .custom-input::placeholder {
+            color: #94A3B8;
+            font-size: 0.88rem;
+        }
+
+        .custom-input:focus {
+            background: #FFFFFF;
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 3px var(--focus-ring);
+        }
+
+        .input-box-wrapper:focus-within .input-box-icon {
+            color: var(--accent-teal);
+        }
+
+        .btn-toggle-eye {
+            position: absolute;
+            right: 12px;
+            background: none;
+            border: none;
+            color: #94A3B8;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: color 0.2s, background 0.2s;
+        }
+
+        .btn-toggle-eye:hover {
+            color: var(--accent-teal);
+            background: #F1F5F9;
+        }
+
+        .field-error-text {
+            color: #DC2626;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        /* Checkbox & Options */
+        .form-options-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 26px;
+            font-size: 0.84rem;
+        }
+
+        .remember-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: var(--text-body);
+            font-weight: 500;
+            user-select: none;
+        }
+
+        .remember-checkbox input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent-teal);
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .support-link {
+            color: var(--accent-teal);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.82rem;
+            transition: text-decoration 0.2s;
+        }
+
+        .support-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Submit Button */
+        .btn-login-submit {
+            width: 100%;
+            padding: 14px 24px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent-teal) 100%);
+            color: #FFFFFF;
             border: none;
             border-radius: 12px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 0.95rem;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 24px var(--accent-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: var(--shadow-button);
+            transition: all 0.25s ease;
+        }
+
+        .btn-login-submit:hover {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(13, 148, 136, 0.35);
+        }
+
+        .btn-login-submit:active {
+            transform: translateY(0);
+        }
+
+        .btn-login-submit:disabled {
+            opacity: 0.7;
+            cursor: wait;
+            transform: none;
+        }
+
+        /* Security Assurance Badge */
+        .security-badge {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.76rem;
+            font-weight: 600;
+        }
+
+        .security-badge i {
+            color: #10B981;
+            font-size: 0.95rem;
+        }
+
+        /* Right Side: Executive Showcase */
+        .showcase-panel {
+            background: linear-gradient(150deg, #0A2E28 0%, #0F3E36 50%, #115E59 100%);
+            padding: 48px 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
             position: relative;
             overflow: hidden;
-            display: flex; justify-content: center; align-items: center; gap: 10px;
+            color: #FFFFFF;
         }
-        
-        .btn-submit::after {
-            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-            transition: left 0.5s ease;
+
+        /* Subtle Pattern Backdrop */
+        .showcase-panel::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(45, 212, 191, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+            opacity: 0.45;
+            pointer-events: none;
         }
-        .btn-submit:hover::after { left: 150%; }
-        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 32px var(--accent-glow); }
-        .btn-submit:active { transform: scale(0.98); }
 
-        .form-options {
-            display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; font-size: 0.85rem;
+        .showcase-glow-circle {
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(13, 148, 136, 0.35) 0%, transparent 70%);
+            top: -80px;
+            right: -80px;
+            pointer-events: none;
         }
-        
-        .checkbox-label { display: flex; align-items: center; gap: 8px; color: #a1a3c6; cursor: pointer; }
-        .checkbox-label input { appearance: none; width: 18px; height: 18px; border: 1px solid var(--dark-border); border-radius: 5px; background: rgba(10,11,20,0.5); cursor: pointer; position: relative; transition: all 0.2s; }
-        .checkbox-label input:checked { background: var(--accent); border-color: var(--accent); }
-        .checkbox-label input:checked::after { content: '✓'; position: absolute; color: white; font-size: 12px; left: 3px; top: 0px; font-weight: bold; }
 
-        .forgot-link { color: var(--neon-cyan); text-decoration: none; font-weight: 600; transition: text-shadow 0.2s; }
-        .forgot-link:hover { text-shadow: 0 0 8px rgba(0,216,255,0.6); }
+        .showcase-content {
+            position: relative;
+            z-index: 2;
+        }
 
-        .ill-content { position: relative; z-index: 2; width: 100%; max-width: 300px; }
-        .ill-img { width: 100%; height: auto; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); transform: perspective(1000px) rotateY(-15deg) rotateX(5deg); transition: transform 0.5s ease; }
-        .ill-side:hover .ill-img { transform: perspective(1000px) rotateY(-5deg) rotateX(2deg); }
-        
-        @media (max-width: 768px) {
-            .login-box { flex-direction: column; mx-4; max-width: 400px; }
-            .ill-side { display: none; }
-            .form-side { width: 100%; padding: 32px 24px; }
+        .showcase-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--accent-mint);
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .showcase-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 800;
+            line-height: 1.3;
+            letter-spacing: -0.025em;
+            margin-bottom: 12px;
+            color: #FFFFFF;
+        }
+
+        .showcase-title span {
+            color: var(--accent-teal-light);
+        }
+
+        .showcase-desc {
+            font-size: 0.88rem;
+            line-height: 1.7;
+            color: #D1D5DB;
+            margin-bottom: 32px;
+        }
+
+        /* 3 Feature Cards in Showcase */
+        .feature-cards-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .feature-card-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 14px 16px;
+            backdrop-filter: blur(8px);
+            transition: all 0.25s ease;
+        }
+
+        .feature-card-item:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.28);
+            transform: translateX(4px);
+        }
+
+        .feature-card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(45, 212, 191, 0.18);
+            color: var(--accent-teal-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+
+        .feature-card-text h5 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 2px;
+        }
+
+        .feature-card-text p {
+            font-size: 0.74rem;
+            color: #94A3B8;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        /* Showcase Footer */
+        .showcase-footer {
+            position: relative;
+            z-index: 2;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.76rem;
+            color: #94A3B8;
+        }
+
+        .showcase-footer span {
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        /* Bottom Copyright */
+        .page-footer-copyright {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 900px) {
+            .login-card {
+                grid-template-columns: 1fr;
+                border-radius: 20px;
+            }
+
+            .showcase-panel {
+                display: none;
+            }
+
+            .form-panel {
+                padding: 36px 24px;
+            }
+
+            .form-title {
+                font-size: 1.5rem;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="bg-orb-1"></div>
-    <div class="bg-orb-2"></div>
-    <div class="grid-bg"></div>
+    <div class="login-wrapper">
 
-    <div class="login-box">
-        
-        <div class="form-side">
-            <div class="logo-icon">
-                <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                </svg>
+        <!-- Top Navigation -->
+        <div class="top-nav">
+            <a href="{{ url('/') }}" class="back-link">
+                <i class="bi bi-arrow-left"></i>
+                <span>Kembali ke Beranda</span>
+            </a>
+            <div class="portal-indicator">
+                <span class="pulse-dot"></span>
+                <span>Portal Resmi Pengelola</span>
             </div>
-            
-            <h1>Portal Admin</h1>
-            <p class="subtitle">Masuk untuk mengelola sistem operasional food court.</p>
-
-            @if(session('error'))
-                <div style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#fca5a5;padding:12px 16px;border-radius:12px;font-size:0.85rem;margin-bottom:24px;display:flex;align-items:center;gap:10px">
-                    <svg width="16" height="16" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-                    {{ session('error') }}
-                </div>
-            @endif
-
-            <form method="POST" action="{{ route('admin.login') }}">
-                @csrf
-                
-                <div class="input-group">
-                    <label for="email">Email Address</label>
-                    <input type="email" name="email" id="email" value="{{ old('email') }}" required class="input-3d" placeholder="admin@pakuan.com" autocomplete="email">
-                    @error('email') <p style="color:#f87171;font-size:0.75rem;margin-top:6px">{{ $message }}</p> @enderror
-                </div>
-
-                <div class="input-group">
-                    <label for="password">Password</label>
-                    <input type="password" name="password" id="password" required class="input-3d" placeholder="••••••••" autocomplete="current-password">
-                    @error('password') <p style="color:#f87171;font-size:0.75rem;margin-top:6px">{{ $message }}</p> @enderror
-                </div>
-
-                <div class="form-options">
-                    <label class="checkbox-label" for="remember">
-                        <input type="checkbox" name="remember" id="remember">
-                        <span>Ingat Saya</span>
-                    </label>
-                    <a href="#" class="forgot-link">Lupa Sandi?</a>
-                </div>
-
-                <button type="submit" class="btn-submit">
-                    Masuk Sekarang
-                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                </button>
-            </form>
         </div>
 
-        <div class="ill-side">
-            <div class="ill-content">
-                <h2 style="font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;margin-bottom:12px;color:#fff">Sistem Terpadu</h2>
-                <p style="color:#8b8ea5;font-size:0.95rem;line-height:1.6;margin-bottom:32px">Pantau tenant, laporan, dan pendapatan dengan tampilan yang modern dan profesional.</p>
-                <div style="position:relative">
-                    <!-- Placeholder using UI element styled like a dashboard card -->
-                    <div style="background:rgba(10,11,20,0.8);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:24px;box-shadow:0 20px 40px rgba(0,0,0,0.5);transform:perspective(1000px) rotateY(-15deg) rotateX(5deg);transition:transform 0.5s" class="ill-img">
-                        <div style="display:flex;justify-content:space-between;margin-bottom:20px">
-                            <div style="width:40px;height:40px;border-radius:10px;background:var(--accent);opacity:0.8"></div>
-                            <div style="width:60%;height:12px;background:rgba(255,255,255,0.1);border-radius:6px;margin-top:14px"></div>
+        <!-- Master Card -->
+        <div class="login-card">
+
+            <!-- Left: Form Panel -->
+            <div class="form-panel">
+                <div class="brand-header">
+                    <div class="brand-logo-frame">
+                        <img src="{{ asset('images/Logo FC.png') }}" alt="Logo Pakuan Food Court">
+                    </div>
+                    <div class="brand-info">
+                        <h4>Pakuan Food Court</h4>
+                        <span>SISTEM INFORMASI MANAJEMEN</span>
+                    </div>
+                </div>
+
+                <h1 class="form-title">Masuk Portal Admin</h1>
+                <p class="form-subtitle">Silakan masukkan kredensial resmi Anda untuk mengakses dashboard manajemen operasional.</p>
+
+                {{-- Alert Error Notification --}}
+                @if(session('error'))
+                    <div class="alert-error-box" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        <div>{{ session('error') }}</div>
+                    </div>
+                @endif
+
+                @if($errors->has('role'))
+                    <div class="alert-error-box" role="alert">
+                        <i class="bi bi-shield-x"></i>
+                        <div>{{ $errors->first('role') }}</div>
+                    </div>
+                @endif
+
+                <form method="POST" action="{{ route('admin.login') }}" id="adminLoginForm">
+                    @csrf
+
+                    <!-- Email Field -->
+                    <div class="input-group-custom">
+                        <label for="email" class="input-label">Alamat Email Resmi</label>
+                        <div class="input-box-wrapper">
+                            <i class="bi bi-envelope-fill input-box-icon"></i>
+                            <input
+                                type="email"
+                                name="email"
+                                id="email"
+                                value="{{ old('email') }}"
+                                required
+                                autofocus
+                                autocomplete="email"
+                                class="custom-input"
+                                placeholder="nama@pakuan.com"
+                            >
                         </div>
-                        <div style="width:100%;height:60px;background:linear-gradient(90deg,var(--accent),var(--neon-cyan));opacity:0.2;border-radius:8px;margin-bottom:12px"></div>
-                        <div style="display:flex;gap:12px">
-                            <div style="flex:1;height:40px;background:rgba(255,255,255,0.05);border-radius:8px"></div>
-                            <div style="flex:1;height:40px;background:rgba(255,255,255,0.05);border-radius:8px"></div>
+                        @error('email')
+                            <p class="field-error-text"><i class="bi bi-x-circle me-1"></i>{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="input-group-custom">
+                        <label for="password" class="input-label">Kata Sandi</label>
+                        <div class="input-box-wrapper">
+                            <i class="bi bi-lock-fill input-box-icon"></i>
+                            <input
+                                type="password"
+                                name="password"
+                                id="password"
+                                required
+                                autocomplete="current-password"
+                                class="custom-input"
+                                placeholder="Masukkan kata sandi"
+                            >
+                            <button
+                                type="button"
+                                id="btnTogglePassword"
+                                class="btn-toggle-eye"
+                                aria-label="Lihat / Sembunyikan Password"
+                                title="Lihat / Sembunyikan Password"
+                                onclick="togglePasswordVisibility()"
+                            >
+                                <i class="bi bi-eye" id="eyeIcon"></i>
+                            </button>
+                        </div>
+                        @error('password')
+                            <p class="field-error-text"><i class="bi bi-x-circle me-1"></i>{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Options -->
+                    <div class="form-options-row">
+                        <label class="remember-checkbox" for="remember">
+                            <input type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
+                            <span>Ingat sesi saya</span>
+                        </label>
+                        <a href="https://wa.me/6281398082771?text=Halo%20Admin%20Pusat,%20saya%20butuh%20bantuan%20reset%20password%20portal%20admin" target="_blank" class="support-link">
+                            Bantuan Akun?
+                        </a>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-login-submit" id="btnSubmit">
+                        <span id="btnSubmitText">Masuk ke Dashboard</span>
+                        <i class="bi bi-arrow-right" id="btnSubmitIcon"></i>
+                    </button>
+                </form>
+
+                <!-- Security Assurance -->
+                <div class="security-badge">
+                    <i class="bi bi-shield-check"></i>
+                    <span>Terenkripsi SSL 256-Bit • Khusus Akses Internal Manajemen</span>
+                </div>
+            </div>
+
+            <!-- Right: Executive Showcase Panel -->
+            <div class="showcase-panel">
+                <div class="showcase-glow-circle"></div>
+
+                <div class="showcase-content">
+                    <div class="showcase-chip">
+                        <i class="bi bi-shield-lock-fill"></i>
+                        <span>Pusat Kendali Terpadu</span>
+                    </div>
+
+                    <h2 class="showcase-title">
+                        Kelola Operasional dengan <span>Akurasi &amp; Efisiensi</span>
+                    </h2>
+
+                    <p class="showcase-desc">
+                        Platform manajemen terpusat untuk memantau aktivitas stan, kurasi menu, dan verifikasi keuangan secara transparan.
+                    </p>
+
+                    <!-- 3 Feature Highlight Cards -->
+                    <div class="feature-cards-grid">
+                        <div class="feature-card-item">
+                            <div class="feature-card-icon">
+                                <i class="bi bi-box-fill"></i>
+                            </div>
+                            <div class="feature-card-text">
+                                <h5>Denah &amp; Kemitraan Stan</h5>
+                                <p>Monitoring okupansi denah 3D dan ketersediaan lokasi sewa</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-card-item">
+                            <div class="feature-card-icon">
+                                <i class="bi bi-journal-check"></i>
+                            </div>
+                            <div class="feature-card-text">
+                                <h5>Kurasi Menu &amp; Tenant</h5>
+                                <p>Verifikasi pengajuan menu baru dan integrasi katalog digital</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-card-item">
+                            <div class="feature-card-icon">
+                                <i class="bi bi-wallet2"></i>
+                            </div>
+                            <div class="feature-card-text">
+                                <h5>Rekapitulasi Keuangan</h5>
+                                <p>Pencatatan invoice, sewa stan, dan laporan kas terpadu</p>
+                            </div>
                         </div>
                     </div>
                 </div>
+
+                <div class="showcase-footer">
+                    <div>Status Server: <span>Aktif &amp; Terlindungi</span></div>
+                    <div>Pakuan Food Court &amp; Mart</div>
+                </div>
             </div>
+
+        </div>
+
+        <!-- Page Footer Copyright -->
+        <div class="page-footer-copyright">
+            &copy; {{ date('Y') }} Pakuan Food Court &amp; Pakuan Mart Bogor. Seluruh hak cipta dilindungi.
         </div>
 
     </div>
 
-    <div style="position:absolute;bottom:24px;width:100%;text-align:center;color:#6b6e8f;font-size:0.8rem">
-        © {{ date('Y') }} Pakuan Food Court • Version 2.0
-    </div>
+    <script>
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+            
+            if (!passwordInput || !eyeIcon) return;
 
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.classList.replace('bi-eye', 'bi-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.classList.replace('bi-eye-slash', 'bi-eye');
+            }
+        }
+
+        document.getElementById('adminLoginForm').addEventListener('submit', function() {
+            const btn = document.getElementById('btnSubmit');
+            const btnText = document.getElementById('btnSubmitText');
+            const btnIcon = document.getElementById('btnSubmitIcon');
+
+            if (btn && btnText) {
+                btn.disabled = true;
+                btnText.innerText = 'Memverifikasi...';
+                if (btnIcon) {
+                    btnIcon.className = 'spinner-border spinner-border-sm';
+                }
+            }
+        });
+    </script>
 </body>
 </html>
