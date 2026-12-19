@@ -875,8 +875,8 @@ Route::controller(LandingPageController::class)->group(function () {
     Route::get('/saran', 'saran')->name('saran.index');
 
     Route::get('/formulir-proposal', fn() => redirect('/#form-proposal'))->name('landing.formulir-proposal');
-    Route::post('/formulir-proposal', 'storeProposal')->middleware('throttle:3,10');
-    Route::post('/store-proposal', 'storeProposal')->middleware('throttle:3,10')->name('landing.store-proposal');
+    Route::post('/formulir-proposal', 'storeProposal')->middleware('throttle:20,1');
+    Route::post('/store-proposal', 'storeProposal')->middleware('throttle:20,1')->name('landing.store-proposal');
 
     // Download Menu
     Route::get('/download-menu-aktif', 'downloadActiveMenu')->name('download.menu.aktif');
@@ -898,7 +898,7 @@ Route::get('/lelang/{id}', [PublicLelangController::class, 'show'])->name('publi
 Route::post('/lelang/{id}/bid', [PublicLelangController::class, 'submitBid'])->name('public.lelang.bid');
 
 // Route untuk Proses Simpan (Post Form)
-Route::post('/saran', [SaranKritikController::class, 'store'])->middleware('throttle:5,10')->name('saran.store');
+Route::post('/saran', [SaranKritikController::class, 'store'])->middleware('throttle:20,1')->name('saran.store');
 Route::get('/occupancy-monitoring', [OccupancyMonitoringController::class, 'index'])->name('occupancy.index');
 Route::post('/admin/tenant/{id}/toggle-status', [OccupancyMonitoringController::class, 'toggleStatus'])
     ->middleware(['auth', 'admin.or.mo.or.gm'])

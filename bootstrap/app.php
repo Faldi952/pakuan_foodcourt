@@ -18,6 +18,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        $middleware->trustProxies(at: '*');
+
         $middleware->validateCsrfTokens(except: [
             'chatbot/*',
             'chatbot/ask',
@@ -46,6 +48,18 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
+        $exceptions->render(function (\Illuminate\Http\Exceptions\ThrottleRequestsException $e, \Illuminate\Http\Request $request) {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'message' => 'Terlalu banyak percobaan dalam waktu singkat. Mohon tunggu 1 menit lalu coba lagi.',
+                ], 429);
+            }
+
+            return redirect()->back()
+                ->withInput($request->except(['captcha_answer', 'website_url', '_form_started_at']))
+                ->withErrors(['captcha_answer' => 'Terlalu banyak percobaan dalam waktu singkat. Mohon tunggu 1 menit lalu coba kirim kembali.']);
+        });
+
         $exceptions->render(function (\Illuminate\Session\TokenMismatchException $e, \Illuminate\Http\Request $request) {
             if ($request->is('tenant') || $request->is('tenant/*')) {
                 if (\Illuminate\Support\Facades\Auth::guard('tenant')->check()) {

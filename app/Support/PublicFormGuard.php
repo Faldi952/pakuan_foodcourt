@@ -5,6 +5,7 @@ namespace App\Support;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\RateLimiter;
 
 class PublicFormGuard
 {
@@ -26,6 +27,37 @@ class PublicFormGuard
             'question' => "{$a} + {$b}",
             'started_at' => Crypt::encryptString((string) $issuedAt),
         ];
+    }
+
+    /**
+     * Cek batas pengiriman sukses per browser/IP (tidak menghitung salah ketik validasi).
+     */
+    public static function checkSubmissionLimit(Request $request, string $scope, int $maxSuccess = 3): ?string
+    {
+        $key = self::rateLimitKey($request, $scope);
+        if (RateLimiter::tooManyAttempts($key, $maxSuccess)) {
+            $seconds = RateLimiter::availableIn($key);
+            $waitText = $seconds >= 60
+                ? (ceil($seconds / 60) . ' menit')
+                : ($seconds . ' detik');
+            return "Anda sudah beberapa kali mengirim formulir ini. Mohon tunggu sekitar {$waitText} sebelum mengirim lagi.";
+        }
+
+        return null;
+    }
+
+    /**
+     * Catat pengiriman yang berhasil agar spam berulang dibatasi.
+     */
+    public static function recordSubmission(Request $request, string $scope, int $decaySeconds = 600): void
+    {
+        RateLimiter::hit(self::rateLimitKey($request, $scope), $decaySeconds);
+    }
+
+    private static function rateLimitKey(Request $request, string $scope): string
+    {
+        $sessionId = $request->hasSession() ? $request->session()->getId() : '';
+        return "public-form:{$scope}:" . sha1($request->ip() . '|' . $sessionId);
     }
 
     /**

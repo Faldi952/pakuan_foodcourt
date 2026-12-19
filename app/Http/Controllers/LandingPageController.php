@@ -509,6 +509,13 @@ class LandingPageController extends Controller
 
     public function storeProposal(Request $request)
     {
+        // 0. Cek batas pengiriman sukses (tidak menghitung retry salah ketik)
+        if ($limitError = PublicFormGuard::checkSubmissionLimit($request, 'proposal', 3)) {
+            return redirect()->to(route('home') . '#form-proposal')
+                ->withInput($request->except(['captcha_answer', 'website_url', '_form_started_at']))
+                ->withErrors(['captcha_answer' => $limitError]);
+        }
+
         // 1. Verifikasi anti-bot (honeypot, durasi pengisian minimum, dan hitungan session)
         if ($guardError = PublicFormGuard::verifySubmission($request, 'proposal', 4)) {
             return redirect()->to(route('home') . '#form-proposal')
@@ -707,6 +714,8 @@ class LandingPageController extends Controller
             'foto_menu_path' => json_encode($photoPaths),
             'file_proposal_path' => $fileProposalPath,
         ]);
+
+        PublicFormGuard::recordSubmission($request, 'proposal', 600);
 
         return redirect()->route('info.proposal')->with('success', 'Proposal Anda berhasil disimpan dan dikirim ke Admin Pakuan Food Court. Mohon tunggu informasi selanjutnya dari Pakuan Food Court.');
     }

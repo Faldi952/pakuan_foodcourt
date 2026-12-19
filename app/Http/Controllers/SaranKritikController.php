@@ -23,6 +23,13 @@ class SaranKritikController extends Controller
 
     public function store(Request $request)
     {
+        // 0. Cek batas pengiriman sukses (tidak menghitung retry salah ketik)
+        if ($limitError = PublicFormGuard::checkSubmissionLimit($request, 'saran', 5)) {
+            return redirect()->back()
+                ->withInput($request->except(['captcha_answer', 'website_url', '_form_started_at']))
+                ->withErrors(['captcha_answer' => $limitError]);
+        }
+
         // 1. Verifikasi anti-bot (honeypot, durasi isi, dan hitungan session)
         if ($guardError = PublicFormGuard::verifySubmission($request, 'saran', 3)) {
             return redirect()->back()
@@ -68,6 +75,8 @@ class SaranKritikController extends Controller
             'pesan' => strip_tags(trim($request->pesan)),
             'is_read' => false,
         ]);
+
+        PublicFormGuard::recordSubmission($request, 'saran', 600);
 
         return redirect()->back()->with('success', 'Terima kasih! Masukan Anda telah kami terima.');
     }
