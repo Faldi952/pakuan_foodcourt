@@ -130,6 +130,7 @@ class LandingPageController extends Controller
                         'nama_tenant' => $t->nama_tenant,
                         'pemilik' => $t->nama_pemilik,
                         'foto' => !empty($t->foto_tenant_path) ? asset('storage/' . $t->foto_tenant_path) : null,
+                        'foto_raw' => $t->foto_tenant_path,
                         'is_open' => $isOpen,
                         'is_wa_active' => (bool) $t->is_wa_active,
                         'wa_url' => ($t->is_wa_active && $waClean !== '') ? ('https://wa.me/' . $waClean) : null,
@@ -143,12 +144,68 @@ class LandingPageController extends Controller
             // Biarkan fallback kosong jika tabel belum siap
         }
 
-        // Hitung slot kosong aktual dari floorPlanData
-        $availableSlotCount = 0;
+        // Bangun $mapSlotsData & $totalAvailable agar Denah 3D di Home 100% identik dengan halaman Info Sewa
+        $builderBoothMap = [];
         if (!empty($floorPlanData['tiles']) && is_array($floorPlanData['tiles'])) {
             foreach ($floorPlanData['tiles'] as $tile) {
+                if (isset($tile['type']) && in_array($tile['type'], ['booth', 'booth_small', 'booth_medium', 'booth_large']) && !empty($tile['code'])) {
+                    $normCode = strtoupper(preg_replace('/\s+/', ' ', trim($tile['code'])));
+                    $builderBoothMap[$normCode] = $tile;
+                }
+            }
+        }
+
+        $mapSlotsData = [];
+        $totalAvailable = 0;
+
+        foreach ($jenisTenants as $jenis) {
+            for ($i = 1; $i <= (int) ($jenis->jumlah_tenant ?? 0); $i++) {
+                $kodeSlot = strtoupper(trim($jenis->kode_tenant)) . ' ' . str_pad($i, 2, '0', STR_PAD_LEFT);
+                $activeInfo = $boothDetails[$kodeSlot] ?? null;
+                $builderTile = $builderBoothMap[$kodeSlot] ?? null;
+
+                $status = 'Kosong';
+                $tenantPayload = null;
+
+                if ($activeInfo) {
+                    $status = 'Terisi';
+                    $tenantPayload = [
+                        'id' => $activeInfo['id'],
+                        'nama_tenant' => $activeInfo['nama_tenant'],
+                        'foto_tenant' => $activeInfo['foto_raw'] ?? null,
+                        'nama_pemilik' => $activeInfo['pemilik'] ?? null,
+                        'is_buka' => (bool) ($activeInfo['is_open'] ?? true),
+                    ];
+                } elseif ($builderTile && ($builderTile['status'] ?? 'Kosong') === 'Terisi') {
+                    $status = 'Terisi';
+                }
+
+                if ($status === 'Kosong') {
+                    $totalAvailable++;
+                }
+
+                $prefix = strtoupper(trim($jenis->kode_tenant));
+                $slotType = $prefix === 'TK' ? 'kecil' : ($prefix === 'TB' ? 'besar' : 'sedang');
+                $defaultSize = $prefix === 'TK' ? '2 x 2 m' : ($prefix === 'TB' ? '3 x 3 m' : '2.5 x 2.5 m');
+
+                $mapSlotsData[$kodeSlot] = [
+                    'kode' => $kodeSlot,
+                    'status' => $status,
+                    'nama_area' => $jenis->jenis_tenant,
+                    'harga' => ($builderTile && !empty($builderTile['price'])) ? $builderTile['price'] : ($jenis->harga_sewa ?? 0),
+                    'tenant' => $tenantPayload,
+                    'desc' => ($builderTile && !empty($builderTile['desc'])) ? $builderTile['desc'] : null,
+                    'type' => $slotType,
+                    'size' => ($builderTile && !empty($builderTile['size'])) ? $builderTile['size'] : $defaultSize,
+                ];
+            }
+        }
+
+        // Fallback hitung slot kosong dari floorPlanData jika tabel jenis_tenants kosong
+        if (empty($mapSlotsData) && !empty($floorPlanData['tiles']) && is_array($floorPlanData['tiles'])) {
+            foreach ($floorPlanData['tiles'] as $tile) {
                 if (($tile['type'] ?? '') === 'booth' && ($tile['status'] ?? 'Kosong') === 'Kosong') {
-                    $availableSlotCount++;
+                    $totalAvailable++;
                 }
             }
         }
@@ -172,7 +229,7 @@ class LandingPageController extends Controller
         $homeStats = [
             'active_tenants' => $activeTenantCount,
             'open_tenants' => $openTenantCount,
-            'available_slots' => $availableSlotCount,
+            'available_slots' => $totalAvailable,
             'total_menus' => $totalMenuCount,
             'min_price' => $minMenuPrice,
             'is_open_now' => $isFoodCourtOpen,
@@ -187,6 +244,8 @@ class LandingPageController extends Controller
             'galleries',
             'floorPlanData',
             'boothDetails',
+            'mapSlotsData',
+            'totalAvailable',
             'homeStats',
             'upcomingEvents',
             'proposalGuard'
