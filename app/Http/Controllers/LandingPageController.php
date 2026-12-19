@@ -152,6 +152,18 @@ class LandingPageController extends Controller
             }
         }
 
+        // Ambil jadwal kegiatan/event terbaru jika tersedia di database
+        $upcomingEvents = Cache::remember('landing.home_upcoming_events', 300, function () {
+            try {
+                return \App\Models\JadwalEvent::whereDate('tanggal_event', '>=', Carbon::now('Asia/Jakarta')->toDateString())
+                    ->orderBy('tanggal_event', 'asc')
+                    ->take(6)
+                    ->get();
+            } catch (\Throwable $e) {
+                return collect([]);
+            }
+        });
+
         // Status operasional real-time (Senin–Sabtu, 07.00–18.00 WIB)
         $nowJakarta = Carbon::now('Asia/Jakarta');
         $isFoodCourtOpen = !$nowJakarta->isSunday() && $nowJakarta->hour >= 7 && $nowJakarta->hour < 18;
@@ -172,7 +184,8 @@ class LandingPageController extends Controller
             'galleries',
             'floorPlanData',
             'boothDetails',
-            'homeStats'
+            'homeStats',
+            'upcomingEvents'
         ));
     }
 
