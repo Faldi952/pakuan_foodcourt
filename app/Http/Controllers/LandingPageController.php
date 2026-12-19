@@ -16,31 +16,39 @@ use App\Models\MitraBrand;
 
 class LandingPageController extends Controller
 {
-    // 1. Halaman HOME (Landing)
+    // 1. Halaman HOME (Landing — Interactive 3D Food Court)
     public function index()
     {
         // Cache 5 menit — data home jarang berubah
         $featuredTenants = Cache::remember('landing.featured_tenants', 300, function () {
-            return TenantMasuk::whereDoesntHave('tenantKeluar')
-                ->with('menus')
-                ->orderBy('priority', 'desc')
-                ->latest()
-                ->take(6)
-                ->get();
+            try {
+                return TenantMasuk::whereDoesntHave('tenantKeluar')
+                    ->with('menus')
+                    ->orderBy('priority', 'desc')
+                    ->latest()
+                    ->take(6)
+                    ->get();
+            } catch (\Throwable $e) {
+                return collect([]);
+            }
         });
 
         // Ambil mitra brands yang aktif
         $mitras = Cache::remember('landing.mitra_brands', 600, function () {
-            return MitraBrand::where('status_aktif', true)
-                ->orderBy('urutan')
-                ->get();
+            try {
+                return MitraBrand::where('status_aktif', true)
+                    ->orderBy('urutan')
+                    ->get();
+            } catch (\Throwable $e) {
+                return collect([]);
+            }
         });
 
         // Ambil jenis tenant untuk dropdown proposal
         $jenisTenants = Cache::remember('landing.jenis_tenants', 600, function () {
             try {
                 return JenisTenant::all();
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 return collect([]);
             }
         });
@@ -49,12 +57,123 @@ class LandingPageController extends Controller
         $galleries = Cache::remember('landing.galleries', 300, function () {
             try {
                 return \App\Models\Gallery::where('is_active', true)->latest()->get();
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 return collect([]);
             }
         });
 
-        return view('landing.home', compact('featuredTenants', 'mitras', 'jenisTenants', 'galleries'));
+        // Data Denah 3D tersinkronisasi untuk Interactive Diorama Hero
+        try {
+            $floorPlanData = app(\App\Http\Controllers\Admin\FloorPlanController::class)->getSynchronizedFloorPlan();
+        } catch (\Throwable $e) {
+            $floorPlanData = [
+                'name' => 'Denah Utama Pakuan Food Court',
+                'grid_width' => 24,
+                'grid_height' => 16,
+                'tiles' => [],
+            ];
+        }
+
+        // Detail tenant & menu per kode booth untuk panel inspektor 3D
+        $boothDetails = [];
+        $activeTenantCount = 0;
+        $openTenantCount = 0;
+        $totalMenuCount = 0;
+        $minMenuPrice = null;
+
+        try {
+            $allActiveTenants = Cache::remember('landing.home_all_active_tenants', 300, function () {
+                return TenantMasuk::whereDoesntHave('tenantKeluar')
+                    ->with(['menus' => function ($q) {
+                        $q->select(['id', 'tenant_masuk_id', 'nama_menu', 'harga_menu', 'jenis_menu', 'kategori_menu', 'foto_menu_path']);
+                    }])
+                    ->orderBy('priority', 'desc')
+                    ->get();
+            });
+
+            $activeTenantCount = $allActiveTenants->count();
+
+            foreach ($allActiveTenants as $t) {
+                $normCode = strtoupper(preg_replace('/\s+/', ' ', trim($t->kode_tenant ?? '')));
+                $isOpen = (bool) $t->is_open;
+                if ($isOpen) {
+                    $openTenantCount++;
+                }
+
+                $menusList = [];
+                foreach ($t->menus as $m) {
+                    $totalMenuCount++;
+                    $harga = is_numeric($m->harga_menu) ? (int) $m->harga_menu : null;
+                    if ($harga && $harga > 0 && ($minMenuPrice === null || $harga < $minMenuPrice)) {
+                        $minMenuPrice = $harga;
+                    }
+                    if (count($menusList) < 4) {
+                        $menusList[] = [
+                            'nama' => $m->nama_menu,
+                            'harga' => $harga,
+                            'kategori' => $m->kategori_menu ?? $m->jenis_menu ?? '',
+                            'foto' => !empty($m->foto_menu_path) ? asset('storage/' . $m->foto_menu_path) : null,
+                        ];
+                    }
+                }
+
+                $waClean = preg_replace('/[^0-9]/', '', (string) ($t->no_whatsapp ?? ''));
+                if (str_starts_with($waClean, '0')) {
+                    $waClean = '62' . substr($waClean, 1);
+                }
+
+                if ($normCode !== '') {
+                    $boothDetails[$normCode] = [
+                        'id' => $t->id,
+                        'code' => $normCode,
+                        'nama_tenant' => $t->nama_tenant,
+                        'pemilik' => $t->nama_pemilik,
+                        'foto' => !empty($t->foto_tenant_path) ? asset('storage/' . $t->foto_tenant_path) : null,
+                        'is_open' => $isOpen,
+                        'is_wa_active' => (bool) $t->is_wa_active,
+                        'wa_url' => ($t->is_wa_active && $waClean !== '') ? ('https://wa.me/' . $waClean) : null,
+                        'detail_url' => route('tenant.show', $t->id),
+                        'menu_count' => $t->menus->count(),
+                        'menus' => $menusList,
+                    ];
+                }
+            }
+        } catch (\Throwable $e) {
+            // Biarkan fallback kosong jika tabel belum siap
+        }
+
+        // Hitung slot kosong aktual dari floorPlanData
+        $availableSlotCount = 0;
+        if (!empty($floorPlanData['tiles']) && is_array($floorPlanData['tiles'])) {
+            foreach ($floorPlanData['tiles'] as $tile) {
+                if (($tile['type'] ?? '') === 'booth' && ($tile['status'] ?? 'Kosong') === 'Kosong') {
+                    $availableSlotCount++;
+                }
+            }
+        }
+
+        // Status operasional real-time (Senin–Sabtu, 07.00–18.00 WIB)
+        $nowJakarta = Carbon::now('Asia/Jakarta');
+        $isFoodCourtOpen = !$nowJakarta->isSunday() && $nowJakarta->hour >= 7 && $nowJakarta->hour < 18;
+
+        $homeStats = [
+            'active_tenants' => $activeTenantCount,
+            'open_tenants' => $openTenantCount,
+            'available_slots' => $availableSlotCount,
+            'total_menus' => $totalMenuCount,
+            'min_price' => $minMenuPrice,
+            'is_open_now' => $isFoodCourtOpen,
+        ];
+
+        return view('landing.home', compact(
+            'featuredTenants',
+            'mitras',
+            'jenisTenants',
+            'galleries',
+            'floorPlanData',
+            'boothDetails',
+            'homeStats'
+        ));
     }
 
     // 2. Halaman Daftar Semua Tenant (cache 10 menit - select kolom ringan saja)
