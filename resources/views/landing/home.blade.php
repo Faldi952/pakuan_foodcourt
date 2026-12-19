@@ -461,6 +461,12 @@
                 <div class="modal-body p-4 bg-white">
                     <form action="{{ route('landing.store-proposal') }}" method="POST" enctype="multipart/form-data">
                         @csrf
+                        {{-- Anti-Bot Honeypot & Timestamp Token --}}
+                        <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+                            <label for="proposal_website_url">Website</label>
+                            <input type="text" name="website_url" id="proposal_website_url" tabindex="-1" autocomplete="off" value="">
+                        </div>
+                        <input type="hidden" name="_form_started_at" value="{{ $proposalGuard['started_at'] ?? '' }}">
 
                         @if ($errors->any())
                             <div class="alert alert-danger rounded-3 py-2 px-3 mb-3 small">
@@ -577,8 +583,26 @@
                             </div>
 
                             <div class="mb-3">
-                                <label for="file_proposal" class="form-label-clean">Upload Berkas Proposal (PDF/DOC) <span class="text-muted fw-normal">(Opsional, Maks 10MB)</span></label>
+                                <label for="file_proposal" class="form-label-clean">Upload Berkas Proposal (PDF/DOC) <span class="text-muted fw-normal">(Opsional, Maks 5MB)</span></label>
                                 <input type="file" name="file_proposal" id="file_proposal" class="form-control-clean" accept=".pdf,.doc,.docx">
+                            </div>
+                        </div>
+
+                        {{-- Section 4: Verifikasi Keamanan Anti-Spam --}}
+                        <div class="mb-4 p-3 rounded-3" style="background: #FAF8F4; border: 1px solid #E4DDD0;">
+                            <div class="row align-items-center g-2">
+                                <div class="col-md-7">
+                                    <label for="proposal_captcha_answer" class="form-label-clean mb-1">
+                                        <i class="bi bi-shield-lock-fill me-1" style="color: #132A24;"></i>
+                                        Verifikasi Keamanan: Berapa hasil <strong>{{ $proposalGuard['question'] ?? '3 + 4' }}</strong>? <span class="text-danger">*</span>
+                                    </label>
+                                    <small class="text-muted d-block">Untuk mencegah pengiriman otomatis (spam bot).</small>
+                                </div>
+                                <div class="col-md-5">
+                                    <input type="number" name="captcha_answer" id="proposal_captcha_answer"
+                                        class="form-control-clean" placeholder="Masukkan angka hasil"
+                                        inputmode="numeric" autocomplete="off" required>
+                                </div>
                             </div>
                         </div>
 

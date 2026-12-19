@@ -13,6 +13,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 
 use App\Models\MitraBrand;
+use App\Support\PublicFormGuard;
 
 class LandingPageController extends Controller
 {
@@ -177,6 +178,8 @@ class LandingPageController extends Controller
             'is_open_now' => $isFoodCourtOpen,
         ];
 
+        $proposalGuard = PublicFormGuard::issueChallenge('proposal');
+
         return view('landing.home', compact(
             'featuredTenants',
             'mitras',
@@ -185,7 +188,8 @@ class LandingPageController extends Controller
             'floorPlanData',
             'boothDetails',
             'homeStats',
-            'upcomingEvents'
+            'upcomingEvents',
+            'proposalGuard'
         ));
     }
 
@@ -403,7 +407,8 @@ class LandingPageController extends Controller
 
     public function saran()
     {
-        return view('landing.saran');
+        $saranGuard = PublicFormGuard::issueChallenge('saran');
+        return view('landing.saran', compact('saranGuard'));
     }
 
     public function infoEvent()
@@ -445,21 +450,72 @@ class LandingPageController extends Controller
 
     public function storeProposal(Request $request)
     {
+        // 1. Verifikasi anti-bot (honeypot, durasi pengisian minimum, dan hitungan session)
+        if ($guardError = PublicFormGuard::verifySubmission($request, 'proposal', 4)) {
+            return redirect()->to(route('home') . '#form-proposal')
+                ->withInput($request->except(['captcha_answer', 'website_url', '_form_started_at']))
+                ->withErrors(['captcha_answer' => $guardError]);
+        }
+
+        // 2. Validasi ketat input
         $request->validate([
-            'nama_pengaju' => 'required|string|max:255',
-            'email_pengaju' => 'required|email|max:255',
-            'no_telepon' => 'required|string|max:30',
-            'jenis_usaha' => 'required|string|max:255',
-            'judul_proposal' => 'required|string|max:255',
-            'deskripsi_usaha' => 'required|string',
+            'nama_pengaju' => 'required|string|min:3|max:120',
+            'email_pengaju' => 'required|email:rfc|max:150',
+            'no_telepon' => 'required|string|max:25',
+            'jenis_usaha' => 'required|string|in:Minuman,Makanan Ringan,Makanan Berat',
+            'judul_proposal' => 'required|string|min:3|max:150',
+            'deskripsi_usaha' => 'required|string|min:15|max:3000',
             'lokasi_diinginkan' => 'required|string|max:255',
             'modal_usaha' => 'nullable',
-            'menu_names' => 'required|array|min:1',
-            'menu_names.*' => 'required|string|max:255',
-            'menu_photos' => 'nullable|array',
-            'menu_photos.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
-            'file_proposal' => 'nullable|file|mimes:pdf,doc,docx|max:10240',
+            'menu_names' => 'required|array|min:1|max:20',
+            'menu_names.*' => 'required|string|min:2|max:120',
+            'menu_photos' => 'nullable|array|max:20',
+            'menu_photos.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
+            'file_proposal' => 'nullable|file|mimes:pdf,doc,docx|mimetypes:application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document|max:5120',
+        ], [
+            'nama_pengaju.min' => 'Nama lengkap minimal 3 karakter.',
+            'jenis_usaha.in' => 'Kategori menu harus dipilih dari daftar yang tersedia.',
+            'deskripsi_usaha.min' => 'Deskripsi singkat usaha minimal 15 karakter.',
+            'menu_names.max' => 'Maksimal 20 item menu per pengajuan.',
+            'menu_photos.*.max' => 'Ukuran setiap foto menu maksimal 5MB.',
+            'file_proposal.max' => 'Ukuran dokumen proposal maksimal 5MB.',
         ]);
+
+        // 3. Validasi nomor HP / WhatsApp Indonesia
+        if (!PublicFormGuard::isValidIndonesianPhone($request->no_telepon)) {
+            return redirect()->to(route('home') . '#form-proposal')
+                ->withInput($request->except(['captcha_answer', 'website_url', '_form_started_at']))
+                ->withErrors(['no_telepon' => 'Format nomor WhatsApp/HP tidak valid. Gunakan nomor Indonesia (awalan 08 atau +628).']);
+        }
+
+        // 4. Validasi lokasi/tipe stan harus sesuai daftar JenisTenant jika tersedia di DB
+        try {
+            $validLocations = JenisTenant::pluck('jenis_tenant')->all();
+            if (!empty($validLocations) && !in_array($request->lokasi_diinginkan, $validLocations, true)) {
+                return redirect()->to(route('home') . '#form-proposal')
+                    ->withInput($request->except(['captcha_answer', 'website_url', '_form_started_at']))
+                    ->withErrors(['lokasi_diinginkan' => 'Pilihan tipe stan tidak valid. Silakan pilih dari daftar yang tersedia.']);
+            }
+        } catch (\Throwable $e) {
+            // Biarkan lanjut jika tabel jenis_tenants tidak bisa dibaca
+        }
+
+        // 5. Blokir URL / link spam pada teks input
+        $fieldsToScan = [
+            $request->nama_pengaju,
+            $request->judul_proposal,
+            $request->deskripsi_usaha,
+        ];
+        foreach ((array) $request->input('menu_names', []) as $menuName) {
+            $fieldsToScan[] = (string) $menuName;
+        }
+        foreach ($fieldsToScan as $val) {
+            if (PublicFormGuard::containsSpamLink($val)) {
+                return redirect()->to(route('home') . '#form-proposal')
+                    ->withInput($request->except(['captcha_answer', 'website_url', '_form_started_at']))
+                    ->withErrors(['deskripsi_usaha' => 'Demi keamanan, formulir pengajuan tidak diperbolehkan mengandung tautan atau URL.']);
+            }
+        }
 
         // Bersihkan format angka modal usaha jika user menginput pemisah titik/koma
         $rawModal = $request->input('modal_usaha');
@@ -469,7 +525,7 @@ class LandingPageController extends Controller
             $cleanModal = !empty($cleaned) ? (float)$cleaned : 0;
         }
 
-        $menuNames = $request->input('menu_names', []);
+        $menuNames = array_map(fn($n) => strip_tags(trim((string) $n)), $request->input('menu_names', []));
         $menuPhotos = $request->file('menu_photos', []);
         $photoPaths = [];
 
@@ -490,10 +546,10 @@ class LandingPageController extends Controller
             $fotoMenuPath = null;
             if (isset($menuPhotos[$index]) && $menuPhotos[$index]->isValid()) {
                 $file = $menuPhotos[$index];
-                $extension = strtolower($file->getClientOriginalExtension());
+                $extension = strtolower((string) $file->extension());
                 $tempPath = $file->getRealPath();
 
-                // Native GD compression to JPEG with 60% quality
+                // Decode asli dengan GD; jika gagal (file rusak/palsu), jangan copy mentah
                 switch ($extension) {
                     case 'jpeg':
                     case 'jpg':
@@ -509,48 +565,42 @@ class LandingPageController extends Controller
                         $image = false;
                 }
 
-                $filename = 'menu_' . uniqid() . ($image ? '.jpg' : '.' . $extension);
-                $fotoMenuPath = 'proposal-photos/' . $filename;
-
-                foreach ($directoriesToSave as $baseDir) {
-                    $targetDir = $baseDir . '/proposal-photos';
-                    if (!file_exists($targetDir)) {
-                        @mkdir($targetDir, 0755, true);
-                        @chmod($targetDir, 0755);
-                    }
-                    $destination = $targetDir . '/' . $filename;
-
-                    if ($image) {
-                        $maxWidth = 1200;
-                        $maxHeight = 1200;
-                        $origWidth = imagesx($image);
-                        $origHeight = imagesy($image);
-
-                        $newWidth = $origWidth;
-                        $newHeight = $origHeight;
-
-                        if ($origWidth > $maxWidth || $origHeight > $maxHeight) {
-                            $ratio = min($maxWidth / $origWidth, $maxHeight / $origHeight);
-                            $newWidth = (int) round($origWidth * $ratio);
-                            $newHeight = (int) round($origHeight * $ratio);
-                        }
-
-                        $bg = imagecreatetruecolor($newWidth, $newHeight);
-                        $white = imagecolorallocate($bg, 255, 255, 255);
-                        imagefill($bg, 0, 0, $white);
-
-                        imagecopyresampled($bg, $image, 0, 0, 0, 0, $newWidth, $newHeight, $origWidth, $origHeight);
-                        imagejpeg($bg, $destination, 75);
-                        imagedestroy($bg);
-                    } else {
-                        @copy($tempPath, $destination);
-                    }
-
-                    // Crucial: Set 0644 read permissions so LiteSpeed web server can serve the file (fixes 403 Forbidden)
-                    @chmod($destination, 0644);
-                }
-
                 if ($image) {
+                    $filename = 'menu_' . bin2hex(random_bytes(8)) . '.jpg';
+                    $fotoMenuPath = 'proposal-photos/' . $filename;
+
+                    $maxWidth = 1200;
+                    $maxHeight = 1200;
+                    $origWidth = imagesx($image);
+                    $origHeight = imagesy($image);
+
+                    $newWidth = $origWidth;
+                    $newHeight = $origHeight;
+
+                    if ($origWidth > $maxWidth || $origHeight > $maxHeight) {
+                        $ratio = min($maxWidth / $origWidth, $maxHeight / $origHeight);
+                        $newWidth = (int) round($origWidth * $ratio);
+                        $newHeight = (int) round($origHeight * $ratio);
+                    }
+
+                    $bg = imagecreatetruecolor($newWidth, $newHeight);
+                    $white = imagecolorallocate($bg, 255, 255, 255);
+                    imagefill($bg, 0, 0, $white);
+                    imagecopyresampled($bg, $image, 0, 0, 0, 0, $newWidth, $newHeight, $origWidth, $origHeight);
+
+                    foreach ($directoriesToSave as $baseDir) {
+                        $targetDir = $baseDir . '/proposal-photos';
+                        if (!file_exists($targetDir)) {
+                            @mkdir($targetDir, 0755, true);
+                            @chmod($targetDir, 0755);
+                        }
+                        $destination = $targetDir . '/' . $filename;
+                        imagejpeg($bg, $destination, 75);
+                        // Crucial: Set 0644 read permissions so LiteSpeed web server can serve the file (fixes 403 Forbidden)
+                        @chmod($destination, 0644);
+                    }
+
+                    imagedestroy($bg);
                     imagedestroy($image);
                 }
             }
@@ -558,30 +608,32 @@ class LandingPageController extends Controller
         }
 
         $fileProposalPath = null;
-        if ($request->hasFile('file_proposal')) {
+        if ($request->hasFile('file_proposal') && $request->file('file_proposal')->isValid()) {
             $file = $request->file('file_proposal');
-            $extension = strtolower($file->getClientOriginalExtension());
-            $filename = 'doc_' . uniqid() . '.' . $extension;
-            $fileProposalPath = 'proposal-files/' . $filename;
+            $safeExt = strtolower((string) $file->extension());
+            if (in_array($safeExt, ['pdf', 'doc', 'docx'], true)) {
+                $filename = 'doc_' . bin2hex(random_bytes(8)) . '.' . $safeExt;
+                $fileProposalPath = 'proposal-files/' . $filename;
 
-            foreach ($directoriesToSave as $baseDir) {
-                $targetDir = $baseDir . '/proposal-files';
-                if (!file_exists($targetDir)) {
-                    @mkdir($targetDir, 0755, true);
-                    @chmod($targetDir, 0755);
+                foreach ($directoriesToSave as $baseDir) {
+                    $targetDir = $baseDir . '/proposal-files';
+                    if (!file_exists($targetDir)) {
+                        @mkdir($targetDir, 0755, true);
+                        @chmod($targetDir, 0755);
+                    }
+                    $destination = $targetDir . '/' . $filename;
+                    @copy($file->getRealPath(), $destination);
+                    @chmod($destination, 0644);
                 }
-                $destination = $targetDir . '/' . $filename;
-                @copy($file->getRealPath(), $destination);
-                @chmod($destination, 0644);
             }
         }
 
         Proposal::create([
-            'judul_proposal' => $request->judul_proposal,
-            'nama_pengaju' => $request->nama_pengaju,
-            'email_pengaju' => $request->email_pengaju,
-            'no_telepon' => $request->no_telepon,
-            'deskripsi_usaha' => $request->deskripsi_usaha,
+            'judul_proposal' => strip_tags(trim($request->judul_proposal)),
+            'nama_pengaju' => strip_tags(trim($request->nama_pengaju)),
+            'email_pengaju' => trim($request->email_pengaju),
+            'no_telepon' => preg_replace('/[^0-9+]/', '', trim($request->no_telepon)),
+            'deskripsi_usaha' => strip_tags(trim($request->deskripsi_usaha)),
             'jenis_usaha' => $request->jenis_usaha,
             'modal_usaha' => $cleanModal,
             'lokasi_diinginkan' => $request->lokasi_diinginkan,

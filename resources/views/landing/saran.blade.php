@@ -71,8 +71,28 @@
                             </div>
                         @endif
 
+                        {{-- Alert Validation / Security Errors --}}
+                        @if ($errors->any())
+                            <div class="alert border-0 shadow-sm p-3 rounded-4 mb-4" style="background: #fef2f2; border-left: 5px solid #ef4444 !important;">
+                                <div class="fw-bold small text-danger mb-1">
+                                    <i class="bi bi-exclamation-triangle-fill me-1"></i> Mohon periksa masukan Anda:
+                                </div>
+                                <ul class="mb-0 ps-3 small text-danger">
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
                         <form action="{{ route('saran.store') }}" method="POST" id="saranForm">
                             @csrf
+                            {{-- Anti-Bot Honeypot & Timestamp Token --}}
+                            <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+                                <label for="saran_website_url">Website</label>
+                                <input type="text" name="website_url" id="saran_website_url" tabindex="-1" autocomplete="off" value="">
+                            </div>
+                            <input type="hidden" name="_form_started_at" value="{{ $saranGuard['started_at'] ?? '' }}">
 
                             {{-- INTERACTIVE TOPIC CHIPS --}}
                             <div class="mb-4">
@@ -146,7 +166,7 @@
                                     </label>
                                     <div class="saran-input-wrap">
                                         <i class="bi bi-whatsapp input-icon text-success"></i>
-                                        <input type="number" name="no_hp" id="no_hp" class="saran-input-field"
+                                        <input type="tel" name="no_hp" id="no_hp" class="saran-input-field"
                                             placeholder="Contoh: 081234567890" value="{{ old('no_hp') }}">
                                     </div>
                                     @error('no_hp')
@@ -173,6 +193,29 @@
                                     @error('pesan')
                                         <small class="text-danger">{{ $message }}</small>
                                     @enderror
+                                </div>
+
+                                {{-- VERIFIKASI KEAMANAN ANTI-SPAM --}}
+                                <div class="col-12">
+                                    <div class="p-3 rounded-3" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+                                        <div class="row align-items-center g-2">
+                                            <div class="col-md-7">
+                                                <label for="saran_captcha_answer" class="saran-form-label mb-1">
+                                                    <i class="bi bi-shield-lock-fill me-1 text-success"></i>
+                                                    Verifikasi Keamanan: Berapa hasil <strong>{{ $saranGuard['question'] ?? '4 + 3' }}</strong>? <span class="text-danger">*</span>
+                                                </label>
+                                                <small class="text-muted d-block" style="font-size: 0.76rem;">Untuk mencegah pengiriman otomatis (spam bot).</small>
+                                            </div>
+                                            <div class="col-md-5">
+                                                <input type="number" name="captcha_answer" id="saran_captcha_answer"
+                                                    class="form-control rounded-3" placeholder="Masukkan angka hasil"
+                                                    inputmode="numeric" autocomplete="off" required>
+                                            </div>
+                                        </div>
+                                        @error('captcha_answer')
+                                            <small class="text-danger d-block mt-1">{{ $message }}</small>
+                                        @enderror
+                                    </div>
                                 </div>
 
                                 {{-- SUBMIT BUTTON --}}
