@@ -1,5 +1,5 @@
 {{-- =====================================================================
-     DENAH 3D INTERAKTIF (IDENTIK DENGAN HALAMAN INFO SEWA)
+     DENAH 3D INTERAKTIF (ISI SAMA DENGAN INFO SEWA, UI BERSIH & MENYATU DENGAN HOME)
      ===================================================================== --}}
 @php
     $denahMapSlots = $mapSlotsData ?? [];
@@ -8,188 +8,133 @@
     $denahOpenProposalModal = $openProposalModal ?? false;
 @endphp
 
-<section class="section-block home-denah-section" id="denah-3d-section">
+<section class="home-denah-section" id="denah-3d-section">
     <div class="container">
-        <div class="section-header-bar">
+
+        {{-- Header Bersih & Selaras dengan Tema Home --}}
+        <div class="denah-clean-header">
             <div>
-                <span class="section-kicker"><i class="bi bi-box-fill"></i> Visualisasi Tata Letak</span>
-                <h1 class="section-title">Denah 3D Interaktif</h1>
-                <p class="section-desc">Putar 360°, perbesar tampilan ke layar penuh (mobile &amp; desktop), dan ketuk booth untuk melihat detail ketersediaan atau tenant aktif.</p>
+                <h1 class="denah-clean-title">Denah 3D Pakuan Food Court</h1>
+                <p class="denah-clean-sub">
+                    Putar 360° dan ketuk booth mana saja untuk melihat tenant aktif, menu, atau slot kosong yang siap disewa.
+                </p>
             </div>
-            <div class="denah-header-actions">
-                <span class="sync-badge-pill" id="liveSyncBadge">
-                    <span class="avail-pulse-dot flex-shrink-0"></span>
-                    <span>Sinkron Live 3D Builder Admin</span>
-                </span>
-                <button type="button" class="btn-expand-3d" onclick="toggle3DFullscreen()" id="btnHeaderFullscreen">
-                    <i class="bi bi-arrows-fullscreen" id="iconHeaderFullscreen"></i>
-                    <span id="textHeaderFullscreen">Perbesar Layar</span>
+            <a href="{{ route('daftar.tenant') }}" class="denah-menu-link">
+                Daftar stan &amp; menu <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+        {{-- Toolbar 1 Baris Ringan (Tanpa Kotak Berlapis & Tanpa Tombol Duplikat) --}}
+        <div class="denah-toolbar-clean">
+            <div class="denah-filter-scroll">
+                <button type="button" class="map-filter-btn active" data-filter-cat="all" onclick="set3DFilter('all', this)">
+                    Semua
+                </button>
+                <button type="button" class="map-filter-btn filter-avail-btn" data-filter-cat="kosong" onclick="set3DFilter('kosong', this)">
+                    <span class="avail-dot"></span> Kosong ({{ $denahTotalAvailable }})
+                </button>
+                <button type="button" class="map-filter-btn" data-filter-cat="kecil" onclick="set3DFilter('kecil', this)">
+                    TK · Kecil
+                </button>
+                <button type="button" class="map-filter-btn" data-filter-cat="sedang" onclick="set3DFilter('sedang', this)">
+                    TS · Sedang
+                </button>
+                <button type="button" class="map-filter-btn" data-filter-cat="besar" onclick="set3DFilter('besar', this)">
+                    TB · Besar
+                </button>
+            </div>
+
+            <div class="denah-toolbar-right">
+                <div class="denah-search-clean">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="slotSearchInput" placeholder="Cari stan atau kode (TK 01)…" onkeyup="handleSlotSearch(event)">
+                    <button type="button" onclick="executeSlotSearch()" aria-label="Cari di Denah 3D">Cari</button>
+                </div>
+                <button type="button" class="denah-icon-btn" id="btnCanvasThemeToggle" onclick="toggle3DMapTheme()" title="Ganti tema Terang / Gelap">
+                    <i class="bi bi-moon-stars" id="iconCanvasTheme"></i>
+                </button>
+                <button type="button" class="denah-icon-btn" id="btnRefresh3DMap" onclick="syncLiveFloorPlan(true)" title="Sinkronkan ulang denah">
+                    <i class="bi bi-arrow-clockwise"></i>
                 </button>
             </div>
         </div>
 
-        <div class="map-card-shell">
-            <!-- Toolbar Kontrol Peta -->
-            <div class="map-toolbar-card">
-                <div class="row g-2 align-items-center justify-content-between">
-                    <!-- Filter Status & Kategori -->
-                    <div class="col-lg-7">
-                        <div class="map-filter-scroll">
-                            <button type="button" class="map-filter-btn active" data-filter-cat="all" onclick="set3DFilter('all', this)">
-                                <i class="bi bi-grid-fill"></i> Semua Booth
-                            </button>
-                            <button type="button" class="map-filter-btn filter-avail-btn" data-filter-cat="kosong" onclick="set3DFilter('kosong', this)">
-                                <span class="avail-pulse-dot"></span> Hanya Kosong ({{ $denahTotalAvailable }})
-                            </button>
-                            <button type="button" class="map-filter-btn" data-filter-cat="kecil" onclick="set3DFilter('kecil', this)">
-                                <i class="bi bi-cup-straw text-warning"></i> TK (Kecil)
-                            </button>
-                            <button type="button" class="map-filter-btn" data-filter-cat="sedang" onclick="set3DFilter('sedang', this)">
-                                <i class="bi bi-egg-fried text-primary"></i> TS (Sedang)
-                            </button>
-                            <button type="button" class="map-filter-btn" data-filter-cat="besar" onclick="set3DFilter('besar', this)">
-                                <i class="bi bi-stars text-success"></i> TB (Besar)
-                            </button>
-                        </div>
-                    </div>
+        {{-- Canvas 3D Lapang (Minim Overlay) --}}
+        <div class="map-viewer-wrapper" id="mapViewerContainer">
 
-                    <!-- Quick Search Slot, Theme Switcher & Sync -->
-                    <div class="col-lg-5">
-                        <div class="d-flex flex-wrap flex-sm-nowrap gap-2 align-items-center">
-                            <div class="input-group input-group-sm map-search-box flex-grow-1">
-                                <span class="input-group-text bg-transparent border-0 text-primary"><i class="bi bi-search"></i></span>
-                                <input type="text" id="slotSearchInput" class="form-control" placeholder="Cari tenant atau kode booth (misal: Geprek, TK 01)..." onkeyup="handleSlotSearch(event)">
-                                <button class="btn-map-search-go" type="button" onclick="executeSlotSearch()">Cari</button>
-                            </div>
-                            <div class="theme-switch-3d" title="Pilih Tema Warna Denah 3D">
-                                <button type="button" class="theme-switch-btn active" data-theme-3d="light" onclick="set3DMapTheme('light')">
-                                    <i class="bi bi-sun-fill text-warning"></i> <span>Terang</span>
-                                </button>
-                                <button type="button" class="theme-switch-btn" data-theme-3d="dark" onclick="set3DMapTheme('dark')">
-                                    <i class="bi bi-moon-stars-fill text-info"></i> <span>Gelap</span>
-                                </button>
-                            </div>
-                            <button class="btn-sync-3d" type="button" onclick="syncLiveFloorPlan(true)" id="btnRefresh3DMap" title="Muat ulang tata letak dari Denah 3D Builder Admin">
-                                <i class="bi bi-arrow-clockwise"></i> <span class="d-none d-xl-inline">Sync</span>
-                            </button>
-                        </div>
+            {{-- Top Bar Khusus saat Mode Layar Penuh --}}
+            <div class="map-fullscreen-topbar">
+                <div class="fs-bar-card">
+                    <strong class="small d-none d-md-inline">Denah 3D Pakuan Food Court</strong>
+                    <div class="d-flex flex-nowrap gap-1">
+                        <button type="button" class="fs-filter-chip active" data-filter-cat="all" onclick="set3DFilter('all', this)">Semua</button>
+                        <button type="button" class="fs-filter-chip" data-filter-cat="kosong" onclick="set3DFilter('kosong', this)">Kosong</button>
+                        <button type="button" class="fs-filter-chip" data-filter-cat="kecil" onclick="set3DFilter('kecil', this)">TK</button>
+                        <button type="button" class="fs-filter-chip" data-filter-cat="sedang" onclick="set3DFilter('sedang', this)">TS</button>
+                        <button type="button" class="fs-filter-chip" data-filter-cat="besar" onclick="set3DFilter('besar', this)">TB</button>
                     </div>
                 </div>
+                <button type="button" class="btn-exit-fullscreen" onclick="toggle3DFullscreen()">
+                    <i class="bi bi-x-lg"></i>
+                    <span>Tutup</span>
+                </button>
             </div>
 
-            <!-- 3D WebGL Canvas Container -->
-            <div class="map-viewer-wrapper" id="mapViewerContainer">
+            {{-- Petunjuk Singkat (Otomatis Hilang Saat Mulai Menggeser) --}}
+            <div class="map-gesture-hint" id="mapGestureHint">
+                <i class="bi bi-hand-index-thumb"></i>
+                <span>Geser putar 360° · Ketuk booth untuk detail</span>
+            </div>
 
-                <!-- Top Bar saat Mode Layar Penuh (Fullscreen Mobile & Desktop) -->
-                <div class="map-fullscreen-topbar">
-                    <div class="fs-bar-card">
-                        <strong class="small d-none d-md-inline"><i class="bi bi-box me-1"></i>Denah 3D Pakuan Food Court</strong>
-                        <div class="d-flex flex-nowrap gap-1">
-                            <button type="button" class="fs-filter-chip active" data-filter-cat="all" onclick="set3DFilter('all', this)">Semua</button>
-                            <button type="button" class="fs-filter-chip" data-filter-cat="kosong" onclick="set3DFilter('kosong', this)">Kosong</button>
-                            <button type="button" class="fs-filter-chip" data-filter-cat="kecil" onclick="set3DFilter('kecil', this)">TK</button>
-                            <button type="button" class="fs-filter-chip" data-filter-cat="sedang" onclick="set3DFilter('sedang', this)">TS</button>
-                            <button type="button" class="fs-filter-chip" data-filter-cat="besar" onclick="set3DFilter('besar', this)">TB</button>
-                        </div>
-                    </div>
-                    <button type="button" class="btn-exit-fullscreen" onclick="toggle3DFullscreen()">
-                        <i class="bi bi-fullscreen-exit"></i>
-                        <span class="d-none d-sm-inline">Tutup Layar Penuh</span>
-                        <span class="d-inline d-sm-none">Tutup</span>
+            {{-- 3D WebGL Canvas --}}
+            <div class="webgl-canvas-container" id="webglContainer">
+                <canvas id="threeDCanvas"></canvas>
+            </div>
+
+            {{-- 1 Bar Kontrol Horizontal Ringkas di Bawah (Tidak Menutupi Sisi Kanan) --}}
+            <div class="denah-bottom-dock">
+                <div class="dock-pill">
+                    <button type="button" class="dock-btn active" id="btnViewIso" onclick="setCameraView('iso', this)" title="Sudut Isometrik 3D">3D</button>
+                    <button type="button" class="dock-btn" id="btnViewTop" onclick="setCameraView('top', this)" title="Tampak Atas">Atas</button>
+                    <button type="button" class="dock-btn" id="btnViewFront" onclick="setCameraView('front', this)" title="Tampak Pintu Masuk">Depan</button>
+                </div>
+
+                <div class="dock-pill">
+                    <button type="button" class="dock-btn icon-btn active" id="btnTogglePedestrians" onclick="togglePublicPedestrians(this)" title="Tampilkan / Sembunyikan Pengunjung">
+                        <i class="bi bi-person-walking"></i>
                     </button>
-                </div>
-
-                <!-- Floating 3D Preset Camera & Navigation Controls -->
-                <div class="map-floating-controls">
-                    <!-- Fullscreen Toggle & Theme Toggle Button -->
-                    <div class="control-group-3d">
-                        <button type="button" class="ctrl-btn ctrl-btn-fullscreen" id="btnCanvasFullscreen" title="Perbesar / Layar Penuh" onclick="toggle3DFullscreen()">
-                            <i class="bi bi-arrows-fullscreen" id="iconCanvasFullscreen"></i>
-                            <span id="textCanvasFullscreen">FULL</span>
-                        </button>
-                        <button type="button" class="ctrl-btn" id="btnCanvasThemeToggle" title="Ganti Tema Terang / Gelap" onclick="toggle3DMapTheme()">
-                            <i class="bi bi-moon-stars-fill text-warning" id="iconCanvasTheme"></i>
-                            <span id="textCanvasTheme">GELAP</span>
-                        </button>
-                    </div>
-
-                    <!-- Camera Angle Presets -->
-                    <div class="control-group-3d">
-                        <button type="button" class="ctrl-btn active" id="btnViewIso" title="Sudut Isometrik 3D" onclick="setCameraView('iso', this)">
-                            <i class="bi bi-box"></i> <span>3D</span>
-                        </button>
-                        <button type="button" class="ctrl-btn" id="btnViewTop" title="Sudut Atas (Top-Down)" onclick="setCameraView('top', this)">
-                            <i class="bi bi-grid-3x3"></i> <span>ATAS</span>
-                        </button>
-                        <button type="button" class="ctrl-btn" id="btnViewFront" title="Sudut Pintu Masuk" onclick="setCameraView('front', this)">
-                            <i class="bi bi-door-open"></i> <span>DEPAN</span>
-                        </button>
-                    </div>
-
-                    <!-- Rotate, Pedestrians & Reset -->
-                    <div class="control-group-3d">
-                        <button type="button" class="ctrl-btn active" id="btnTogglePedestrians" title="Tampilkan / Sembunyikan Animasi Orang Berjalan" onclick="togglePublicPedestrians(this)">
-                            <i class="bi bi-person-walking"></i> <span>ORANG</span>
-                        </button>
-                        <button type="button" class="ctrl-btn" id="btnAutoRotate" title="Putar Otomatis 360°" onclick="toggleAutoRotate(this)">
-                            <i class="bi bi-arrow-repeat"></i>
-                        </button>
-                        <button type="button" class="ctrl-btn" title="Reset Pandangan Kamera" onclick="reset3DCamera()">
-                            <i class="bi bi-arrow-counterclockwise"></i>
-                        </button>
-                    </div>
-
-                    <!-- Zoom Controls -->
-                    <div class="control-group-3d">
-                        <button type="button" class="ctrl-btn" title="Perbesar (Zoom In)" onclick="zoom3D(-8)">
-                            <i class="bi bi-plus-lg"></i>
-                        </button>
-                        <button type="button" class="ctrl-btn" title="Perkecil (Zoom Out)" onclick="zoom3D(8)">
-                            <i class="bi bi-dash-lg"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Petunjuk Gesture -->
-                <div class="map-gesture-hint">
-                    <i class="bi bi-hand-index-thumb me-1 text-warning"></i>
-                    <span class="d-none d-sm-inline">Geser untuk putar 360° • Cubit / scroll untuk zoom • Ketuk booth untuk detail</span>
-                    <span class="d-inline d-sm-none">Geser putar 360° • Cubit zoom • Ketuk booth</span>
-                </div>
-
-                <!-- 3D Canvas Element -->
-                <div class="webgl-canvas-container" id="webglContainer">
-                    <canvas id="threeDCanvas"></canvas>
-                </div>
-
-                <!-- Bottom Legend On Map -->
-                <div class="map-overlay-legend">
-                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-                        <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-3">
-                            <div class="d-flex align-items-center gap-2">
-                                <span class="legend-indicator legend-green"></span>
-                                <span class="small fw-semibold text-white">Hijau = Kosong (Siap Sewa)</span>
-                            </div>
-                            <div class="d-flex align-items-center gap-2">
-                                <span class="legend-indicator legend-purple"></span>
-                                <span class="small fw-semibold text-white">Ungu / Cokelat = Terisi</span>
-                            </div>
-                            <div class="d-flex align-items-center gap-2">
-                                <span class="legend-indicator" style="background: #ea580c; border: 1px solid #fdba74;"></span>
-                                <span class="small fw-semibold text-white">🚬 Oranye = Smoking Area</span>
-                            </div>
-                            <div class="d-flex align-items-center gap-2">
-                                <span class="legend-indicator" style="background: #0d9488; border: 1px solid #5eead4;"></span>
-                                <span class="small fw-semibold text-white">🚭 Teal = Non-Smoking</span>
-                            </div>
-                        </div>
-                        <div class="d-none d-xl-block text-white-50 small">
-                            Pilih tema <strong>Terang / Gelap</strong> atau klik <strong>FULL</strong> di kanan atas
-                        </div>
-                    </div>
+                    <button type="button" class="dock-btn icon-btn" id="btnAutoRotate" onclick="toggleAutoRotate(this)" title="Putar Otomatis 360°">
+                        <i class="bi bi-arrow-repeat"></i>
+                    </button>
+                    <button type="button" class="dock-btn icon-btn" onclick="zoom3D(-8)" title="Perbesar">
+                        <i class="bi bi-plus-lg"></i>
+                    </button>
+                    <button type="button" class="dock-btn icon-btn" onclick="zoom3D(8)" title="Perkecil">
+                        <i class="bi bi-dash-lg"></i>
+                    </button>
+                    <button type="button" class="dock-btn icon-btn" onclick="reset3DCamera()" title="Reset Kamera">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                    </button>
+                    <button type="button" class="dock-btn icon-btn" id="btnCanvasFullscreen" onclick="toggle3DFullscreen()" title="Layar Penuh">
+                        <i class="bi bi-arrows-fullscreen" id="iconCanvasFullscreen"></i>
+                    </button>
                 </div>
             </div>
         </div>
+
+        {{-- Legenda Warna di LUAR Canvas (1 Baris Tenang & Rapi) --}}
+        <div class="denah-legend-strip">
+            <div class="denah-legend-items">
+                <span class="legend-item"><i class="swatch sw-avail"></i> Kosong (Siap Sewa)</span>
+                <span class="legend-item"><i class="swatch sw-occ"></i> Terisi</span>
+                <span class="legend-item"><i class="swatch sw-smoke"></i> Smoking Area</span>
+                <span class="legend-item"><i class="swatch sw-nonsmoke"></i> Non-Smoking</span>
+            </div>
+            <a href="{{ route('info.sewa') }}#denah-3d-section" class="denah-sewa-link">
+                Info sewa &amp; daftar slot lengkap <i class="bi bi-arrow-up-right"></i>
+            </a>
+        </div>
+
     </div>
 </section>
 
@@ -281,274 +226,200 @@
 
 <style>
     .home-denah-section {
-        padding: 2rem 0 3.25rem;
-        background: linear-gradient(180deg, #fdfbf7 0%, #f8fafc 100%);
-        border-bottom: 1px solid #e4ddd0;
+        padding: 28px 0 40px;
+        background: #F6F3EC;
+        border-bottom: 1px solid #E4DDD0;
     }
 
-    .section-header-bar {
+    .denah-clean-header {
         display: flex;
         flex-wrap: wrap;
         align-items: flex-end;
         justify-content: space-between;
-        gap: 16px;
-        margin-bottom: 1.5rem;
+        gap: 14px;
+        margin-bottom: 18px;
     }
 
-    .section-kicker {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 0.75rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: #5b21b6;
-        background: #f3e8ff;
-        border: 1px solid #e9d5ff;
-        padding: 4px 12px;
-        border-radius: 999px;
-        margin-bottom: 8px;
-    }
-
-    .section-title {
-        font-family: 'Plus Jakarta Sans', sans-serif !important;
-        font-size: clamp(1.45rem, 2.6vw, 1.95rem);
-        font-weight: 800;
-        color: #0f172a;
-        letter-spacing: -0.02em;
-        margin: 0;
-    }
-
-    .section-desc {
-        color: #64748b;
-        font-size: 0.92rem;
-        margin: 4px 0 0;
-    }
-
-    .denah-header-actions {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        flex-wrap: wrap;
-    }
-
-    .sync-badge-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        background: #ecfdf5;
-        color: #047857;
-        border: 1px solid #a7f3d0;
-        border-radius: 999px;
-        padding: 8px 14px;
-        font-size: 0.78rem;
+    .denah-clean-title {
+        font-family: 'Playfair Display', Georgia, serif !important;
+        font-size: clamp(1.75rem, 3.1vw, 2.5rem);
         font-weight: 700;
-        line-height: 1.3;
+        color: #1C1917;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        margin: 0 0 6px;
     }
 
-    .map-card-shell {
-        background: #ffffff;
-        border: 1px solid rgba(81, 22, 208, 0.12);
-        border-radius: 26px;
-        padding: 18px;
-        box-shadow: 0 20px 50px rgba(30, 27, 75, 0.08);
+    .denah-clean-sub {
+        font-size: 0.92rem;
+        color: #57524B;
+        margin: 0;
+        max-width: 560px;
     }
 
-    .map-toolbar-card {
-        background: linear-gradient(135deg, #f8fafc 0%, #f5f3ff 100%);
-        border: 1px solid #e9d5ff;
-        border-radius: 18px;
-        padding: 12px 16px;
-        margin-bottom: 16px;
+    .denah-menu-link {
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: #132A24;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding-bottom: 2px;
+        border-bottom: 1.5px solid #132A24;
+        transition: color 0.18s ease, border-color 0.18s ease;
+        white-space: nowrap;
     }
 
-    .map-filter-scroll {
+    .denah-menu-link:hover {
+        color: #C25E28;
+        border-color: #C25E28;
+    }
+
+    /* 1-Row Light Toolbar (No Nested Card Boxes) */
+    .denah-toolbar-clean {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 8px;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+
+    .denah-filter-scroll {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
     }
 
     .map-filter-btn {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        color: #334155;
+        background: #FFFDF9;
+        border: 1px solid #DDD6C7;
+        color: #44403C;
         padding: 7px 14px;
-        border-radius: 999px;
+        border-radius: 10px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 0.8rem;
         font-weight: 700;
-        transition: all 0.2s ease;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
         gap: 6px;
         white-space: nowrap;
         flex-shrink: 0;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+        transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
 
     .map-filter-btn:hover {
-        background: #f5f3ff;
-        color: #5b21b6;
-        border-color: #c4b5fd;
-        transform: translateY(-1px);
+        background: #EFEAE0;
+        border-color: #C9C0AE;
+        color: #1C1917;
     }
 
     .map-filter-btn.active {
-        background: linear-gradient(135deg, #5116d0 0%, #3b0ca3 100%);
-        color: #ffffff;
-        border-color: transparent;
-        box-shadow: 0 6px 16px rgba(81, 22, 208, 0.25);
+        background: #132A24;
+        border-color: #132A24;
+        color: #FFFDF9;
     }
 
-    .filter-avail-btn {
-        background: #ecfdf5;
-        color: #047857;
-        border-color: #a7f3d0;
-    }
-
-    .filter-avail-btn:hover {
-        background: #d1fae5;
-        color: #065f46;
-        border-color: #6ee7b7;
+    .filter-avail-btn .avail-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #10B981;
+        display: inline-block;
     }
 
     .filter-avail-btn.active {
-        background: linear-gradient(135deg, #059669 0%, #047857 100%);
-        color: #ffffff;
-        border-color: transparent;
-        box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
+        background: #1F7A5C;
+        border-color: #1F7A5C;
+        color: #FFFDF9;
     }
 
-    .avail-pulse-dot {
-        width: 8px;
-        height: 8px;
-        background: #10b981;
-        border-radius: 50%;
-        display: inline-block;
-        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    .filter-avail-btn.active .avail-dot {
+        background: #FFFDF9;
     }
 
-    .filter-avail-btn.active .avail-pulse-dot {
-        background: #ffffff;
+    .denah-toolbar-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: nowrap;
     }
 
-    .map-search-box {
-        background: #ffffff;
-        border: 1.5px solid #ddd6fe;
-        border-radius: 999px;
-        overflow: hidden;
-        padding: 2px 4px 2px 8px;
-    }
-
-    .map-search-box input {
-        box-shadow: none !important;
-        background: transparent;
-        font-size: 0.84rem;
-        border: none;
-        font-weight: 500;
-    }
-
-    .btn-map-search-go {
-        background: linear-gradient(135deg, #5116d0 0%, #3b0ca3 100%);
-        color: #ffffff;
-        border: none;
-        border-radius: 999px !important;
-        padding: 5px 14px;
-        font-size: 0.78rem;
-        font-weight: 700;
-    }
-
-    .btn-map-search-go:hover {
-        color: #ffffff;
-        opacity: 0.92;
-    }
-
-    .btn-sync-3d {
-        background: #ffffff;
-        color: #4c1d95;
-        border: 1.5px solid #ddd6fe;
-        border-radius: 999px;
-        padding: 6px 14px;
-        font-size: 0.8rem;
-        font-weight: 700;
-        display: inline-flex;
+    .denah-search-clean {
+        display: flex;
         align-items: center;
         gap: 6px;
-        transition: all 0.2s ease;
+        background: #FFFDF9;
+        border: 1px solid #DDD6C7;
+        border-radius: 10px;
+        padding: 3px 4px 3px 11px;
+        min-width: 240px;
     }
 
-    .btn-sync-3d:hover {
-        background: #f5f3ff;
-        border-color: #a78bfa;
-        color: #3b0ca3;
+    .denah-search-clean i {
+        color: #78716C;
+        font-size: 0.84rem;
     }
 
-    .theme-switch-3d {
-        display: inline-flex;
-        align-items: center;
-        background: #ffffff;
-        border: 1.5px solid #ddd6fe;
-        border-radius: 999px;
-        padding: 3px;
-        gap: 2px;
-        flex-shrink: 0;
-    }
-
-    .theme-switch-btn {
+    .denah-search-clean input {
         border: none;
         background: transparent;
-        color: #475569;
+        outline: none;
+        font-size: 0.82rem;
+        color: #1C1917;
+        width: 100%;
+    }
+
+    .denah-search-clean button {
+        border: none;
+        background: #132A24;
+        color: #FFFDF9;
         font-size: 0.76rem;
         font-weight: 700;
-        padding: 5px 11px;
-        border-radius: 999px;
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
+        padding: 5px 12px;
+        border-radius: 7px;
         cursor: pointer;
-        transition: all 0.2s ease;
-        white-space: nowrap;
+        transition: background 0.18s ease;
     }
 
-    .theme-switch-btn.active {
-        background: linear-gradient(135deg, #5116d0 0%, #3b0ca3 100%);
-        color: #ffffff;
-        box-shadow: 0 3px 10px rgba(81, 22, 208, 0.25);
+    .denah-search-clean button:hover {
+        background: #C25E28;
     }
 
-    .btn-expand-3d {
-        background: linear-gradient(135deg, #5116d0 0%, #059669 100%);
-        color: #ffffff;
-        border: none;
-        border-radius: 999px;
-        padding: 9px 18px;
-        font-size: 0.82rem;
-        font-weight: 700;
+    .denah-icon-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        border: 1px solid #DDD6C7;
+        background: #FFFDF9;
+        color: #1C1917;
         display: inline-flex;
         align-items: center;
-        gap: 7px;
-        transition: all 0.2s ease;
-        white-space: nowrap;
-        box-shadow: 0 8px 20px rgba(81, 22, 208, 0.22);
+        justify-content: center;
+        font-size: 0.92rem;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background 0.18s ease, border-color 0.18s ease;
     }
 
-    .btn-expand-3d:hover {
-        transform: translateY(-2px);
-        color: #ffffff;
-        box-shadow: 0 12px 24px rgba(81, 22, 208, 0.32);
+    .denah-icon-btn:hover {
+        background: #EFEAE0;
+        border-color: #C9C0AE;
     }
 
+    /* Clean Spacious 3D Viewport */
     .map-viewer-wrapper {
         position: relative;
         width: 100%;
-        height: 620px;
-        background: #f0edf7;
-        border-radius: 20px;
+        height: 560px;
+        background: #d4deec;
+        border-radius: 18px;
         overflow: hidden;
-        border: 1px solid rgba(81, 22, 208, 0.14);
-        transition: border-radius 0.2s ease;
+        border: 1px solid #DCD4C5;
+        box-shadow: 0 18px 40px -22px rgba(28, 25, 23, 0.22);
     }
 
     body.map-fullscreen-open {
@@ -576,17 +447,17 @@
         z-index: 2090 !important;
     }
 
+    /* Fullscreen Topbar */
     .map-fullscreen-topbar {
         position: absolute;
         top: 14px;
         left: 14px;
-        right: 72px;
+        right: 14px;
         z-index: 60;
         display: none;
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        flex-wrap: wrap;
         pointer-events: none;
     }
 
@@ -599,45 +470,42 @@
     }
 
     .fs-bar-card {
-        background: rgba(30, 27, 75, 0.88);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        padding: 8px 14px;
-        border-radius: 999px;
-        color: #ffffff;
+        background: rgba(255, 253, 249, 0.94);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(28, 25, 23, 0.1);
+        padding: 7px 12px;
+        border-radius: 12px;
+        color: #1C1917;
         display: flex;
         align-items: center;
         gap: 10px;
         pointer-events: auto;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
     }
 
     .fs-filter-chip {
-        background: rgba(255, 255, 255, 0.12);
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        color: #f8fafc;
-        padding: 5px 12px;
-        border-radius: 999px;
+        background: transparent;
+        border: 1px solid #DDD6C7;
+        color: #44403C;
+        padding: 4px 10px;
+        border-radius: 8px;
         font-size: 0.75rem;
         font-weight: 700;
         cursor: pointer;
-        transition: all 0.15s ease;
     }
 
-    .fs-filter-chip:hover,
     .fs-filter-chip.active {
-        background: #10b981;
-        border-color: #10b981;
-        color: #ffffff;
+        background: #132A24;
+        border-color: #132A24;
+        color: #FFFDF9;
     }
 
     .btn-exit-fullscreen {
-        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-        color: #ffffff;
+        background: #1C1917;
+        color: #FFFDF9;
         border: none;
-        padding: 7px 16px;
-        border-radius: 999px;
+        padding: 8px 14px;
+        border-radius: 10px;
         font-size: 0.78rem;
         font-weight: 700;
         display: inline-flex;
@@ -645,11 +513,6 @@
         gap: 6px;
         cursor: pointer;
         pointer-events: auto;
-        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
-    }
-
-    .btn-exit-fullscreen:hover {
-        background: #b91c1c;
     }
 
     .webgl-canvas-container {
@@ -672,226 +535,200 @@
         outline: none;
     }
 
-    .map-floating-controls {
-        position: absolute;
-        top: 14px;
-        right: 14px;
-        z-index: 55;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .control-group-3d {
-        background: rgba(30, 27, 75, 0.86);
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        border-radius: 14px;
-        padding: 4px;
-        display: flex;
-        flex-direction: column;
-        gap: 3px;
-        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
-    }
-
-    .ctrl-btn {
-        background: transparent;
-        border: none;
-        color: #f8fafc;
-        min-width: 42px;
-        height: 36px;
-        padding: 0 9px;
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 4px;
-        font-size: 0.75rem;
-        font-weight: 700;
-        cursor: pointer;
-        transition: all 0.15s ease;
-    }
-
-    .ctrl-btn:hover {
-        background: rgba(255, 255, 255, 0.15);
-        color: #ffffff;
-    }
-
-    .ctrl-btn.active {
-        background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 100%);
-        color: #ffffff;
-        box-shadow: 0 4px 10px rgba(109, 40, 217, 0.35);
-    }
-
-    .ctrl-btn-fullscreen {
-        background: rgba(16, 185, 129, 0.22);
-        color: #6ee7b7;
-        border: 1px solid rgba(16, 185, 129, 0.4);
-    }
-
-    .ctrl-btn-fullscreen:hover {
-        background: #059669;
-        color: #ffffff;
-    }
-
+    /* Subtle Auto-Dismiss Gesture Hint */
     .map-gesture-hint {
         position: absolute;
         top: 14px;
         left: 14px;
-        background: rgba(30, 27, 75, 0.82);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        color: #f8fafc;
-        padding: 7px 14px;
+        z-index: 40;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: rgba(255, 253, 249, 0.88);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(28, 25, 23, 0.1);
+        color: #1C1917;
+        padding: 6px 12px;
         border-radius: 999px;
-        font-size: 0.75rem;
+        font-size: 0.74rem;
         font-weight: 600;
         pointer-events: none;
-        z-index: 40;
+        transition: opacity 0.4s ease;
     }
 
-    .map-overlay-legend {
+    .map-gesture-hint.is-hidden {
+        opacity: 0;
+    }
+
+    /* Compact Single Bottom Control Dock */
+    .denah-bottom-dock {
         position: absolute;
-        bottom: 12px;
-        left: 12px;
-        right: 12px;
-        background: rgba(30, 27, 75, 0.88);
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        border-radius: 16px;
-        padding: 10px 18px;
-        z-index: 40;
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
         pointer-events: none;
     }
 
-    .legend-indicator {
-        width: 11px;
-        height: 11px;
-        border-radius: 4px;
+    .dock-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        padding: 4px;
+        background: rgba(255, 253, 249, 0.92);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(28, 25, 23, 0.12);
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(28, 25, 23, 0.1);
+        pointer-events: auto;
+    }
+
+    .dock-btn {
+        border: none;
+        background: transparent;
+        color: #57524B;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 0.76rem;
+        font-weight: 700;
+        padding: 6px 11px;
+        border-radius: 8px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .dock-btn.icon-btn {
+        width: 32px;
+        height: 30px;
+        padding: 0;
+        font-size: 0.86rem;
+    }
+
+    .dock-btn:hover {
+        background: #EFEAE0;
+        color: #1C1917;
+    }
+
+    .dock-btn.active {
+        background: #132A24;
+        color: #FFFDF9;
+    }
+
+    /* Quiet External Legend Strip (Outside Canvas) */
+    .denah-legend-strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 18px;
+        margin-top: 12px;
+        padding: 0 2px;
+    }
+
+    .denah-legend-items {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #57524B;
+    }
+
+    .legend-item .swatch {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
         display: inline-block;
     }
 
-    .legend-green { background: #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.6); }
-    .legend-purple { background: #8b5cf6; box-shadow: 0 0 8px rgba(139, 92, 246, 0.5); }
+    .sw-avail { background: #16835C; }
+    .sw-occ { background: #6540B5; }
+    .sw-smoke { background: #EA580C; }
+    .sw-nonsmoke { background: #059669; }
+
+    .denah-sewa-link {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #57524B;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        transition: color 0.18s ease;
+    }
+
+    .denah-sewa-link:hover {
+        color: #132A24;
+    }
+
+    @media (max-width: 991.98px) {
+        .denah-toolbar-right {
+            width: 100%;
+        }
+        .denah-search-clean {
+            flex: 1;
+            min-width: 0;
+        }
+    }
 
     @media (max-width: 767.98px) {
         .home-denah-section {
-            padding: 1.25rem 0 2.25rem;
+            padding: 16px 0 28px;
         }
-        .section-header-bar {
-            gap: 12px;
-            margin-bottom: 1rem;
+        .denah-clean-header {
+            margin-bottom: 12px;
         }
-        .section-title {
-            font-size: 1.35rem;
-        }
-        .section-desc {
-            font-size: 0.84rem;
-        }
-        .denah-header-actions {
-            width: 100%;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .sync-badge-pill {
-            font-size: 0.72rem;
-            padding: 6px 10px;
-            flex: 1 1 auto;
-            min-width: 0;
-        }
-        .btn-expand-3d {
-            padding: 7px 14px;
-            font-size: 0.76rem;
-            flex-shrink: 0;
-        }
-        .map-card-shell {
-            padding: 10px;
-            border-radius: 20px;
-        }
-        .map-toolbar-card {
-            padding: 10px;
-            border-radius: 14px;
-            margin-bottom: 10px;
-        }
-        .map-filter-scroll {
+        .denah-filter-scroll {
             flex-wrap: nowrap;
             overflow-x: auto;
+            width: 100%;
             scrollbar-width: none;
-            -ms-overflow-style: none;
             -webkit-overflow-scrolling: touch;
             padding-bottom: 2px;
         }
-        .map-filter-scroll::-webkit-scrollbar {
+        .denah-filter-scroll::-webkit-scrollbar {
             display: none;
         }
         .map-filter-btn {
-            padding: 6px 12px;
+            padding: 6px 11px;
             font-size: 0.75rem;
         }
         .map-viewer-wrapper {
-            height: 430px;
+            height: 410px;
             border-radius: 14px;
         }
-        .map-floating-controls {
-            top: 10px;
-            right: 10px;
-            gap: 6px;
-        }
-        .control-group-3d {
-            padding: 3px;
-            border-radius: 10px;
-        }
-        .ctrl-btn {
-            min-width: 34px;
-            height: 32px;
-            font-size: 0.7rem;
-            padding: 0 6px;
-        }
-        .control-group-3d:not(:first-child) .ctrl-btn span {
-            display: none;
-        }
-        .map-fullscreen-topbar {
-            top: 10px;
+        .denah-bottom-dock {
             left: 10px;
-            right: 60px;
-            gap: 6px;
+            right: 10px;
+            bottom: 10px;
         }
-        .fs-bar-card {
-            padding: 6px 8px;
-            border-radius: 12px;
-            max-width: 100%;
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
-        .fs-bar-card::-webkit-scrollbar {
-            display: none;
-        }
-        .fs-filter-chip {
-            padding: 4px 9px;
+        .dock-btn {
             font-size: 0.72rem;
-            white-space: nowrap;
+            padding: 5px 8px;
         }
-        .btn-exit-fullscreen {
-            padding: 6px 10px;
-            font-size: 0.73rem;
+        .dock-btn.icon-btn {
+            width: 29px;
+            height: 28px;
+            font-size: 0.8rem;
         }
         .map-gesture-hint {
             top: 10px;
             left: 10px;
-            font-size: 0.68rem;
+            font-size: 0.69rem;
             padding: 5px 10px;
-            max-width: calc(100% - 70px);
-            line-height: 1.35;
-        }
-        .map-overlay-legend {
-            padding: 7px 10px;
-            bottom: 8px;
-            left: 8px;
-            right: 8px;
-            border-radius: 12px;
-        }
-        .map-overlay-legend .small {
-            font-size: 0.72rem;
         }
     }
 </style>
@@ -902,7 +739,7 @@
 
 <script>
     // =========================================================================
-    // DYNAMIC 3D WEBGL ENGINE - PAKUAN FOOD COURT (IDENTIK DENGAN INFO SEWA)
+    // DYNAMIC 3D WEBGL ENGINE - PAKUAN FOOD COURT (SYNC LIVE INFO SEWA)
     // =========================================================================
     const mapData = @json($denahMapSlots);
     let floorPlanConfig = @json($denahFloorPlan);
@@ -1081,23 +918,10 @@
 
     function set3DMapTheme(theme) {
         current3DTheme = (theme === 'dark') ? 'dark' : 'light';
-
-        document.querySelectorAll('.theme-switch-btn').forEach(btn => {
-            btn.classList.toggle('active', btn.getAttribute('data-theme-3d') === current3DTheme);
-        });
-
         const iconEl = document.getElementById('iconCanvasTheme');
-        const textEl = document.getElementById('textCanvasTheme');
-        if (iconEl && textEl) {
-            if (current3DTheme === 'dark') {
-                iconEl.className = 'bi bi-sun-fill text-warning';
-                textEl.textContent = 'TERANG';
-            } else {
-                iconEl.className = 'bi bi-moon-stars-fill text-warning';
-                textEl.textContent = 'GELAP';
-            }
+        if (iconEl) {
+            iconEl.className = current3DTheme === 'dark' ? 'bi bi-sun-fill text-warning' : 'bi bi-moon-stars';
         }
-
         buildDynamicFoodCourt3D();
     }
 
@@ -1149,11 +973,11 @@
         if (!container || !canvas || typeof THREE === 'undefined') return;
 
         const width = container.clientWidth || 900;
-        const height = container.clientHeight || 640;
+        const height = container.clientHeight || 560;
 
         scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x0a0f1d);
-        scene.fog = new THREE.FogExp2(0x0a0f1d, 0.012);
+        scene.background = new THREE.Color(0xd4deec);
+        scene.fog = new THREE.Fog(0xd4deec, 105, 210);
 
         const aspect = width / height;
         const portraitScale = aspect < 1 ? Math.min(1.5, 1 / Math.max(aspect, 0.58)) : 1;
@@ -1365,16 +1189,16 @@
             chairColor: 0x9a5b25,
             planterBox: 0x475569
         } : {
-            bg: 0xd4deec,
-            plinthBottom: 0x64748b,
-            plinthMid: 0x94a3b8,
-            floorMain: 0xe3d5c1,
-            gridCenter: 0x9c8b75,
-            gridLine: 0xbab0a0,
-            wallBody: 0xb8c4d4,
-            wallCap: 0x475569,
-            roadCurb: 0x334155,
-            roadSurface: 0x526071,
+            bg: 0xe6e1d6,
+            plinthBottom: 0x57524b,
+            plinthMid: 0x8f877b,
+            floorMain: 0xe8decb,
+            gridCenter: 0xb7ab98,
+            gridLine: 0xcfc4b1,
+            wallBody: 0xc9c2b6,
+            wallCap: 0x57524b,
+            roadCurb: 0x44403c,
+            roadSurface: 0x68727d,
             arrowColor: 0xfef08a,
             tableTop: 0x9a5822,
             tableLeg: 0x334155,
@@ -1385,8 +1209,8 @@
         scene.background = new THREE.Color(palette.bg);
         scene.fog = new THREE.Fog(palette.bg, 105, 210);
 
-        if (sceneAmbientLight) sceneAmbientLight.intensity = isDark ? 0.82 : 0.68;
-        if (sceneSunLight) sceneSunLight.intensity = isDark ? 0.95 : 0.78;
+        if (sceneAmbientLight) sceneAmbientLight.intensity = isDark ? 0.82 : 0.7;
+        if (sceneSunLight) sceneSunLight.intensity = isDark ? 0.95 : 0.8;
         if (sceneFillLight) sceneFillLight.intensity = isDark ? 0.45 : 0.3;
 
         const mat = (color, roughness = 0.78, metalness = 0) =>
@@ -1417,7 +1241,7 @@
         tileGrid.scale.z = worldD / worldW;
         worldGroup.add(tileGrid);
 
-        const wallH = 3.8;
+        const wallH = 3.6;
         const wallT = 0.36;
         addBox(worldGroup, worldW, wallH, wallT, palette.wallBody, 0, wallH / 2 - 0.02, -worldD / 2, { roughness: 0.85 });
         addBox(worldGroup, wallT, wallH, worldD, palette.wallBody, -worldW / 2, wallH / 2 - 0.02, 0, { roughness: 0.85 });
@@ -1468,7 +1292,7 @@
             }
         }
 
-        const addSign = (text, x, y, z, bg, border = '#ffffff', scaleX = 4.2, scaleY = 1.05) => {
+        const addSign = (text, x, y, z, bg, border = '#ffffff', scaleX = 3.8, scaleY = 0.92) => {
             const sign = createTextSprite(text, '#ffffff', bg, border);
             sign.position.set(x, y, z);
             sign.scale.set(scaleX, scaleY, 1);
@@ -1493,14 +1317,14 @@
                 addBox(worldGroup, 0.32, 2.7, 0.32, 0x4c1d95, avgX + dx, 1.35, avgZ + 0.55);
             });
             addBox(worldGroup, gateSpan * 2 + 0.45, 0.3, 0.32, 0x5b21b6, avgX, 2.6, avgZ + 0.55);
-            addSign(label, avgX, 3.4, avgZ + 0.55, '#4c1d95', '#fde68a', 5.6, 1.15);
+            addSign(label, avgX, 3.35, avgZ + 0.55, '#4c1d95', '#fde68a', 4.8, 0.98);
         } else {
             const entranceZ = worldD / 2 + 0.55;
             [-2.4, 2.4].forEach(x => {
                 addBox(worldGroup, 0.32, 2.7, 0.32, 0x4c1d95, x, 1.35, entranceZ);
             });
             addBox(worldGroup, 5.0, 0.3, 0.32, 0x5b21b6, 0, 2.6, entranceZ);
-            addSign('PINTU MASUK UTAMA', 0, 3.4, entranceZ, '#4c1d95', '#fde68a', 5.6, 1.15);
+            addSign('PINTU MASUK UTAMA', 0, 3.35, entranceZ, '#4c1d95', '#fde68a', 4.8, 0.98);
         }
 
         function buildDiningTable(x, z, chairColor = palette.chairColor, topColor = palette.tableTop) {
@@ -1532,7 +1356,7 @@
             });
             group.position.set(x, 0, z);
             worldGroup.add(group);
-            addSign(`🪜 ${(labelText || 'TANGGA').toUpperCase()}`, x, 2.75, z, '#334155', '#cbd5e1', 3.1, 0.82);
+            addSign((labelText || 'TANGGA').toUpperCase(), x, 2.7, z, '#334155', '#cbd5e1', 2.6, 0.7);
         }
 
         function build3DElevator(x, z, labelText) {
@@ -1545,7 +1369,7 @@
             addBox(group, w * 0.5, 0.16, 0.1, 0x22d3ee, 0, 2.15, d / 2 + 0.04);
             group.position.set(x, 0, z);
             worldGroup.add(group);
-            addSign(`🛗 ${(labelText || 'LIFT').toUpperCase()}`, x, 3.25, z, '#0e7490', '#67e8f9', 2.9, 0.82);
+            addSign((labelText || 'LIFT').toUpperCase(), x, 3.2, z, '#0e7490', '#67e8f9', 2.4, 0.7);
         }
 
         function build3DMinimarket(x, z, labelText) {
@@ -1559,7 +1383,7 @@
             addBox(group, w * 0.86, 0.14, 0.45, 0x2563eb, 0, 1.55, d / 2 + 0.18);
             group.position.set(x, 0, z);
             worldGroup.add(group);
-            addSign(`🛒 ${(labelText || 'MINIMARKET').toUpperCase()}`, x, 2.85, z, '#1d4ed8', '#93c5fd', 3.6, 0.88);
+            addSign((labelText || 'MINIMARKET').toUpperCase(), x, 2.8, z, '#1d4ed8', '#93c5fd', 3.1, 0.76);
         }
 
         function build3DWarehouse(x, z, labelText) {
@@ -1572,7 +1396,7 @@
             addBox(group, 0.38, 0.38, 0.38, 0xd97706, w * 0.26, 0.65, d / 2 + 0.16);
             group.position.set(x, 0, z);
             worldGroup.add(group);
-            addSign(`📦 ${(labelText || 'GUDANG').toUpperCase()}`, x, 2.95, z, '#78350f', '#fcd34d', 3.2, 0.85);
+            addSign((labelText || 'GUDANG').toUpperCase(), x, 2.9, z, '#78350f', '#fcd34d', 2.7, 0.72);
         }
 
         function addPlanter(x, z, scale = 1) {
@@ -1594,7 +1418,7 @@
         tiles.forEach(t => {
             const p = worldPos(t);
             if (t.type === 'entrance') {
-                // Rendered in entrance group above
+                // Rendered above
             } else if (t.type === 'dining_table') {
                 buildDiningTable(p.x, p.z);
             } else if (t.type === 'smoking_area') {
@@ -1609,16 +1433,16 @@
                 buildDiningTable(p.x, p.z, 0x047857, 0x065f46);
             } else if (t.type === 'stage') {
                 addBox(worldGroup, tileSize * 0.96, 0.45, tileSize * 0.92, 0xb9a2dc, p.x, 0.22, p.z);
-                if (t.label) addSign(t.label.toUpperCase(), p.x, 1.35, p.z, '#be185d', '#fbcfe8', 3.4, 0.85);
+                if (t.label) addSign(t.label.toUpperCase(), p.x, 1.35, p.z, '#be185d', '#fbcfe8', 2.9, 0.74);
             } else if (t.type === 'toilet') {
                 addBox(worldGroup, tileSize * 0.92, 2.5, tileSize * 0.92, 0xd6dce6, p.x, 1.25, p.z);
                 addBox(worldGroup, tileSize * 0.30, 1.6, 0.08, 0x0284c7, p.x - 0.42, 0.8, p.z + tileSize * 0.47);
                 addBox(worldGroup, tileSize * 0.30, 1.6, 0.08, 0xdb2777, p.x + 0.42, 0.8, p.z + tileSize * 0.47);
-                addSign(`🚻 ${(t.label || 'TOILET').toUpperCase()}`, p.x, 2.85, p.z, '#0e7490', '#a5f3fc', 3.0, 0.82);
+                addSign((t.label || 'TOILET').toUpperCase(), p.x, 2.8, p.z, '#0e7490', '#a5f3fc', 2.5, 0.7);
             } else if (t.type === 'wastafel') {
                 addBox(worldGroup, tileSize * 0.72, 1.0, tileSize * 0.72, 0xa7c6d8, p.x, 0.5, p.z);
                 addBox(worldGroup, tileSize * 0.8, 0.12, tileSize * 0.8, 0xe8f5fb, p.x, 1.05, p.z);
-                addSign(`🚰 ${(t.label || 'WASTAFEL').toUpperCase()}`, p.x, 1.75, p.z, '#0369a1', '#bae6fd', 3.0, 0.8);
+                addSign((t.label || 'WASTAFEL').toUpperCase(), p.x, 1.7, p.z, '#0369a1', '#bae6fd', 2.5, 0.68);
             } else if (t.type === 'stairs') {
                 build3DStairs(p.x, p.z, t.label);
             } else if (t.type === 'elevator') {
@@ -1629,7 +1453,7 @@
                 build3DWarehouse(p.x, p.z, t.label);
             } else if (t.type === 'cashier') {
                 addBox(worldGroup, tileSize * 0.9, 1.3, tileSize * 0.9, 0x5b2bbd, p.x, 0.65, p.z);
-                addSign(`💳 ${(t.label || 'KASIR / INFO').toUpperCase()}`, p.x, 1.75, p.z, '#4f25a8', '#c4b5fd', 3.6, 0.95);
+                addSign((t.label || 'KASIR').toUpperCase(), p.x, 1.75, p.z, '#4f25a8', '#c4b5fd', 2.8, 0.74);
             } else if (t.type === 'booth' || (t.type && t.type.startsWith('booth_'))) {
                 const code = (t.code || t.label || 'BOOTH').trim();
                 const slotFallback = mapData[code] || {};
@@ -1711,7 +1535,7 @@
                 const sign = createTextSprite(signText, '#ffffff',
                     isAvail ? '#078451' : '#5426a8', isAvail ? '#a7f3d0' : '#d9c8ff');
                 sign.position.set(0, height + 0.55, depth * 0.34);
-                sign.scale.set(3.4, 0.92, 1);
+                sign.scale.set(2.95, 0.78, 1);
                 boothGroup.add(sign);
 
                 const trim = new THREE.Mesh(
@@ -1723,10 +1547,10 @@
 
                 if (isAvail) {
                     const beacon = new THREE.Mesh(
-                        new THREE.SphereGeometry(0.22, 12, 10),
-                        new THREE.MeshStandardMaterial({ color: 0x20c783, emissive: 0x0c9f62, emissiveIntensity: 0.65 })
+                        new THREE.SphereGeometry(0.2, 12, 10),
+                        new THREE.MeshStandardMaterial({ color: 0x20c783, emissive: 0x0c9f62, emissiveIntensity: 0.6 })
                     );
-                    beacon.position.set(width * 0.38, height + 0.72, depth * 0.35);
+                    beacon.position.set(width * 0.38, height + 0.7, depth * 0.35);
                     boothGroup.add(beacon);
                 }
 
@@ -1739,12 +1563,12 @@
         if (smokingTiles.length > 0) {
             const avgX = smokingTiles.reduce((s, item) => s + item.p.x, 0) / smokingTiles.length;
             const avgZ = smokingTiles.reduce((s, item) => s + item.p.z, 0) / smokingTiles.length;
-            addSign('🚬 SMOKING AREA', avgX, 2.05, avgZ, '#c2410c', '#fde68a', 3.8, 0.92);
+            addSign('SMOKING AREA', avgX, 2.0, avgZ, '#c2410c', '#fde68a', 3.2, 0.78);
         }
         if (nonSmokingTiles.length > 0) {
             const avgX = nonSmokingTiles.reduce((s, item) => s + item.p.x, 0) / nonSmokingTiles.length;
             const avgZ = nonSmokingTiles.reduce((s, item) => s + item.p.z, 0) / nonSmokingTiles.length;
-            addSign('🚭 NON-SMOKING AREA', avgX, 2.05, avgZ, '#047857', '#6ee7b7', 4.1, 0.92);
+            addSign('NON-SMOKING', avgX, 2.0, avgZ, '#047857', '#6ee7b7', 3.2, 0.78);
         }
 
         [
@@ -1756,8 +1580,6 @@
                 addPlanter(p.x, p.z, 0.82);
             }
         });
-
-        addSign('PAKUAN FOOD COURT', 0, 5.15, -1.5, '#4f25a8', '#d9c8ff', 5.2, 1.1);
 
         spawnPublicWalkingPedestrians(worldGroup, walkableTiles, worldPos);
 
@@ -1789,11 +1611,11 @@
         }
         ctx.fill();
 
-        ctx.lineWidth = 6;
+        ctx.lineWidth = 5;
         ctx.strokeStyle = borderColor || '#ffffff';
         ctx.stroke();
 
-        let fontSize = 38;
+        let fontSize = 36;
         ctx.font = `bold ${fontSize}px "Plus Jakarta Sans", sans-serif`;
         const maxTextWidth = 460;
         while (ctx.measureText(cleanText).width > maxTextWidth && fontSize > 20) {
@@ -1869,6 +1691,10 @@
 
     function onPointerDown(e) {
         pointerDownPos = { x: e.clientX, y: e.clientY, time: performance.now() };
+        const hint = document.getElementById('mapGestureHint');
+        if (hint && !hint.classList.contains('is-hidden')) {
+            hint.classList.add('is-hidden');
+        }
     }
 
     function onPointerUp(e) {
@@ -1897,14 +1723,7 @@
         document.body.classList.toggle('map-fullscreen-open', nextState);
 
         const iconCanvas = document.getElementById('iconCanvasFullscreen');
-        const textCanvas = document.getElementById('textCanvasFullscreen');
-        const iconHeader = document.getElementById('iconHeaderFullscreen');
-        const textHeader = document.getElementById('textHeaderFullscreen');
-
         if (iconCanvas) iconCanvas.className = nextState ? 'bi bi-fullscreen-exit' : 'bi bi-arrows-fullscreen';
-        if (textCanvas) textCanvas.innerText = nextState ? 'EXIT' : 'FULL';
-        if (iconHeader) iconHeader.className = nextState ? 'bi bi-fullscreen-exit' : 'bi bi-arrows-fullscreen';
-        if (textHeader) textHeader.innerText = nextState ? 'Kecilkan Layar' : 'Perbesar Layar';
 
         setTimeout(() => {
             onWindowResize();
@@ -2179,7 +1998,6 @@
 
     async function syncLiveFloorPlan(manual = false) {
         const btn = document.getElementById('btnRefresh3DMap');
-        const badge = document.getElementById('liveSyncBadge');
         if (manual && btn) {
             btn.disabled = true;
             btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
@@ -2195,16 +2013,13 @@
                 if (manual || prevUpdatedAt !== json.data.updated_at) {
                     buildDynamicFoodCourt3D();
                 }
-                if (badge) {
-                    badge.innerHTML = '<span class="avail-pulse-dot flex-shrink-0"></span><span>Sinkron Live 3D Builder Admin</span>';
-                }
             }
         } catch (err) {
             console.warn('Live sync denah 3D gagal:', err);
         } finally {
             if (manual && btn) {
                 btn.disabled = false;
-                btn.innerHTML = '<i class="bi bi-arrow-clockwise"></i> <span class="d-none d-xl-inline">Sync</span>';
+                btn.innerHTML = '<i class="bi bi-arrow-clockwise"></i>';
             }
         }
     }
@@ -2212,7 +2027,7 @@
     function onWindowResize() {
         if (!container || !renderer || !camera) return;
         const width = container.clientWidth || 900;
-        const height = container.clientHeight || 640;
+        const height = container.clientHeight || 560;
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
         renderer.setSize(width, height);
