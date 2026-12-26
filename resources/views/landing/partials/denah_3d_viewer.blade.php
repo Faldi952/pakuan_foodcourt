@@ -6,22 +6,32 @@
     $denahFloorPlan = $floorPlanData ?? [];
     $denahTotalAvailable = $totalAvailable ?? 0;
     $denahOpenProposalModal = $openProposalModal ?? false;
+    $denahHeadingTag = $headingTag ?? 'h1';
+    $denahTitleText = $denahTitle ?? 'Denah 3D Pakuan Food Court';
+    $denahSubText = $denahSubtitle ?? 'Putar 360° dan ketuk booth mana saja untuk melihat tenant aktif, menu, atau slot kosong yang siap disewa.';
+    $denahShowTenantLink = $showTenantLink ?? true;
+    $denahEmbedded = $embedded ?? false;
 @endphp
 
-<section class="home-denah-section" id="denah-3d-section">
+<section class="home-denah-section {{ $denahEmbedded ? 'is-embedded' : '' }}" id="denah-3d-section">
     <div class="container">
 
-        {{-- Header Bersih & Selaras dengan Tema Home --}}
+        {{-- Header Bersih & Selaras dengan Tema --}}
         <div class="denah-clean-header">
             <div>
-                <h1 class="denah-clean-title">Denah 3D Pakuan Food Court</h1>
+                @if($denahEmbedded)
+                    <span class="sewa-section-kicker mb-2"><i class="bi bi-box-fill"></i> Visualisasi Tata Letak</span>
+                @endif
+                <{{ $denahHeadingTag }} class="denah-clean-title">{{ $denahTitleText }}</{{ $denahHeadingTag }}>
                 <p class="denah-clean-sub">
-                    Putar 360° dan ketuk booth mana saja untuk melihat tenant aktif, menu, atau slot kosong yang siap disewa.
+                    {{ $denahSubText }}
                 </p>
             </div>
-            <a href="{{ route('daftar.tenant') }}" class="denah-menu-link">
-                Daftar stan &amp; menu <i class="bi bi-arrow-right"></i>
-            </a>
+            @if($denahShowTenantLink)
+                <a href="{{ route('daftar.tenant') }}" class="denah-menu-link">
+                    Daftar stan &amp; menu <i class="bi bi-arrow-right"></i>
+                </a>
+            @endif
         </div>
 
         {{-- Toolbar 1 Baris Ringan (Tanpa Kotak Berlapis & Tanpa Tombol Duplikat) --}}
@@ -229,6 +239,19 @@
         padding: 28px 0 40px;
         background: #F6F3EC;
         border-bottom: 1px solid #E4DDD0;
+    }
+
+    .home-denah-section.is-embedded {
+        padding: 36px 0 12px;
+        background: transparent;
+        border-bottom: none;
+    }
+
+    .home-denah-section.is-embedded .denah-clean-title {
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+        font-weight: 800;
+        color: #132A24;
     }
 
     .denah-clean-header {
@@ -1747,6 +1770,19 @@
 
         smoothTween(camera.position, { x: cameraOffset.x, y: cameraOffset.y, z: cameraOffset.z }, 700);
         smoothTween(controls.target, { x: targetPos.x, y: targetPos.y, z: targetPos.z }, 700);
+    }
+
+    function locateBoothOn3DMap(code) {
+        const mapSection = document.getElementById('denah-3d-section');
+        if (mapSection) {
+            mapSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        const normalized = (code || '').replace(/\s+/g, '').toUpperCase();
+        const matchedKey = Object.keys(boothMeshes).find(k => k.replace(/\s+/g, '').toUpperCase() === normalized) || code;
+        setTimeout(() => {
+            focusOnBooth(matchedKey);
+            openSlotDetail(matchedKey);
+        }, 420);
     }
 
     function setCameraView(type, btn) {
