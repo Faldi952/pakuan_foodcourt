@@ -15,12 +15,11 @@
     @endphp
 
     <div class="proposal-showcase-page">
-        {{-- ══════════════ HERO SHOWCASE BANNER ══════════════ --}}
+        {{-- ══════════════ HERO SHOWCASE BANNER (WARM ARCHITECTURAL 3D) ══════════════ --}}
         <section class="proposal-hero-section">
-            <div class="proposal-hero-orb orb-1"></div>
-            <div class="proposal-hero-orb orb-2"></div>
+            <div class="proposal-hero-grid-bg" aria-hidden="true"></div>
             <div class="container position-relative" style="z-index: 2;">
-                <div class="row align-items-center g-4">
+                <div class="row align-items-center g-4 g-lg-5">
                     <div class="col-lg-7">
                         <div class="proposal-hero-pill">
                             <span class="pulse-dot"></span>
@@ -33,43 +32,53 @@
                             Pantau antrean evaluasi proposal kuliner Anda mulai dari tahap verifikasi berkas, kurasi manajemen, hingga persetujuan penempatan kios di Pakuan Food Court.
                         </p>
                         <div class="d-flex flex-wrap gap-3 mt-4">
-                            <a href="{{ route('home') }}#form-proposal" class="btn-hero-primary">
-                                <i class="bi bi-file-earmark-plus-fill me-2"></i> Ajukan Proposal Baru
+                            <a href="{{ route('home') }}#form-proposal" class="btn-hero-3d-primary">
+                                <i class="bi bi-file-earmark-plus-fill"></i>
+                                <span>Ajukan Proposal Baru</span>
                             </a>
-                            <a href="{{ route('info.sewa') }}#denah-3d-section" class="btn-hero-outline">
-                                <i class="bi bi-box-fill me-2"></i> Cek Kios di Denah 3D
+                            <a href="{{ route('info.sewa') }}#denah-3d-section" class="btn-hero-3d-secondary">
+                                <i class="bi bi-box-seam-fill"></i>
+                                <span>Cek Kios di Denah 3D</span>
                             </a>
                         </div>
                     </div>
 
                     <div class="col-lg-5">
-                        {{-- Alur Seleksi Glass Card --}}
-                        <div class="proposal-flow-card">
-                            <div class="d-flex align-items-center justify-content-between mb-3">
-                                <span class="badge rounded-pill px-3 py-2 fw-bold" style="background: rgba(255,255,255,0.16); color: #fff; font-size: 0.75rem;">
-                                    <i class="bi bi-signpost-split-fill me-1"></i> Sistem Waiting List
-                                </span>
-                                <span class="text-white-50 small fw-semibold">3 Tahap Kurasi</span>
-                            </div>
-                            <div class="flow-step-item">
-                                <div class="flow-step-num" style="background: rgba(56, 189, 248, 0.25); color: #7dd3fc;">1</div>
-                                <div>
-                                    <h6 class="mb-0 fw-bold text-white" style="font-size: 0.92rem;">Registrasi & Antrean</h6>
-                                    <small class="text-white-50">Proposal masuk ke daftar tunggu sesuai kategori & slot.</small>
+                        {{-- 3D Layered Selection Flow Deck --}}
+                        <div class="proposal-flow-deck">
+                            <div class="flow-deck-backplate" aria-hidden="true"></div>
+                            <div class="proposal-flow-card">
+                                <div class="flow-card-head">
+                                    <span class="flow-head-badge">
+                                        <i class="bi bi-signpost-split-fill"></i> Sistem Waiting List
+                                    </span>
+                                    <span class="flow-head-meta">3 Tahap Kurasi</span>
                                 </div>
-                            </div>
-                            <div class="flow-step-item">
-                                <div class="flow-step-num" style="background: rgba(251, 191, 36, 0.25); color: #fde68a;">2</div>
-                                <div>
-                                    <h6 class="mb-0 fw-bold text-white" style="font-size: 0.92rem;">Seleksi SPV, MO & GM</h6>
-                                    <small class="text-white-50">Penilaian menu, keunikan konsep, dan kecocokan harga.</small>
-                                </div>
-                            </div>
-                            <div class="flow-step-item mb-0">
-                                <div class="flow-step-num" style="background: rgba(16, 185, 129, 0.28); color: #6ee7b7;">3</div>
-                                <div>
-                                    <h6 class="mb-0 fw-bold text-white" style="font-size: 0.92rem;">Persetujuan & Kontrak</h6>
-                                    <small class="text-white-50">Penjadwalan food testing & penempatan booth.</small>
+
+                                <div class="flow-steps-stack">
+                                    <div class="flow-step-tile">
+                                        <div class="flow-step-puck puck-step-1">1</div>
+                                        <div class="flow-step-copy">
+                                            <h6>Registrasi &amp; Antrean</h6>
+                                            <p>Proposal masuk daftar tunggu sesuai kategori usaha &amp; slot kios.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flow-step-tile">
+                                        <div class="flow-step-puck puck-step-2">2</div>
+                                        <div class="flow-step-copy">
+                                            <h6>Seleksi SPV, MO &amp; GM</h6>
+                                            <p>Kurasi keunikan menu, kualitas konsep, dan kesesuaian harga.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flow-step-tile">
+                                        <div class="flow-step-puck puck-step-3">3</div>
+                                        <div class="flow-step-copy">
+                                            <h6>Persetujuan &amp; Kontrak</h6>
+                                            <p>Penjadwalan food testing, administrasi sewa &amp; penempatan stan.</p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -78,57 +87,129 @@
             </div>
         </section>
 
-        {{-- ══════════════ FLOATING SUMMARY DOCK ══════════════ --}}
+        {{-- ══════════════ FLOATING TACTILE 3D STAT DOCK ══════════════ --}}
         <div class="container proposal-dock-container">
-            <div class="proposal-summary-dock">
-                <button type="button" class="dock-stat-item active" onclick="switchStatusTab('all', this)">
-                    <div class="dock-stat-icon" style="background: rgba(81, 22, 208, 0.1); color: #5116d0;">
-                        <i class="bi bi-collection-fill"></i>
-                    </div>
-                    <div>
-                        <div class="dock-stat-num">{{ $totalProposal }}</div>
-                        <div class="dock-stat-label">Total Proposal</div>
-                    </div>
+            <div class="proposal-summary-dock" role="tablist" aria-label="Filter Status Proposal">
+                {{-- 1. TOTAL --}}
+                <button type="button" class="dock-stat-item dock-stat-total active" data-tab="all" aria-pressed="true" onclick="switchStatusTab('all', this)">
+                    <span class="dock-icon-3d">
+                        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="prop3d-all-back" x1="7" y1="4" x2="25" y2="24" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#F5A36A"/>
+                                    <stop offset="100%" stop-color="#C25E28"/>
+                                </linearGradient>
+                                <linearGradient id="prop3d-all-front" x1="5" y1="8" x2="23" y2="28" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FFFDF9"/>
+                                    <stop offset="100%" stop-color="#DFD5C3"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="9.5" y="4.5" width="16" height="20" rx="4" fill="url(#prop3d-all-back)"/>
+                            <rect x="6.5" y="7.5" width="16" height="20" rx="4" fill="url(#prop3d-all-front)"/>
+                            <rect x="10" y="12.5" width="9" height="2.2" rx="1.1" fill="#132A24"/>
+                            <rect x="10" y="17" width="7" height="2.2" rx="1.1" fill="#132A24" opacity="0.65"/>
+                            <rect x="10" y="21.5" width="5" height="2.2" rx="1.1" fill="#C25E28"/>
+                        </svg>
+                    </span>
+                    <span class="dock-stat-text">
+                        <span class="dock-stat-num">{{ $totalProposal }}</span>
+                        <span class="dock-stat-label">Total Proposal</span>
+                    </span>
                 </button>
 
-                <button type="button" class="dock-stat-item" onclick="switchStatusTab('belum', this)">
-                    <div class="dock-stat-icon" style="background: rgba(2, 132, 199, 0.12); color: #0284c7;">
-                        <i class="bi bi-clock-history"></i>
-                    </div>
-                    <div>
-                        <div class="dock-stat-num">{{ $countBelum }}</div>
-                        <div class="dock-stat-label">Belum Diproses</div>
-                    </div>
+                {{-- 2. BELUM DIPROSES --}}
+                <button type="button" class="dock-stat-item" data-tab="belum" aria-pressed="false" onclick="switchStatusTab('belum', this)">
+                    <span class="dock-icon-3d">
+                        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="prop3d-wait-ring" x1="5" y1="4" x2="27" y2="28" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#60A5FA"/>
+                                    <stop offset="100%" stop-color="#0284C7"/>
+                                </linearGradient>
+                                <linearGradient id="prop3d-wait-face" x1="8" y1="8" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FFFFFF"/>
+                                    <stop offset="100%" stop-color="#E0F2FE"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="16" cy="16" r="11.5" fill="url(#prop3d-wait-ring)"/>
+                            <circle cx="16" cy="16" r="8.2" fill="url(#prop3d-wait-face)"/>
+                            <path d="M16 11.2V16.4L19.6 18.6" stroke="#0369A1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="16" cy="16" r="1.4" fill="#0369A1"/>
+                            <path d="M9.6 8.8C11.4 7.1 13.8 6.2 16.4 6.2" stroke="rgba(255,255,255,0.65)" stroke-width="1.3" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <span class="dock-stat-text">
+                        <span class="dock-stat-num">{{ $countBelum }}</span>
+                        <span class="dock-stat-label">Belum Diproses</span>
+                    </span>
                 </button>
 
-                <button type="button" class="dock-stat-item" onclick="switchStatusTab('seleksi', this)">
-                    <div class="dock-stat-icon" style="background: rgba(217, 119, 6, 0.12); color: #d97706;">
-                        <i class="bi bi-arrow-repeat"></i>
-                    </div>
-                    <div>
-                        <div class="dock-stat-num">{{ $countSeleksi }}</div>
-                        <div class="dock-stat-label">Dalam Seleksi</div>
-                    </div>
+                {{-- 3. DALAM SELEKSI --}}
+                <button type="button" class="dock-stat-item" data-tab="seleksi" aria-pressed="false" onclick="switchStatusTab('seleksi', this)">
+                    <span class="dock-icon-3d">
+                        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="prop3d-sel-body" x1="5" y1="4" x2="26" y2="27" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FCD34D"/>
+                                    <stop offset="100%" stop-color="#D97706"/>
+                                </linearGradient>
+                                <linearGradient id="prop3d-sel-inner" x1="10" y1="9" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FFFBEB"/>
+                                    <stop offset="100%" stop-color="#FDE68A"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="5" y="5" width="22" height="22" rx="7" fill="url(#prop3d-sel-body)"/>
+                            <circle cx="14.8" cy="14.8" r="5.4" fill="url(#prop3d-sel-inner)" stroke="#92400E" stroke-width="1.8"/>
+                            <path d="M19 19L22.8 22.8" stroke="#78350F" stroke-width="2.6" stroke-linecap="round"/>
+                            <path d="M8.5 8H16" stroke="rgba(255,255,255,0.65)" stroke-width="1.3" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <span class="dock-stat-text">
+                        <span class="dock-stat-num">{{ $countSeleksi }}</span>
+                        <span class="dock-stat-label">Dalam Seleksi</span>
+                    </span>
                 </button>
 
-                <button type="button" class="dock-stat-item" onclick="switchStatusTab('disetujui', this)">
-                    <div class="dock-stat-icon" style="background: rgba(5, 150, 105, 0.12); color: #059669;">
-                        <i class="bi bi-patch-check-fill"></i>
-                    </div>
-                    <div>
-                        <div class="dock-stat-num">{{ $countSetuju }}</div>
-                        <div class="dock-stat-label">Disetujui</div>
-                    </div>
+                {{-- 4. DISETUJUI --}}
+                <button type="button" class="dock-stat-item" data-tab="disetujui" aria-pressed="false" onclick="switchStatusTab('disetujui', this)">
+                    <span class="dock-icon-3d">
+                        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="prop3d-acc-shield" x1="6" y1="4" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#34D399"/>
+                                    <stop offset="100%" stop-color="#059669"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M16 4.2L25.5 8V15.4C25.5 21.5 21.5 25.9 16 27.8C10.5 25.9 6.5 21.5 6.5 15.4V8L16 4.2Z" fill="url(#prop3d-acc-shield)"/>
+                            <path d="M11.8 16.2L14.7 19.1L20.5 13.1" stroke="#FFFDF9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M9.5 9.2L16 6.6" stroke="rgba(255,255,255,0.6)" stroke-width="1.3" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <span class="dock-stat-text">
+                        <span class="dock-stat-num">{{ $countSetuju }}</span>
+                        <span class="dock-stat-label">Disetujui</span>
+                    </span>
                 </button>
 
-                <button type="button" class="dock-stat-item" onclick="switchStatusTab('ditolak', this)">
-                    <div class="dock-stat-icon" style="background: rgba(220, 38, 38, 0.12); color: #dc2626;">
-                        <i class="bi bi-x-octagon-fill"></i>
-                    </div>
-                    <div>
-                        <div class="dock-stat-num">{{ $countTolak }}</div>
-                        <div class="dock-stat-label">Ditolak</div>
-                    </div>
+                {{-- 5. DITOLAK --}}
+                <button type="button" class="dock-stat-item" data-tab="ditolak" aria-pressed="false" onclick="switchStatusTab('ditolak', this)">
+                    <span class="dock-icon-3d">
+                        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="prop3d-rej-badge" x1="5" y1="5" x2="27" y2="27" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#F87171"/>
+                                    <stop offset="100%" stop-color="#DC2626"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="5" y="5" width="22" height="22" rx="7.5" fill="url(#prop3d-rej-badge)"/>
+                            <path d="M12.2 12.2L19.8 19.8M19.8 12.2L12.2 19.8" stroke="#FFFDF9" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M9 8.2H15.5" stroke="rgba(255,255,255,0.55)" stroke-width="1.3" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <span class="dock-stat-text">
+                        <span class="dock-stat-num">{{ $countTolak }}</span>
+                        <span class="dock-stat-label">Ditolak</span>
+                    </span>
                 </button>
             </div>
         </div>
@@ -136,30 +217,33 @@
         <div class="container pb-5">
             {{-- Alert Messages --}}
             @if(session('success'))
-                <div class="alert border-0 shadow-sm p-4 rounded-4 mb-4" style="background: #ecfdf5; border-left: 5px solid #10b981 !important;">
+                <div class="prop-alert-3d mb-4">
                     <div class="d-flex align-items-center gap-3">
-                        <i class="bi bi-check-circle-fill text-success fs-3"></i>
+                        <span class="prop-alert-icon">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </span>
                         <div>
-                            <h6 class="fw-bold mb-1 text-success">Proposal Berhasil Terkirim!</h6>
-                            <p class="mb-0 small" style="color: #065f46;">{{ session('success') }}</p>
+                            <h6 class="fw-bold mb-1" style="color: #065F46;">Proposal Berhasil Terkirim!</h6>
+                            <p class="mb-0 small" style="color: #14532D;">{{ session('success') }}</p>
                         </div>
                     </div>
                 </div>
             @endif
 
-            {{-- ══════════════ FILTER & SEARCH CONTROL BAR ══════════════ --}}
+            {{-- ══════════════ FILTER & SEARCH CONTROL BAR (TACTILE 3D) ══════════════ --}}
             <div class="proposal-control-card mb-4">
                 <div class="proposal-control-heading">
                     <div>
                         <span class="proposal-eyebrow">TEMUKAN PROPOSAL</span>
                         <h2>Pelacakan status kemitraan</h2>
-                        <p>Cari berdasarkan nama, brand, kategori usaha, atau lokasi kios.</p>
+                        <p>Cari berdasarkan nama brand, pengaju, kategori usaha, atau target kios.</p>
                     </div>
                     <div class="proposal-live-result" id="proposalLiveResult" aria-live="polite">
                         <i class="bi bi-list-check"></i>
                         <span><strong>{{ $totalProposal }}</strong> proposal ditampilkan</span>
                     </div>
                 </div>
+
                 <form action="" method="GET" id="proposalFilterForm" onsubmit="event.preventDefault(); filterProposals();">
                     <div class="row g-3 align-items-center">
                         {{-- Live Search --}}
@@ -216,28 +300,9 @@
                     </div>
                 </form>
 
-                {{-- Interactive Status Tab Pills --}}
-                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mt-3 pt-3 border-top" style="border-color: rgba(81,22,208,0.08) !important;">
-                    <div class="d-flex align-items-center gap-2 flex-wrap" id="statusTabPills">
-                        <button type="button" class="prop-tab-pill active" data-tab="all" onclick="switchStatusTab('all', this)">
-                            Semua Status <span class="pill-count">{{ $totalProposal }}</span>
-                        </button>
-                        <button type="button" class="prop-tab-pill" data-tab="belum" onclick="switchStatusTab('belum', this)">
-                            <span class="dot-indicator" style="background:#0284c7;"></span> Belum Diproses <span class="pill-count">{{ $countBelum }}</span>
-                        </button>
-                        <button type="button" class="prop-tab-pill" data-tab="seleksi" onclick="switchStatusTab('seleksi', this)">
-                            <span class="dot-indicator" style="background:#d97706;"></span> Dalam Seleksi <span class="pill-count">{{ $countSeleksi }}</span>
-                        </button>
-                        <button type="button" class="prop-tab-pill" data-tab="disetujui" onclick="switchStatusTab('disetujui', this)">
-                            <span class="dot-indicator" style="background:#059669;"></span> Disetujui <span class="pill-count">{{ $countSetuju }}</span>
-                        </button>
-                        <button type="button" class="prop-tab-pill" data-tab="ditolak" onclick="switchStatusTab('ditolak', this)">
-                            <span class="dot-indicator" style="background:#dc2626;"></span> Ditolak <span class="pill-count">{{ $countTolak }}</span>
-                        </button>
-                    </div>
-                    <span class="small text-muted">
-                        <i class="bi bi-sort-down-alt me-1"></i> Diurutkan berdasarkan waktu antrean
-                    </span>
+                <div class="proposal-filter-footnote">
+                    <span><i class="bi bi-hand-index-thumb me-1"></i> Klik kartu status 3D di atas untuk menyaring tahap seleksi</span>
+                    <span><i class="bi bi-sort-down-alt me-1"></i> Diurutkan berdasarkan waktu antrean</span>
                 </div>
             </div>
 
@@ -247,15 +312,15 @@
                 <div class="col-12 proposal-status-section" id="sec-belum-diproses" data-status-group="belum">
                     <div class="prop-section-header">
                         <div class="d-flex align-items-center gap-3">
-                            <div class="prop-sec-icon" style="background: rgba(2, 132, 199, 0.12); color: #0284c7;">
+                            <div class="prop-sec-icon-3d sec-icon-wait">
                                 <i class="bi bi-clock-history"></i>
                             </div>
                             <div>
-                                <div class="d-flex align-items-center gap-2">
-                                    <h5 class="fw-bold mb-0" style="color: #1e1b4b;">Antrean Belum Diproses</h5>
-                                    <span class="prop-count-badge" style="background: rgba(2, 132, 199, 0.12); color: #0284c7;">{{ $countBelum }} Proposal</span>
+                                <div class="d-flex align-items-center flex-wrap gap-2">
+                                    <h5 class="prop-sec-title mb-0">Antrean Belum Diproses</h5>
+                                    <span class="prop-count-badge badge-wait">{{ $countBelum }} Proposal</span>
                                 </div>
-                                <small class="text-muted">Proposal yang telah masuk sistem dan menunggu giliran kurasi awal.</small>
+                                <small class="prop-sec-sub">Proposal yang telah masuk sistem dan menunggu giliran kurasi awal.</small>
                             </div>
                         </div>
                     </div>
@@ -266,15 +331,15 @@
                 <div class="col-12 proposal-status-section" id="sec-dalam-seleksi" data-status-group="seleksi">
                     <div class="prop-section-header">
                         <div class="d-flex align-items-center gap-3">
-                            <div class="prop-sec-icon" style="background: rgba(217, 119, 6, 0.12); color: #d97706;">
+                            <div class="prop-sec-icon-3d sec-icon-seleksi">
                                 <i class="bi bi-arrow-repeat"></i>
                             </div>
                             <div>
-                                <div class="d-flex align-items-center gap-2">
-                                    <h5 class="fw-bold mb-0" style="color: #1e1b4b;">Tahap Dalam Seleksi</h5>
-                                    <span class="prop-count-badge" style="background: rgba(217, 119, 6, 0.12); color: #d97706;">{{ $countSeleksi }} Proposal</span>
+                                <div class="d-flex align-items-center flex-wrap gap-2">
+                                    <h5 class="prop-sec-title mb-0">Tahap Dalam Seleksi</h5>
+                                    <span class="prop-count-badge badge-seleksi">{{ $countSeleksi }} Proposal</span>
                                 </div>
-                                <small class="text-muted">Proposal sedang ditinjau oleh tim Supervisor, Marketing Operational, dan General Manager.</small>
+                                <small class="prop-sec-sub">Proposal sedang ditinjau oleh tim Supervisor, Marketing Operational, dan General Manager.</small>
                             </div>
                         </div>
                     </div>
@@ -285,15 +350,15 @@
                 <div class="col-12 proposal-status-section" id="sec-disetujui" data-status-group="disetujui">
                     <div class="prop-section-header">
                         <div class="d-flex align-items-center gap-3">
-                            <div class="prop-sec-icon" style="background: rgba(5, 150, 105, 0.12); color: #059669;">
+                            <div class="prop-sec-icon-3d sec-icon-acc">
                                 <i class="bi bi-patch-check-fill"></i>
                             </div>
                             <div>
-                                <div class="d-flex align-items-center gap-2">
-                                    <h5 class="fw-bold mb-0" style="color: #1e1b4b;">Proposal Disetujui (ACC)</h5>
-                                    <span class="prop-count-badge" style="background: rgba(5, 150, 105, 0.12); color: #059669;">{{ $countSetuju }} Proposal</span>
+                                <div class="d-flex align-items-center flex-wrap gap-2">
+                                    <h5 class="prop-sec-title mb-0">Proposal Disetujui (ACC)</h5>
+                                    <span class="prop-count-badge badge-acc">{{ $countSetuju }} Proposal</span>
                                 </div>
-                                <small class="text-muted">Proposal yang lolos kurasi dan siap melangkah ke tahap administrasi sewa kios.</small>
+                                <small class="prop-sec-sub">Proposal yang lolos kurasi dan siap melangkah ke tahap administrasi sewa kios.</small>
                             </div>
                         </div>
                     </div>
@@ -304,15 +369,15 @@
                 <div class="col-12 proposal-status-section" id="sec-ditolak" data-status-group="ditolak">
                     <div class="prop-section-header">
                         <div class="d-flex align-items-center gap-3">
-                            <div class="prop-sec-icon" style="background: rgba(220, 38, 38, 0.12); color: #dc2626;">
+                            <div class="prop-sec-icon-3d sec-icon-reject">
                                 <i class="bi bi-x-octagon-fill"></i>
                             </div>
                             <div>
-                                <div class="d-flex align-items-center gap-2">
-                                    <h5 class="fw-bold mb-0" style="color: #1e1b4b;">Belum Lolos Kualifikasi</h5>
-                                    <span class="prop-count-badge" style="background: rgba(220, 38, 38, 0.12); color: #dc2626;">{{ $countTolak }} Proposal</span>
+                                <div class="d-flex align-items-center flex-wrap gap-2">
+                                    <h5 class="prop-sec-title mb-0">Belum Lolos Kualifikasi</h5>
+                                    <span class="prop-count-badge badge-reject">{{ $countTolak }} Proposal</span>
                                 </div>
-                                <small class="text-muted">Proposal yang belum dapat diakomodasi karena kuota kategori penuh atau ketidaksesuaian kriteria.</small>
+                                <small class="prop-sec-sub">Proposal yang belum dapat diakomodasi karena kuota kategori penuh atau ketidaksesuaian kriteria.</small>
                             </div>
                         </div>
                     </div>
@@ -320,27 +385,29 @@
                 </div>
             </div>
 
-            {{-- ══════════════ BOTTOM CTA BANNER ══════════════ --}}
+            {{-- ══════════════ BOTTOM CTA BANNER (TACTILE 3D EMERALD) ══════════════ --}}
             <div class="proposal-cta-banner mt-5">
-                <div class="row align-items-center g-4">
+                <div class="row align-items-center g-4 position-relative" style="z-index: 2;">
                     <div class="col-lg-8">
-                        <span class="badge rounded-pill px-3 py-1 mb-2 fw-bold" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; font-size: 0.78rem;">
-                            <i class="bi bi-stars me-1"></i> PELUANG KEMITRAAN KULINER
+                        <span class="cta-eyebrow-pill">
+                            <i class="bi bi-shop-window me-1"></i> PELUANG KEMITRAAN KULINER
                         </span>
-                        <h3 class="fw-extrabold text-white mb-2" style="letter-spacing: -0.02em;">
+                        <h3 class="cta-banner-title mb-2">
                             Siap Membawa Brand Kuliner Anda ke Pakuan Food Court?
                         </h3>
-                        <p class="text-white-50 mb-0" style="max-width: 620px;">
-                            Kirimkan dokumen proposal usaha Anda secara online atau konsultasikan ketersediaan booth dan syarat kemitraan bersama tim admin kami.
+                        <p class="cta-banner-desc mb-0">
+                            Kirimkan dokumen proposal usaha Anda secara online atau konsultasikan ketersediaan stan dan syarat kemitraan bersama tim admin kami.
                         </p>
                     </div>
                     <div class="col-lg-4 text-lg-end">
                         <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
-                            <a href="{{ route('home') }}#form-proposal" class="btn-cta-gold">
-                                <i class="bi bi-send-check-fill me-2"></i> Kirim Proposal
+                            <a href="{{ route('home') }}#form-proposal" class="btn-hero-3d-primary">
+                                <i class="bi bi-send-check-fill"></i>
+                                <span>Kirim Proposal</span>
                             </a>
-                            <a href="{{ $linkWa }}" target="_blank" class="btn-cta-wa">
-                                <i class="bi bi-whatsapp me-2"></i> Tanya Admin
+                            <a href="{{ $linkWa }}" target="_blank" rel="noopener noreferrer" class="btn-cta-3d-wa">
+                                <i class="bi bi-whatsapp"></i>
+                                <span>Tanya Admin</span>
                             </a>
                         </div>
                     </div>
@@ -351,228 +418,448 @@
 
     <style>
         .proposal-showcase-page {
-            background: #f8f7fc;
+            background: #F6F3EC;
             min-height: 85vh;
+            color: #1C1917;
         }
 
-        /* Hero Banner */
+        /* ══════════════ HERO SHOWCASE (WARM ARCHITECTURAL EMERALD) ══════════════ */
         .proposal-hero-section {
             position: relative;
             overflow: hidden;
-            padding: 3.5rem 0 5.5rem;
-            background: linear-gradient(135deg, #231152 0%, #4316b0 55%, #0f4c5c 100%);
-            color: #ffffff;
+            padding: 3.4rem 0 5.6rem;
+            background: linear-gradient(148deg, #132A24 0%, #1C3E35 58%, #10241F 100%);
+            color: #FFFDF9;
+            border-bottom: 1px solid rgba(255, 253, 249, 0.08);
         }
 
-        .proposal-hero-orb {
+        .proposal-hero-grid-bg {
             position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 253, 249, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 253, 249, 0.04) 1px, transparent 1px);
+            background-size: 36px 36px;
+            mask-image: radial-gradient(ellipse at 70% 35%, rgba(0, 0, 0, 0.85) 0%, transparent 72%);
+            -webkit-mask-image: radial-gradient(ellipse at 70% 35%, rgba(0, 0, 0, 0.85) 0%, transparent 72%);
             pointer-events: none;
-        }
-        .proposal-hero-orb.orb-1 {
-            width: 340px; height: 340px;
-            background: rgba(245, 158, 11, 0.22);
-            top: -100px; right: 8%;
-        }
-        .proposal-hero-orb.orb-2 {
-            width: 300px; height: 300px;
-            background: rgba(16, 185, 129, 0.2);
-            bottom: -120px; left: 5%;
         }
 
         .proposal-hero-pill {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 7px 16px;
-            border-radius: 50px;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            font-size: 0.75rem;
+            padding: 7px 15px;
+            border-radius: 999px;
+            background: rgba(255, 253, 249, 0.1);
+            border: 1px solid rgba(255, 253, 249, 0.18);
+            font-size: 0.72rem;
             font-weight: 800;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.09em;
+            color: #F4EFE6;
             margin-bottom: 16px;
-            backdrop-filter: blur(8px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
         }
 
         .pulse-dot {
-            width: 8px; height: 8px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
-            background: #34d399;
-            box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
+            background: #F5A36A;
+            box-shadow: 0 0 0 4px rgba(245, 163, 106, 0.25);
         }
 
         .proposal-hero-title {
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-weight: 800;
-            font-size: clamp(2rem, 4.2vw, 3.1rem);
-            line-height: 1.18;
-            letter-spacing: -0.025em;
-            color: #ffffff !important;
+            font-size: clamp(1.95rem, 4vw, 3rem);
+            line-height: 1.16;
+            letter-spacing: -0.028em;
+            color: #FFFDF9 !important;
             margin-bottom: 14px;
         }
 
         .text-highlight-warm {
-            background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #F4A26B;
         }
 
         .proposal-hero-desc {
-            color: rgba(255, 255, 255, 0.82);
-            font-size: 1rem;
+            color: rgba(246, 243, 236, 0.82);
+            font-size: 0.98rem;
             line-height: 1.65;
-            max-width: 580px;
+            max-width: 560px;
             margin-bottom: 0;
         }
 
-        .btn-hero-primary {
+        /* Tactile 3D Hero Buttons */
+        .btn-hero-3d-primary {
             display: inline-flex;
             align-items: center;
-            padding: 13px 24px;
+            gap: 9px;
+            padding: 12px 22px;
             border-radius: 14px;
-            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-            color: #ffffff !important;
+            background: linear-gradient(180deg, #DC763D 0%, #C25E28 100%);
+            color: #FFFDF9 !important;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             font-weight: 700;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             text-decoration: none;
-            box-shadow: 0 10px 24px rgba(245, 158, 11, 0.32);
-            transition: all 0.25s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow:
+                0 10px 22px -6px rgba(194, 94, 40, 0.55),
+                0 4px 0 #8E3F16,
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.32);
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
         }
-        .btn-hero-primary:hover {
+        .btn-hero-3d-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 14px 28px rgba(245, 158, 11, 0.45);
+            box-shadow:
+                0 14px 26px -6px rgba(194, 94, 40, 0.62),
+                0 6px 0 #8E3F16,
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.36);
+        }
+        .btn-hero-3d-primary:active {
+            transform: translateY(2px);
+            box-shadow:
+                0 4px 10px -4px rgba(194, 94, 40, 0.45),
+                0 1px 0 #8E3F16;
         }
 
-        .btn-hero-outline {
+        .btn-hero-3d-secondary {
             display: inline-flex;
             align-items: center;
-            padding: 13px 22px;
+            gap: 9px;
+            padding: 12px 20px;
             border-radius: 14px;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            color: #ffffff !important;
+            background: linear-gradient(180deg, rgba(255, 253, 249, 0.16) 0%, rgba(255, 253, 249, 0.08) 100%);
+            border: 1px solid rgba(255, 253, 249, 0.24);
+            color: #FFFDF9 !important;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             font-weight: 700;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             text-decoration: none;
-            backdrop-filter: blur(8px);
-            transition: all 0.25s ease;
+            box-shadow:
+                0 8px 18px -6px rgba(0, 0, 0, 0.28),
+                0 4px 0 rgba(8, 22, 18, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, box-shadow 0.18s ease;
         }
-        .btn-hero-outline:hover {
-            background: rgba(255, 255, 255, 0.22);
+        .btn-hero-3d-secondary:hover {
+            background: linear-gradient(180deg, rgba(255, 253, 249, 0.24) 0%, rgba(255, 253, 249, 0.12) 100%);
             transform: translateY(-2px);
         }
+        .btn-hero-3d-secondary:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25), 0 1px 0 rgba(8, 22, 18, 0.55);
+        }
 
-        /* Hero Right Flow Card */
-        .proposal-flow-card {
-            background: rgba(15, 23, 42, 0.45);
-            border: 1px solid rgba(255, 255, 255, 0.18);
+        /* ══════════════ HERO RIGHT: 3D LAYERED FLOW DECK ══════════════ */
+        .proposal-flow-deck {
+            position: relative;
+            perspective: 1100px;
+            padding-top: 8px;
+        }
+
+        .flow-deck-backplate {
+            position: absolute;
+            inset: 0 14px -8px 14px;
+            background: linear-gradient(160deg, rgba(244, 162, 107, 0.28) 0%, rgba(255, 253, 249, 0.08) 100%);
+            border: 1px solid rgba(255, 253, 249, 0.16);
             border-radius: 24px;
-            padding: 22px 24px;
-            backdrop-filter: blur(16px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+            transform: translateY(-6px) scale(0.96);
+            pointer-events: none;
         }
-        .flow-step-item {
+
+        .proposal-flow-card {
+            position: relative;
+            background: linear-gradient(165deg, rgba(255, 253, 249, 0.13) 0%, rgba(12, 29, 24, 0.72) 100%);
+            border: 1px solid rgba(255, 253, 249, 0.2);
+            border-radius: 24px;
+            padding: 20px 22px;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow:
+                0 24px 44px -16px rgba(5, 16, 13, 0.65),
+                0 6px 0 rgba(9, 23, 19, 0.65),
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.24);
+            transform: rotateY(-3deg) rotateX(1.5deg);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .proposal-flow-deck:hover .proposal-flow-card {
+            transform: rotateY(0deg) rotateX(0deg) translateY(-2px);
+        }
+
+        .flow-card-head {
             display: flex;
-            align-items: flex-start;
-            gap: 14px;
+            align-items: center;
+            justify-content: space-between;
             margin-bottom: 14px;
-            padding-bottom: 14px;
-            border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
         }
-        .flow-step-item:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
+
+        .flow-head-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(255, 253, 249, 0.14);
+            border: 1px solid rgba(255, 253, 249, 0.2);
+            color: #FFFDF9;
+            font-size: 0.74rem;
+            font-weight: 700;
         }
-        .flow-step-num {
-            width: 34px; height: 34px;
-            border-radius: 10px;
+
+        .flow-head-meta {
+            color: rgba(246, 243, 236, 0.7);
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        .flow-steps-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .flow-step-tile {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: linear-gradient(180deg, rgba(255, 253, 249, 0.1) 0%, rgba(255, 253, 249, 0.05) 100%);
+            border: 1px solid rgba(255, 253, 249, 0.14);
+            box-shadow:
+                0 6px 14px -8px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            transition: transform 0.22s ease, background 0.22s ease;
+        }
+        .flow-step-tile:hover {
+            transform: translateX(4px);
+            background: linear-gradient(180deg, rgba(255, 253, 249, 0.15) 0%, rgba(255, 253, 249, 0.08) 100%);
+        }
+
+        .flow-step-puck {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             font-weight: 800;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             flex-shrink: 0;
+            color: #FFFDF9;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.4);
+        }
+        .puck-step-1 {
+            background: linear-gradient(160deg, #60A5FA 0%, #0284C7 100%);
+            box-shadow: 0 5px 12px -4px rgba(2, 132, 199, 0.65), 0 3px 0 #075985, inset 0 1.5px 0 rgba(255,255,255,0.45);
+        }
+        .puck-step-2 {
+            background: linear-gradient(160deg, #F5A36A 0%, #C25E28 100%);
+            box-shadow: 0 5px 12px -4px rgba(194, 94, 40, 0.65), 0 3px 0 #8E3F16, inset 0 1.5px 0 rgba(255,255,255,0.45);
+        }
+        .puck-step-3 {
+            background: linear-gradient(160deg, #34D399 0%, #059669 100%);
+            box-shadow: 0 5px 12px -4px rgba(5, 150, 105, 0.65), 0 3px 0 #065F46, inset 0 1.5px 0 rgba(255,255,255,0.45);
         }
 
-        /* Floating Summary Dock */
+        .flow-step-copy h6 {
+            margin: 0 0 2px;
+            color: #FFFDF9;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .flow-step-copy p {
+            margin: 0;
+            color: rgba(246, 243, 236, 0.72);
+            font-size: 0.76rem;
+            line-height: 1.4;
+        }
+
+        /* ══════════════ FLOATING TACTILE 3D STAT DOCK ══════════════ */
         .proposal-dock-container {
-            margin-top: -2.6rem;
-            margin-bottom: 2rem;
+            margin-top: -2.9rem;
+            margin-bottom: 1.9rem;
             position: relative;
             z-index: 5;
         }
+
         .proposal-summary-dock {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 12px;
-            background: #ffffff;
+            background: linear-gradient(180deg, rgba(255, 253, 249, 0.97) 0%, rgba(243, 237, 226, 0.97) 100%);
             padding: 14px;
-            border-radius: 22px;
-            border: 1px solid rgba(81, 22, 208, 0.1);
-            box-shadow: 0 18px 40px rgba(30, 27, 75, 0.08);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            box-shadow:
+                0 20px 42px -14px rgba(19, 42, 36, 0.2),
+                0 5px 0 #DDD4C3,
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
         }
-        @media (max-width: 991px) {
-            .proposal-summary-dock {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-        @media (max-width: 575px) {
-            .proposal-summary-dock {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
+
         .dock-stat-item {
+            position: relative;
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 12px 14px;
-            border-radius: 16px;
-            background: #f8fafc;
-            border: 1.5px solid transparent;
+            padding: 13px 14px;
+            border-radius: 17px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #F4EFE5 100%);
+            border: 1px solid #E5DDD0;
             text-align: left;
             cursor: pointer;
-            transition: all 0.22s ease;
+            box-shadow:
+                0 6px 14px -8px rgba(28, 25, 23, 0.18),
+                0 3px 0 #DCD2C1,
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.22s ease,
+                        background 0.22s ease,
+                        border-color 0.22s ease;
         }
+
         .dock-stat-item:hover {
-            background: #f1f5f9;
-            transform: translateY(-2px);
+            transform: translateY(-3px);
+            border-color: #CFC3AF;
+            box-shadow:
+                0 12px 22px -10px rgba(19, 42, 36, 0.22),
+                0 5px 0 #D4C8B4,
+                inset 0 1.5px 0 rgba(255, 255, 255, 1);
         }
+
+        .dock-stat-item:active {
+            transform: translateY(2px);
+            box-shadow:
+                0 2px 6px -2px rgba(28, 25, 23, 0.16),
+                0 1px 0 #DCD2C1;
+        }
+
         .dock-stat-item.active {
-            background: rgba(81, 22, 208, 0.06);
-            border-color: rgba(81, 22, 208, 0.35);
-            box-shadow: 0 6px 16px rgba(81, 22, 208, 0.08);
+            background: linear-gradient(155deg, #214B40 0%, #132A24 100%);
+            border-color: rgba(255, 255, 255, 0.18);
+            transform: translateY(-4px);
+            box-shadow:
+                0 14px 26px -8px rgba(19, 42, 36, 0.45),
+                0 4px 0 #091814,
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.24);
         }
-        .dock-stat-icon {
-            width: 44px; height: 44px;
-            border-radius: 13px;
+
+        .dock-stat-item.active::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 5px;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 3px;
+            border-radius: 99px;
+            background: #F4A26B;
+        }
+
+        .dock-icon-3d {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: linear-gradient(155deg, #FFFFFF 0%, #EDE5D7 100%);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow:
+                0 5px 10px -4px rgba(28, 25, 23, 0.18),
+                0 2px 0 #D5C9B6,
+                inset 0 1px 1px rgba(255, 255, 255, 1);
+            transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.22s ease;
+        }
+
+        .dock-icon-3d svg {
+            width: 28px;
+            height: 28px;
+            display: block;
+            filter: drop-shadow(0 2px 2px rgba(28, 25, 23, 0.14));
+        }
+
+        .dock-stat-item.active .dock-icon-3d {
+            background: linear-gradient(155deg, rgba(255, 253, 249, 0.18) 0%, rgba(255, 253, 249, 0.08) 100%);
+            border-color: rgba(255, 255, 255, 0.22);
+            box-shadow:
+                0 6px 14px -4px rgba(0, 0, 0, 0.35),
+                0 2px 0 rgba(6, 17, 14, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.28);
+            transform: scale(1.05);
+        }
+
+        .dock-stat-text {
             display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .dock-stat-num {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.42rem;
+            font-weight: 800;
+            color: #1C1917;
+            line-height: 1.1;
+        }
+
+        .dock-stat-label {
+            font-size: 0.77rem;
+            font-weight: 700;
+            color: #6B655D;
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .dock-stat-item.active .dock-stat-num {
+            color: #FFFDF9;
+        }
+        .dock-stat-item.active .dock-stat-label {
+            color: rgba(246, 243, 236, 0.8);
+        }
+
+        /* ══════════════ SUCCESS ALERT 3D ══════════════ */
+        .prop-alert-3d {
+            background: linear-gradient(180deg, #F0FDF4 0%, #DCFCE7 100%);
+            border: 1px solid #86EFAC;
+            border-radius: 18px;
+            padding: 18px 20px;
+            box-shadow: 0 10px 22px -10px rgba(5, 150, 105, 0.25), 0 3px 0 #86EFAC;
+        }
+        .prop-alert-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            background: linear-gradient(155deg, #34D399 0%, #059669 100%);
+            color: #FFFDF9;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             font-size: 1.25rem;
             flex-shrink: 0;
-        }
-        .dock-stat-num {
-            font-size: 1.35rem;
-            font-weight: 800;
-            color: #1e1b4b;
-            line-height: 1.1;
-        }
-        .dock-stat-label {
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: #64748b;
+            box-shadow: 0 4px 10px -2px rgba(5, 150, 105, 0.45), 0 2px 0 #065F46;
         }
 
-        /* Filter & Search Control Card */
+        /* ══════════════ FILTER & SEARCH CONTROL CARD ══════════════ */
         .proposal-control-card {
-            background: #ffffff;
+            background: linear-gradient(180deg, #FFFDF9 0%, #FAF6EE 100%);
             border-radius: 22px;
-            padding: 20px 22px;
-            border: 1px solid rgba(81, 22, 208, 0.1);
-            box-shadow: 0 10px 28px rgba(30, 27, 75, 0.05);
+            padding: 22px 24px;
+            border: 1px solid #E5DDD0;
+            box-shadow:
+                0 14px 30px -14px rgba(19, 42, 36, 0.14),
+                0 4px 0 #DFD6C5,
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
         }
+
         .proposal-control-heading {
             display: flex;
             align-items: flex-end;
@@ -580,174 +867,210 @@
             gap: 20px;
             margin-bottom: 18px;
         }
+
         .proposal-eyebrow {
             display: block;
-            color: #5116d0;
+            color: #C25E28;
             font-size: 0.7rem;
             font-weight: 800;
             letter-spacing: 0.12em;
             margin-bottom: 4px;
         }
+
         .proposal-control-heading h2 {
-            color: #1e1b4b;
+            color: #132A24;
             font-size: 1.35rem;
             font-weight: 800;
             letter-spacing: -0.02em;
             margin: 0 0 3px;
         }
+
         .proposal-control-heading p {
-            color: #64748b;
+            color: #6B655D;
             font-size: 0.86rem;
             margin: 0;
         }
+
         .proposal-live-result {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 9px 13px;
+            padding: 9px 14px;
             border-radius: 12px;
-            background: #f3f0ff;
-            color: #5116d0;
+            background: linear-gradient(180deg, #FFFFFF 0%, #EFE9DC 100%);
+            border: 1px solid #DDD4C3;
+            color: #132A24;
             font-size: 0.8rem;
             white-space: nowrap;
+            box-shadow: 0 2px 0 #D8CEBC, inset 0 1px 0 #FFFFFF;
         }
+
         .prop-input-box {
             display: flex;
             align-items: center;
-            background: #f8fafc;
-            border: 1.5px solid #e2e8f0;
+            background: #FFFFFF;
+            border: 1.5px solid #DED6C6;
             border-radius: 14px;
             padding: 4px 14px;
-            transition: all 0.2s ease;
+            box-shadow: inset 0 2px 4px rgba(28, 25, 23, 0.04);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
+
         .prop-input-box:focus-within {
-            background: #ffffff;
-            border-color: #5116d0;
-            box-shadow: 0 0 0 3px rgba(81, 22, 208, 0.12);
+            border-color: #132A24;
+            box-shadow: 0 0 0 3px rgba(19, 42, 36, 0.1), inset 0 1px 2px rgba(28, 25, 23, 0.03);
         }
+
         .prop-input-icon {
-            color: #64748b;
+            color: #8A8175;
             font-size: 0.95rem;
             margin-right: 10px;
         }
+
         .prop-input-field {
             width: 100%;
             border: none;
             background: transparent;
             padding: 9px 0;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 600;
-            color: #1e293b;
+            color: #1C1917;
             outline: none;
         }
+
         .btn-prop-reset {
             padding: 11px 16px;
             border-radius: 14px;
-            background: rgba(81, 22, 208, 0.07);
-            border: 1px solid rgba(81, 22, 208, 0.18);
-            color: #5116d0;
+            background: linear-gradient(180deg, #FFFFFF 0%, #EFE8DB 100%);
+            border: 1px solid #D8CEBC;
+            color: #132A24;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             font-weight: 700;
-            font-size: 0.86rem;
-            transition: all 0.2s ease;
+            font-size: 0.85rem;
+            box-shadow: 0 3px 0 #CFC4B0, inset 0 1px 0 #FFFFFF;
+            transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.18s ease, color 0.18s ease;
         }
         .btn-prop-reset:hover {
-            background: #5116d0;
-            color: #ffffff;
+            background: linear-gradient(180deg, #214B40 0%, #132A24 100%);
+            border-color: #132A24;
+            color: #FFFDF9;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 0 #091814;
+        }
+        .btn-prop-reset:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #091814;
         }
 
-        /* Status Tab Pills */
-        .prop-tab-pill {
-            display: inline-flex;
+        .proposal-filter-footnote {
+            display: flex;
             align-items: center;
-            gap: 7px;
-            padding: 7px 15px;
-            border-radius: 50px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            background: #f1f5f9;
-            color: #475569;
-            border: 1px solid transparent;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .prop-tab-pill:hover {
-            background: #e2e8f0;
-            color: #1e293b;
-        }
-        .prop-tab-pill.active {
-            background: #5116d0;
-            color: #ffffff;
-            box-shadow: 0 4px 12px rgba(81, 22, 208, 0.25);
-        }
-        .prop-tab-pill .pill-count {
-            padding: 1px 8px;
-            border-radius: 50px;
-            font-size: 0.72rem;
-            background: rgba(0, 0, 0, 0.08);
-        }
-        .prop-tab-pill.active .pill-count {
-            background: rgba(255, 255, 255, 0.22);
-            color: #ffffff;
-        }
-        .dot-indicator {
-            width: 8px; height: 8px;
-            border-radius: 50%;
-            display: inline-block;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+            padding-top: 13px;
+            border-top: 1px solid #EAE2D4;
+            font-size: 0.77rem;
+            font-weight: 600;
+            color: #78716C;
         }
 
-        /* Section Header & Table Card */
+        /* ══════════════ SECTION HEADERS ══════════════ */
         .prop-section-header {
             margin-bottom: 14px;
         }
-        .prop-sec-icon {
-            width: 44px; height: 44px;
-            border-radius: 13px;
+
+        .prop-sec-icon-3d {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             flex-shrink: 0;
+            color: #FFFDF9;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.4);
         }
-        .prop-count-badge {
-            padding: 4px 11px;
-            border-radius: 50px;
-            font-size: 0.74rem;
-            font-weight: 800;
+        .sec-icon-wait {
+            background: linear-gradient(155deg, #38BDF8 0%, #0284C7 100%);
+            box-shadow: 0 7px 14px -5px rgba(2, 132, 199, 0.5), 0 3px 0 #075985, inset 0 1.5px 0 rgba(255,255,255,0.45);
+        }
+        .sec-icon-seleksi {
+            background: linear-gradient(155deg, #FBBF24 0%, #D97706 100%);
+            box-shadow: 0 7px 14px -5px rgba(217, 119, 6, 0.5), 0 3px 0 #92400E, inset 0 1.5px 0 rgba(255,255,255,0.45);
+        }
+        .sec-icon-acc {
+            background: linear-gradient(155deg, #34D399 0%, #059669 100%);
+            box-shadow: 0 7px 14px -5px rgba(5, 150, 105, 0.5), 0 3px 0 #065F46, inset 0 1.5px 0 rgba(255,255,255,0.45);
+        }
+        .sec-icon-reject {
+            background: linear-gradient(155deg, #F87171 0%, #DC2626 100%);
+            box-shadow: 0 7px 14px -5px rgba(220, 38, 38, 0.45), 0 3px 0 #991B1B, inset 0 1.5px 0 rgba(255,255,255,0.45);
         }
 
-        .prop-table-card {
-            background: #ffffff;
-            border-radius: 20px;
-            border: 1px solid rgba(81, 22, 208, 0.1);
-            overflow: hidden;
-            box-shadow: 0 12px 32px rgba(30, 27, 75, 0.05);
+        .prop-sec-title {
+            font-weight: 800;
+            color: #132A24;
+            font-size: 1.08rem;
+            letter-spacing: -0.01em;
         }
+        .prop-sec-sub {
+            color: #6B655D;
+            font-size: 0.82rem;
+        }
+
+        .prop-count-badge {
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            border: 1px solid transparent;
+        }
+        .badge-wait { background: #E0F2FE; color: #0369A1; border-color: #BAE6FD; }
+        .badge-seleksi { background: #FEF3C7; color: #B45309; border-color: #FDE68A; }
+        .badge-acc { background: #D1FAE5; color: #047857; border-color: #A7F3D0; }
+        .badge-reject { background: #FEE2E2; color: #B91C1C; border-color: #FECACA; }
+
+        /* ══════════════ DESKTOP TABLE CARD (TACTILE 3D) ══════════════ */
+        .prop-table-card {
+            background: #FFFDF9;
+            border-radius: 20px;
+            border: 1px solid #E5DDD0;
+            overflow: hidden;
+            box-shadow:
+                0 14px 32px -14px rgba(19, 42, 36, 0.13),
+                0 4px 0 #DFD6C5;
+        }
+
         .prop-modern-table {
             width: 100%;
             border-collapse: collapse;
         }
         .prop-modern-table thead tr {
-            background: #f8fafc;
-            border-bottom: 1px solid #e2e8f0;
+            background: linear-gradient(180deg, #F8F4EC 0%, #F2ECE0 100%);
+            border-bottom: 1px solid #E4DCCD;
         }
         .prop-modern-table th {
             padding: 14px 20px;
-            font-size: 0.76rem;
+            font-size: 0.73rem;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: #64748b;
+            letter-spacing: 0.07em;
+            color: #6B655D;
         }
         .prop-modern-table td {
             padding: 16px 20px;
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 1px solid #F0EAE0;
             vertical-align: middle;
         }
         .prop-modern-table tbody tr {
-            transition: background 0.2s ease;
+            transition: background 0.18s ease;
         }
         .prop-modern-table tbody tr:hover {
-            background: rgba(81, 22, 208, 0.03);
+            background: rgba(19, 42, 36, 0.03);
         }
         .prop-modern-table tbody tr:last-child td {
             border-bottom: none;
@@ -755,205 +1078,349 @@
 
         .prop-date-main {
             font-weight: 700;
-            font-size: 0.88rem;
-            color: #1e293b;
+            font-size: 0.87rem;
+            color: #1C1917;
+        }
+        .prop-date-icon {
+            color: #C25E28;
         }
         .prop-date-sub {
-            font-size: 0.76rem;
-            color: #64748b;
+            font-size: 0.75rem;
+            color: #78716C;
             font-weight: 500;
         }
+
         .prop-avatar-circle {
-            width: 40px; height: 40px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, rgba(81, 22, 208, 0.12) 0%, rgba(16, 185, 129, 0.12) 100%);
-            color: #5116d0;
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            background: linear-gradient(155deg, #214B40 0%, #132A24 100%);
+            color: #FFFDF9;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             font-weight: 800;
-            font-size: 0.95rem;
+            font-size: 0.96rem;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            border: 1px solid rgba(81, 22, 208, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow:
+                0 6px 12px -4px rgba(19, 42, 36, 0.35),
+                0 2px 0 #091814,
+                inset 0 1px 0 rgba(255, 255, 255, 0.28);
         }
+
         .prop-title-text {
             display: block;
             font-weight: 700;
             font-size: 0.94rem;
-            color: #1e1b4b;
-            line-height: 1.3;
+            color: #132A24;
+            line-height: 1.32;
         }
         .prop-author-text {
-            font-size: 0.8rem;
-            color: #64748b;
+            font-size: 0.79rem;
+            color: #6B655D;
             font-weight: 500;
             margin-top: 2px;
         }
+
         .prop-pill-category {
             display: inline-flex;
             align-items: center;
             padding: 6px 12px;
             border-radius: 10px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 700;
-            background: rgba(81, 22, 208, 0.07);
-            color: #5116d0;
-            border: 1px solid rgba(81, 22, 208, 0.14);
+            background: linear-gradient(180deg, #FFF7F2 0%, #FDEEE4 100%);
+            color: #A64B1C;
+            border: 1px solid #F3D4C0;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
         }
+
         .prop-pill-location {
             display: inline-flex;
             align-items: center;
             padding: 6px 12px;
             border-radius: 10px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 700;
-            background: #f1f5f9;
-            color: #334155;
-            border: 1px solid #e2e8f0;
+            background: linear-gradient(180deg, #FAF7F1 0%, #EFE8DC 100%);
+            color: #292524;
+            border: 1px solid #DFD5C5;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
         }
 
-        /* Status Badges */
+        /* Tactile Status Badges */
         .prop-status-badge {
             display: inline-flex;
             align-items: center;
-            padding: 6px 14px;
-            border-radius: 50px;
-            font-size: 0.74rem;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 0.73rem;
             font-weight: 800;
-            letter-spacing: 0.03em;
+            letter-spacing: 0.02em;
+            box-shadow: 0 2px 0 rgba(28, 25, 23, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
         }
         .p-status-submitted {
-            background: #e0f2fe;
-            color: #0369a1;
-            border: 1px solid #bae6fd;
+            background: linear-gradient(180deg, #F0F9FF 0%, #E0F2FE 100%);
+            color: #0369A1;
+            border: 1px solid #BAE6FD;
         }
         .p-status-process {
-            background: #fef3c7;
-            color: #b45309;
-            border: 1px solid #fde68a;
+            background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%);
+            color: #B45309;
+            border: 1px solid #FDE68A;
         }
         .p-status-approved {
-            background: #d1fae5;
+            background: linear-gradient(180deg, #ECFDF5 0%, #D1FAE5 100%);
             color: #047857;
-            border: 1px solid #a7f3d0;
+            border: 1px solid #A7F3D0;
         }
         .p-status-rejected {
-            background: #fee2e2;
-            color: #b91c1c;
-            border: 1px solid #fecaca;
+            background: linear-gradient(180deg, #FEF2F2 0%, #FEE2E2 100%);
+            color: #B91C1C;
+            border: 1px solid #FECACA;
         }
 
-        /* Mini Step Dots */
+        /* Tactile 3-Step Mini Progress Track */
         .prop-mini-steps {
             display: inline-flex;
             align-items: center;
             gap: 3px;
-            margin-top: 3px;
+            margin-top: 4px;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: #F4EFE6;
+            border: 1px solid #E6DEC9;
         }
         .prop-mini-steps .step-dot {
-            width: 7px; height: 7px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
-            background: #cbd5e1;
+            background: #D6CEC0;
+            box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.12);
         }
-        .prop-mini-steps .step-dot.active { background: #5116d0; }
-        .prop-mini-steps .step-dot.approved { background: #10b981; }
-        .prop-mini-steps .step-dot.rejected { background: #ef4444; }
+        .prop-mini-steps .step-dot.active {
+            background: #132A24;
+            box-shadow: 0 0 0 2px rgba(19, 42, 36, 0.16);
+        }
+        .prop-mini-steps .step-dot.approved {
+            background: #059669;
+            box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.22);
+        }
+        .prop-mini-steps .step-dot.rejected {
+            background: #DC2626;
+            box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.22);
+        }
         .prop-mini-steps .step-line {
-            width: 14px; height: 2px;
-            background: #e2e8f0;
+            width: 16px;
+            height: 2.5px;
+            border-radius: 99px;
+            background: #DDD5C7;
         }
-        .prop-mini-steps .step-line.active { background: #5116d0; }
+        .prop-mini-steps .step-line.active {
+            background: #C25E28;
+        }
 
         /* Empty State */
         .prop-empty-state {
-            padding: 12px;
+            padding: 16px 12px;
         }
         .prop-empty-icon {
-            width: 52px; height: 52px;
+            width: 54px;
+            height: 54px;
             border-radius: 16px;
-            background: rgba(81, 22, 208, 0.07);
-            color: #5116d0;
+            background: linear-gradient(155deg, #FFFFFF 0%, #ECE4D6 100%);
+            border: 1px solid #DFD5C5;
+            color: #132A24;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
+            font-size: 1.45rem;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 0 #D6CBB8, inset 0 1px 0 #FFFFFF;
+        }
+        .prop-empty-title {
+            color: #132A24;
+            font-weight: 800;
+        }
+
+        /* ══════════════ MOBILE PROPOSAL CARDS (TACTILE 3D, NATURAL SCROLL) ══════════════ */
+        .prop-mobile-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .prop-mobile-card {
+            background: linear-gradient(180deg, #FFFDF9 0%, #FAF6EE 100%);
+            border: 1px solid #E5DDD0;
+            border-radius: 19px;
+            padding: 16px;
+            box-shadow:
+                0 10px 22px -10px rgba(19, 42, 36, 0.16),
+                0 3px 0 #DDD4C3,
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        .prop-mobile-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 11px;
+            margin-top: 12px;
+            border-top: 1px solid #EAE2D4;
+        }
+
+        /* ══════════════ BOTTOM CTA BANNER (TACTILE 3D EMERALD) ══════════════ */
+        .proposal-cta-banner {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(148deg, #132A24 0%, #1D4238 65%, #112620 100%);
+            border: 1px solid rgba(255, 253, 249, 0.14);
+            border-radius: 26px;
+            padding: 34px 38px;
+            box-shadow:
+                0 22px 44px -16px rgba(19, 42, 36, 0.35),
+                0 5px 0 #0B1B17,
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.16);
+        }
+
+        .cta-eyebrow-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(244, 162, 107, 0.18);
+            border: 1px solid rgba(244, 162, 107, 0.32);
+            color: #F6B98E;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
             margin-bottom: 10px;
         }
 
-        /* Mobile Proposal Card */
-        .prop-mobile-card {
-            background: #ffffff;
-            border: 1px solid rgba(81, 22, 208, 0.12);
-            border-radius: 18px;
-            padding: 16px;
-            margin-bottom: 12px;
-            box-shadow: 0 6px 18px rgba(30, 27, 75, 0.04);
+        .cta-banner-title {
+            color: #FFFDF9 !important;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            font-size: clamp(1.3rem, 2.5vw, 1.7rem);
         }
 
-        /* Bottom CTA Banner */
-        .proposal-cta-banner {
-            background: linear-gradient(135deg, #1e1b4b 0%, #3b0764 55%, #064e3b 100%);
-            border-radius: 26px;
-            padding: 36px 40px;
-            box-shadow: 0 20px 45px rgba(30, 27, 75, 0.18);
+        .cta-banner-desc {
+            color: rgba(246, 243, 236, 0.78);
+            font-size: 0.94rem;
+            max-width: 600px;
         }
-        .btn-cta-gold {
+
+        .btn-cta-3d-wa {
             display: inline-flex;
             align-items: center;
-            padding: 13px 24px;
+            gap: 8px;
+            padding: 12px 20px;
             border-radius: 14px;
-            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-            color: #ffffff !important;
+            background: linear-gradient(180deg, #229A63 0%, #187C4E 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #FFFDF9 !important;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             font-weight: 700;
+            font-size: 0.9rem;
             text-decoration: none;
-            box-shadow: 0 10px 24px rgba(245, 158, 11, 0.3);
-            transition: all 0.25s ease;
+            box-shadow:
+                0 10px 20px -6px rgba(24, 124, 78, 0.45),
+                0 4px 0 #105535,
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.28);
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
         }
-        .btn-cta-gold:hover {
+        .btn-cta-3d-wa:hover {
             transform: translateY(-2px);
+            box-shadow:
+                0 14px 24px -6px rgba(24, 124, 78, 0.55),
+                0 6px 0 #105535,
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.34);
         }
-        .btn-cta-wa {
-            display: inline-flex;
-            align-items: center;
-            padding: 13px 22px;
-            border-radius: 14px;
-            background: rgba(16, 185, 129, 0.2);
-            border: 1px solid rgba(16, 185, 129, 0.45);
-            color: #6ee7b7 !important;
-            font-weight: 700;
-            text-decoration: none;
-            transition: all 0.25s ease;
+        .btn-cta-3d-wa:active {
+            transform: translateY(2px);
+            box-shadow: 0 3px 8px rgba(24, 124, 78, 0.4), 0 1px 0 #105535;
         }
-        .btn-cta-wa:hover {
-            background: #10b981;
-            color: #ffffff !important;
-            transform: translateY(-2px);
-        }
-        @media (max-width: 575px) {
-            .proposal-hero-section { padding: 2.5rem 0 4.5rem; }
+
+        /* ══════════════ RESPONSIVE TUNING ══════════════ */
+        @media (max-width: 1199.98px) {
             .proposal-summary-dock {
-                display: flex;
-                overflow-x: auto;
-                scroll-snap-type: x mandatory;
-                scrollbar-width: none;
-                margin-inline: -12px;
-                padding-inline: 12px;
-                border-radius: 0;
-                background: transparent;
-                border: 0;
-                box-shadow: none;
+                grid-template-columns: repeat(3, 1fr);
             }
-            .proposal-summary-dock::-webkit-scrollbar { display: none; }
+        }
+
+        @media (max-width: 991.98px) {
+            .proposal-flow-card {
+                transform: none;
+            }
+            .proposal-summary-dock {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .dock-stat-total {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .proposal-hero-section {
+                padding: 2.3rem 0 4.5rem;
+            }
+            .proposal-flow-card {
+                padding: 16px;
+                border-radius: 20px;
+            }
+            .proposal-summary-dock {
+                padding: 10px;
+                gap: 9px;
+                border-radius: 20px;
+            }
             .dock-stat-item {
-                min-width: 168px;
-                scroll-snap-align: start;
-                background: #ffffff;
+                padding: 11px 11px;
+                gap: 10px;
+                border-radius: 15px;
             }
-            .proposal-control-card { padding: 18px 16px; border-radius: 18px; }
-            .proposal-control-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
-            .proposal-live-result { width: 100%; justify-content: center; }
-            .prop-section-header > div { align-items: flex-start !important; }
-            .prop-section-header h5 { font-size: 1rem; }
+            .dock-icon-3d {
+                width: 40px;
+                height: 40px;
+                border-radius: 12px;
+            }
+            .dock-icon-3d svg {
+                width: 24px;
+                height: 24px;
+            }
+            .dock-stat-num {
+                font-size: 1.24rem;
+            }
+            .dock-stat-label {
+                font-size: 0.72rem;
+            }
+            .proposal-control-card {
+                padding: 18px 16px;
+                border-radius: 18px;
+            }
+            .proposal-control-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 12px;
+            }
+            .proposal-live-result {
+                width: 100%;
+                justify-content: center;
+            }
+            .prop-section-header > div {
+                align-items: flex-start !important;
+            }
+            .prop-sec-title {
+                font-size: 0.98rem;
+            }
+            .proposal-cta-banner {
+                padding: 24px 20px;
+                border-radius: 20px;
+            }
         }
     </style>
 
@@ -963,16 +1430,11 @@
         function switchStatusTab(tabKey, clickedEl) {
             currentStatusTab = tabKey;
 
-            // Sync active state on tab pills
-            document.querySelectorAll('.prop-tab-pill').forEach(btn => {
-                btn.classList.toggle('active', btn.getAttribute('data-tab') === tabKey);
-            });
-
-            // Sync active state on summary dock cards
-            const dockMap = ['all', 'belum', 'seleksi', 'disetujui', 'ditolak'];
-            document.querySelectorAll('.dock-stat-item').forEach((card, idx) => {
-                card.classList.toggle('active', dockMap[idx] === tabKey);
-                card.setAttribute('aria-pressed', dockMap[idx] === tabKey ? 'true' : 'false');
+            // Sync active state on 3D summary dock cards
+            document.querySelectorAll('.dock-stat-item').forEach(card => {
+                const isMatch = card.getAttribute('data-tab') === tabKey;
+                card.classList.toggle('active', isMatch);
+                card.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
             });
 
             // Show/hide status sections
@@ -1020,7 +1482,8 @@
                 const container = document.getElementById(secId);
                 if (!container) return;
 
-                let visibleCount = 0;
+                let visibleDesktop = 0;
+                let visibleMobile = 0;
 
                 // Desktop rows filter
                 const rows = container.querySelectorAll('.proposal-row');
@@ -1035,7 +1498,7 @@
 
                     if (matchTerm && matchJenis && matchLokasi) {
                         row.style.setProperty('display', '', 'important');
-                        visibleCount++;
+                        visibleDesktop++;
                     } else {
                         row.style.setProperty('display', 'none', 'important');
                     }
@@ -1054,7 +1517,7 @@
 
                     if (matchTerm && matchJenis && matchLokasi) {
                         card.style.setProperty('display', '', 'important');
-                        visibleCount++;
+                        visibleMobile++;
                     } else {
                         card.style.setProperty('display', 'none', 'important');
                     }
@@ -1066,7 +1529,7 @@
                 const noResultsRow = container.querySelector('.no-results-row');
                 const emptyRow = container.querySelector('.empty-row');
                 if (noResultsRow) {
-                    if (visibleCount === 0 && rows.length > 0 && isFiltering) {
+                    if (visibleDesktop === 0 && rows.length > 0 && isFiltering) {
                         noResultsRow.style.setProperty('display', '', 'important');
                         if (emptyRow) emptyRow.style.setProperty('display', 'none', 'important');
                     } else {
@@ -1078,7 +1541,7 @@
                 // Mobile empty/no-results state
                 const noResultsMobile = container.querySelector('.no-results-mobile');
                 if (noResultsMobile) {
-                    if (visibleCount === 0 && cards.length > 0 && isFiltering) {
+                    if (visibleMobile === 0 && cards.length > 0 && isFiltering) {
                         noResultsMobile.style.setProperty('display', '', 'important');
                     } else {
                         noResultsMobile.style.setProperty('display', 'none', 'important');
