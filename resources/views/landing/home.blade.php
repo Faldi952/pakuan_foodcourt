@@ -191,7 +191,7 @@
     @endif
 
     {{-- =====================================================================
-         5. KEMITRAAN STAN & KERJASAMA BRAND
+         5. KEMITRAAN STAN & KERJASAMA BRAND (TACTILE SOFT-3D)
          ===================================================================== --}}
     <section id="form-proposal" class="fc-section fc-partner-cta-section">
         <div class="container">
@@ -199,7 +199,7 @@
             {{-- Session Alerts --}}
             @if (session('success'))
                 <div class="fc-alert fc-alert-success mb-4">
-                    <i class="bi bi-check-circle-fill"></i>
+                    <span class="fc-alert-puck fc-alert-puck-ok"><i class="bi bi-check-circle-fill"></i></span>
                     <div>
                         <strong>Pengajuan Proposal Berhasil</strong>
                         <p class="mb-0">{{ session('success') }}</p>
@@ -209,7 +209,7 @@
 
             @if ($errors->any())
                 <div class="fc-alert fc-alert-danger mb-4">
-                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    <span class="fc-alert-puck fc-alert-puck-err"><i class="bi bi-exclamation-triangle-fill"></i></span>
                     <div>
                         <strong>Periksa kembali data pengajuan Anda:</strong>
                         <ul class="mb-0 ps-3 mt-1">
@@ -222,24 +222,50 @@
             @endif
 
             <div class="fc-dark-band">
-                <div class="row g-4 g-lg-5 align-items-stretch">
+                <div class="fc-dark-grid-bg" aria-hidden="true"></div>
+                <div class="row g-4 g-lg-5 align-items-stretch position-relative" style="z-index: 2;">
                     {{-- Left: Kemitraan Buka Stan --}}
                     <div class="col-lg-7 d-flex flex-column justify-content-between">
                         <div>
-                            <p class="fc-kicker fc-kicker-light">Kemitraan Stan</p>
-                            <h2 class="fc-dark-heading">Ingin membuka usaha kuliner di Pakuan Food Court?</h2>
+                            <div class="fc-dark-eyebrow">
+                                <span class="fc-dark-eyebrow-dot"></span>
+                                <span>KEMITRAAN STAN KULINER</span>
+                            </div>
+                            <h2 class="fc-dark-heading">
+                                Ingin membuka usaha kuliner di <span class="fc-dark-accent">Pakuan Food Court?</span>
+                            </h2>
                             <p class="fc-dark-copy">
                                 Ajukan profil usaha beserta daftar menu andalan Anda secara langsung. Tim pengelola akan meninjau kesesuaian kategori menu dan posisi stan yang tersedia.
                             </p>
+
+                            <div class="fc-mini-flow-pills mt-3">
+                                <span class="fc-mini-pill"><span class="mini-num">1</span> Isi Profil &amp; Menu</span>
+                                <span class="fc-mini-pill"><span class="mini-num">2</span> Kurasi Manajemen</span>
+                                <span class="fc-mini-pill"><span class="mini-num">3</span> Penempatan Stan</span>
+                            </div>
                         </div>
 
                         <div class="d-flex flex-wrap gap-3 mt-4">
                             <button type="button" class="fc-btn-terracotta" data-bs-toggle="modal"
                                 data-bs-target="#modalFormulirProposal">
-                                Ajukan Proposal Stan
+                                <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                                    <defs>
+                                        <linearGradient id="home3d-prop-doc" x1="5" y1="4" x2="22" y2="24" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#FFFDF9"/>
+                                            <stop offset="100%" stop-color="#F6D5BE"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect x="6" y="4.5" width="15" height="19.5" rx="3.2" fill="url(#home3d-prop-doc)"/>
+                                    <rect x="9.2" y="9.2" width="8.5" height="2" rx="1" fill="#C25E28"/>
+                                    <rect x="9.2" y="13.2" width="6.5" height="2" rx="1" fill="#C25E28" opacity="0.7"/>
+                                    <circle cx="19.8" cy="19.5" r="4.6" fill="#132A24"/>
+                                    <path d="M18.1 19.5L19.4 20.8L21.7 18.3" stroke="#FFFDF9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span>Ajukan Proposal Stan</span>
                             </button>
                             <a href="{{ route('info.sewa') }}#denah-3d-section" class="fc-btn-ghost-light">
-                                Cek Rincian Sewa &amp; Slot
+                                <i class="bi bi-box-seam-fill"></i>
+                                <span>Cek Rincian Sewa &amp; Slot</span>
                             </a>
                         </div>
                     </div>
@@ -247,15 +273,31 @@
                     {{-- Right: Advertising & Branding --}}
                     <div class="col-lg-5" id="advertising">
                         <div class="fc-sponsor-panel h-100">
-                            <p class="fc-kicker fc-kicker-light mb-2">Branding &amp; Event</p>
-                            <h3 class="fc-sponsor-title">Ruang Promosi &amp; Sponsorship</h3>
-                            <p class="fc-sponsor-copy">
-                                Tersedia titik media promosi, booth pop-up, dan kolaborasi event kampus di area Pakuan Food Court.
-                            </p>
+                            <div>
+                                <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                                    <span class="fc-sponsor-badge">Branding &amp; Event</span>
+                                    <span class="fc-sponsor-icon-3d">
+                                        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                                            <defs>
+                                                <linearGradient id="home3d-promo-cone" x1="4" y1="6" x2="24" y2="21" gradientUnits="userSpaceOnUse">
+                                                    <stop offset="0%" stop-color="#FCD34D"/>
+                                                    <stop offset="100%" stop-color="#C25E28"/>
+                                                </linearGradient>
+                                            </defs>
+                                            <path d="M21.8 6.4L10.5 10.6H6.2C5.1 10.6 4.2 11.5 4.2 12.6V15.4C4.2 16.5 5.1 17.4 6.2 17.4H10.5L21.8 21.6C22.6 21.9 23.5 21.3 23.5 20.4V7.6C23.5 6.7 22.6 6.1 21.8 6.4Z" fill="url(#home3d-promo-cone)"/>
+                                            <rect x="7.5" y="17.2" width="3.4" height="5.4" rx="1.4" fill="#FFFDF9"/>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <h3 class="fc-sponsor-title">Ruang Promosi &amp; Sponsorship</h3>
+                                <p class="fc-sponsor-copy">
+                                    Tersedia titik media promosi, booth pop-up, dan kolaborasi event kampus di area Pakuan Food Court.
+                                </p>
+                            </div>
                             <a href="https://wa.me/6281398082771?text=Halo%20Admin,%20Saya%20berminat%20pasang%20iklan/kerjasama%20brand%20di%20Pakuan%20Food%20Court"
-                                target="_blank" rel="noopener noreferrer" class="fc-wa-inline-link">
+                                target="_blank" rel="noopener noreferrer" class="fc-btn-wa-3d">
                                 <i class="bi bi-whatsapp"></i>
-                                <span>Hubungi Tim Kerjasama (0813-9808-2771)</span>
+                                <span>Hubungi Tim Kerjasama</span>
                             </a>
                         </div>
                     </div>
@@ -266,26 +308,50 @@
     </section>
 
     {{-- =====================================================================
-         MODAL FORMULIR PENGAJUAN PROPOSAL (DENGAN PENGAMAN ANTI-SPAM)
+         MODAL FORMULIR PENGAJUAN PROPOSAL (TACTILE SOFT-3D + ANTI-SPAM)
          ===================================================================== --}}
     <div class="modal fade" id="modalFormulirProposal" tabindex="-1" aria-labelledby="modalFormulirProposalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-            <div class="modal-content fc-modal-content border-0 shadow-lg overflow-hidden">
+            <div class="modal-content fc-modal-content overflow-hidden">
 
-                <div class="modal-header px-4 py-3 border-bottom bg-white">
-                    <div>
-                        <h4 class="modal-title fw-bold text-dark fs-5 mb-0" id="modalFormulirProposalLabel">
-                            Formulir Pengajuan Kemitraan Stan
-                        </h4>
-                        <p class="text-muted mb-0 small">
-                            Lengkapi profil usaha dan daftar menu untuk pengajuan stan di Pakuan Food Court.
-                        </p>
+                <div class="modal-header fc-modal-header-3d">
+                    <div class="d-flex align-items-center gap-3 min-w-0">
+                        <span class="fc-modal-icon-3d">
+                            <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="home3d-modal-back" x1="6" y1="3" x2="22" y2="23" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#F5A36A"/>
+                                        <stop offset="100%" stop-color="#C25E28"/>
+                                    </linearGradient>
+                                    <linearGradient id="home3d-modal-front" x1="4" y1="6" x2="20" y2="25" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#FFFDF9"/>
+                                        <stop offset="100%" stop-color="#DFD5C3"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="8.5" y="3.5" width="14" height="18.5" rx="3.2" fill="url(#home3d-modal-back)"/>
+                                <rect x="5.5" y="6" width="14" height="18.5" rx="3.2" fill="url(#home3d-modal-front)"/>
+                                <rect x="8.5" y="10.5" width="8" height="2" rx="1" fill="#132A24"/>
+                                <rect x="8.5" y="14.5" width="6" height="2" rx="1" fill="#132A24" opacity="0.65"/>
+                                <rect x="8.5" y="18.5" width="4.5" height="2" rx="1" fill="#C25E28"/>
+                            </svg>
+                        </span>
+                        <div class="min-w-0">
+                            <span class="fc-modal-eyebrow">FORMULIR RESMI KEMITRAAN</span>
+                            <h4 class="modal-title fw-bold mb-0 text-white" id="modalFormulirProposalLabel" style="font-size: 1.15rem;">
+                                Pengajuan Proposal Stan
+                            </h4>
+                            <p class="mb-0 small" style="color: rgba(246, 243, 236, 0.78); font-size: 0.78rem;">
+                                Lengkapi profil usaha &amp; daftar menu untuk kurasi Pakuan Food Court.
+                            </p>
+                        </div>
                     </div>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="fc-modal-close-3d" data-bs-dismiss="modal" aria-label="Close">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
                 </div>
 
-                <div class="modal-body p-4 bg-white">
+                <div class="modal-body fc-modal-body-3d">
                     <form action="{{ route('landing.store-proposal') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         {{-- Anti-Bot Honeypot & Timestamp Token --}}
@@ -296,19 +362,28 @@
                         <input type="hidden" name="_form_started_at" value="{{ $proposalGuard['started_at'] ?? '' }}">
 
                         @if ($errors->any())
-                            <div class="alert alert-danger rounded-3 py-2 px-3 mb-3 small">
-                                <div class="fw-bold mb-1">Mohon periksa data pengajuan Anda:</div>
-                                <ul class="mb-0 ps-3">
-                                    @foreach ($errors->all() as $error)
-                                        <li>{{ $error }}</li>
-                                    @endforeach
-                                </ul>
+                            <div class="fc-alert fc-alert-danger py-2 px-3 mb-3 small">
+                                <span class="fc-alert-puck fc-alert-puck-err" style="width:32px;height:32px;font-size:0.95rem;"><i class="bi bi-exclamation-triangle-fill"></i></span>
+                                <div>
+                                    <div class="fw-bold mb-1">Mohon periksa data pengajuan Anda:</div>
+                                    <ul class="mb-0 ps-3">
+                                        @foreach ($errors->all() as $error)
+                                            <li>{{ $error }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
                             </div>
                         @endif
 
                         {{-- Section 1: Data Pengaju --}}
-                        <div class="mb-4">
-                            <h5 class="fc-form-section-title">1. Data Diri Pengaju</h5>
+                        <div class="fc-form-step-card mb-3">
+                            <div class="fc-step-card-head">
+                                <span class="fc-step-puck fc-puck-1">1</span>
+                                <div>
+                                    <h5 class="fc-form-section-title mb-0">Data Diri Pengaju</h5>
+                                    <small class="fc-step-sub">Kontak aktif untuk koordinasi jadwal kurasi &amp; hasil seleksi.</small>
+                                </div>
+                            </div>
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <label for="nama_pengaju" class="form-label-clean">Nama Lengkap <span class="text-danger">*</span></label>
@@ -331,8 +406,14 @@
                         </div>
 
                         {{-- Section 2: Detail Usaha & Lokasi --}}
-                        <div class="mb-4">
-                            <h5 class="fc-form-section-title">2. Detail Usaha &amp; Pilihan Stan</h5>
+                        <div class="fc-form-step-card mb-3">
+                            <div class="fc-step-card-head">
+                                <span class="fc-step-puck fc-puck-2">2</span>
+                                <div>
+                                    <h5 class="fc-form-section-title mb-0">Detail Usaha &amp; Pilihan Stan</h5>
+                                    <small class="fc-step-sub">Pilih kategori menu, ukuran stan yang diminati, dan profil brand Anda.</small>
+                                </div>
+                            </div>
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <label for="jenis_usaha_select" class="form-label-clean">Kategori Menu <span class="text-danger">*</span></label>
@@ -388,8 +469,14 @@
                         </div>
 
                         {{-- Section 3: Menu & Lampiran --}}
-                        <div class="mb-4">
-                            <h5 class="fc-form-section-title">3. Daftar Menu &amp; Dokumen Proposal</h5>
+                        <div class="fc-form-step-card mb-3">
+                            <div class="fc-step-card-head">
+                                <span class="fc-step-puck fc-puck-3">3</span>
+                                <div>
+                                    <h5 class="fc-form-section-title mb-0">Daftar Menu &amp; Dokumen Proposal</h5>
+                                    <small class="fc-step-sub">Cantumkan menu andalan beserta foto atau dokumen proposal (opsional).</small>
+                                </div>
+                            </div>
 
                             <div class="mb-3">
                                 <label class="form-label-clean">Daftar Menu Andalan <span class="text-danger">*</span></label>
@@ -404,26 +491,31 @@
                                         </div>
                                     </div>
                                 </div>
-                                <button type="button" class="btn btn-sm btn-outline-secondary rounded-2 mt-1" onclick="addMenuRow()">
-                                    <i class="bi bi-plus-circle me-1"></i> Tambah Menu Lain
+                                <button type="button" class="fc-btn-add-menu-3d mt-1" onclick="addMenuRow()">
+                                    <i class="bi bi-plus-circle-fill"></i>
+                                    <span>Tambah Menu Lain</span>
                                 </button>
                             </div>
 
-                            <div class="mb-3">
+                            <div>
                                 <label for="file_proposal" class="form-label-clean">Upload Berkas Proposal (PDF/DOC) <span class="text-muted fw-normal">(Opsional, Maks 5MB)</span></label>
                                 <input type="file" name="file_proposal" id="file_proposal" class="form-control-clean" accept=".pdf,.doc,.docx">
                             </div>
                         </div>
 
                         {{-- Section 4: Verifikasi Keamanan Anti-Spam --}}
-                        <div class="mb-4 p-3 rounded-3" style="background: #FAF8F4; border: 1px solid #E4DDD0;">
-                            <div class="row align-items-center g-2">
+                        <div class="fc-security-card-3d mb-4">
+                            <div class="row align-items-center g-3">
                                 <div class="col-md-7">
-                                    <label for="proposal_captcha_answer" class="form-label-clean mb-1">
-                                        <i class="bi bi-shield-lock-fill me-1" style="color: #132A24;"></i>
-                                        Verifikasi Keamanan: Berapa hasil <strong>{{ $proposalGuard['question'] ?? '3 + 4' }}</strong>? <span class="text-danger">*</span>
-                                    </label>
-                                    <small class="text-muted d-block">Untuk mencegah pengiriman otomatis (spam bot).</small>
+                                    <div class="d-flex align-items-start gap-2.5">
+                                        <span class="fc-step-puck fc-puck-sec"><i class="bi bi-shield-lock-fill"></i></span>
+                                        <div>
+                                            <label for="proposal_captcha_answer" class="form-label-clean mb-1">
+                                                Verifikasi Keamanan: Berapa hasil <strong>{{ $proposalGuard['question'] ?? '3 + 4' }}</strong>? <span class="text-danger">*</span>
+                                            </label>
+                                            <small class="d-block" style="color: #6B655D; font-size: 0.76rem;">Untuk mencegah pengiriman otomatis (spam bot).</small>
+                                        </div>
+                                    </div>
                                 </div>
                                 <div class="col-md-5">
                                     <input type="number" name="captcha_answer" id="proposal_captcha_answer"
@@ -433,9 +525,13 @@
                             </div>
                         </div>
 
-                        <div class="text-end pt-3 border-top">
+                        <div class="fc-modal-footer-bar">
+                            <button type="button" class="fc-btn-cancel-3d" data-bs-dismiss="modal">
+                                Batal
+                            </button>
                             <button type="submit" class="fc-btn-terracotta">
-                                <i class="bi bi-send-fill me-2"></i> Kirim Pengajuan Kemitraan
+                                <i class="bi bi-send-fill"></i>
+                                <span>Kirim Pengajuan Kemitraan</span>
                             </button>
                         </div>
                     </form>
@@ -776,139 +872,402 @@
             100% { transform: translateX(-50%); }
         }
 
-        /* 5. KEMITRAAN & KERJASAMA */
+        /* 5. KEMITRAAN & KERJASAMA (TACTILE SOFT-3D) */
         .fc-partner-cta-section { background: var(--fc-ground); }
 
         .fc-alert {
             display: flex;
             align-items: flex-start;
-            gap: 12px;
+            gap: 13px;
             padding: 16px 20px;
-            border-radius: 12px;
+            border-radius: 18px;
             font-size: 0.88rem;
         }
-
-        .fc-alert-success { background: #EAF6F0; border: 1px solid #B6E1CC; color: #14533C; }
-        .fc-alert-danger { background: #FDF0EE; border: 1px solid #F5C2BA; color: #991B1B; }
+        .fc-alert-success {
+            background: linear-gradient(180deg, #F0FDF4 0%, #DCFCE7 100%);
+            border: 1px solid #86EFAC;
+            color: #14533C;
+            box-shadow: 0 10px 22px -12px rgba(5, 150, 105, 0.25), 0 3px 0 #86EFAC;
+        }
+        .fc-alert-danger {
+            background: linear-gradient(180deg, #FEF2F2 0%, #FEE2E2 100%);
+            border: 1px solid #FECACA;
+            color: #991B1B;
+            box-shadow: 0 10px 22px -12px rgba(220, 38, 38, 0.22), 0 3px 0 #FCA5A5;
+        }
+        .fc-alert-puck {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            color: #FFFDF9;
+            flex-shrink: 0;
+        }
+        .fc-alert-puck-ok { background: linear-gradient(155deg, #34D399 0%, #059669 100%); box-shadow: 0 3px 0 #065F46; }
+        .fc-alert-puck-err { background: linear-gradient(155deg, #F87171 0%, #DC2626 100%); box-shadow: 0 3px 0 #991B1B; }
 
         .fc-dark-band {
-            background: var(--fc-espresso);
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(148deg, #132A24 0%, #1C3E35 58%, #10241F 100%);
             color: #FFFDF9;
-            border-radius: 20px;
-            padding: 44px;
+            border: 1px solid rgba(255, 253, 249, 0.14);
+            border-radius: 26px;
+            padding: 40px 42px;
+            box-shadow:
+                0 24px 48px -18px rgba(19, 42, 36, 0.42),
+                0 6px 0 #0A1A16,
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.16);
+        }
+
+        .fc-dark-grid-bg {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 253, 249, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 253, 249, 0.04) 1px, transparent 1px);
+            background-size: 34px 34px;
+            mask-image: radial-gradient(ellipse at 70% 35%, rgba(0, 0, 0, 0.85) 0%, transparent 72%);
+            -webkit-mask-image: radial-gradient(ellipse at 70% 35%, rgba(0, 0, 0, 0.85) 0%, transparent 72%);
+            pointer-events: none;
+        }
+
+        .fc-dark-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255, 253, 249, 0.1);
+            border: 1px solid rgba(255, 253, 249, 0.18);
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.09em;
+            color: #F4EFE6;
+            margin-bottom: 14px;
+        }
+        .fc-dark-eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #F5A36A;
+            box-shadow: 0 0 0 4px rgba(245, 163, 106, 0.24);
         }
 
         .fc-dark-heading {
-            font-family: var(--fc-serif) !important;
-            font-size: clamp(1.7rem, 2.8vw, 2.35rem);
-            font-weight: 700;
-            line-height: 1.2;
-            color: #FFFDF9;
-            margin-bottom: 14px;
+            font-family: var(--fc-sans) !important;
+            font-size: clamp(1.65rem, 2.9vw, 2.3rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.18;
+            color: #FFFDF9 !important;
+            margin-bottom: 12px;
         }
+        .fc-dark-accent { color: #F4A26B; }
 
         .fc-dark-copy {
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             line-height: 1.65;
-            color: rgba(255, 253, 249, 0.78);
-            max-width: 520px;
+            color: rgba(246, 243, 236, 0.82);
+            max-width: 530px;
             margin-bottom: 0;
+        }
+
+        .fc-mini-flow-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .fc-mini-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 12px 5px 6px;
+            border-radius: 999px;
+            background: rgba(255, 253, 249, 0.08);
+            border: 1px solid rgba(255, 253, 249, 0.15);
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: #F4EFE6;
+        }
+        .fc-mini-pill .mini-num {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(155deg, #F5A36A 0%, #C25E28 100%);
+            color: #FFFDF9;
+            font-size: 0.68rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 0 #8E3F16;
         }
 
         .fc-btn-terracotta {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 12px 24px;
-            border: none;
-            border-radius: 10px;
-            background: var(--fc-terracotta);
+            gap: 9px;
+            padding: 12px 22px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 14px;
+            background: linear-gradient(180deg, #DC763D 0%, #C25E28 100%);
             color: #FFFDF9 !important;
             font-family: var(--fc-sans);
             font-size: 0.9rem;
             font-weight: 700;
             text-decoration: none;
             cursor: pointer;
-            transition: background 0.18s ease, transform 0.18s ease;
+            box-shadow:
+                0 10px 22px -6px rgba(194, 94, 40, 0.55),
+                0 4px 0 #8E3F16,
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.32);
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
         }
-
-        .fc-btn-terracotta:hover { background: var(--fc-terracotta-dark); transform: translateY(-1px); }
+        .fc-btn-terracotta:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 14px 26px -6px rgba(194, 94, 40, 0.62),
+                0 6px 0 #8E3F16,
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.36);
+        }
+        .fc-btn-terracotta:active {
+            transform: translateY(2px);
+            box-shadow: 0 4px 10px -4px rgba(194, 94, 40, 0.45), 0 1px 0 #8E3F16;
+        }
 
         .fc-btn-ghost-light {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 12px 22px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 253, 249, 0.28);
-            background: transparent;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 253, 249, 0.24);
+            background: linear-gradient(180deg, rgba(255, 253, 249, 0.16) 0%, rgba(255, 253, 249, 0.08) 100%);
             color: #FFFDF9 !important;
-            font-size: 0.9rem;
+            font-family: var(--fc-sans);
+            font-size: 0.89rem;
             font-weight: 700;
             text-decoration: none;
-            transition: background 0.18s ease, border-color 0.18s ease;
+            box-shadow:
+                0 8px 18px -6px rgba(0, 0, 0, 0.28),
+                0 4px 0 rgba(8, 22, 18, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.24);
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease;
         }
-
         .fc-btn-ghost-light:hover {
-            background: rgba(255, 253, 249, 0.1);
-            border-color: rgba(255, 253, 249, 0.55);
+            background: linear-gradient(180deg, rgba(255, 253, 249, 0.24) 0%, rgba(255, 253, 249, 0.12) 100%);
+            transform: translateY(-2px);
+        }
+        .fc-btn-ghost-light:active {
+            transform: translateY(2px);
         }
 
         .fc-sponsor-panel {
-            background: rgba(255, 253, 249, 0.06);
-            border: 1px solid rgba(255, 253, 249, 0.14);
-            border-radius: 14px;
-            padding: 26px;
+            background: linear-gradient(165deg, rgba(255, 253, 249, 0.12) 0%, rgba(12, 29, 24, 0.62) 100%);
+            border: 1px solid rgba(255, 253, 249, 0.18);
+            border-radius: 20px;
+            padding: 24px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            box-shadow:
+                0 16px 32px -14px rgba(5, 16, 13, 0.55),
+                0 5px 0 rgba(8, 22, 18, 0.6),
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.2);
+        }
+        .fc-sponsor-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(244, 162, 107, 0.18);
+            border: 1px solid rgba(244, 162, 107, 0.34);
+            color: #F8C49E;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+        }
+        .fc-sponsor-icon-3d {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(155deg, rgba(255, 253, 249, 0.18) 0%, rgba(255, 253, 249, 0.08) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            box-shadow: 0 5px 10px -4px rgba(0, 0, 0, 0.35), 0 2px 0 rgba(6, 17, 14, 0.5);
         }
 
         .fc-sponsor-title {
             font-family: var(--fc-sans) !important;
-            font-size: 1.15rem;
+            font-size: 1.18rem;
             font-weight: 800;
-            color: #FFFDF9;
+            color: #FFFDF9 !important;
             margin-bottom: 8px;
         }
 
         .fc-sponsor-copy {
-            font-size: 0.88rem;
+            font-size: 0.87rem;
             line-height: 1.6;
-            color: rgba(255, 253, 249, 0.76);
+            color: rgba(246, 243, 236, 0.78);
             margin-bottom: 18px;
         }
 
-        .fc-wa-inline-link {
+        .fc-btn-wa-3d {
             display: inline-flex;
             align-items: center;
-            gap: 9px;
-            font-size: 0.86rem;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 18px;
+            border-radius: 13px;
+            background: linear-gradient(180deg, #229A63 0%, #187C4E 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #FFFDF9 !important;
+            font-family: var(--fc-sans);
+            font-size: 0.85rem;
             font-weight: 700;
-            color: #8CE2C0 !important;
             text-decoration: none;
+            box-shadow: 0 8px 18px -6px rgba(24, 124, 78, 0.45), 0 3.5px 0 #105535, inset 0 1px 0 rgba(255, 255, 255, 0.28);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .fc-btn-wa-3d:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px -6px rgba(24, 124, 78, 0.55), 0 5px 0 #105535;
+        }
+        .fc-btn-wa-3d:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 6px rgba(24, 124, 78, 0.4), 0 1px 0 #105535;
         }
 
-        .fc-wa-inline-link:hover { color: #FFFDF9 !important; }
+        /* ══════════════ MODAL FORMULIR PROPOSAL (TACTILE SOFT-3D) ══════════════ */
+        .fc-modal-content {
+            border-radius: 24px !important;
+            border: 1px solid #DFD6C5 !important;
+            background: #F6F3EC;
+            box-shadow: 0 28px 64px -16px rgba(10, 26, 22, 0.45);
+        }
 
-        /* Modal Form */
-        .fc-modal-content { border-radius: 16px !important; }
+        .fc-modal-header-3d {
+            background: linear-gradient(148deg, #132A24 0%, #1C3E35 100%);
+            border-bottom: 1px solid rgba(255, 253, 249, 0.12);
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .fc-modal-icon-3d {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: linear-gradient(155deg, rgba(255, 253, 249, 0.2) 0%, rgba(255, 253, 249, 0.08) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.35), 0 2px 0 rgba(6, 17, 14, 0.5);
+        }
+
+        .fc-modal-eyebrow {
+            display: block;
+            color: #F4A26B;
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.11em;
+            margin-bottom: 2px;
+        }
+
+        .fc-modal-close-3d {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            background: rgba(255, 253, 249, 0.12);
+            border: 1px solid rgba(255, 253, 249, 0.22);
+            color: #FFFDF9;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: background 0.16s ease, transform 0.16s ease;
+        }
+        .fc-modal-close-3d:hover {
+            background: rgba(255, 253, 249, 0.24);
+            transform: scale(1.04);
+        }
+
+        .fc-modal-body-3d {
+            padding: 20px 22px 22px;
+            background: #F6F3EC;
+        }
+
+        .fc-form-step-card {
+            background: linear-gradient(180deg, #FFFDF9 0%, #FAF6EE 100%);
+            border: 1px solid #E5DDD0;
+            border-radius: 19px;
+            padding: 18px 20px;
+            box-shadow:
+                0 10px 22px -12px rgba(19, 42, 36, 0.14),
+                0 3px 0 #DFD6C5,
+                inset 0 1.5px 0 #FFFFFF;
+        }
+
+        .fc-step-card-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid #EAE2D4;
+        }
+
+        .fc-step-puck {
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--fc-sans);
+            font-weight: 800;
+            font-size: 0.88rem;
+            color: #FFFDF9;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.35);
+        }
+        .fc-puck-1 { background: linear-gradient(155deg, #214B40 0%, #132A24 100%); box-shadow: 0 3px 0 #091814; }
+        .fc-puck-2 { background: linear-gradient(155deg, #E07A42 0%, #C25E28 100%); box-shadow: 0 3px 0 #8E3F16; }
+        .fc-puck-3 { background: linear-gradient(155deg, #34D399 0%, #059669 100%); box-shadow: 0 3px 0 #065F46; }
+        .fc-puck-sec { background: linear-gradient(155deg, #214B40 0%, #132A24 100%); box-shadow: 0 3px 0 #091814; font-size: 0.95rem; }
 
         .fc-form-section-title {
-            font-size: 0.86rem;
+            font-family: var(--fc-sans);
+            font-size: 0.92rem;
             font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--fc-espresso);
-            padding-bottom: 8px;
-            margin-bottom: 14px;
-            border-bottom: 1px solid var(--fc-border);
+            color: #132A24;
+            letter-spacing: -0.01em;
+        }
+        .fc-step-sub {
+            display: block;
+            font-size: 0.76rem;
+            color: #6B655D;
         }
 
         .form-label-clean {
-            font-size: 0.82rem;
+            font-size: 0.81rem;
             font-weight: 700;
-            color: var(--fc-ink);
+            color: #292524;
             margin-bottom: 5px;
             display: block;
         }
@@ -917,20 +1276,88 @@
         .form-select-clean {
             width: 100%;
             padding: 10px 13px;
-            background: #FAF8F4;
-            border: 1px solid #DDD6C7;
-            border-radius: 10px;
-            font-size: 0.88rem;
-            color: var(--fc-ink);
-            transition: border-color 0.18s ease, background 0.18s ease;
+            background: #FFFFFF;
+            border: 1.5px solid #DED6C6;
+            border-radius: 12px;
+            font-size: 0.87rem;
+            font-weight: 600;
+            color: #1C1917;
+            box-shadow: inset 0 2px 4px rgba(28, 25, 23, 0.04);
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
         }
 
         .form-control-clean:focus,
         .form-select-clean:focus {
             outline: none;
-            border-color: var(--fc-espresso);
+            border-color: #132A24;
             background: #FFFFFF;
-            box-shadow: 0 0 0 3px rgba(19, 42, 36, 0.08);
+            box-shadow: 0 0 0 3px rgba(19, 42, 36, 0.1);
+        }
+
+        .fc-btn-add-menu-3d {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 10px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #EFE9DC 100%);
+            border: 1px solid #D8CEBC;
+            color: #132A24;
+            font-family: var(--fc-sans);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 2.5px 0 #CFC4B0, inset 0 1px 0 #FFFFFF;
+            transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+        }
+        .fc-btn-add-menu-3d:hover {
+            background: #132A24;
+            border-color: #132A24;
+            color: #FFFDF9;
+            transform: translateY(-1px);
+        }
+        .fc-btn-add-menu-3d:active {
+            transform: translateY(1px);
+            box-shadow: 0 1px 0 #CFC4B0;
+        }
+
+        .fc-security-card-3d {
+            background: linear-gradient(180deg, #F0FDF4 0%, #E7F7EE 100%);
+            border: 1px solid #B7E4C7;
+            border-radius: 18px;
+            padding: 15px 18px;
+            box-shadow: 0 3px 0 #B7E4C7, inset 0 1px 0 #FFFFFF;
+        }
+
+        .fc-modal-footer-bar {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 14px;
+            border-top: 1px solid #E4DCCD;
+        }
+
+        .fc-btn-cancel-3d {
+            padding: 11px 18px;
+            border-radius: 13px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #EFE9DC 100%);
+            border: 1px solid #D8CEBC;
+            color: #44403C;
+            font-family: var(--fc-sans);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #CFC4B0, inset 0 1px 0 #FFFFFF;
+            transition: transform 0.15s ease;
+        }
+        .fc-btn-cancel-3d:hover {
+            transform: translateY(-1px);
+            color: #132A24;
+        }
+        .fc-btn-cancel-3d:active {
+            transform: translateY(1px);
         }
 
         /* Single Floating WhatsApp Button & Meja Bar */
@@ -979,6 +1406,13 @@
         @media (max-width: 767.98px) {
             .fc-section { padding: 48px 0; }
             .fc-info-row { grid-template-columns: 1fr; gap: 2px; }
+            .fc-dark-band { padding: 24px 18px; border-radius: 20px; }
+            .fc-sponsor-panel { padding: 18px; border-radius: 16px; }
+            .fc-modal-header-3d { padding: 14px 16px; }
+            .fc-modal-body-3d { padding: 14px 14px 18px; }
+            .fc-form-step-card { padding: 15px 14px; border-radius: 16px; }
+            .fc-modal-footer-bar { justify-content: stretch; }
+            .fc-modal-footer-bar > button { flex: 1 1 auto; }
             .fc-wa-float {
                 right: 16px;
                 bottom: calc(164px + env(safe-area-inset-bottom, 0px));
