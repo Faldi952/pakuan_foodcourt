@@ -183,26 +183,9 @@
             animation: geoFloat 12s linear infinite reverse;
         }
 
-        /* Navbar dynamic for themes */
-
-        html[data-theme='light'] .navbar {
-            background: rgba(248, 250, 252, 0.75);
-        }
-        
-        html[data-theme='light'] .navbar.scrolled {
-            background: rgba(248, 250, 252, 0.95);
-        }
-
-        html[data-theme='light'] .navbar-toggler-icon {
-            filter: none;
-        }
-
+        /* Theme overrides for scrollbar and legacy cards */
         html[data-theme='light'] ::-webkit-scrollbar-track {
             background: var(--bg-dark-2);
-        }
-
-        html[data-theme='light'] .nav-link.active {
-            color: var(--primary-dark) !important;
         }
         
         html[data-theme='light'] .card-3d {
@@ -250,146 +233,157 @@
             perspective-origin: 50% 50%;
         }
 
-        /* ========== NAVBAR BOTANICAL FRESH ========== */
+        /* ========== MODERN WARM CULINARY HEADER ========== */
         .navbar {
-            background: rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(15, 62, 54, 0.08);
-            box-shadow: 0 2px 15px rgba(15, 62, 54, 0.04);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            padding: 0.75rem 0;
+            background: rgba(246, 243, 236, 0.9);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(28, 25, 23, 0.08);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+            transition: background 0.25s ease, box-shadow 0.25s ease, padding 0.25s ease;
+            padding: 0.65rem 0;
             z-index: 1000;
         }
 
         .navbar.scrolled {
-            background: rgba(255, 255, 255, 0.98);
-            box-shadow: 0 4px 20px rgba(15, 62, 54, 0.08);
+            background: rgba(255, 253, 249, 0.96);
+            box-shadow: 0 10px 28px -16px rgba(28, 25, 23, 0.22);
             padding: 0.5rem 0;
         }
 
         .navbar-brand {
-            font-weight: 800;
-            font-size: 1.6rem;
-            color: var(--text-primary) !important;
-            letter-spacing: -0.02em;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 0.75rem;
-            transition: all 0.3s ease;
+            gap: 0.65rem;
+            padding: 0;
+            text-decoration: none;
+            transition: transform 0.2s ease;
         }
 
         .navbar-brand:hover {
-            transform: translateY(-2px) scale(1.02);
+            transform: translateY(-1px);
         }
 
-        .brand-icon {
-            width: 44px;
-            height: 44px;
-            background: linear-gradient(135deg, #0F3E36 0%, #0D9488 100%);
-            border-radius: 12px;
-            display: flex;
+        .brand-logo-badge {
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: white;
-            font-size: 1.4rem;
-            box-shadow: 0 4px 14px rgba(13, 148, 136, 0.25);
-            transition: transform 0.3s ease;
-        }
-
-        .navbar-brand:hover .brand-icon {
-            transform: scale(1.06);
-        }
-
-        .brand-text-script {
-            font-family: 'Dancing Script', 'Caveat', cursive;
-            font-size: 1.85rem;
-            font-weight: 700;
-            display: inline-flex;
-            gap: 0.3rem;
-            align-items: center;
-            line-height: 1;
-        }
-
-        .brand-pakuan {
-            color: #0F3E36 !important;
-            font-weight: 700;
-        }
-
-        .brand-food {
-            color: #0D9488 !important;
-            font-weight: 700;
-        }
-
-        .brand-court {
-            color: #E88B2A !important;
-            font-weight: 700;
-        }
-
-        /* Modern Typography & Nav Links */
-        .nav-link {
-            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-            font-weight: 700;
-            font-size: 0.95rem;
-            color: #1c1917 !important;
-            letter-spacing: 0.01em;
-            padding: 0.65rem 1.1rem !important;
+            background: linear-gradient(180deg, #ffffff 0%, #faf6ee 100%);
+            border: 1px solid rgba(28, 25, 23, 0.09);
             border-radius: 12px;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-            display: inline-flex;
+            padding: 5px 12px;
+            box-shadow:
+                0 3px 10px -4px rgba(28, 25, 23, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        .brand-logo-img {
+            height: 36px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .brand-sub-pill {
+            display: none;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #6B655D;
+            letter-spacing: 0.02em;
+            padding-left: 0.65rem;
+            border-left: 1px solid #DDD6C7;
+            line-height: 1.25;
+        }
+
+        @media (min-width: 1200px) {
+            .brand-sub-pill {
+                display: inline-block;
+            }
+        }
+
+        /* Clean Editorial Nav Links */
+        .navbar-nav {
             align-items: center;
         }
 
-        .nav-link i {
-            font-size: 1.05rem;
-            color: #0D9488;
-            transition: all 0.25s ease;
+        .nav-link {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: #44403C !important;
+            letter-spacing: -0.005em;
+            padding: 0.52rem 0.95rem !important;
+            border-radius: 10px;
+            transition: background 0.18s ease, color 0.18s ease;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
         }
 
         .nav-link:hover {
-            color: #0D9488 !important;
-            background: rgba(13, 148, 136, 0.08);
-            transform: translateY(-2px);
-        }
-
-        .nav-link:hover i {
-            transform: scale(1.15);
-            color: #0D9488;
+            color: #132A24 !important;
+            background: rgba(19, 42, 36, 0.06);
         }
 
         .nav-link.active {
-            color: #ffffff !important;
-            background: linear-gradient(135deg, #0F3E36 0%, #0D9488 100%);
-            font-weight: 800;
-            box-shadow: 0 4px 16px rgba(13, 148, 136, 0.25);
+            color: #FFFDF9 !important;
+            background: #132A24;
+            box-shadow:
+                0 4px 12px -4px rgba(19, 42, 36, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
         }
 
-        .nav-link.active i {
-            color: #ffffff !important;
+        .nav-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 0.56rem 1.1rem;
+            margin-left: 0.5rem;
+            border-radius: 10px;
+            background: linear-gradient(180deg, #D06B34 0%, #B85420 100%);
+            color: #FFFDF9 !important;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow:
+                0 6px 14px -5px rgba(194, 94, 40, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.28);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+            white-space: nowrap;
         }
 
-        /* Modern Animated Hamburger Button */
+        .nav-cta-btn:hover {
+            transform: translateY(-1px);
+            background: linear-gradient(180deg, #C25E28 0%, #9E4518 100%);
+            box-shadow:
+                0 8px 18px -5px rgba(194, 94, 40, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        }
+
+        /* Tactile Hamburger Button */
         .modern-hamburger-btn {
-            border: 1.5px solid rgba(13, 148, 136, 0.25) !important;
-            background: #ffffff !important;
-            padding: 9px 12px !important;
-            border-radius: 12px !important;
-            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.08) !important;
-            transition: all 0.3s ease !important;
+            border: 1px solid #DDD6C7 !important;
+            background: linear-gradient(180deg, #FFFDF9 0%, #F2ECE1 100%) !important;
+            padding: 8px 11px !important;
+            border-radius: 11px !important;
+            box-shadow:
+                0 3px 8px -3px rgba(28, 25, 23, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+            transition: transform 0.18s ease, border-color 0.18s ease !important;
             outline: none !important;
         }
 
         .modern-hamburger-btn:hover, .modern-hamburger-btn:focus {
-            transform: scale(1.04);
-            border-color: #0D9488 !important;
-            box-shadow: 0 6px 18px rgba(13, 148, 136, 0.16) !important;
+            border-color: #132A24 !important;
+            box-shadow: 0 4px 12px -4px rgba(19, 42, 36, 0.2) !important;
         }
 
         .hamburger-box {
-            width: 22px;
-            height: 18px;
+            width: 20px;
+            height: 15px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -399,15 +393,15 @@
 
         .hamburger-line {
             width: 100%;
-            height: 2.5px;
-            background: linear-gradient(90deg, #0F3E36 0%, #0D9488 100%);
+            height: 2.2px;
+            background: #132A24;
             border-radius: 4px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
             transform-origin: center;
         }
 
         .modern-hamburger-btn:not(.collapsed) .line-1 {
-            transform: translateY(7.5px) rotate(45deg);
+            transform: translateY(6.4px) rotate(45deg);
         }
 
         .modern-hamburger-btn:not(.collapsed) .line-2 {
@@ -416,36 +410,45 @@
         }
 
         .modern-hamburger-btn:not(.collapsed) .line-3 {
-            transform: translateY(-7.5px) rotate(-45deg);
+            transform: translateY(-6.4px) rotate(-45deg);
         }
 
         @media (max-width: 991.98px) {
             .navbar-collapse {
-                background: #ffffff;
-                border: 1px solid rgba(81, 22, 208, 0.15);
-                border-radius: 24px;
-                padding: 16px;
-                margin-top: 14px;
-                box-shadow: 0 20px 50px rgba(81, 22, 208, 0.15);
+                background: #FFFDF9;
+                border: 1px solid #E4DDD0;
+                border-radius: 18px;
+                padding: 14px;
+                margin-top: 12px;
+                box-shadow: 0 18px 40px -14px rgba(28, 25, 23, 0.22);
+            }
+            .navbar-nav {
+                align-items: stretch;
             }
             .navbar-nav .nav-link {
-                padding: 12px 18px !important;
-                border-radius: 14px;
+                padding: 11px 14px !important;
+                border-radius: 11px;
                 margin-bottom: 4px;
+            }
+            .nav-cta-btn {
+                margin-left: 0;
+                margin-top: 8px;
+                width: 100%;
+                padding: 11px 16px;
             }
         }
 
         @media (max-width: 576px) {
-            .brand-text-script {
-                font-size: 1.45rem !important;
+            .brand-logo-badge {
+                padding: 4px 9px;
+                border-radius: 10px;
+            }
+            .brand-logo-img {
+                height: 31px;
             }
             .modern-hamburger-btn {
                 padding: 7px 10px !important;
-                border-radius: 12px !important;
-            }
-            .hamburger-box {
-                width: 20px;
-                height: 16px;
+                border-radius: 10px !important;
             }
         }
 
@@ -765,32 +768,6 @@
         }
 
         /* ========== RESPONSIVE ========== */
-        @media (max-width: 991.98px) {
-            .navbar-collapse {
-                margin-top: 1rem;
-                padding: 1.25rem;
-                background: rgba(var(--bg-surface-rgb), 0.95);
-                backdrop-filter: blur(20px);
-                border-radius: 16px;
-                box-shadow: var(--shadow-card);
-                border: 1px solid var(--border);
-            }
-
-            .nav-link {
-                margin-bottom: 0.5rem;
-                padding: 0.75rem 1rem !important;
-            }
-
-            .navbar-brand {
-                font-size: 1.25rem;
-            }
-
-            .brand-icon {
-                width: 36px;
-                height: 36px;
-                font-size: 1.1rem;
-            }
-        }
 
         @media (max-width: 767.98px) {
             body {
@@ -919,49 +896,19 @@
         /* ========== GLOBAL RESPONSIVE MEDIA QUERIES ========== */
         @media (max-width: 991.98px) {
             body {
-                padding-top: 70px;
-                padding-bottom: 55px;
-            }
-            .navbar-brand {
-                font-size: 1.35rem;
-            }
-            .brand-icon {
-                width: 38px;
-                height: 38px;
-                font-size: 1.2rem;
-            }
-            .navbar-collapse {
-                background: rgba(255, 255, 255, 0.98);
-                backdrop-filter: blur(20px);
-                border-radius: 18px;
-                padding: 15px;
-                margin-top: 10px;
-                box-shadow: 0 15px 35px rgba(15, 23, 42, 0.1);
-                border: 1px solid var(--border);
-            }
-            .nav-link {
-                padding: 0.75rem 1rem !important;
+                padding-top: 72px;
+                padding-bottom: 60px;
             }
         }
 
         @media (max-width: 575.98px) {
             body {
-                padding-top: 65px;
-                padding-bottom: 60px;
+                padding-top: 66px;
+                padding-bottom: 92px;
             }
             .container {
                 padding-left: 14px;
                 padding-right: 14px;
-            }
-            .navbar-brand {
-                font-size: 1.15rem;
-                gap: 0.5rem;
-            }
-            .brand-icon {
-                width: 34px;
-                height: 34px;
-                font-size: 1rem;
-                border-radius: 10px;
             }
             .geo-accent {
                 opacity: 0.35;
@@ -981,23 +928,28 @@
             }
         }
 
-        /* ========== APP-LIKE MOBILE BOTTOM NAVIGATION BAR ========== */
+        /* ========== FLOATING TACTILE 3D MOBILE BOTTOM DOCK ========== */
         .app-bottom-nav {
             position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 64px;
-            background: rgba(255, 255, 255, 0.95);
+            bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+            left: 12px;
+            right: 12px;
+            height: 66px;
+            background: linear-gradient(180deg, rgba(255, 253, 249, 0.96) 0%, rgba(243, 237, 227, 0.96) 100%);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            border-top: 1px solid rgba(81, 22, 208, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 22px;
             display: flex;
             align-items: center;
             justify-content: space-around;
-            padding: 0 8px;
+            padding: 0 6px;
             z-index: 1040;
-            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+            box-shadow:
+                0 14px 32px -8px rgba(19, 42, 36, 0.24),
+                0 4px 12px -2px rgba(28, 25, 23, 0.1),
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+                inset 0 -2px 5px rgba(28, 25, 23, 0.06);
         }
 
         .bottom-nav-item {
@@ -1007,53 +959,84 @@
             align-items: center;
             justify-content: center;
             text-decoration: none;
-            color: #64748b;
-            font-size: 0.68rem;
+            color: #6B655D;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.65rem;
             font-weight: 700;
-            padding: 6px 4px;
-            border-radius: 14px;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 0.01em;
+            padding: 4px 2px;
             position: relative;
+            -webkit-tap-highlight-color: transparent;
+            transition: color 0.22s ease;
         }
 
-        .bottom-nav-item .nav-icon-wrap {
+        .bottom-nav-item .nav-icon-3d {
             width: 38px;
-            height: 28px;
-            border-radius: 14px;
+            height: 36px;
+            border-radius: 13px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 2px;
-            transition: all 0.25s ease;
+            margin-bottom: 3px;
+            background: linear-gradient(155deg, #ffffff 0%, #ede6d9 100%);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow:
+                0 4px 8px -3px rgba(28, 25, 23, 0.16),
+                0 1.5px 0 rgba(206, 196, 180, 0.85),
+                inset 0 1px 1px rgba(255, 255, 255, 1);
+            transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.24s ease,
+                        background 0.24s ease;
         }
 
-        .bottom-nav-item i {
-            font-size: 1.25rem;
+        .bottom-nav-item .nav-icon-3d svg {
+            width: 22px;
+            height: 22px;
+            display: block;
+            filter: drop-shadow(0 1.5px 1.5px rgba(28, 25, 23, 0.14));
             transition: transform 0.25s ease;
         }
 
-        .bottom-nav-item:hover, .bottom-nav-item:active {
-            color: var(--accent-tosca);
+        .bottom-nav-item:active .nav-icon-3d {
+            transform: translateY(1px) scale(0.93);
+            box-shadow:
+                0 1px 3px rgba(28, 25, 23, 0.14),
+                inset 0 2px 4px rgba(28, 25, 23, 0.08);
         }
 
         .bottom-nav-item.active {
-            color: var(--accent-tosca);
+            color: #132A24;
             font-weight: 800;
         }
 
-        .bottom-nav-item.active .nav-icon-wrap {
-            background: rgba(13, 148, 136, 0.14);
-            transform: translateY(-2px);
+        .bottom-nav-item.active .nav-icon-3d {
+            background: linear-gradient(155deg, #214B40 0%, #132A24 100%);
+            border-color: rgba(255, 255, 255, 0.24);
+            transform: translateY(-7px) scale(1.06);
+            box-shadow:
+                0 10px 18px -4px rgba(19, 42, 36, 0.45),
+                0 3px 0 #0B1B17,
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.28);
         }
 
-        .bottom-nav-item.active i {
-            color: var(--accent-tosca);
-            transform: scale(1.1);
+        .bottom-nav-item.active .nav-icon-3d svg {
+            transform: scale(1.06);
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.28));
+        }
+
+        .bottom-nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 14px;
+            height: 3px;
+            border-radius: 99px;
+            background: #C25E28;
         }
 
         @media (max-width: 767.98px) {
             body {
-                padding-bottom: 80px !important;
+                padding-bottom: 92px !important;
             }
         }
     </style>
@@ -1063,19 +1046,15 @@
 
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
-            <a class="navbar-brand" href="{{ route('home') }}">
-                <div class="brand-icon">
-                    <i class="bi bi-shop-window"></i>
-                </div>
-                <span class="brand-text-script">
-                    <span class="brand-pakuan">Pakuan</span>
-                    <span class="brand-food">Food</span>
-                    <span class="brand-court">Court</span>
+            <a class="navbar-brand" href="{{ route('home') }}" aria-label="Pakuan Food Court">
+                <span class="brand-logo-badge">
+                    <img src="{{ asset('images/Logo FC.png') }}" alt="Pakuan Food Court" class="brand-logo-img">
                 </span>
+                <span class="brand-sub-pill">Kampus Pakuan<br>Bogor</span>
             </a>
 
-            <div class="d-flex align-items-center gap-1 ms-auto order-lg-last">
-                <button class="navbar-toggler modern-hamburger-btn collapsed ms-1" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            <div class="d-flex align-items-center gap-2 ms-auto order-lg-last">
+                <button class="navbar-toggler modern-hamburger-btn collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                     aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                     <div class="hamburger-box">
                         <span class="hamburger-line line-1"></span>
@@ -1086,40 +1065,40 @@
             </div>
 
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto gap-1 me-lg-2">
+                <ul class="navbar-nav ms-auto gap-1">
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">
-                            <i class="bi bi-house-door-fill me-2"></i>Home
+                            Home
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('daftar.tenant') ? 'active' : '' }}"
+                        <a class="nav-link {{ (request()->routeIs('daftar.tenant') || request()->routeIs('tenant.show')) ? 'active' : '' }}"
                             href="{{ route('daftar.tenant') }}">
-                            <i class="bi bi-basket-fill me-2"></i>Tenant & Menu
+                            Tenant &amp; Menu
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('info.sewa') ? 'active' : '' }}"
                             href="{{ route('info.sewa') }}">
-                            <i class="bi bi-geo-alt-fill me-2"></i>Info Sewa
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link"
-                            href="{{ route('info.sewa') }}#denah-3d-section">
-                            <i class="bi bi-box-fill me-2"></i>Denah 3D
+                            Info Sewa
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('info.proposal') ? 'active' : '' }}"
                             href="{{ route('info.proposal') }}">
-                            <i class="bi bi-file-earmark-text-fill me-2"></i>Proposal
+                            Proposal
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('saran.index') ? 'active' : '' }}"
                             href="{{ route('saran.index') }}">
-                            <i class="bi bi-chat-heart-fill me-2"></i>Saran
+                            Saran
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-cta-btn" href="{{ route('home') }}#form-proposal">
+                            <span>Ajukan Stan</span>
+                            <i class="bi bi-arrow-up-right"></i>
                         </a>
                     </li>
                 </ul>
@@ -1131,36 +1110,130 @@
         @yield('content')
     </main>
 
-    {{-- APP-LIKE BOTTOM NAVIGATION BAR (Mobile Only) --}}
-    <nav class="app-bottom-nav d-md-none" id="appBottomNav">
-        <a href="{{ route('home') }}" class="bottom-nav-item {{ request()->routeIs('home') ? 'active' : '' }}">
-            <div class="nav-icon-wrap">
-                <i class="bi bi-house{{ request()->routeIs('home') ? '-fill' : '' }}"></i>
-            </div>
+    {{-- FLOATING TACTILE 3D MOBILE BOTTOM DOCK (Mobile Only) --}}
+    <nav class="app-bottom-nav d-md-none" id="appBottomNav" aria-label="Navigasi Mobile">
+        @php
+            $isHome = request()->routeIs('home');
+            $isTenant = request()->routeIs('daftar.tenant') || request()->routeIs('tenant.show');
+            $isSewa = request()->routeIs('info.sewa');
+            $isProposal = request()->routeIs('info.proposal');
+            $isSaran = request()->routeIs('saran.index');
+        @endphp
+
+        {{-- 1. HOME (3D Miniature House) --}}
+        <a href="{{ route('home') }}" class="bottom-nav-item {{ $isHome ? 'active' : '' }}">
+            <span class="nav-icon-3d">
+                <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="nav3d-home-roof" x1="4" y1="3" x2="24" y2="15" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="{{ $isHome ? '#F5A36A' : '#E0824B' }}"/>
+                            <stop offset="100%" stop-color="{{ $isHome ? '#C25E28' : '#A64A1C' }}"/>
+                        </linearGradient>
+                        <linearGradient id="nav3d-home-wall" x1="6" y1="12" x2="22" y2="25" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="{{ $isHome ? '#FFFDF9' : '#64748B' }}"/>
+                            <stop offset="100%" stop-color="{{ $isHome ? '#DDD3C2' : '#334155' }}"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M6.5 13.5L14 7.5L21.5 13.5V22.5C21.5 23.6 20.6 24.5 19.5 24.5H8.5C7.4 24.5 6.5 23.6 6.5 22.5V13.5Z" fill="url(#nav3d-home-wall)"/>
+                    <path d="M11.5 24.5V17.8C11.5 16.9 12.2 16.2 13.1 16.2H14.9C15.8 16.2 16.5 16.9 16.5 17.8V24.5H11.5Z" fill="{{ $isHome ? '#132A24' : '#E2E8F0' }}"/>
+                    <path d="M3.4 13.6L12.8 5.2C13.5 4.6 14.5 4.6 15.2 5.2L24.6 13.6C25.3 14.2 24.9 15.3 24 15.3H22.2L14 8.2L5.8 15.3H4C3.1 15.3 2.7 14.2 3.4 13.6Z" fill="url(#nav3d-home-roof)"/>
+                    <path d="M14 5.5L22.5 13" stroke="rgba(255,255,255,0.45)" stroke-width="1.1" stroke-linecap="round"/>
+                </svg>
+            </span>
             <span>Home</span>
         </a>
-        <a href="{{ route('daftar.tenant') }}" class="bottom-nav-item {{ (request()->routeIs('daftar.tenant') || request()->routeIs('tenant.show')) ? 'active' : '' }}">
-            <div class="nav-icon-wrap">
-                <i class="bi bi-shop{{ (request()->routeIs('daftar.tenant') || request()->routeIs('tenant.show')) ? '-window' : '' }}"></i>
-            </div>
+
+        {{-- 2. TENANT (3D Food Stall Awning) --}}
+        <a href="{{ route('daftar.tenant') }}" class="bottom-nav-item {{ $isTenant ? 'active' : '' }}">
+            <span class="nav-icon-3d">
+                <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="nav3d-stall-top" x1="3" y1="4" x2="25" y2="13" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="{{ $isTenant ? '#F5A36A' : '#E0824B' }}"/>
+                            <stop offset="100%" stop-color="{{ $isTenant ? '#C25E28' : '#A64A1C' }}"/>
+                        </linearGradient>
+                        <linearGradient id="nav3d-stall-body" x1="5" y1="12" x2="23" y2="25" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="{{ $isTenant ? '#FFFDF9' : '#64748B' }}"/>
+                            <stop offset="100%" stop-color="{{ $isTenant ? '#D8CEBC' : '#334155' }}"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="5.5" y="12" width="17" height="12" rx="2.5" fill="url(#nav3d-stall-body)"/>
+                    <rect x="8.5" y="15.5" width="11" height="5" rx="1.5" fill="{{ $isTenant ? '#132A24' : '#E2E8F0' }}"/>
+                    <path d="M4.2 10.8L6.2 5.4C6.5 4.6 7.2 4 8.1 4H19.9C20.8 4 21.5 4.6 21.8 5.4L23.8 10.8C24.2 12 23.3 13.2 22 13.2H6C4.7 13.2 3.8 12 4.2 10.8Z" fill="url(#nav3d-stall-top)"/>
+                    <path d="M10.5 4.2L9.8 13M17.5 4.2L18.2 13" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
+                    <rect x="4.5" y="22.5" width="19" height="2" rx="1" fill="{{ $isTenant ? '#E8A674' : '#1E293B' }}"/>
+                </svg>
+            </span>
             <span>Tenant</span>
         </a>
-        <a href="{{ route('info.sewa') }}" class="bottom-nav-item {{ request()->routeIs('info.sewa') ? 'active' : '' }}">
-            <div class="nav-icon-wrap">
-                <i class="bi bi-geo-alt{{ request()->routeIs('info.sewa') ? '-fill' : '' }}"></i>
-            </div>
+
+        {{-- 3. INFO SEWA (3D Isometric Map Pin + Base) --}}
+        <a href="{{ route('info.sewa') }}" class="bottom-nav-item {{ $isSewa ? 'active' : '' }}">
+            <span class="nav-icon-3d">
+                <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="nav3d-pin-grad" x1="8" y1="3" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="{{ $isSewa ? '#6EE7B7' : '#2D8A6B' }}"/>
+                            <stop offset="100%" stop-color="{{ $isSewa ? '#10B981' : '#134E3C' }}"/>
+                        </linearGradient>
+                        <linearGradient id="nav3d-map-base" x1="4" y1="18" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="{{ $isSewa ? '#FFFDF9' : '#94A3B8' }}"/>
+                            <stop offset="100%" stop-color="{{ $isSewa ? '#D6CBB8' : '#475569' }}"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M4.5 21.2L14 17.5L23.5 21.2L14 25L4.5 21.2Z" fill="url(#nav3d-map-base)"/>
+                    <path d="M14 3.5C9.9 3.5 6.8 6.6 6.8 10.6C6.8 15.2 12.6 20.1 13.5 20.9C13.8 21.1 14.2 21.1 14.5 20.9C15.4 20.1 21.2 15.2 21.2 10.6C21.2 6.6 18.1 3.5 14 3.5Z" fill="url(#nav3d-pin-grad)"/>
+                    <circle cx="14" cy="10.4" r="3" fill="{{ $isSewa ? '#132A24' : '#FFFDF9' }}"/>
+                    <path d="M10.2 7.2C11 6.1 12.3 5.4 13.7 5.3" stroke="rgba(255,255,255,0.55)" stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
+            </span>
             <span>Info Sewa</span>
         </a>
-        <a href="{{ route('info.proposal') }}" class="bottom-nav-item {{ request()->routeIs('info.proposal') ? 'active' : '' }}">
-            <div class="nav-icon-wrap">
-                <i class="bi bi-file-earmark-text{{ request()->routeIs('info.proposal') ? '-fill' : '' }}"></i>
-            </div>
+
+        {{-- 4. PROPOSAL (3D Layered Document + Seal) --}}
+        <a href="{{ route('info.proposal') }}" class="bottom-nav-item {{ $isProposal ? 'active' : '' }}">
+            <span class="nav-icon-3d">
+                <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="nav3d-doc-front" x1="5" y1="4" x2="22" y2="24" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="{{ $isProposal ? '#FFFDF9' : '#64748B' }}"/>
+                            <stop offset="100%" stop-color="{{ $isProposal ? '#DDD3C2' : '#334155' }}"/>
+                        </linearGradient>
+                        <linearGradient id="nav3d-doc-seal" x1="15" y1="15" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#F5A36A"/>
+                            <stop offset="100%" stop-color="#C25E28"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="8" y="3.2" width="14.5" height="18.5" rx="3" fill="{{ $isProposal ? 'rgba(255,253,249,0.35)' : '#CBD5E1' }}"/>
+                    <rect x="5.5" y="5.5" width="14.5" height="19" rx="3" fill="url(#nav3d-doc-front)"/>
+                    <rect x="8.5" y="10" width="8.5" height="2" rx="1" fill="{{ $isProposal ? '#132A24' : '#E2E8F0' }}"/>
+                    <rect x="8.5" y="14" width="6.5" height="2" rx="1" fill="{{ $isProposal ? '#132A24' : '#E2E8F0' }}" opacity="0.75"/>
+                    <circle cx="19.5" cy="19.8" r="4.5" fill="url(#nav3d-doc-seal)"/>
+                    <path d="M17.8 19.8L19.1 21.1L21.5 18.6" stroke="#FFFDF9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
             <span>Proposal</span>
         </a>
-        <a href="{{ route('saran.index') }}" class="bottom-nav-item {{ request()->routeIs('saran.index') ? 'active' : '' }}">
-            <div class="nav-icon-wrap">
-                <i class="bi bi-chat-heart{{ request()->routeIs('saran.index') ? '-fill' : '' }}"></i>
-            </div>
+
+        {{-- 5. SARAN (3D Glossy Chat Bubble + Heart) --}}
+        <a href="{{ route('saran.index') }}" class="bottom-nav-item {{ $isSaran ? 'active' : '' }}">
+            <span class="nav-icon-3d">
+                <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="nav3d-chat-body" x1="4" y1="4" x2="24" y2="23" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="{{ $isSaran ? '#FFFDF9' : '#64748B' }}"/>
+                            <stop offset="100%" stop-color="{{ $isSaran ? '#DDD3C2' : '#334155' }}"/>
+                        </linearGradient>
+                        <linearGradient id="nav3d-heart" x1="10" y1="9" x2="18" y2="18" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#F59E6C"/>
+                            <stop offset="100%" stop-color="#C25E28"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M14 4.2C8.3 4.2 3.8 8.2 3.8 13.2C3.8 15.8 5 18.1 7 19.8L5.8 23.6C5.6 24.2 6.2 24.7 6.8 24.4L11.2 22.1C12.1 22.3 13 22.4 14 22.4C19.7 22.4 24.2 18.3 24.2 13.3C24.2 8.2 19.7 4.2 14 4.2Z" fill="url(#nav3d-chat-body)"/>
+                    <path d="M14 17.5C14 17.5 9.8 14.9 9.8 12.2C9.8 10.9 10.8 10 12 10C12.9 10 13.6 10.5 14 11.2C14.4 10.5 15.1 10 16 10C17.2 10 18.2 10.9 18.2 12.2C18.2 14.9 14 17.5 14 17.5Z" fill="url(#nav3d-heart)"/>
+                    <path d="M7.6 8.2C9.1 6.8 11.3 6 13.8 6" stroke="rgba(255,255,255,0.55)" stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
+            </span>
             <span>Saran</span>
         </a>
     </nav>

@@ -182,7 +182,7 @@
     }
     @media (max-width: 767px) {
         .pakubot-wrapper {
-            bottom: 78px; /* Di atas App Bottom Nav mobile */
+            bottom: calc(92px + env(safe-area-inset-bottom, 0px)); /* Di atas Floating 3D Bottom Dock mobile */
             right: 16px;
         }
     }

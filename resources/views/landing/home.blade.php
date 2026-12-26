@@ -980,12 +980,12 @@
             .fc-info-row { grid-template-columns: 1fr; gap: 2px; }
             .fc-wa-float {
                 right: 16px;
-                bottom: 146px;
+                bottom: calc(164px + env(safe-area-inset-bottom, 0px));
                 width: 44px;
                 height: 44px;
                 font-size: 1.2rem;
             }
-            .floating-meja-bar { bottom: 84px; }
+            .floating-meja-bar { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
         }
     </style>
 
