@@ -144,7 +144,7 @@
                     <div class="summary-metric-top">
                         <div class="d-flex align-items-center gap-2 min-w-0">
                             <span class="sewa-metric-icon-3d icon-on-dark">
-                                <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
                                     <defs>
                                         <linearGradient id="sewa3d-avail-roof" x1="4" y1="5" x2="28" y2="15" gradientUnits="userSpaceOnUse">
                                             <stop offset="0%" stop-color="#F5A36A"/>
@@ -161,7 +161,7 @@
                                     <path d="M12.2 5L11.4 14.5M19.8 5L20.6 14.5" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
                                 </svg>
                             </span>
-                            <span class="summary-metric-label">Total Kios Kosong</span>
+                            <span class="summary-metric-label mb-0">Total Kios Kosong</span>
                         </div>
                         <span class="summary-metric-badge badge-avail-soft">Siap Disewa</span>
                     </div>
@@ -182,70 +182,68 @@
                     @endphp
                     <button type="button" class="summary-metric-card" onclick="scrollToArea('area-{{ $stat['index'] }}')">
                         <div class="summary-metric-top">
-                            <div class="d-flex align-items-center gap-2 min-w-0">
-                                <span class="sewa-metric-icon-3d">
-                                    @if($svgVariant === 'kecil')
-                                        {{-- 3D Drink Cup (TK) --}}
-                                        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                                            <defs>
-                                                <linearGradient id="sewa3d-tk-cup-{{ $idx }}" x1="8" y1="10" x2="24" y2="27" gradientUnits="userSpaceOnUse">
-                                                    <stop offset="0%" stop-color="#F5A36A"/>
-                                                    <stop offset="100%" stop-color="#C25E28"/>
-                                                </linearGradient>
-                                                <linearGradient id="sewa3d-tk-lid-{{ $idx }}" x1="7" y1="8" x2="25" y2="13" gradientUnits="userSpaceOnUse">
-                                                    <stop offset="0%" stop-color="#FFFDF9"/>
-                                                    <stop offset="100%" stop-color="#DDD2BF"/>
-                                                </linearGradient>
-                                            </defs>
-                                            <path d="M18.5 4.8L16.8 10.5" stroke="#132A24" stroke-width="2.2" stroke-linecap="round"/>
-                                            <path d="M9.5 12H22.5L20.8 25.6C20.7 26.5 19.9 27.2 19 27.2H13C12.1 27.2 11.3 26.5 11.2 25.6L9.5 12Z" fill="url(#sewa3d-tk-cup-{{ $idx }})"/>
-                                            <rect x="8" y="9.2" width="16" height="3.6" rx="1.8" fill="url(#sewa3d-tk-lid-{{ $idx }})" stroke="#CBBFA8" stroke-width="0.8"/>
-                                            <rect x="11.2" y="16.5" width="9.6" height="4.2" rx="1.4" fill="rgba(255,253,249,0.82)"/>
-                                        </svg>
-                                    @elseif($svgVariant === 'besar')
-                                        {{-- 3D Island Pavilion (TB) --}}
-                                        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                                            <defs>
-                                                <linearGradient id="sewa3d-tb-top-{{ $idx }}" x1="4" y1="6" x2="28" y2="16" gradientUnits="userSpaceOnUse">
-                                                    <stop offset="0%" stop-color="#34D399"/>
-                                                    <stop offset="100%" stop-color="#059669"/>
-                                                </linearGradient>
-                                                <linearGradient id="sewa3d-tb-base-{{ $idx }}" x1="6" y1="14" x2="26" y2="27" gradientUnits="userSpaceOnUse">
-                                                    <stop offset="0%" stop-color="#214B40"/>
-                                                    <stop offset="100%" stop-color="#132A24"/>
-                                                </linearGradient>
-                                            </defs>
-                                            <rect x="5.5" y="14" width="21" height="12.5" rx="3" fill="url(#sewa3d-tb-base-{{ $idx }})"/>
-                                            <rect x="9" y="17.5" width="14" height="5.5" rx="1.6" fill="#F6F3EC"/>
-                                            <path d="M4 12.2L16 5.5L28 12.2C28.8 12.7 28.4 14 27.4 14H4.6C3.6 14 3.2 12.7 4 12.2Z" fill="url(#sewa3d-tb-top-{{ $idx }})"/>
-                                            <path d="M16 6.8L24.5 11.6" stroke="rgba(255,255,255,0.5)" stroke-width="1.2" stroke-linecap="round"/>
-                                        </svg>
-                                    @else
-                                        {{-- 3D Culinary Bowl / Cloche (TS) --}}
-                                        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                                            <defs>
-                                                <linearGradient id="sewa3d-ts-dome-{{ $idx }}" x1="6" y1="8" x2="26" y2="23" gradientUnits="userSpaceOnUse">
-                                                    <stop offset="0%" stop-color="#FCD34D"/>
-                                                    <stop offset="100%" stop-color="#D97706"/>
-                                                </linearGradient>
-                                                <linearGradient id="sewa3d-ts-tray-{{ $idx }}" x1="4" y1="21" x2="28" y2="27" gradientUnits="userSpaceOnUse">
-                                                    <stop offset="0%" stop-color="#214B40"/>
-                                                    <stop offset="100%" stop-color="#132A24"/>
-                                                </linearGradient>
-                                            </defs>
-                                            <circle cx="16" cy="8.5" r="2.2" fill="#C25E28"/>
-                                            <path d="M6.5 21.5C6.5 15.2 10.7 10.5 16 10.5C21.3 10.5 25.5 15.2 25.5 21.5H6.5Z" fill="url(#sewa3d-ts-dome-{{ $idx }})"/>
-                                            <path d="M10.2 15.6C11.5 13.7 13.6 12.6 16 12.5" stroke="rgba(255,255,255,0.6)" stroke-width="1.4" stroke-linecap="round"/>
-                                            <rect x="4.5" y="21.5" width="23" height="3.6" rx="1.8" fill="url(#sewa3d-ts-tray-{{ $idx }})"/>
-                                        </svg>
-                                    @endif
-                                </span>
-                                <span class="summary-metric-label text-truncate">{{ $stat['name'] }}</span>
-                            </div>
+                            <span class="sewa-metric-icon-3d">
+                                @if($svgVariant === 'kecil')
+                                    {{-- 3D Drink Cup (TK) --}}
+                                    <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                        <defs>
+                                            <linearGradient id="sewa3d-tk-cup-{{ $idx }}" x1="8" y1="10" x2="24" y2="27" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#F5A36A"/>
+                                                <stop offset="100%" stop-color="#C25E28"/>
+                                            </linearGradient>
+                                            <linearGradient id="sewa3d-tk-lid-{{ $idx }}" x1="7" y1="8" x2="25" y2="13" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#FFFDF9"/>
+                                                <stop offset="100%" stop-color="#DDD2BF"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <path d="M18.5 4.8L16.8 10.5" stroke="#132A24" stroke-width="2.2" stroke-linecap="round"/>
+                                        <path d="M9.5 12H22.5L20.8 25.6C20.7 26.5 19.9 27.2 19 27.2H13C12.1 27.2 11.3 26.5 11.2 25.6L9.5 12Z" fill="url(#sewa3d-tk-cup-{{ $idx }})"/>
+                                        <rect x="8" y="9.2" width="16" height="3.6" rx="1.8" fill="url(#sewa3d-tk-lid-{{ $idx }})" stroke="#CBBFA8" stroke-width="0.8"/>
+                                        <rect x="11.2" y="16.5" width="9.6" height="4.2" rx="1.4" fill="rgba(255,253,249,0.82)"/>
+                                    </svg>
+                                @elseif($svgVariant === 'besar')
+                                    {{-- 3D Island Pavilion (TB) --}}
+                                    <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                        <defs>
+                                            <linearGradient id="sewa3d-tb-top-{{ $idx }}" x1="4" y1="6" x2="28" y2="16" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#34D399"/>
+                                                <stop offset="100%" stop-color="#059669"/>
+                                            </linearGradient>
+                                            <linearGradient id="sewa3d-tb-base-{{ $idx }}" x1="6" y1="14" x2="26" y2="27" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#214B40"/>
+                                                <stop offset="100%" stop-color="#132A24"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <rect x="5.5" y="14" width="21" height="12.5" rx="3" fill="url(#sewa3d-tb-base-{{ $idx }})"/>
+                                        <rect x="9" y="17.5" width="14" height="5.5" rx="1.6" fill="#F6F3EC"/>
+                                        <path d="M4 12.2L16 5.5L28 12.2C28.8 12.7 28.4 14 27.4 14H4.6C3.6 14 3.2 12.7 4 12.2Z" fill="url(#sewa3d-tb-top-{{ $idx }})"/>
+                                        <path d="M16 6.8L24.5 11.6" stroke="rgba(255,255,255,0.5)" stroke-width="1.2" stroke-linecap="round"/>
+                                    </svg>
+                                @else
+                                    {{-- 3D Culinary Bowl / Cloche (TS) --}}
+                                    <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                        <defs>
+                                            <linearGradient id="sewa3d-ts-dome-{{ $idx }}" x1="6" y1="8" x2="26" y2="23" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#FCD34D"/>
+                                                <stop offset="100%" stop-color="#D97706"/>
+                                            </linearGradient>
+                                            <linearGradient id="sewa3d-ts-tray-{{ $idx }}" x1="4" y1="21" x2="28" y2="27" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#214B40"/>
+                                                <stop offset="100%" stop-color="#132A24"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <circle cx="16" cy="8.5" r="2.2" fill="#C25E28"/>
+                                        <path d="M6.5 21.5C6.5 15.2 10.7 10.5 16 10.5C21.3 10.5 25.5 15.2 25.5 21.5H6.5Z" fill="url(#sewa3d-ts-dome-{{ $idx }})"/>
+                                        <path d="M10.2 15.6C11.5 13.7 13.6 12.6 16 12.5" stroke="rgba(255,255,255,0.6)" stroke-width="1.4" stroke-linecap="round"/>
+                                        <rect x="4.5" y="21.5" width="23" height="3.6" rx="1.8" fill="url(#sewa3d-ts-tray-{{ $idx }})"/>
+                                    </svg>
+                                @endif
+                            </span>
                             <span class="summary-metric-badge {{ $stat['available'] > 0 ? 'badge-avail-soft' : 'badge-full-soft' }}">
                                 {{ $stat['available'] }} Kosong
                             </span>
                         </div>
+                        <div class="summary-metric-label">{{ $stat['name'] }}</div>
                         <div class="summary-metric-value">
                             @if($stat['harga'] >= 1000000)
                                 @php
@@ -550,7 +548,7 @@
                                 <button type="button" class="catalog-trigger-card-3d h-100 w-100" data-bs-toggle="modal" data-bs-target="#activeMenuModal">
                                     <div class="d-flex align-items-center justify-content-between mb-3">
                                         <span class="catalog-icon-3d">
-                                            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                                            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
                                                 <defs>
                                                     <linearGradient id="sewa3d-menu-doc" x1="5" y1="4" x2="23" y2="24" gradientUnits="userSpaceOnUse">
                                                         <stop offset="0%" stop-color="#214B40"/>
@@ -575,7 +573,7 @@
                                 <button type="button" class="catalog-trigger-card-3d h-100 w-100" data-bs-toggle="modal" data-bs-target="#recommendedMenuModal">
                                     <div class="d-flex align-items-center justify-content-between mb-3">
                                         <span class="catalog-icon-3d">
-                                            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                                            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
                                                 <defs>
                                                     <linearGradient id="sewa3d-idea-bulb" x1="7" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
                                                         <stop offset="0%" stop-color="#FCD34D"/>
@@ -729,6 +727,7 @@
         </div>
     </div>
 
+    @push('styles')
     <style>
         .sewa-page-wrapper {
             background: #F6F3EC;
@@ -873,17 +872,21 @@
 
         .sewa-summary-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
             gap: 14px;
+            width: 100%;
         }
 
         .summary-metric-card {
+            min-width: 0;
+            width: 100%;
             background: linear-gradient(180deg, #FFFDF9 0%, #F4EFE5 100%);
             border: 1px solid #E5DDD0;
             border-radius: 20px;
             padding: 18px 19px;
             display: flex;
             flex-direction: column;
+            align-items: stretch;
             justify-content: space-between;
             cursor: pointer;
             text-align: left;
@@ -923,11 +926,12 @@
         }
 
         .summary-metric-top {
+            width: 100%;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 11px;
         }
 
         .sewa-metric-icon-3d {
@@ -958,19 +962,24 @@
         }
 
         .summary-metric-label {
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: #44403C;
+            font-size: 0.79rem;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            color: #57534E;
+            margin-bottom: 4px;
+            line-height: 1.25;
         }
         .summary-metric-card.primary-metric .summary-metric-label {
             color: #F4EFE6;
+            font-size: 0.84rem;
         }
 
         .summary-metric-value {
+            width: 100%;
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 1.75rem;
+            font-size: 1.68rem;
             font-weight: 800;
-            line-height: 1.1;
+            line-height: 1.12;
             color: #132A24;
         }
         .metric-value-unit {
@@ -983,11 +992,12 @@
         }
 
         .summary-metric-badge {
-            font-size: 0.7rem;
+            font-size: 0.69rem;
             font-weight: 800;
-            padding: 4px 10px;
+            padding: 4px 9px;
             border-radius: 999px;
             white-space: nowrap;
+            flex-shrink: 0;
         }
         .badge-avail-soft {
             background: #DCFCE7;
@@ -1006,7 +1016,8 @@
         }
 
         .summary-metric-sub {
-            font-size: 0.77rem;
+            width: 100%;
+            font-size: 0.76rem;
             font-weight: 600;
             color: #6B655D;
             margin-top: 10px;
@@ -1743,27 +1754,42 @@
                 padding: 2.3rem 0 4.3rem;
             }
             .sewa-summary-grid {
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 10px;
             }
             .summary-metric-card.primary-metric {
                 grid-column: span 2;
             }
             .summary-metric-card {
-                padding: 14px;
+                padding: 13px 12px;
                 border-radius: 17px;
             }
+            .summary-metric-top {
+                margin-bottom: 9px;
+            }
+            .summary-metric-label {
+                font-size: 0.74rem;
+            }
             .summary-metric-value {
-                font-size: 1.4rem;
+                font-size: 1.3rem;
+            }
+            .summary-metric-badge {
+                font-size: 0.65rem;
+                padding: 3px 8px;
+            }
+            .summary-metric-sub {
+                font-size: 0.7rem;
+                margin-top: 8px;
+                padding-top: 7px;
             }
             .sewa-metric-icon-3d {
-                width: 36px;
-                height: 36px;
-                border-radius: 11px;
+                width: 34px;
+                height: 34px;
+                border-radius: 10px;
             }
             .sewa-metric-icon-3d svg {
-                width: 22px;
-                height: 22px;
+                width: 21px;
+                height: 21px;
             }
             .area-group-block {
                 padding: 16px;
@@ -1779,6 +1805,7 @@
             }
         }
     </style>
+    @endpush
 
     <script>
         function filterMenus(inputEl, listId) {

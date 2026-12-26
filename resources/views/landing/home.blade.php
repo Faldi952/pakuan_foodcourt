@@ -477,6 +477,7 @@
         </script>
     @endif
 
+    @push('styles')
     <style>
         :root {
             --fc-ground: #F6F3EC;
@@ -988,6 +989,7 @@
             .floating-meja-bar { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
         }
     </style>
+    @endpush
 
     <script>
         function toggleSound() {

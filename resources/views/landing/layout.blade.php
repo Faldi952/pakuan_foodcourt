@@ -1040,6 +1040,7 @@
             }
         }
     </style>
+    @stack('styles')
 </head>
 
 <body>
@@ -1123,7 +1124,7 @@
         {{-- 1. HOME (3D Miniature House) --}}
         <a href="{{ route('home') }}" class="bottom-nav-item {{ $isHome ? 'active' : '' }}">
             <span class="nav-icon-3d">
-                <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
                     <defs>
                         <linearGradient id="nav3d-home-roof" x1="4" y1="3" x2="24" y2="15" gradientUnits="userSpaceOnUse">
                             <stop offset="0%" stop-color="{{ $isHome ? '#F5A36A' : '#E0824B' }}"/>
@@ -1146,7 +1147,7 @@
         {{-- 2. TENANT (3D Food Stall Awning) --}}
         <a href="{{ route('daftar.tenant') }}" class="bottom-nav-item {{ $isTenant ? 'active' : '' }}">
             <span class="nav-icon-3d">
-                <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
                     <defs>
                         <linearGradient id="nav3d-stall-top" x1="3" y1="4" x2="25" y2="13" gradientUnits="userSpaceOnUse">
                             <stop offset="0%" stop-color="{{ $isTenant ? '#F5A36A' : '#E0824B' }}"/>
@@ -1170,7 +1171,7 @@
         {{-- 3. INFO SEWA (3D Isometric Map Pin + Base) --}}
         <a href="{{ route('info.sewa') }}" class="bottom-nav-item {{ $isSewa ? 'active' : '' }}">
             <span class="nav-icon-3d">
-                <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
                     <defs>
                         <linearGradient id="nav3d-pin-grad" x1="8" y1="3" x2="20" y2="20" gradientUnits="userSpaceOnUse">
                             <stop offset="0%" stop-color="{{ $isSewa ? '#6EE7B7' : '#2D8A6B' }}"/>
@@ -1193,7 +1194,7 @@
         {{-- 4. PROPOSAL (3D Layered Document + Seal) --}}
         <a href="{{ route('info.proposal') }}" class="bottom-nav-item {{ $isProposal ? 'active' : '' }}">
             <span class="nav-icon-3d">
-                <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
                     <defs>
                         <linearGradient id="nav3d-doc-front" x1="5" y1="4" x2="22" y2="24" gradientUnits="userSpaceOnUse">
                             <stop offset="0%" stop-color="{{ $isProposal ? '#FFFDF9' : '#64748B' }}"/>
@@ -1218,7 +1219,7 @@
         {{-- 5. SARAN (3D Glossy Chat Bubble + Heart) --}}
         <a href="{{ route('saran.index') }}" class="bottom-nav-item {{ $isSaran ? 'active' : '' }}">
             <span class="nav-icon-3d">
-                <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
                     <defs>
                         <linearGradient id="nav3d-chat-body" x1="4" y1="4" x2="24" y2="23" gradientUnits="userSpaceOnUse">
                             <stop offset="0%" stop-color="{{ $isSaran ? '#FFFDF9' : '#64748B' }}"/>

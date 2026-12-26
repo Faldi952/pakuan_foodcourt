@@ -332,6 +332,7 @@
         </div>
     </div>
 
+    @push('styles')
     <style>
         .saran-showcase-page {
             background: #f8f7fc;
@@ -664,6 +665,7 @@
             flex-shrink: 0;
         }
     </style>
+    @endpush
 
     <script>
         let selectedTopic = '';

@@ -174,6 +174,7 @@
         });
     </script>
 
+    @push('styles')
     <style>
         /* ========== SEWA HEADER 3D (Reused for consistent styling) ========== */
         .sewa-header-3d {
@@ -376,5 +377,6 @@
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
         }
     </style>
+    @endpush
 
 @endsection

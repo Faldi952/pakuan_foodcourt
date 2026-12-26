@@ -93,7 +93,7 @@
                 {{-- 1. TOTAL --}}
                 <button type="button" class="dock-stat-item dock-stat-total active" data-tab="all" aria-pressed="true" onclick="switchStatusTab('all', this)">
                     <span class="dock-icon-3d">
-                        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
                             <defs>
                                 <linearGradient id="prop3d-all-back" x1="7" y1="4" x2="25" y2="24" gradientUnits="userSpaceOnUse">
                                     <stop offset="0%" stop-color="#F5A36A"/>
@@ -120,7 +120,7 @@
                 {{-- 2. BELUM DIPROSES --}}
                 <button type="button" class="dock-stat-item" data-tab="belum" aria-pressed="false" onclick="switchStatusTab('belum', this)">
                     <span class="dock-icon-3d">
-                        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
                             <defs>
                                 <linearGradient id="prop3d-wait-ring" x1="5" y1="4" x2="27" y2="28" gradientUnits="userSpaceOnUse">
                                     <stop offset="0%" stop-color="#60A5FA"/>
@@ -147,7 +147,7 @@
                 {{-- 3. DALAM SELEKSI --}}
                 <button type="button" class="dock-stat-item" data-tab="seleksi" aria-pressed="false" onclick="switchStatusTab('seleksi', this)">
                     <span class="dock-icon-3d">
-                        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
                             <defs>
                                 <linearGradient id="prop3d-sel-body" x1="5" y1="4" x2="26" y2="27" gradientUnits="userSpaceOnUse">
                                     <stop offset="0%" stop-color="#FCD34D"/>
@@ -173,7 +173,7 @@
                 {{-- 4. DISETUJUI --}}
                 <button type="button" class="dock-stat-item" data-tab="disetujui" aria-pressed="false" onclick="switchStatusTab('disetujui', this)">
                     <span class="dock-icon-3d">
-                        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
                             <defs>
                                 <linearGradient id="prop3d-acc-shield" x1="6" y1="4" x2="26" y2="28" gradientUnits="userSpaceOnUse">
                                     <stop offset="0%" stop-color="#34D399"/>
@@ -194,7 +194,7 @@
                 {{-- 5. DITOLAK --}}
                 <button type="button" class="dock-stat-item" data-tab="ditolak" aria-pressed="false" onclick="switchStatusTab('ditolak', this)">
                     <span class="dock-icon-3d">
-                        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
                             <defs>
                                 <linearGradient id="prop3d-rej-badge" x1="5" y1="5" x2="27" y2="27" gradientUnits="userSpaceOnUse">
                                     <stop offset="0%" stop-color="#F87171"/>
@@ -416,6 +416,7 @@
         </div>
     </div>
 
+    @push('styles')
     <style>
         .proposal-showcase-page {
             background: #F6F3EC;
@@ -1349,7 +1350,7 @@
         /* ══════════════ RESPONSIVE TUNING ══════════════ */
         @media (max-width: 1199.98px) {
             .proposal-summary-dock {
-                grid-template-columns: repeat(3, 1fr);
+                grid-template-columns: repeat(3, minmax(0, 1fr));
             }
         }
 
@@ -1358,10 +1359,14 @@
                 transform: none;
             }
             .proposal-summary-dock {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
             .dock-stat-total {
                 grid-column: span 2;
+            }
+            .dock-stat-item {
+                min-width: 0;
+                width: 100%;
             }
         }
 
@@ -1423,6 +1428,7 @@
             }
         }
     </style>
+    @endpush
 
     <script>
         let currentStatusTab = 'all';

@@ -234,6 +234,7 @@
     </div>
 </div>
 
+@push('styles')
 <style>
     .home-denah-section {
         padding: 28px 0 40px;
@@ -755,6 +756,7 @@
         }
     }
 </style>
+@endpush
 
 {{-- THREE.JS & CONTROLS BUNDLE --}}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
