@@ -695,6 +695,146 @@
         </div>
     </div>
 
+    {{-- =====================================================================
+         OPSI B: MODAL SAMBUTAN PILIHAN TUJUAN (1X PER SESI KUNJUNGAN)
+         ===================================================================== --}}
+    <div class="modal fade" id="welcomeIntentModal" tabindex="-1" aria-labelledby="welcomeIntentModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered fc-welcome-dialog">
+            <div class="modal-content fc-modal-content fc-welcome-modal overflow-hidden">
+                <div class="fc-welcome-header">
+                    <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                        <span class="fc-welcome-brand-chip">
+                            <img src="{{ asset('images/Logo FC.png') }}" alt="Pakuan Food Court">
+                        </span>
+                        <button type="button" class="fc-modal-close-3d" data-bs-dismiss="modal" aria-label="Tutup sambutan" onclick="markWelcomeIntentSeen()">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+                    <span class="fc-modal-eyebrow">SELAMAT DATANG DI PAKUAN FOOD COURT</span>
+                    <h4 class="fc-welcome-title mb-1" id="welcomeIntentModalLabel">
+                        Mau ke mana <span class="fc-dark-accent">hari ini?</span>
+                    </h4>
+                    <p class="fc-welcome-sub mb-0">
+                        Pilih tujuan Anda agar kami langsung mengarahkan ke halaman yang tepat.
+                    </p>
+                </div>
+
+                <div class="fc-welcome-body">
+                    <div class="fc-welcome-grid">
+                        {{-- 1. Tenant & Menu --}}
+                        <a href="{{ route('daftar.tenant') }}" class="fc-wel-tile" onclick="markWelcomeIntentSeen()">
+                            <div class="fc-wel-top">
+                                <span class="fc-wel-icon">
+                                    <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                        <defs>
+                                            <linearGradient id="wel3d-stall-top" x1="4" y1="5" x2="28" y2="15" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#F5A36A"/>
+                                                <stop offset="100%" stop-color="#C25E28"/>
+                                            </linearGradient>
+                                            <linearGradient id="wel3d-stall-body" x1="6" y1="13" x2="26" y2="27" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#214B40"/>
+                                                <stop offset="100%" stop-color="#132A24"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <rect x="6.5" y="13.5" width="19" height="13.5" rx="3" fill="url(#wel3d-stall-body)"/>
+                                        <rect x="10" y="17.5" width="12" height="5.5" rx="1.6" fill="#F6F3EC"/>
+                                        <path d="M5 12L7.3 6.2C7.6 5.4 8.4 4.8 9.3 4.8H22.7C23.6 4.8 24.4 5.4 24.7 6.2L27 12C27.5 13.3 26.5 14.8 25 14.8H7C5.5 14.8 4.5 13.3 5 12Z" fill="url(#wel3d-stall-top)"/>
+                                    </svg>
+                                </span>
+                                <i class="bi bi-arrow-right fc-wel-arrow"></i>
+                            </div>
+                            <span class="fc-wel-title">Tenant &amp; Menu</span>
+                            <span class="fc-wel-desc">Cari makanan &amp; minuman</span>
+                        </a>
+
+                        {{-- 2. Info Sewa & Kios --}}
+                        <a href="{{ route('info.sewa') }}" class="fc-wel-tile" onclick="markWelcomeIntentSeen()">
+                            <div class="fc-wel-top">
+                                <span class="fc-wel-icon">
+                                    <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                        <defs>
+                                            <linearGradient id="wel3d-pin-grad" x1="8" y1="3" x2="24" y2="23" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#34D399"/>
+                                                <stop offset="100%" stop-color="#059669"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <path d="M5 24.2L16 19.8L27 24.2L16 28.5L5 24.2Z" fill="#132A24"/>
+                                        <path d="M16 4C11.3 4 7.8 7.5 7.8 12.1C7.8 17.4 14.4 23 15.4 23.9C15.8 24.2 16.2 24.2 16.6 23.9C17.6 23 24.2 17.4 24.2 12.1C24.2 7.5 20.7 4 16 4Z" fill="url(#wel3d-pin-grad)"/>
+                                        <circle cx="16" cy="11.9" r="3.4" fill="#FFFDF9"/>
+                                    </svg>
+                                </span>
+                                <span class="fc-way-badge {{ ($totalAvailable ?? 0) > 0 ? 'badge-emerald' : 'badge-sand' }}">{{ $totalAvailable ?? 0 }} Kosong</span>
+                            </div>
+                            <span class="fc-wel-title">Info Sewa</span>
+                            <span class="fc-wel-desc">Tarif &amp; slot kios</span>
+                        </a>
+
+                        {{-- 3. Ajukan Proposal Stan --}}
+                        <button type="button" class="fc-wel-tile fc-wel-featured" onclick="openProposalFromWelcome()">
+                            <div class="fc-wel-top">
+                                <span class="fc-wel-icon icon-featured">
+                                    <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                        <defs>
+                                            <linearGradient id="wel3d-doc-front" x1="6" y1="5" x2="24" y2="27" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#FFFDF9"/>
+                                                <stop offset="100%" stop-color="#F6D7C0"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <rect x="6.5" y="5.5" width="16.5" height="21.5" rx="3.5" fill="url(#wel3d-doc-front)"/>
+                                        <rect x="10" y="10.8" width="9.5" height="2.2" rx="1.1" fill="#C25E28"/>
+                                        <rect x="10" y="15.2" width="7" height="2.2" rx="1.1" fill="#C25E28" opacity="0.7"/>
+                                        <circle cx="22" cy="22" r="5" fill="#132A24"/>
+                                        <path d="M20 22L21.4 23.4L24.2 20.5" stroke="#FFFDF9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <i class="bi bi-arrow-up-right fc-wel-arrow"></i>
+                            </div>
+                            <span class="fc-wel-title">Ajukan Proposal</span>
+                            <span class="fc-wel-desc">Buka stan kuliner baru</span>
+                        </button>
+
+                        {{-- 4. Lacak Proposal --}}
+                        <a href="{{ route('info.proposal') }}" class="fc-wel-tile" onclick="markWelcomeIntentSeen()">
+                            <div class="fc-wel-top">
+                                <span class="fc-wel-icon">
+                                    <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                        <defs>
+                                            <linearGradient id="wel3d-track-ring" x1="5" y1="5" x2="27" y2="27" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#60A5FA"/>
+                                                <stop offset="100%" stop-color="#0284C7"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <circle cx="16" cy="16" r="11" fill="url(#wel3d-track-ring)"/>
+                                        <circle cx="16" cy="16" r="7.8" fill="#FFFDF9"/>
+                                        <path d="M16 11.4V16.4L19.5 18.4" stroke="#0369A1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <circle cx="16" cy="16" r="1.4" fill="#132A24"/>
+                                    </svg>
+                                </span>
+                                <i class="bi bi-arrow-right fc-wel-arrow"></i>
+                            </div>
+                            <span class="fc-wel-title">Lacak Proposal</span>
+                            <span class="fc-wel-desc">Cek status &amp; antrean</span>
+                        </a>
+                    </div>
+
+                    {{-- 5. Kirim Saran & Masukan --}}
+                    <a href="{{ route('saran.index') }}" class="fc-wel-saran-row" onclick="markWelcomeIntentSeen()">
+                        <span class="d-flex align-items-center gap-2 min-w-0">
+                            <i class="bi bi-chat-heart-fill" style="color: #C25E28; font-size: 1rem;"></i>
+                            <span>Kirim Saran, Kritik, atau Masukan</span>
+                        </span>
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                    <button type="button" class="fc-wel-skip-btn" data-bs-dismiss="modal" onclick="markWelcomeIntentSeen()">
+                        <i class="bi bi-box-seam-fill"></i>
+                        <span>Jelajahi Beranda &amp; Denah 3D</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     {{-- SINGLE CLEAN FLOATING WHATSAPP BUTTON --}}
     <a href="https://wa.me/6281398082771?text=Halo%20Admin%20Pakuan%20Food%20Court" target="_blank"
         rel="noopener noreferrer" class="fc-wa-float" title="Hubungi Admin via WhatsApp" aria-label="Hubungi WhatsApp">
@@ -1885,6 +2025,276 @@
 
         .meja-active-dot { width: 9px; height: 9px; background: #10B981; border-radius: 50%; }
 
+        /* =====================================================================
+           OPSI B: MODAL SAMBUTAN PILIHAN TUJUAN (TACTILE SOFT-3D)
+           ===================================================================== */
+        .fc-welcome-dialog {
+            max-width: 500px;
+        }
+
+        .fc-welcome-modal {
+            border-radius: 26px !important;
+            border: 1px solid rgba(19, 42, 36, 0.14) !important;
+            box-shadow: 0 28px 60px -16px rgba(10, 24, 20, 0.45), 0 5px 0 #CFC4B0 !important;
+        }
+
+        .fc-welcome-header {
+            position: relative;
+            padding: 20px 22px 18px;
+            background:
+                radial-gradient(circle at 88% 12%, rgba(244, 162, 107, 0.24) 0%, transparent 48%),
+                linear-gradient(148deg, #132A24 0%, #1C3E35 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .fc-welcome-brand-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #FFFDF9 0%, #F3EDE0 100%);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 3px 0 rgba(9, 24, 20, 0.45), inset 0 1px 0 #FFFFFF;
+        }
+
+        .fc-welcome-brand-chip img {
+            height: 25px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .fc-welcome-title {
+            font-family: var(--fc-sans);
+            font-size: clamp(1.26rem, 3vw, 1.5rem);
+            font-weight: 800;
+            color: #FFFDF9;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+        }
+
+        .fc-welcome-sub {
+            font-size: 0.83rem;
+            color: rgba(246, 243, 236, 0.82);
+            line-height: 1.45;
+        }
+
+        .fc-welcome-body {
+            background: #F6F3EC;
+            padding: 18px 20px 20px;
+        }
+
+        .fc-welcome-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            width: 100%;
+        }
+
+        .fc-wel-tile {
+            min-width: 0;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            text-align: left;
+            padding: 13px 14px;
+            border-radius: 17px;
+            background: linear-gradient(180deg, #FFFDF9 0%, #F4EFE5 100%);
+            border: 1px solid #E2D9C8;
+            box-shadow:
+                0 3.5px 0 #DDD4C3,
+                0 10px 18px -12px rgba(19, 42, 36, 0.16),
+                inset 0 1.5px 0 #FFFFFF;
+            text-decoration: none !important;
+            color: #132A24;
+            cursor: pointer;
+            transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+        }
+
+        .fc-wel-tile:hover {
+            transform: translateY(-2px);
+            border-color: #C9BDAA;
+            color: #132A24;
+            box-shadow:
+                0 5.5px 0 #D5CBB7,
+                0 14px 22px -12px rgba(19, 42, 36, 0.22),
+                inset 0 1.5px 0 #FFFFFF;
+        }
+
+        .fc-wel-tile:active {
+            transform: translateY(1.5px);
+            box-shadow: 0 1.5px 0 #DDD4C3, inset 0 1px 0 #FFFFFF;
+        }
+
+        .fc-wel-tile.fc-wel-featured {
+            background: linear-gradient(155deg, #DF763D 0%, #C25E28 100%);
+            border-color: rgba(255, 255, 255, 0.24);
+            color: #FFFDF9;
+            box-shadow:
+                0 3.5px 0 #8E3F16,
+                0 12px 22px -10px rgba(194, 94, 40, 0.42),
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.28);
+        }
+
+        .fc-wel-tile.fc-wel-featured:hover {
+            color: #FFFDF9;
+            border-color: rgba(255, 255, 255, 0.36);
+            box-shadow:
+                0 5.5px 0 #8E3F16,
+                0 16px 26px -10px rgba(194, 94, 40, 0.5),
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.32);
+        }
+
+        .fc-wel-tile.fc-wel-featured:active {
+            transform: translateY(1.5px);
+            box-shadow: 0 1.5px 0 #8E3F16, inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+
+        .fc-wel-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 10px;
+            min-width: 0;
+        }
+
+        .fc-wel-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: linear-gradient(180deg, #FFFFFF 0%, #EFE8DB 100%);
+            border: 1px solid #E3DAC9;
+            box-shadow: 0 2.5px 0 #D9CEBA, inset 0 1px 0 #FFFFFF;
+        }
+
+        .fc-wel-icon.icon-featured {
+            background: rgba(255, 253, 249, 0.18);
+            border-color: rgba(255, 255, 255, 0.28);
+            box-shadow: 0 2.5px 0 rgba(122, 50, 14, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .fc-wel-arrow {
+            color: #9A8F7E;
+            font-size: 0.92rem;
+            flex-shrink: 0;
+            transition: transform 0.16s ease, color 0.16s ease;
+        }
+
+        .fc-wel-tile:hover .fc-wel-arrow {
+            transform: translateX(2px);
+            color: #132A24;
+        }
+
+        .fc-wel-featured .fc-wel-arrow {
+            color: rgba(255, 253, 249, 0.86);
+        }
+
+        .fc-wel-featured:hover .fc-wel-arrow {
+            color: #FFFDF9;
+            transform: translate(2px, -2px);
+        }
+
+        .fc-wel-title {
+            display: block;
+            font-family: var(--fc-sans);
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #132A24;
+            line-height: 1.25;
+            margin-bottom: 2px;
+            overflow-wrap: anywhere;
+        }
+
+        .fc-wel-featured .fc-wel-title {
+            color: #FFFDF9;
+        }
+
+        .fc-wel-desc {
+            display: block;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: #6B655D;
+            line-height: 1.3;
+        }
+
+        .fc-wel-featured .fc-wel-desc {
+            color: rgba(255, 247, 239, 0.88);
+        }
+
+        .fc-wel-saran-row {
+            margin-top: 10px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 11px 14px;
+            border-radius: 14px;
+            background: linear-gradient(180deg, #FFFDF9 0%, #F4EFE5 100%);
+            border: 1px solid #E2D9C8;
+            box-shadow: 0 2.5px 0 #DDD4C3, inset 0 1px 0 #FFFFFF;
+            color: #132A24;
+            font-family: var(--fc-sans);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none !important;
+            transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .fc-wel-saran-row:hover {
+            transform: translateY(-1.5px);
+            border-color: #C9BDAA;
+            color: #132A24;
+            box-shadow: 0 4px 0 #D5CBB7, inset 0 1px 0 #FFFFFF;
+        }
+
+        .fc-wel-saran-row:active {
+            transform: translateY(1px);
+            box-shadow: 0 1px 0 #DDD4C3;
+        }
+
+        .fc-wel-skip-btn {
+            margin-top: 10px;
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 16px;
+            border-radius: 14px;
+            background: linear-gradient(155deg, #1E443A 0%, #132A24 100%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow:
+                0 3px 0 #091814,
+                0 10px 18px -10px rgba(19, 42, 36, 0.42),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            color: #FFFDF9;
+            font-family: var(--fc-sans);
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .fc-wel-skip-btn:hover {
+            transform: translateY(-1.5px);
+            box-shadow:
+                0 4.5px 0 #091814,
+                0 14px 22px -10px rgba(19, 42, 36, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+
+        .fc-wel-skip-btn:active {
+            transform: translateY(1.5px);
+            box-shadow: 0 1.5px 0 #091814;
+        }
+
         @media (max-width: 991.98px) {
             .fc-dark-band { padding: 28px 24px; }
         }
@@ -1908,10 +2318,68 @@
             }
             .floating-meja-bar { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
         }
+
+        @media (max-width: 575.98px) {
+            .fc-welcome-dialog { margin: 0.75rem auto; max-width: calc(100% - 1.5rem); }
+            .fc-welcome-header { padding: 16px 16px 14px; }
+            .fc-welcome-body { padding: 14px 14px 16px; }
+            .fc-welcome-grid { gap: 8px; }
+            .fc-wel-tile { padding: 11px 11px; border-radius: 15px; }
+            .fc-wel-icon { width: 35px; height: 35px; border-radius: 10px; }
+            .fc-wel-icon svg { width: 20px; height: 20px; }
+            .fc-wel-top { margin-bottom: 8px; }
+            .fc-wel-title { font-size: 0.84rem; }
+            .fc-wel-desc { font-size: 0.71rem; }
+            .fc-wel-saran-row { padding: 10px 12px; font-size: 0.78rem; }
+            .fc-wel-skip-btn { padding: 10px 14px; font-size: 0.8rem; }
+        }
     </style>
     @endpush
 
     <script>
+        const WELCOME_INTENT_KEY = 'pfc_welcome_intent_seen';
+
+        function markWelcomeIntentSeen() {
+            try {
+                sessionStorage.setItem(WELCOME_INTENT_KEY, '1');
+            } catch (e) {}
+        }
+
+        function openProposalFromWelcome() {
+            markWelcomeIntentSeen();
+            const welcomeEl = document.getElementById('welcomeIntentModal');
+            const proposalEl = document.getElementById('modalFormulirProposal');
+            if (welcomeEl && typeof bootstrap !== 'undefined') {
+                bootstrap.Modal.getOrCreateInstance(welcomeEl).hide();
+            }
+            if (proposalEl && typeof bootstrap !== 'undefined') {
+                setTimeout(function() {
+                    bootstrap.Modal.getOrCreateInstance(proposalEl).show();
+                }, 240);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const welcomeEl = document.getElementById('welcomeIntentModal');
+            if (welcomeEl) {
+                welcomeEl.addEventListener('hidden.bs.modal', markWelcomeIntentSeen);
+            }
+
+            @if (!session('success') && !$errors->any())
+                let hasSeenWelcome = false;
+                try {
+                    hasSeenWelcome = sessionStorage.getItem(WELCOME_INTENT_KEY) === '1';
+                } catch (e) {}
+
+                const skipWelcomeHashes = ['#form-proposal', '#denah-3d-section', '#advertising'];
+                if (welcomeEl && !hasSeenWelcome && !skipWelcomeHashes.includes(window.location.hash) && typeof bootstrap !== 'undefined') {
+                    setTimeout(function() {
+                        bootstrap.Modal.getOrCreateInstance(welcomeEl).show();
+                    }, 350);
+                }
+            @endif
+        });
+
         function toggleSound() {
             const video = document.getElementById('promoVideo');
             const icon = document.getElementById('soundIcon');
