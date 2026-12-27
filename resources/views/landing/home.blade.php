@@ -7,6 +7,160 @@
 @endphp
 
     {{-- =====================================================================
+         0. PAPAN DIREKTORI TUJUAN 3D ("MAU KE MANA HARI INI?")
+         ===================================================================== --}}
+    <section id="wayfinding-home" class="fc-wayfinding-section">
+        <div class="fc-way-hero">
+            <div class="fc-way-grid-bg" aria-hidden="true"></div>
+            <div class="container position-relative" style="z-index: 2;">
+                <div class="fc-way-hero-inner">
+                    <div>
+                        <div class="fc-way-eyebrow">
+                            <span class="fc-way-dot"></span>
+                            <span>PAKUAN FOOD COURT · UNIVERSITAS PAKUAN</span>
+                        </div>
+                        <h1 class="fc-way-title">
+                            Mau ke mana <span class="fc-way-accent">hari ini?</span>
+                        </h1>
+                        <p class="fc-way-sub">
+                            Pilih tujuan Anda di bawah untuk langsung menuju layanan, atau gulir ke Denah 3D interaktif.
+                        </p>
+                    </div>
+                    <a href="#denah-3d-section" class="fc-way-jump-btn">
+                        <i class="bi bi-box-seam-fill"></i>
+                        <span>Langsung ke Denah 3D</span>
+                        <i class="bi bi-arrow-down-short fs-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="container fc-way-dock-wrap">
+            <div class="fc-way-grid">
+                {{-- 1. Tenant & Menu --}}
+                <a href="{{ route('daftar.tenant') }}" class="fc-way-card">
+                    <div class="fc-way-card-top">
+                        <span class="fc-way-icon-3d">
+                            <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="way3d-stall-top" x1="4" y1="5" x2="28" y2="15" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#F5A36A"/>
+                                        <stop offset="100%" stop-color="#C25E28"/>
+                                    </linearGradient>
+                                    <linearGradient id="way3d-stall-body" x1="6" y1="13" x2="26" y2="27" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#214B40"/>
+                                        <stop offset="100%" stop-color="#132A24"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="6.5" y="13.5" width="19" height="13.5" rx="3" fill="url(#way3d-stall-body)"/>
+                                <rect x="10" y="17.5" width="12" height="5.5" rx="1.6" fill="#F6F3EC"/>
+                                <path d="M5 12L7.3 6.2C7.6 5.4 8.4 4.8 9.3 4.8H22.7C23.6 4.8 24.4 5.4 24.7 6.2L27 12C27.5 13.3 26.5 14.8 25 14.8H7C5.5 14.8 4.5 13.3 5 12Z" fill="url(#way3d-stall-top)"/>
+                                <path d="M12.2 5L11.4 14.5M19.8 5L20.6 14.5" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
+                            </svg>
+                        </span>
+                        <span class="fc-way-badge badge-emerald">Kuliner</span>
+                    </div>
+                    <h2 class="fc-way-card-title">Tenant &amp; Menu</h2>
+                    <p class="fc-way-card-desc">Cari makanan, minuman, &amp; pesan via WA.</p>
+                    <span class="fc-way-card-cta">Lihat daftar menu <i class="bi bi-arrow-right"></i></span>
+                </a>
+
+                {{-- 2. Info Sewa & Kios --}}
+                <a href="{{ route('info.sewa') }}" class="fc-way-card">
+                    <div class="fc-way-card-top">
+                        <span class="fc-way-icon-3d">
+                            <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="way3d-pin-grad" x1="8" y1="3" x2="24" y2="23" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#34D399"/>
+                                        <stop offset="100%" stop-color="#059669"/>
+                                    </linearGradient>
+                                    <linearGradient id="way3d-map-base" x1="4" y1="20" x2="28" y2="29" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#214B40"/>
+                                        <stop offset="100%" stop-color="#132A24"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M5 24.2L16 19.8L27 24.2L16 28.5L5 24.2Z" fill="url(#way3d-map-base)"/>
+                                <path d="M16 4C11.3 4 7.8 7.5 7.8 12.1C7.8 17.4 14.4 23 15.4 23.9C15.8 24.2 16.2 24.2 16.6 23.9C17.6 23 24.2 17.4 24.2 12.1C24.2 7.5 20.7 4 16 4Z" fill="url(#way3d-pin-grad)"/>
+                                <circle cx="16" cy="11.9" r="3.4" fill="#FFFDF9"/>
+                            </svg>
+                        </span>
+                        <span class="fc-way-badge {{ ($totalAvailable ?? 0) > 0 ? 'badge-emerald' : 'badge-sand' }}">
+                            {{ $totalAvailable ?? 0 }} Kosong
+                        </span>
+                    </div>
+                    <h2 class="fc-way-card-title">Info Sewa &amp; Kios</h2>
+                    <p class="fc-way-card-desc">Cek ukuran stan, tarif bulanan, &amp; syarat.</p>
+                    <span class="fc-way-card-cta">Cek harga sewa <i class="bi bi-arrow-right"></i></span>
+                </a>
+
+                {{-- 3. Ajukan Proposal (Langsung Buka Formulir!) --}}
+                <button type="button" class="fc-way-card fc-way-card-featured" data-bs-toggle="modal" data-bs-target="#modalFormulirProposal">
+                    <div class="fc-way-card-top">
+                        <span class="fc-way-icon-3d icon-featured">
+                            <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="way3d-doc-front" x1="6" y1="5" x2="24" y2="27" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#FFFDF9"/>
+                                        <stop offset="100%" stop-color="#F6D7C0"/>
+                                    </linearGradient>
+                                    <linearGradient id="way3d-doc-seal" x1="17" y1="17" x2="27" y2="27" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#34D399"/>
+                                        <stop offset="100%" stop-color="#059669"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="6.5" y="5.5" width="16.5" height="21.5" rx="3.5" fill="url(#way3d-doc-front)"/>
+                                <rect x="10" y="10.8" width="9.5" height="2.2" rx="1.1" fill="#C25E28"/>
+                                <rect x="10" y="15.2" width="7" height="2.2" rx="1.1" fill="#C25E28" opacity="0.7"/>
+                                <circle cx="22" cy="22" r="5" fill="url(#way3d-doc-seal)"/>
+                                <path d="M20 22L21.4 23.4L24.2 20.5" stroke="#FFFDF9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="fc-way-badge badge-featured">Daftar Mitra</span>
+                    </div>
+                    <h2 class="fc-way-card-title">Ajukan Proposal</h2>
+                    <p class="fc-way-card-desc">Buka stan kuliner baru di food court.</p>
+                    <span class="fc-way-card-cta">Isi formulir sekarang <i class="bi bi-arrow-up-right"></i></span>
+                </button>
+
+                {{-- 4. Lacak Status Proposal --}}
+                <a href="{{ route('info.proposal') }}" class="fc-way-card">
+                    <div class="fc-way-card-top">
+                        <span class="fc-way-icon-3d">
+                            <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="way3d-track-ring" x1="5" y1="5" x2="27" y2="27" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#60A5FA"/>
+                                        <stop offset="100%" stop-color="#0284C7"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="16" cy="16" r="11" fill="url(#way3d-track-ring)"/>
+                                <circle cx="16" cy="16" r="7.8" fill="#FFFDF9"/>
+                                <path d="M16 11.4V16.4L19.5 18.4" stroke="#0369A1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="16" cy="16" r="1.4" fill="#132A24"/>
+                            </svg>
+                        </span>
+                        <span class="fc-way-badge badge-sky">Real-Time</span>
+                    </div>
+                    <h2 class="fc-way-card-title">Lacak Proposal</h2>
+                    <p class="fc-way-card-desc">Pantau antrean &amp; hasil kurasi proposal.</p>
+                    <span class="fc-way-card-cta">Pantau status <i class="bi bi-arrow-right"></i></span>
+                </a>
+            </div>
+
+            {{-- Baris Pintasan Tambahan (Saran & Kritik) --}}
+            <div class="fc-way-subbar">
+                <span>Punya kritik, saran, atau pertanyaan operasional?</span>
+                <a href="{{ route('saran.index') }}" class="fc-way-saran-link">
+                    <i class="bi bi-chat-heart-fill"></i>
+                    <span>Kirim Saran &amp; Masukan</span>
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    {{-- =====================================================================
          1. DENAH 3D INTERAKTIF (IDENTIK DENGAN HALAMAN INFO SEWA)
          ===================================================================== --}}
     @include('landing.partials.denah_3d_viewer', [
@@ -14,6 +168,7 @@
         'floorPlanData' => $floorPlanData ?? [],
         'totalAvailable' => $totalAvailable ?? 0,
         'openProposalModal' => true,
+        'headingTag' => 'h2',
     ])
 
     {{-- =====================================================================
@@ -592,6 +747,337 @@
         body {
             background-color: var(--fc-ground) !important;
             color: var(--fc-ink);
+        }
+
+        /* 0. PAPAN DIREKTORI TUJUAN 3D ("MAU KE MANA HARI INI?") */
+        .fc-wayfinding-section {
+            background: var(--fc-ground);
+            padding-bottom: 12px;
+        }
+
+        .fc-way-hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(148deg, #132A24 0%, #1C3E35 58%, #10241F 100%);
+            padding: 2.1rem 0 4.2rem;
+            color: #FFFDF9;
+            border-bottom: 1px solid rgba(255, 253, 249, 0.08);
+        }
+
+        .fc-way-grid-bg {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 253, 249, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 253, 249, 0.04) 1px, transparent 1px);
+            background-size: 34px 34px;
+            mask-image: radial-gradient(ellipse at 70% 35%, rgba(0, 0, 0, 0.85) 0%, transparent 72%);
+            -webkit-mask-image: radial-gradient(ellipse at 70% 35%, rgba(0, 0, 0, 0.85) 0%, transparent 72%);
+            pointer-events: none;
+        }
+
+        .fc-way-hero-inner {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .fc-way-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 13px;
+            border-radius: 999px;
+            background: rgba(255, 253, 249, 0.1);
+            border: 1px solid rgba(255, 253, 249, 0.18);
+            font-size: 0.69rem;
+            font-weight: 800;
+            letter-spacing: 0.09em;
+            color: #F4EFE6;
+            margin-bottom: 10px;
+        }
+
+        .fc-way-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #F5A36A;
+            box-shadow: 0 0 0 4px rgba(245, 163, 106, 0.24);
+        }
+
+        .fc-way-title {
+            font-family: var(--fc-sans) !important;
+            font-size: clamp(1.65rem, 3.4vw, 2.45rem);
+            font-weight: 800;
+            letter-spacing: -0.028em;
+            line-height: 1.15;
+            color: #FFFDF9 !important;
+            margin: 0 0 6px;
+        }
+
+        .fc-way-accent { color: #F4A26B; }
+
+        .fc-way-sub {
+            color: rgba(246, 243, 236, 0.82);
+            font-size: 0.92rem;
+            line-height: 1.55;
+            margin: 0;
+            max-width: 560px;
+        }
+
+        .fc-way-jump-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 16px;
+            border-radius: 13px;
+            background: linear-gradient(180deg, rgba(255, 253, 249, 0.16) 0%, rgba(255, 253, 249, 0.08) 100%);
+            border: 1px solid rgba(255, 253, 249, 0.24);
+            color: #FFFDF9 !important;
+            font-family: var(--fc-sans);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.28), 0 3px 0 rgba(8, 22, 18, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+            transition: transform 0.18s ease, background 0.18s ease;
+            white-space: nowrap;
+        }
+        .fc-way-jump-btn:hover {
+            background: linear-gradient(180deg, rgba(255, 253, 249, 0.24) 0%, rgba(255, 253, 249, 0.12) 100%);
+            transform: translateY(-2px);
+        }
+
+        .fc-way-dock-wrap {
+            margin-top: -2.7rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .fc-way-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 13px;
+            width: 100%;
+        }
+
+        .fc-way-card {
+            min-width: 0;
+            width: 100%;
+            background: linear-gradient(180deg, #FFFDF9 0%, #F4EFE5 100%);
+            border: 1px solid #E5DDD0;
+            border-radius: 20px;
+            padding: 16px 17px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            text-align: left;
+            text-decoration: none !important;
+            color: inherit;
+            cursor: pointer;
+            box-shadow:
+                0 14px 30px -14px rgba(19, 42, 36, 0.2),
+                0 4px 0 #DDD4C3,
+                inset 0 1.5px 0 #FFFFFF;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .fc-way-card:hover {
+            transform: translateY(-4px);
+            border-color: #CFC3AF;
+            box-shadow:
+                0 20px 36px -14px rgba(19, 42, 36, 0.26),
+                0 6px 0 #D3C8B5,
+                inset 0 1.5px 0 #FFFFFF;
+            color: inherit;
+        }
+        .fc-way-card:active {
+            transform: translateY(2px);
+            box-shadow: 0 4px 10px -4px rgba(19, 42, 36, 0.16), 0 1px 0 #DDD4C3;
+        }
+
+        .fc-way-card-featured {
+            background: linear-gradient(155deg, #DC763D 0%, #C25E28 100%);
+            border-color: rgba(255, 255, 255, 0.24);
+            color: #FFFDF9 !important;
+            box-shadow:
+                0 16px 34px -10px rgba(194, 94, 40, 0.45),
+                0 4px 0 #8E3F16,
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.32);
+        }
+        .fc-way-card-featured:hover {
+            border-color: rgba(255, 255, 255, 0.36);
+            box-shadow:
+                0 22px 40px -12px rgba(194, 94, 40, 0.55),
+                0 6px 0 #8E3F16,
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.38);
+            color: #FFFDF9 !important;
+        }
+        .fc-way-card-featured:active {
+            box-shadow: 0 4px 10px -4px rgba(194, 94, 40, 0.45), 0 1px 0 #8E3F16;
+        }
+
+        .fc-way-card-top {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .fc-way-icon-3d {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: linear-gradient(155deg, #FFFFFF 0%, #ECE4D6 100%);
+            border: 1px solid #FFFFFF;
+            box-shadow: 0 5px 10px -4px rgba(28, 25, 23, 0.16), 0 2px 0 #D5C9B6, inset 0 1px 1px #FFFFFF;
+        }
+        .fc-way-icon-3d svg {
+            width: 26px;
+            height: 26px;
+            display: block;
+            filter: drop-shadow(0 1.5px 1.5px rgba(28, 25, 23, 0.14));
+        }
+        .fc-way-icon-3d.icon-featured {
+            background: linear-gradient(155deg, rgba(255, 253, 249, 0.24) 0%, rgba(255, 253, 249, 0.1) 100%);
+            border-color: rgba(255, 255, 255, 0.28);
+            box-shadow: 0 5px 10px -4px rgba(100, 38, 10, 0.35), 0 2px 0 rgba(112, 46, 14, 0.55);
+        }
+
+        .fc-way-badge {
+            font-size: 0.67rem;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .fc-way-badge.badge-emerald { background: #DCFCE7; color: #065F46; border: 1px solid #A7F3D0; }
+        .fc-way-badge.badge-sand { background: #EFE9DC; color: #57534E; border: 1px solid #DDD4C3; }
+        .fc-way-badge.badge-sky { background: #E0F2FE; color: #0369A1; border: 1px solid #BAE6FD; }
+        .fc-way-badge.badge-featured { background: rgba(255, 253, 249, 0.22); color: #FFFDF9; border: 1px solid rgba(255, 253, 249, 0.34); }
+
+        .fc-way-card-title {
+            font-family: var(--fc-sans) !important;
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: #132A24;
+            margin: 0 0 4px;
+            line-height: 1.25;
+        }
+        .fc-way-card-featured .fc-way-card-title { color: #FFFDF9 !important; }
+
+        .fc-way-card-desc {
+            font-size: 0.79rem;
+            color: #6B655D;
+            line-height: 1.45;
+            margin: 0 0 12px;
+        }
+        .fc-way-card-featured .fc-way-card-desc { color: rgba(255, 253, 249, 0.88); }
+
+        .fc-way-card-cta {
+            margin-top: auto;
+            width: 100%;
+            padding-top: 9px;
+            border-top: 1px dashed #DFD6C5;
+            font-family: var(--fc-sans);
+            font-size: 0.77rem;
+            font-weight: 800;
+            color: #C25E28;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .fc-way-card-featured .fc-way-card-cta {
+            border-top-color: rgba(255, 253, 249, 0.28);
+            color: #FFFDF9;
+        }
+
+        .fc-way-subbar {
+            margin-top: 14px;
+            padding: 10px 16px;
+            border-radius: 14px;
+            background: rgba(255, 253, 249, 0.82);
+            border: 1px solid #E5DDD0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #6B655D;
+        }
+        .fc-way-saran-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--fc-sans);
+            font-weight: 800;
+            color: #132A24 !important;
+            text-decoration: none;
+        }
+        .fc-way-saran-link i:first-child { color: #C25E28; }
+        .fc-way-saran-link:hover { color: #C25E28 !important; }
+
+        @media (max-width: 991.98px) {
+            .fc-way-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .fc-way-hero {
+                padding: 1.5rem 0 3.6rem;
+            }
+            .fc-way-jump-btn {
+                display: none;
+            }
+            .fc-way-dock-wrap {
+                margin-top: -2.4rem;
+            }
+            .fc-way-card {
+                padding: 13px 12px;
+                border-radius: 17px;
+            }
+            .fc-way-card-top {
+                margin-bottom: 9px;
+            }
+            .fc-way-icon-3d {
+                width: 36px;
+                height: 36px;
+                border-radius: 11px;
+            }
+            .fc-way-icon-3d svg {
+                width: 22px;
+                height: 22px;
+            }
+            .fc-way-badge {
+                font-size: 0.62rem;
+                padding: 3px 7px;
+            }
+            .fc-way-card-title {
+                font-size: 0.9rem;
+            }
+            .fc-way-card-desc {
+                font-size: 0.72rem;
+                margin-bottom: 9px;
+            }
+            .fc-way-card-cta {
+                font-size: 0.7rem;
+                padding-top: 7px;
+            }
+            .fc-way-subbar {
+                padding: 9px 12px;
+                font-size: 0.74rem;
+            }
         }
 
         .fc-section { padding: 68px 0; }
