@@ -90,11 +90,12 @@
                 </button>
             </div>
 
-            {{-- Petunjuk Singkat (Otomatis Hilang Saat Mulai Menggeser) --}}
-            <div class="map-gesture-hint" id="mapGestureHint">
-                <i class="bi bi-hand-index-thumb"></i>
-                <span>Geser putar 360° · Ketuk booth untuk detail</span>
-            </div>
+            {{-- Tombol Toggle Interaksi 3D (Default: Scroll Halaman Bebas) --}}
+            <button type="button" class="map-interact-toggle" id="btnToggle3DInteract" onclick="toggle3DInteractionMode(event)" aria-pressed="false">
+                <span class="interact-dot"></span>
+                <i class="bi bi-arrows-move" id="icon3DInteract"></i>
+                <span id="text3DInteract">Putar Denah 3D</span>
+            </button>
 
             {{-- 3D WebGL Canvas --}}
             <div class="webgl-canvas-container" id="webglContainer">
@@ -544,11 +545,16 @@
         height: 100%;
         position: relative;
         overflow: hidden;
+        cursor: default;
+        touch-action: pan-y;
+    }
+
+    .webgl-canvas-container.is-interactive {
         cursor: grab;
         touch-action: none;
     }
 
-    .webgl-canvas-container:active {
+    .webgl-canvas-container.is-interactive:active {
         cursor: grabbing;
     }
 
@@ -557,31 +563,76 @@
         height: 100% !important;
         display: block;
         outline: none;
+        touch-action: pan-y;
     }
 
-    /* Subtle Auto-Dismiss Gesture Hint */
-    .map-gesture-hint {
+    .webgl-canvas-container.is-interactive #threeDCanvas {
+        touch-action: none;
+    }
+
+    .map-viewer-wrapper.is-interactive:not(.is-fullscreen) {
+        box-shadow: 0 0 0 2.5px #132A24, 0 18px 36px -14px rgba(19, 42, 36, 0.25);
+    }
+
+    /* Tactile 3D Interaction Toggle Pill */
+    .map-interact-toggle {
         position: absolute;
         top: 14px;
         left: 14px;
-        z-index: 40;
+        z-index: 55;
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        background: rgba(255, 253, 249, 0.88);
-        backdrop-filter: blur(8px);
-        border: 1px solid rgba(28, 25, 23, 0.1);
-        color: #1C1917;
-        padding: 6px 12px;
+        background: linear-gradient(180deg, #FFFDF9 0%, #F1EAE0 100%);
+        border: 1px solid #D8CEBC;
+        color: #132A24;
+        padding: 7px 14px;
         border-radius: 999px;
-        font-size: 0.74rem;
-        font-weight: 600;
-        pointer-events: none;
-        transition: opacity 0.4s ease;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 0.76rem;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow:
+            0 8px 18px -6px rgba(19, 42, 36, 0.26),
+            0 3px 0 #CFC4B0,
+            inset 0 1px 0 #FFFFFF;
+        transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .map-gesture-hint.is-hidden {
-        opacity: 0;
+    .map-interact-toggle:hover {
+        transform: translateY(-1px);
+    }
+
+    .map-interact-toggle:active {
+        transform: translateY(1px);
+        box-shadow: 0 3px 8px rgba(19, 42, 36, 0.2), 0 1px 0 #CFC4B0;
+    }
+
+    .map-interact-toggle .interact-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #C25E28;
+        box-shadow: 0 0 0 3px rgba(194, 94, 40, 0.22);
+    }
+
+    .map-interact-toggle.is-active {
+        background: linear-gradient(155deg, #214B40 0%, #132A24 100%);
+        border-color: rgba(255, 255, 255, 0.22);
+        color: #FFFDF9;
+        box-shadow:
+            0 10px 20px -6px rgba(19, 42, 36, 0.48),
+            0 3px 0 #091814,
+            inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    }
+
+    .map-interact-toggle.is-active .interact-dot {
+        background: #34D399;
+        box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
+    }
+
+    .map-viewer-wrapper.is-fullscreen .map-interact-toggle {
+        display: none;
     }
 
     /* Compact Single Bottom Control Dock */
@@ -748,11 +799,11 @@
             height: 28px;
             font-size: 0.8rem;
         }
-        .map-gesture-hint {
+        .map-interact-toggle {
             top: 10px;
             left: 10px;
-            font-size: 0.69rem;
-            padding: 5px 10px;
+            font-size: 0.71rem;
+            padding: 6px 11px;
         }
     }
 </style>
@@ -775,6 +826,7 @@
     let raycaster, mouse;
     let hoveredBooth = null;
     let isAutoRotating = false;
+    let is3DInteractive = false;
     let current3DFilter = 'all';
     let current3DTheme = 'light';
     let showPublicPedestrians = true;
@@ -1030,6 +1082,9 @@
             controls.target.set(0, 0, 0);
         }
 
+        // Default scroll-safe mode: page scrolls freely until user taps "Putar Denah 3D" or Fullscreen
+        set3DInteractionMode(false);
+
         sceneAmbientLight = new THREE.HemisphereLight(0xffffff, 0x94a3b8, 0.72);
         scene.add(sceneAmbientLight);
 
@@ -1053,11 +1108,19 @@
         container.addEventListener('pointerdown', onPointerDown, false);
         container.addEventListener('pointerup', onPointerUp, false);
         window.addEventListener('resize', onWindowResize, false);
+        document.addEventListener('pointerdown', (e) => {
+            const viewer = document.getElementById('mapViewerContainer');
+            if (is3DInteractive && viewer && !viewer.classList.contains('is-fullscreen') && !viewer.contains(e.target)) {
+                set3DInteractionMode(false);
+            }
+        });
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 const viewer = document.getElementById('mapViewerContainer');
                 if (viewer && viewer.classList.contains('is-fullscreen')) {
                     toggle3DFullscreen(false);
+                } else if (is3DInteractive) {
+                    set3DInteractionMode(false);
                 }
             }
         });
@@ -1694,6 +1757,47 @@
         return intersects.length > 0 ? intersects[0].object.userData.parentGroup : null;
     }
 
+    function set3DInteractionMode(active) {
+        is3DInteractive = !!active;
+        const viewer = document.getElementById('mapViewerContainer');
+        const btn = document.getElementById('btnToggle3DInteract');
+        const icon = document.getElementById('icon3DInteract');
+        const label = document.getElementById('text3DInteract');
+
+        if (controls) {
+            controls.enabled = is3DInteractive;
+            controls.enableZoom = is3DInteractive;
+        }
+
+        const touchVal = is3DInteractive ? 'none' : 'pan-y';
+        if (container) {
+            container.style.touchAction = touchVal;
+            container.classList.toggle('is-interactive', is3DInteractive);
+            container.style.cursor = is3DInteractive ? 'grab' : 'default';
+        }
+        if (renderer && renderer.domElement) {
+            renderer.domElement.style.touchAction = touchVal;
+        }
+        if (viewer) {
+            viewer.classList.toggle('is-interactive', is3DInteractive);
+        }
+        if (btn) {
+            btn.classList.toggle('is-active', is3DInteractive);
+            btn.setAttribute('aria-pressed', is3DInteractive ? 'true' : 'false');
+        }
+        if (icon) {
+            icon.className = is3DInteractive ? 'bi bi-check-lg' : 'bi bi-arrows-move';
+        }
+        if (label) {
+            label.textContent = is3DInteractive ? 'Selesai Putar (Kunci Scroll)' : 'Putar Denah 3D';
+        }
+    }
+
+    function toggle3DInteractionMode(e) {
+        if (e) e.stopPropagation();
+        set3DInteractionMode(!is3DInteractive);
+    }
+
     function onPointerMove(e) {
         if (e.pointerType === 'touch') return;
         const group = getRaycasterHitBooth(e.clientX, e.clientY);
@@ -1710,19 +1814,17 @@
                 resetBoothHover(hoveredBooth);
                 hoveredBooth = null;
             }
-            container.style.cursor = 'grab';
+            container.style.cursor = is3DInteractive ? 'grab' : 'default';
         }
     }
 
     function onPointerDown(e) {
+        if (e.target && e.target.closest('button, a, input')) return;
         pointerDownPos = { x: e.clientX, y: e.clientY, time: performance.now() };
-        const hint = document.getElementById('mapGestureHint');
-        if (hint && !hint.classList.contains('is-hidden')) {
-            hint.classList.add('is-hidden');
-        }
     }
 
     function onPointerUp(e) {
+        if (e.target && e.target.closest('button, a, input')) return;
         const dx = Math.abs(e.clientX - pointerDownPos.x);
         const dy = Math.abs(e.clientY - pointerDownPos.y);
         const dt = performance.now() - pointerDownPos.time;
@@ -1749,6 +1851,9 @@
 
         const iconCanvas = document.getElementById('iconCanvasFullscreen');
         if (iconCanvas) iconCanvas.className = nextState ? 'bi bi-fullscreen-exit' : 'bi bi-arrows-fullscreen';
+
+        // Otomatis aktifkan putar 3D saat masuk Layar Penuh, dan kembalikan ke mode scroll aman saat keluar
+        set3DInteractionMode(nextState);
 
         setTimeout(() => {
             onWindowResize();
