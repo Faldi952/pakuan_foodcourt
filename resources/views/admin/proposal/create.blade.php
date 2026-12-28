@@ -14,9 +14,9 @@
 <div class="page-header">
     <div>
         <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">
-            <a href="{{ route('admin.proposal.index') }}" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#818cf8'" onmouseout="this.style.color='var(--text-muted)'">Proposal</a>
+            <a href="{{ route('admin.proposal.index') }}" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#C25E28'" onmouseout="this.style.color='var(--text-muted)'">Proposal</a>
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            <span style="color:#818cf8;font-weight:600">Tambah Baru</span>
+            <span style="color:#C25E28;font-weight:600">Tambah Baru</span>
         </div>
         <h1>Tambah Proposal</h1>
     </div>
@@ -75,7 +75,7 @@
                 <input type="date" name="tanggal_pengajuan" value="{{ old('tanggal_pengajuan', now()->format('Y-m-d')) }}" required class="input-3d">
                 @error('tanggal_pengajuan') <p style="color:#f87171;font-size:0.75rem;margin-top:4px">{{ $message }}</p> @enderror
             </div>
-            <div style="grid-column:1/-1;background:rgba(108,71,255,0.06);border:1px dashed rgba(108,71,255,0.3);padding:20px;border-radius:12px">
+            <div style="grid-column:1/-1;background:rgba(194,94,40,0.06);border:1px dashed rgba(194,94,40,0.3);padding:20px;border-radius:12px">
                 <label style="display:block;font-size:0.85rem;font-weight:700;color:var(--text-primary);margin-bottom:8px">Upload File Proposal (PDF/DOC/DOCX, maks 10MB)</label>
                 <input type="file" name="file_proposal" accept=".pdf,.doc,.docx" class="input-3d" style="background:rgba(10,11,20,0.5);padding:10px">
                 @error('file_proposal') <p style="color:#f87171;font-size:0.75rem;margin-top:4px">{{ $message }}</p> @enderror

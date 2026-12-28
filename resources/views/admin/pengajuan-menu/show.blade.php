@@ -12,7 +12,7 @@
         <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">
             <a href="{{ route('admin.pengajuan-menu.index') }}" style="color:var(--text-muted);text-decoration:none">Pengajuan Menu</a>
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            <span style="color:#818cf8;font-weight:600">Review #SUB-{{ str_pad($submission->id, 5, '0', STR_PAD_LEFT) }}</span>
+            <span style="color:#C25E28;font-weight:600">Review #SUB-{{ str_pad($submission->id, 5, '0', STR_PAD_LEFT) }}</span>
         </div>
         <h1>Review Pengajuan: {{ $submission->tenant->nama_tenant ?? '-' }}</h1>
         <p>Periksa pengajuan tenant. Pengajuan pindah lokasi ditinjau berdasarkan jenis tenant tujuan dan ketersediaan unit.</p>
@@ -76,13 +76,13 @@
                     @elseif($firstAct === 'hapus_menu')
                         <span class="badge" style="background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3);margin-top:4px">🗑️ Hapus Menu</span>
                     @else
-                        <span class="badge" style="background:rgba(108,71,255,0.15);color:#a89ce0;border:1px solid rgba(108,71,255,0.3);margin-top:4px">📋 Sinkronisasi Katalog Menu</span>
+                        <span class="badge" style="background:rgba(194,94,40,0.15);color:#C25E28;border:1px solid rgba(194,94,40,0.3);margin-top:4px">📋 Sinkronisasi Katalog Menu</span>
                     @endif
                 </div>
 
                 <div>
                     <span style="color:var(--text-muted);display:block;font-size:0.75rem">Nama Tenant</span>
-                    <strong style="color:#fff">{{ $submission->tenant->nama_tenant ?? '-' }}</strong>
+                    <strong style="color:var(--text-main)">{{ $submission->tenant->nama_tenant ?? '-' }}</strong>
                     <span style="color:var(--text-muted);display:block;font-size:0.75rem">Kode: {{ $submission->tenant->kode_tenant ?? '-' }}</span>
                 </div>
 
@@ -94,7 +94,7 @@
                 <div>
                     <span style="color:var(--text-muted);display:block;font-size:0.75rem">No. WhatsApp</span>
                     @if($submission->no_whatsapp)
-                        <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $submission->no_whatsapp) }}" target="_blank" style="color:#00ff94;font-weight:600;text-decoration:none">
+                        <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $submission->no_whatsapp) }}" target="_blank" style="color:#059669;font-weight:600;text-decoration:none">
                             <i class="bi bi-whatsapp me-1"></i> {{ $submission->no_whatsapp }}
                         </a>
                     @else
@@ -109,7 +109,7 @@
 
                 @if($submission->catatan_tenant)
                     <div style="background:rgba(255,255,255,0.03);padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.07)">
-                        <span style="color:#818cf8;display:block;font-size:0.75rem;font-weight:700">Pesan / Catatan Tenant:</span>
+                        <span style="color:#C25E28;display:block;font-size:0.75rem;font-weight:700">Pesan / Catatan Tenant:</span>
                         <p style="color:var(--text-primary);margin:4px 0 0;font-size:0.8rem;white-space:pre-wrap">{{ $submission->catatan_tenant }}</p>
                     </div>
                 @endif
@@ -117,7 +117,7 @@
                 @if($submission->reviewed_at)
                     <div style="border-top:1px dashed var(--dark-border);padding-top:10px;margin-top:4px">
                         <span style="color:var(--text-muted);display:block;font-size:0.75rem">Diperbarui oleh</span>
-                        <span style="color:#fff">{{ $submission->reviewer->name ?? 'Admin' }}</span>
+                        <span style="color:var(--text-main)">{{ $submission->reviewer->name ?? 'Admin' }}</span>
                         <span style="color:var(--text-muted);display:block;font-size:0.72rem">{{ $submission->reviewed_at->format('d M Y H:i') }}</span>
                     </div>
                 @endif
@@ -258,7 +258,7 @@
                                 </div>
                             @endif
 
-                            <h4 style="font-size:0.95rem;font-weight:700;color:#fff;margin-bottom:6px">
+                            <h4 style="font-size:0.95rem;font-weight:700;color:var(--text-main);margin-bottom:6px">
                                 {{ $m['nama_menu'] ?? '-' }}
                             </h4>
 
@@ -329,14 +329,14 @@
 
                                     @if($hasToppings)
                                         <div>
-                                            <span style="font-size:0.72rem;font-weight:700;color:#00ff94;display:block;margin-bottom:4px">
+                                            <span style="font-size:0.72rem;font-weight:700;color:#059669;display:block;margin-bottom:4px">
                                                 <i class="bi bi-plus-square-dotted me-1"></i> Topping Ekstra ({{ count($m['toppings']) }}):
                                             </span>
                                             <div style="display:flex;flex-direction:column;gap:3px">
                                                 @foreach($m['toppings'] as $t)
-                                                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.75rem;background:rgba(0,255,148,0.05);border:1px solid rgba(0,255,148,0.15);padding:3px 8px;border-radius:6px">
+                                                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.75rem;background:rgba(16,185,129,0.05);border:1px solid rgba(16,185,129,0.15);padding:3px 8px;border-radius:6px">
                                                         <span style="color:#e2e8f0">{{ $t['nama_topping'] }}</span>
-                                                        <span style="font-weight:700;color:#00ff94">+Rp {{ number_format($t['harga'], 0, ',', '.') }}</span>
+                                                        <span style="font-weight:700;color:#059669">+Rp {{ number_format($t['harga'], 0, ',', '.') }}</span>
                                                     </div>
                                                 @endforeach
                                             </div>

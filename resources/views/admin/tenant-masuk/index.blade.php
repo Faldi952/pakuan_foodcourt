@@ -72,7 +72,7 @@
         <div class="filter-tabs">
             <button id="filter-all" class="filter-tab active" onclick="setFilter('all',this)">Semua</button>
             <button id="filter-selesai" class="filter-tab" onclick="setFilter('selesai',this)">
-                <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#00ff94;margin-right:5px;box-shadow:0 0 6px #00ff94"></span>KTP Selesai
+                <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#059669;margin-right:5px;box-shadow:0 0 6px #059669"></span>KTP Selesai
             </button>
             <button id="filter-belum" class="filter-tab" onclick="setFilter('belum',this)">
                 <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#fbbf24;margin-right:5px;box-shadow:0 0 6px #fbbf24"></span>Belum KTP
@@ -83,21 +83,21 @@
     {{-- MOBILE CARDS --}}
     <div id="tenantCardContainer" style="padding:16px;display:grid;gap:12px" class="md-hide">
         @forelse($tenants as $item)
-        <div class="tenant-row" style="background:rgba(22,24,49,0.6);border:1px solid rgba(108,71,255,0.1);border-radius:16px;padding:18px;transition:all 0.2s ease"
+        <div class="tenant-row" style="background:var(--bg-card-solid);border:1px solid rgba(194,94,40,0.1);border-radius:16px;padding:18px;transition:all 0.2s ease"
              data-nama-pemilik="{{ strtolower($item->nama_pemilik) }}"
              data-nama-tenant="{{ strtolower($item->nama_tenant) }}"
              data-kode="{{ strtolower($item->kode_tenant) }}"
              data-ktp="{{ $item->ktp_path ? 'selesai' : 'belum' }}"
-             onmouseover="this.style.borderColor='rgba(108,71,255,0.35)'" onmouseout="this.style.borderColor='rgba(108,71,255,0.1)'">
+             onmouseover="this.style.borderColor='rgba(194,94,40,0.35)'" onmouseout="this.style.borderColor='rgba(194,94,40,0.1)'">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
                 <div>
-                    <span style="font-size:9px;font-weight:800;color:#818cf8;background:rgba(108,71,255,0.12);border:1px solid rgba(108,71,255,0.25);padding:3px 10px;border-radius:6px;text-transform:uppercase;font-family:monospace">{{ $item->kode_tenant }}</span>
-                    <h3 style="font-size:1rem;font-weight:700;color:#fff;text-transform:uppercase;margin-top:8px;margin-bottom:2px">{{ $item->nama_tenant }}</h3>
+                    <span style="font-size:9px;font-weight:800;color:#C25E28;background:rgba(194,94,40,0.12);border:1px solid rgba(194,94,40,0.25);padding:3px 10px;border-radius:6px;text-transform:uppercase;font-family:monospace">{{ $item->kode_tenant }}</span>
+                    <h3 style="font-size:1rem;font-weight:700;color:var(--text-main);text-transform:uppercase;margin-top:8px;margin-bottom:2px">{{ $item->nama_tenant }}</h3>
                     <p style="font-size:0.78rem;color:var(--text-muted)">Pemilik: {{ $item->nama_pemilik }}</p>
                 </div>
                 @if($item->ktp_path)
-                    <span style="width:30px;height:30px;background:rgba(0,255,148,0.12);border:1px solid rgba(0,255,148,0.3);border-radius:10px;display:flex;align-items:center;justify-content:center" title="KTP Terverifikasi">
-                        <svg width="14" height="14" fill="#00ff94" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    <span style="width:30px;height:30px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);border-radius:10px;display:flex;align-items:center;justify-content:center" title="KTP Terverifikasi">
+                        <svg width="14" height="14" fill="#059669" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                     </span>
                 @else
                     <span style="width:30px;height:30px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.3);border-radius:10px;display:flex;align-items:center;justify-content:center" title="KTP Belum Ada">
@@ -149,8 +149,8 @@
                     data-kode="{{ strtolower($item->kode_tenant) }}"
                     data-ktp="{{ $item->ktp_path ? 'selesai' : 'belum' }}">
                     <td style="color:var(--text-muted)">{{ $loop->iteration }}</td>
-                    <td><span style="font-size:10px;font-weight:800;color:#818cf8;background:rgba(108,71,255,0.12);border:1px solid rgba(108,71,255,0.25);padding:4px 10px;border-radius:8px;text-transform:uppercase;font-family:monospace">{{ $item->kode_tenant }}</span></td>
-                    <td style="font-weight:700;color:#fff;text-transform:uppercase">{{ $item->nama_tenant }}</td>
+                    <td><span style="font-size:10px;font-weight:800;color:#C25E28;background:rgba(194,94,40,0.12);border:1px solid rgba(194,94,40,0.25);padding:4px 10px;border-radius:8px;text-transform:uppercase;font-family:monospace">{{ $item->kode_tenant }}</span></td>
+                    <td style="font-weight:700;color:var(--text-main);text-transform:uppercase">{{ $item->nama_tenant }}</td>
                     <td>{{ $item->nama_pemilik }}</td>
                     <td style="font-size:0.82rem">{{ \Carbon\Carbon::parse($item->tanggal_sewa)->translatedFormat('d M Y') }}</td>
                     <td style="text-align:center">

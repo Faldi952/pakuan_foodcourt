@@ -49,7 +49,7 @@
 
     <div style="margin-bottom: 24px;">
         <h3 style="font-size: 1rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Alasan Pemberhentian:</h3>
-        <div style="background: rgba(108,71,255,0.05); border: 1px solid var(--border-main); padding: 16px; border-radius: 12px; color: var(--text-main); line-height: 1.6;">
+        <div style="background: rgba(194,94,40,0.05); border: 1px solid var(--border-main); padding: 16px; border-radius: 12px; color: var(--text-main); line-height: 1.6;">
             {!! nl2br(e($sk->alasan_keluar)) !!}
         </div>
     </div>

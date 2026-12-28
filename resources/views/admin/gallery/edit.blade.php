@@ -8,7 +8,7 @@
         <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">
             <a href="{{ route('admin.gallery.index') }}" style="color:var(--text-muted);text-decoration:none">Galeri Foto</a>
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            <span style="color:#818cf8;font-weight:600">Edit Foto</span>
+            <span style="color:#C25E28;font-weight:600">Edit Foto</span>
         </div>
         <h1>Edit Foto Galeri</h1>
         <p>Ubah rincian foto galeri atau perbarui gambarnya</p>
@@ -58,7 +58,7 @@
         <div style="margin-bottom: 24px; display: flex; align-items: center; gap: 10px;">
             <input type="hidden" name="is_active" value="0">
             <input type="checkbox" name="is_active" id="is_active" value="1" {{ $gallery->is_active ? 'checked' : '' }} style="width: 16px; height: 16px; cursor: pointer;">
-            <label for="is_active" style="font-size: 0.85rem; color: #fff; cursor: pointer; font-weight: 500;">Tampilkan Foto ini di Halaman Utama</label>
+            <label for="is_active" style="font-size: 0.85rem; color:var(--text-main); cursor: pointer; font-weight: 500;">Tampilkan Foto ini di Halaman Utama</label>
         </div>
 
         <div style="text-align: right;">

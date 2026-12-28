@@ -58,24 +58,24 @@
         
         <!-- Info proposal asal (Read-only) -->
         <div class="meta-box">
-            <h3 style="font-family:'Space Grotesk', sans-serif; font-size:1.1rem; font-weight:700; color:#fff; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:8px; margin-bottom:12px;">Proposal Pengajuan Asal</h3>
+            <h3 style="font-family:var(--font-display), sans-serif; font-size:1.1rem; font-weight:700; color:var(--text-main); border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:8px; margin-bottom:12px;">Proposal Pengajuan Asal</h3>
             <div class="grid-responsive" style="margin-bottom: 12px;">
                 <div>
                     <span style="font-size: 0.8rem; color: var(--text-muted); display: block;">Drafter</span>
-                    <strong style="color: #fff;">{{ $proposalAcc->pengajuanProposal->drafter ?? 'N/A' }}</strong>
+                    <strong style="color:var(--text-main);">{{ $proposalAcc->pengajuanProposal->drafter ?? 'N/A' }}</strong>
                 </div>
                 <div>
                     <span style="font-size: 0.8rem; color: var(--text-muted); display: block;">Section</span>
-                    <strong style="color: #fff;">{{ $proposalAcc->pengajuanProposal->section ?? 'N/A' }}</strong>
+                    <strong style="color:var(--text-main);">{{ $proposalAcc->pengajuanProposal->section ?? 'N/A' }}</strong>
                 </div>
                 <div>
                     <span style="font-size: 0.8rem; color: var(--text-muted); display: block;">Tanggal Pengajuan</span>
-                    <strong style="color: #fff;">{{ $proposalAcc->pengajuanProposal->date ?? 'N/A' }}</strong>
+                    <strong style="color:var(--text-main);">{{ $proposalAcc->pengajuanProposal->date ?? 'N/A' }}</strong>
                 </div>
             </div>
             <div style="margin-bottom: 12px;">
                 <span style="font-size: 0.8rem; color: var(--text-muted); display: block;">Subject / Judul</span>
-                <strong style="color: #fff; font-size: 1.05rem;">{{ $proposalAcc->pengajuanProposal->subject ?? 'N/A' }}</strong>
+                <strong style="color:var(--text-main); font-size: 1.05rem;">{{ $proposalAcc->pengajuanProposal->subject ?? 'N/A' }}</strong>
             </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
                 <div>
@@ -91,11 +91,11 @@
 
         <!-- Kalkulator Selisih Dana Live -->
         <div id="live_financial_summary" style="margin-bottom: 24px; padding: 18px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
-            <h3 style="font-family:'Space Grotesk', sans-serif; font-size:1.1rem; font-weight:700; color:#fff; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:8px; margin-bottom:12px;">Kalkulator Anggaran Realisasi (Live)</h3>
+            <h3 style="font-family:var(--font-display), sans-serif; font-size:1.1rem; font-weight:700; color:var(--text-main); border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:8px; margin-bottom:12px;">Kalkulator Anggaran Realisasi (Live)</h3>
             <div class="grid-responsive" style="margin-bottom: 10px;">
                 <div>
                     <span style="font-size: 0.8rem; color: var(--text-muted); display: block;">Total Dana Dicairkan (Pengajuan)</span>
-                    <strong id="live_total_pengajuan" style="color: #fff; font-size: 1.15rem;">Rp {{ number_format($proposalAcc->original_total, 0, ',', '.') }}</strong>
+                    <strong id="live_total_pengajuan" style="color:var(--text-main); font-size: 1.15rem;">Rp {{ number_format($proposalAcc->original_total, 0, ',', '.') }}</strong>
                 </div>
                 <div>
                     <span style="font-size: 0.8rem; color: var(--text-muted); display: block;">Total Realisasi Belanja (Beli Barang)</span>
@@ -138,7 +138,7 @@
         <div style="margin-bottom: 24px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                 <label style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Verifikasi Detail Barang (Sesuaikan Qty & Harga)</label>
-                <span style="font-size: 11px; color:#a89ce0;">Silakan ubah nilai Qty ACC atau Harga ACC jika terdapat perubahan.</span>
+                <span style="font-size: 11px; color:#C25E28;">Silakan ubah nilai Qty ACC atau Harga ACC jika terdapat perubahan.</span>
             </div>
             <div style="overflow-x:auto;">
                 <table class="table-3d" id="itemsTable">

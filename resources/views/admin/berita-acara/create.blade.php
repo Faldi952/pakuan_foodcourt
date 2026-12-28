@@ -14,9 +14,9 @@
 <div class="page-header">
     <div>
         <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">
-            <a href="{{ route('admin.berita-acara.index') }}" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#818cf8'" onmouseout="this.style.color='var(--text-muted)'">Berita Acara</a>
+            <a href="{{ route('admin.berita-acara.index') }}" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#C25E28'" onmouseout="this.style.color='var(--text-muted)'">Berita Acara</a>
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            <span style="color:#818cf8;font-weight:600">Tambah Baru</span>
+            <span style="color:#C25E28;font-weight:600">Tambah Baru</span>
         </div>
         <h1>Buat Berita Acara</h1>
     </div>
@@ -66,7 +66,7 @@
                 </div>
 
                 <div id="field_tujuan_pindah" style="display:none;grid-column:1/-1;background:rgba(0,216,255,0.06);border:1px solid rgba(0,216,255,0.2);padding:20px;border-radius:12px;margin-top:8px">
-                    <h4 style="font-size:0.9rem;font-weight:700;color:#00d8ff;margin-bottom:12px;display:flex;align-items:center;gap:8px">
+                    <h4 style="font-size:0.9rem;font-weight:700;color:#0D9488;margin-bottom:12px;display:flex;align-items:center;gap:8px">
                         <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
                         Form Perpindahan Lokasi
                     </h4>
@@ -80,8 +80,8 @@
                     <p style="font-size:0.75rem;color:var(--text-muted);margin-top:8px">*Daftar ini hanya menampilkan slot yang statusnya Kosong.</p>
                 </div>
 
-                <div id="field_lampiran_foto" style="display:none;grid-column:1/-1;background:rgba(0,255,148,0.06);border:1px solid rgba(0,255,148,0.2);padding:20px;border-radius:12px;margin-top:8px">
-                    <h4 style="font-size:0.9rem;font-weight:700;color:#00ff94;margin-bottom:12px;display:flex;align-items:center;gap:8px">
+                <div id="field_lampiran_foto" style="display:none;grid-column:1/-1;background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.2);padding:20px;border-radius:12px;margin-top:8px">
+                    <h4 style="font-size:0.9rem;font-weight:700;color:#059669;margin-bottom:12px;display:flex;align-items:center;gap:8px">
                         <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                         Lampiran Foto Menu
                     </h4>

@@ -8,7 +8,7 @@
         <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">
             <a href="{{ route('admin.dashboard') }}" style="color:var(--text-muted);text-decoration:none">Dashboard</a>
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            <span style="color:#818cf8;font-weight:600">Pengajuan Menu Tenant</span>
+            <span style="color:#C25E28;font-weight:600">Pengajuan Menu Tenant</span>
         </div>
         <h1>Review Pengajuan Tenant</h1>
         <p>Tinjau pengajuan menu dan pindah lokasi sewa dari portal tenant.</p>
@@ -89,7 +89,7 @@
                             </div>
                         </td>
                         <td style="padding:14px 18px">
-                            <strong style="color:#fff;display:block">{{ $sub->tenant->nama_tenant ?? 'Tenant Dihapus' }}</strong>
+                            <strong style="color:var(--text-main);display:block">{{ $sub->tenant->nama_tenant ?? 'Tenant Dihapus' }}</strong>
                             <span style="font-size:0.75rem;color:var(--text-muted)">Kode: {{ $sub->tenant->kode_tenant ?? '-' }}</span>
                         </td>
                         <td style="padding:14px 18px">
@@ -98,15 +98,15 @@
                                 <div>{{ $payload[0]['jenis_tenant'] ?? '-' }}</div>
                             @elseif($firstAct === 'tambah_menu')
                                 <span class="badge" style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);margin-bottom:4px">+ Tambah Menu</span>
-                                <div style="font-size:0.8rem;color:#fff;font-weight:600">{{ $firstMenuName }}</div>
+                                <div style="font-size:0.8rem;color:var(--text-main);font-weight:600">{{ $firstMenuName }}</div>
                             @elseif($firstAct === 'ganti_menu')
                                 <span class="badge" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);margin-bottom:4px">🔄 Ganti Menu</span>
-                                <div style="font-size:0.78rem;color:#cbd5e1"><s style="color:#94a3b8">{{ $oldMenuName }}</s> → <strong style="color:#fff">{{ $firstMenuName }}</strong></div>
+                                <div style="font-size:0.78rem;color:#cbd5e1"><s style="color:#94a3b8">{{ $oldMenuName }}</s> → <strong style="color:var(--text-main)">{{ $firstMenuName }}</strong></div>
                             @elseif($firstAct === 'hapus_menu')
                                 <span class="badge" style="background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3);margin-bottom:4px">🗑️ Hapus Menu</span>
                                 <div style="font-size:0.8rem;color:#fca5a5;font-weight:600">{{ $firstMenuName }}</div>
                             @else
-                                <span class="badge" style="background:rgba(108,71,255,0.15);color:#a89ce0;border:1px solid rgba(108,71,255,0.3)">
+                                <span class="badge" style="background:rgba(194,94,40,0.15);color:#C25E28;border:1px solid rgba(194,94,40,0.3)">
                                     📋 Update Katalog ({{ count($payload) }} Menu)
                                 </span>
                             @endif
@@ -114,7 +114,7 @@
                         <td style="padding:14px 18px">
                             <div style="color:var(--text-primary)">{{ $sub->nama_pengaju ?: '-' }}</div>
                             @if($sub->no_whatsapp)
-                                <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $sub->no_whatsapp) }}" target="_blank" style="font-size:0.75rem;color:#00ff94;text-decoration:none">
+                                <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $sub->no_whatsapp) }}" target="_blank" style="font-size:0.75rem;color:#059669;text-decoration:none">
                                     <i class="bi bi-whatsapp me-1"></i>{{ $sub->no_whatsapp }}
                                 </a>
                             @endif

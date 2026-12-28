@@ -6,9 +6,9 @@
 <div class="page-header">
     <div>
         <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">
-            <a href="{{ route('admin.berita-acara.index') }}" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#818cf8'" onmouseout="this.style.color='var(--text-muted)'">Berita Acara</a>
+            <a href="{{ route('admin.berita-acara.index') }}" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#C25E28'" onmouseout="this.style.color='var(--text-muted)'">Berita Acara</a>
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            <span style="color:#818cf8;font-weight:600">Detail</span>
+            <span style="color:#C25E28;font-weight:600">Detail</span>
         </div>
         <h1>Detail Berita Acara</h1>
     </div>
@@ -22,10 +22,10 @@
 </div>
 
 <div class="card-3d" style="padding:0;overflow:hidden;margin-bottom:32px">
-    <div style="padding:24px;border-bottom:1px solid var(--dark-border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;background:{{ $beritaAcara->final_status ? 'rgba(0,255,148,0.05)' : 'rgba(0,216,255,0.05)' }}">
+    <div style="padding:24px;border-bottom:1px solid var(--dark-border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;background:{{ $beritaAcara->final_status ? 'rgba(16,185,129,0.05)' : 'rgba(0,216,255,0.05)' }}">
         <div>
             <p style="font-size:0.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Nomor Dokumen</p>
-            <p style="font-size:1.25rem;font-weight:800;color:#fff;font-family:monospace">{{ $beritaAcara->no_berita_acara }}</p>
+            <p style="font-size:1.25rem;font-weight:800;color:var(--text-main);font-family:monospace">{{ $beritaAcara->no_berita_acara }}</p>
         </div>
         <div style="text-align:right">
             <p style="font-size:0.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Status Final</p>
@@ -41,9 +41,9 @@
         <div>
             <h3 style="font-size:0.9rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--dark-border)">Informasi Tenant</h3>
             <div style="display:flex;flex-direction:column;gap:12px">
-                <div style="display:flex;justify-content:space-between;border-bottom:1px dashed var(--dark-border);padding-bottom:8px"><span style="color:var(--text-muted)">Nama Tenant</span><span style="font-weight:700;color:#fff">{{ $beritaAcara->nama_tenant }}</span></div>
-                <div style="display:flex;justify-content:space-between;border-bottom:1px dashed var(--dark-border);padding-bottom:8px"><span style="color:var(--text-muted)">Kode/Slot</span><span style="font-family:monospace;color:#00d8ff;background:rgba(0,216,255,0.1);padding:2px 8px;border-radius:4px;font-weight:700">{{ $beritaAcara->kode_tenant }}</span></div>
-                <div style="display:flex;justify-content:space-between;border-bottom:1px dashed var(--dark-border);padding-bottom:8px"><span style="color:var(--text-muted)">Tanggal BA</span><span style="font-weight:700;color:#fff">{{ \Carbon\Carbon::parse($beritaAcara->tanggal)->format('d F Y') }}</span></div>
+                <div style="display:flex;justify-content:space-between;border-bottom:1px dashed var(--dark-border);padding-bottom:8px"><span style="color:var(--text-muted)">Nama Tenant</span><span style="font-weight:700;color:var(--text-main)">{{ $beritaAcara->nama_tenant }}</span></div>
+                <div style="display:flex;justify-content:space-between;border-bottom:1px dashed var(--dark-border);padding-bottom:8px"><span style="color:var(--text-muted)">Kode/Slot</span><span style="font-family:monospace;color:#0D9488;background:rgba(0,216,255,0.1);padding:2px 8px;border-radius:4px;font-weight:700">{{ $beritaAcara->kode_tenant }}</span></div>
+                <div style="display:flex;justify-content:space-between;border-bottom:1px dashed var(--dark-border);padding-bottom:8px"><span style="color:var(--text-muted)">Tanggal BA</span><span style="font-weight:700;color:var(--text-main)">{{ \Carbon\Carbon::parse($beritaAcara->tanggal)->format('d F Y') }}</span></div>
                 <div style="display:flex;justify-content:space-between"><span style="color:var(--text-muted)">Jenis BA</span><span style="font-weight:700;color:var(--accent-light)">{{ $beritaAcara->jenis_berita_acara }}</span></div>
             </div>
         </div>
@@ -52,30 +52,30 @@
             <h3 style="font-size:0.9rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--dark-border)">Persetujuan Berjenjang</h3>
             <div style="display:flex;flex-direction:column;gap:12px">
                 <!-- Admin -->
-                <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:12px;background:rgba(10,11,20,0.4);border:1px solid {{ $beritaAcara->status_admin == 'approved' ? 'rgba(0,255,148,0.3)' : 'var(--dark-border)' }}">
-                    <span style="font-weight:600;color:#fff">Admin</span>
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:12px;background:rgba(10,11,20,0.4);border:1px solid {{ $beritaAcara->status_admin == 'approved' ? 'rgba(16,185,129,0.3)' : 'var(--dark-border)' }}">
+                    <span style="font-weight:600;color:var(--text-main)">Admin</span>
                     <span class="badge {{ $beritaAcara->status_admin == 'approved' ? 'badge-success' : 'badge-secondary' }}">{{ strtoupper($beritaAcara->status_admin) }}</span>
                 </div>
                 <!-- MO -->
                 @php
-                    $moColor = $beritaAcara->status_mo == 'approved' ? 'rgba(0,255,148,0.3)' : ($beritaAcara->status_mo == 'rejected' ? 'rgba(248,113,113,0.3)' : 'rgba(250,204,21,0.3)');
+                    $moColor = $beritaAcara->status_mo == 'approved' ? 'rgba(16,185,129,0.3)' : ($beritaAcara->status_mo == 'rejected' ? 'rgba(248,113,113,0.3)' : 'rgba(250,204,21,0.3)');
                     $moBadge = $beritaAcara->status_mo == 'approved' ? 'badge-success' : ($beritaAcara->status_mo == 'rejected' ? 'badge-danger' : 'badge-warning');
                 @endphp
                 <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:12px;background:rgba(10,11,20,0.4);border:1px solid {{ $moColor }}">
                     <div>
-                        <span style="font-weight:600;color:#fff;display:block">MO</span>
+                        <span style="font-weight:600;color:var(--text-main);display:block">MO</span>
                         @if($beritaAcara->mo_approved_at) <span style="font-size:0.7rem;color:var(--text-muted)">{{ $beritaAcara->mo_approved_at->setTimezone('Asia/Jakarta')->translatedFormat('d M Y, H:i') }}</span> @endif
                     </div>
                     <span class="badge {{ $moBadge }}">{{ strtoupper($beritaAcara->status_mo) }}</span>
                 </div>
                 <!-- GM -->
                 @php
-                    $gmColor = $beritaAcara->status_gm == 'approved' ? 'rgba(0,255,148,0.3)' : ($beritaAcara->status_gm == 'rejected' ? 'rgba(248,113,113,0.3)' : 'rgba(250,204,21,0.3)');
+                    $gmColor = $beritaAcara->status_gm == 'approved' ? 'rgba(16,185,129,0.3)' : ($beritaAcara->status_gm == 'rejected' ? 'rgba(248,113,113,0.3)' : 'rgba(250,204,21,0.3)');
                     $gmBadge = $beritaAcara->status_gm == 'approved' ? 'badge-success' : ($beritaAcara->status_gm == 'rejected' ? 'badge-danger' : 'badge-warning');
                 @endphp
                 <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:12px;background:rgba(10,11,20,0.4);border:1px solid {{ $gmColor }}">
                     <div>
-                        <span style="font-weight:600;color:#fff;display:block">GM</span>
+                        <span style="font-weight:600;color:var(--text-main);display:block">GM</span>
                         @if($beritaAcara->gm_approved_at) <span style="font-size:0.7rem;color:var(--text-muted)">{{ $beritaAcara->gm_approved_at->setTimezone('Asia/Jakarta')->translatedFormat('d M Y, H:i') }}</span> @endif
                     </div>
                     <span class="badge {{ $gmBadge }}">{{ strtoupper($beritaAcara->status_gm) }}</span>
@@ -92,7 +92,7 @@
                         preg_match('/\[FOTO:(.*?)\]/', $beritaAcara->keterangan, $matches);
                         $photoPath = $matches[1] ?? null;
                     @endphp
-                    <p style="white-space:pre-line;color:#fff;font-size:0.95rem;line-height:1.6">{{ $pureKeterangan }}</p>
+                    <p style="white-space:pre-line;color:var(--text-main);font-size:0.95rem;line-height:1.6">{{ $pureKeterangan }}</p>
                  </div>
                  @if($photoPath)
                      <div>
@@ -114,7 +114,7 @@
     @endphp
 
     @if($showForm)
-        <div style="background:rgba(108,71,255,0.05);border-top:1px solid rgba(108,71,255,0.2);padding:24px 32px">
+        <div style="background:rgba(194,94,40,0.05);border-top:1px solid rgba(194,94,40,0.2);padding:24px 32px">
             <h3 style="font-size:1rem;font-weight:800;color:var(--accent-light);margin-bottom:16px;display:flex;align-items:center;gap:8px">
                 <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 Panel Keputusan {{ strtoupper($userRole) }}
@@ -128,7 +128,7 @@
                 </div>
 
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px">
-                    <button type="submit" name="action" value="approved" onclick="return confirm('Setujui dokumen ini?')" class="btn-primary" style="background:#00ff94;color:#000;border:none;box-shadow:0 0 15px rgba(0,255,148,0.2)">
+                    <button type="submit" name="action" value="approved" onclick="return confirm('Setujui dokumen ini?')" class="btn-primary" style="background:#059669;color:#000;border:none;box-shadow:0 0 15px rgba(16,185,129,0.2)">
                         APPROVE
                     </button>
                     <button type="submit" name="action" value="pending" onclick="return confirm('Kembalikan status ke Pending/Tunda?')" class="btn-primary" style="background:#facc15;color:#000;border:none;box-shadow:0 0 15px rgba(250,204,21,0.2)">

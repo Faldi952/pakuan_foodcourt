@@ -204,7 +204,7 @@
                             <td style="padding: 14px; text-align: center;">
                                 <div style="display: flex; gap: 6px; justify-content: center; align-items: center; flex-wrap: wrap;">
                                     <!-- CETAK -->
-                                    <a href="{{ route('admin.barcode-generator.print', $item->id) }}" target="_blank" title="Cetak Label" style="padding: 6px 10px; background: rgba(99, 102, 241, 0.15); color: #818cf8; border-radius: 8px; font-size: 0.75rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                                    <a href="{{ route('admin.barcode-generator.print', $item->id) }}" target="_blank" title="Cetak Label" style="padding: 6px 10px; background: rgba(99, 102, 241, 0.15); color: #C25E28; border-radius: 8px; font-size: 0.75rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
                                         <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
                                         Cetak
                                     </a>

@@ -71,7 +71,7 @@
                         <button onclick="document.getElementById('modalPrintA4').classList.remove('hidden')" class="btn-primary flex items-center shadow-lg" style="background:#10b981 !important; border:none; padding:10px 20px; border-radius:10px; color:white;">
                             🖨️ Cetak Semua (A4)
                         </button>
-                        <button onclick="document.getElementById('modalTambahMeja').classList.remove('hidden')" class="btn-primary shadow-lg" style="background:#6c47ff !important; border:none; padding:10px 20px; border-radius:10px;">
+                        <button onclick="document.getElementById('modalTambahMeja').classList.remove('hidden')" class="btn-primary shadow-lg" style="background:#C25E28 !important; border:none; padding:10px 20px; border-radius:10px;">
                             + Tambah Meja Baru
                         </button>
                     </div>

@@ -2,7 +2,7 @@
 @section('title', 'Editor Denah Food Court (2D to 3D Builder)')
 
 @section('content')
-<div class="denah-studio-container">
+<div class="denah-studio-container fc-surface-dark">
 
     <!-- ── TOP HEADER SECTION ── -->
     <div class="studio-header">
@@ -535,6 +535,7 @@
     </div>
 </div>
 
+@push('styles')
 <style>
     /* =========================================================================
        🚀 PREMIUM 2D TO 3D DENAH BUILDER STYLES
@@ -552,8 +553,8 @@
         justify-content: space-between;
         gap: 16px;
         margin-bottom: 24px;
-        background: linear-gradient(135deg, rgba(22, 24, 49, 0.75) 0%, rgba(17, 18, 37, 0.9) 100%);
-        border: 1px solid rgba(108, 71, 255, 0.22);
+        background: linear-gradient(135deg, rgba(19, 42, 36, 0.75) 0%, rgba(13, 32, 27, 0.9) 100%);
+        border: 1px solid rgba(244, 162, 107, 0.22);
         border-radius: 20px;
         padding: 22px 28px;
         backdrop-filter: blur(16px);
@@ -566,7 +567,7 @@
         position: absolute;
         top: 0; left: 0; right: 0;
         height: 2px;
-        background: linear-gradient(90deg, #6c47ff, #00d8ff, #00ff94);
+        background: linear-gradient(90deg, #C25E28, #10B981, #34D399);
     }
     .studio-header-left {
         max-width: 680px;
@@ -600,13 +601,13 @@
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.05em;
-        background: rgba(108, 71, 255, 0.15);
-        color: #a78bfa;
-        border: 1px solid rgba(108, 71, 255, 0.35);
-        box-shadow: 0 0 12px rgba(108, 71, 255, 0.2);
+        background: rgba(244, 162, 107, 0.15);
+        color: #F4A26B;
+        border: 1px solid rgba(244, 162, 107, 0.35);
+        box-shadow: 0 0 12px rgba(244, 162, 107, 0.2);
     }
     .studio-title {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: var(--font-display), sans-serif;
         font-size: 1.65rem;
         font-weight: 800;
         color: #fff;
@@ -620,7 +621,7 @@
         margin: 0;
     }
     .studio-subtitle strong { color: #cbd5e1; }
-    .studio-subtitle em { color: #a78bfa; font-style: normal; }
+    .studio-subtitle em { color: #F4A26B; font-style: normal; }
 
     .studio-header-actions {
         display: flex;
@@ -651,27 +652,27 @@
     .btn-studio:active {
         transform: scale(0.97);
     }
-    .btn-secondary {
+    .denah-studio-container .btn-secondary {
         background: rgba(255, 255, 255, 0.06);
         border-color: rgba(255, 255, 255, 0.12);
         color: #e2e8f0;
     }
-    .btn-secondary:hover {
+    .denah-studio-container .btn-secondary:hover {
         background: rgba(255, 255, 255, 0.12);
         border-color: rgba(255, 255, 255, 0.25);
         color: #fff;
     }
     .btn-glow-purple {
-        background: rgba(108, 71, 255, 0.15);
-        border-color: rgba(108, 71, 255, 0.4);
-        color: #c4b5fd;
-        box-shadow: 0 4px 16px rgba(108, 71, 255, 0.2);
+        background: rgba(244, 162, 107, 0.15);
+        border-color: rgba(244, 162, 107, 0.4);
+        color: #F7C59F;
+        box-shadow: 0 4px 16px rgba(244, 162, 107, 0.2);
     }
     .btn-glow-purple:hover {
-        background: rgba(108, 71, 255, 0.3);
-        border-color: #8b5cf6;
+        background: rgba(244, 162, 107, 0.3);
+        border-color: #DF763D;
         color: #fff;
-        box-shadow: 0 6px 20px rgba(108, 71, 255, 0.35);
+        box-shadow: 0 6px 20px rgba(244, 162, 107, 0.35);
     }
     .btn-danger-subtle {
         background: rgba(239, 68, 68, 0.12);
@@ -684,11 +685,11 @@
         color: #fff;
     }
     .btn-primary-gradient {
-        background: linear-gradient(135deg, #6c47ff, #00d8ff);
+        background: linear-gradient(135deg, #C25E28, #10B981);
         border: none;
         color: #fff;
         font-weight: 700;
-        box-shadow: 0 4px 18px rgba(108, 71, 255, 0.4);
+        box-shadow: 0 4px 18px rgba(244, 162, 107, 0.4);
     }
     .btn-primary-gradient:hover {
         box-shadow: 0 6px 24px rgba(0, 216, 255, 0.45);
@@ -747,8 +748,8 @@
 
     /* ── Studio Cards ── */
     .card-studio {
-        background: var(--bg-card, #161831);
-        border: 1px solid var(--border-main, rgba(108, 71, 255, 0.18));
+        background: var(--bg-card, #132A24);
+        border: 1px solid var(--border-main, rgba(244, 162, 107, 0.18));
         border-radius: 18px;
         padding: 20px;
         box-shadow: 0 10px 30px rgba(0,0,0,0.25);
@@ -762,7 +763,7 @@
     }
     .card-studio-icon { font-size: 1.2rem; }
     .card-studio-title {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: var(--font-display), sans-serif;
         font-size: 1rem;
         font-weight: 700;
         color: #fff;
@@ -777,19 +778,19 @@
 
     /* Active Tool HUD */
     .active-tool-hud {
-        background: linear-gradient(135deg, rgba(108, 71, 255, 0.18), rgba(0, 216, 255, 0.08));
-        border: 1px solid rgba(108, 71, 255, 0.35);
+        background: linear-gradient(135deg, rgba(244, 162, 107, 0.18), rgba(0, 216, 255, 0.08));
+        border: 1px solid rgba(244, 162, 107, 0.35);
         border-radius: 16px;
         padding: 14px 16px;
         margin-bottom: 16px;
-        box-shadow: 0 6px 20px rgba(108, 71, 255, 0.15);
+        box-shadow: 0 6px 20px rgba(244, 162, 107, 0.15);
     }
     .hud-label {
         font-size: 0.65rem;
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.12em;
-        color: #a78bfa;
+        color: #F4A26B;
         margin-bottom: 8px;
     }
     .hud-info {
@@ -862,23 +863,23 @@
         overflow: hidden;
     }
     .tool-card:hover {
-        background: rgba(108, 71, 255, 0.12);
-        border-color: rgba(108, 71, 255, 0.35);
+        background: rgba(244, 162, 107, 0.12);
+        border-color: rgba(244, 162, 107, 0.35);
         transform: translateY(-2px);
         color: #fff;
     }
     .tool-card.active {
-        background: linear-gradient(135deg, rgba(108, 71, 255, 0.35), rgba(0, 216, 255, 0.15));
-        border-color: #6c47ff;
+        background: linear-gradient(135deg, rgba(244, 162, 107, 0.35), rgba(0, 216, 255, 0.15));
+        border-color: #C25E28;
         color: #fff;
-        box-shadow: 0 4px 16px rgba(108, 71, 255, 0.35);
+        box-shadow: 0 4px 16px rgba(244, 162, 107, 0.35);
     }
     .tool-card.active::before {
         content: '';
         position: absolute;
         top: 0; left: 0; right: 0;
         height: 2px;
-        background: #00d8ff;
+        background: #10B981;
     }
     .tool-card-icon {
         width: 32px;
@@ -949,7 +950,7 @@
     .bg-road { background: #334155; color: #fff; }
     .bg-entrance { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
     .bg-tk { background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff; }
-    .bg-ts { background: linear-gradient(135deg, #6c47ff, #4e0ccc); color: #fff; }
+    .bg-ts { background: linear-gradient(135deg, #C25E28, #4e0ccc); color: #fff; }
     .bg-tb { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
     .bg-dining { background: #854d0e; color: #fff; }
     .bg-stage { background: #be185d; color: #fff; }
@@ -978,7 +979,7 @@
         text-align: center;
     }
     .stat-mini-val {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: var(--font-display), sans-serif;
         font-size: 1.25rem;
         font-weight: 800;
         line-height: 1.1;
@@ -990,7 +991,7 @@
         color: #7b7ea8;
         margin-top: 4px;
     }
-    .text-primary { color: #818cf8 !important; }
+    .text-primary { color: #F4A26B !important; }
     .text-success { color: #34d399 !important; }
     .text-info { color: #38bdf8 !important; }
     .text-warning { color: #fbbf24 !important; }
@@ -998,14 +999,14 @@
 
     /* ── Tips Card ── */
     .card-studio-tips {
-        background: rgba(108, 71, 255, 0.05);
-        border: 1px dashed rgba(108, 71, 255, 0.25);
+        background: rgba(244, 162, 107, 0.05);
+        border: 1px dashed rgba(244, 162, 107, 0.25);
         border-radius: 14px;
         padding: 14px 16px;
     }
     .tips-header {
         font-size: 0.78rem;
-        color: #c4b5fd;
+        color: #F7C59F;
         margin-bottom: 8px;
     }
     .tips-list {
@@ -1026,7 +1027,7 @@
         justify-content: space-between;
         gap: 12px;
         padding: 14px 20px;
-        background: rgba(17, 18, 37, 0.85);
+        background: rgba(13, 32, 27, 0.85);
         border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .toolbar-left, .toolbar-right {
@@ -1050,7 +1051,7 @@
     }
     .studio-select {
         background: #0f1123;
-        border: 1px solid rgba(108, 71, 255, 0.3);
+        border: 1px solid rgba(244, 162, 107, 0.3);
         color: #fff;
         font-size: 0.76rem;
         font-weight: 600;
@@ -1061,27 +1062,27 @@
         transition: border-color 0.2s;
     }
     .studio-select:focus {
-        border-color: #6c47ff;
+        border-color: #C25E28;
     }
 
     .grid-stats-pill {
         display: flex;
         align-items: center;
         gap: 6px;
-        background: rgba(108, 71, 255, 0.12);
-        border: 1px solid rgba(108, 71, 255, 0.25);
+        background: rgba(244, 162, 107, 0.12);
+        border: 1px solid rgba(244, 162, 107, 0.25);
         border-radius: 999px;
         padding: 4px 12px;
         font-size: 0.72rem;
         font-weight: 600;
-        color: #c4b5fd;
+        color: #F7C59F;
     }
     .pulse-dot {
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #00ff94;
-        box-shadow: 0 0 8px #00ff94;
+        background: #34D399;
+        box-shadow: 0 0 8px #34D399;
     }
 
     .zoom-controls {
@@ -1118,9 +1119,9 @@
         text-align: center;
     }
     .btn-zoom-reset {
-        background: rgba(108, 71, 255, 0.2);
+        background: rgba(244, 162, 107, 0.2);
         border: none;
-        color: #c4b5fd;
+        color: #F7C59F;
         font-size: 0.65rem;
         font-weight: 700;
         padding: 3px 6px;
@@ -1129,7 +1130,7 @@
         margin-left: 2px;
     }
     .btn-zoom-reset:hover {
-        background: rgba(108, 71, 255, 0.4);
+        background: rgba(244, 162, 107, 0.4);
         color: #fff;
     }
 
@@ -1152,7 +1153,7 @@
         height: 8px;
     }
     .grid-workspace-outer::-webkit-scrollbar-thumb {
-        background: rgba(108, 71, 255, 0.35);
+        background: rgba(244, 162, 107, 0.35);
         border-radius: 999px;
     }
     .grid-workspace-outer::-webkit-scrollbar-track {
@@ -1234,7 +1235,7 @@
         color: #fff;
     }
     .grid-tile:hover {
-        border-color: #00d8ff;
+        border-color: #10B981;
         background: rgba(0, 216, 255, 0.2);
         transform: scale(1.1);
         z-index: 20;
@@ -1258,7 +1259,7 @@
     }
     .tile-booth-medium {
         background: linear-gradient(135deg, #5b21b6, #7c3aed);
-        border: 1px solid #a78bfa;
+        border: 1px solid #F4A26B;
         box-shadow: 0 2px 8px rgba(124, 58, 237, 0.35);
     }
     .tile-booth-large {
@@ -1312,7 +1313,7 @@
     }
     .tile-cashier {
         background: #3730a3;
-        border: 1px solid #818cf8;
+        border: 1px solid #F4A26B;
     }
 
     .tile-label {
@@ -1349,7 +1350,7 @@
         justify-content: space-between;
         gap: 12px;
         padding: 12px 20px;
-        background: rgba(17, 18, 37, 0.9);
+        background: rgba(13, 32, 27, 0.9);
         border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
     .legend-items {
@@ -1408,11 +1409,11 @@
     }
     .studio-modal-box {
         background: #13172e;
-        border: 1px solid rgba(108, 71, 255, 0.35);
+        border: 1px solid rgba(244, 162, 107, 0.35);
         border-radius: 20px;
         width: 100%;
         max-width: 520px;
-        box-shadow: 0 25px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(108, 71, 255, 0.2);
+        box-shadow: 0 25px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(244, 162, 107, 0.2);
         overflow: hidden;
         animation: modal-scale-up 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -1435,7 +1436,7 @@
         font-size: 1.5rem;
     }
     .studio-modal-title {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: var(--font-display), sans-serif;
         font-size: 1.1rem;
         font-weight: 700;
         color: #fff;
@@ -1494,7 +1495,7 @@
     .studio-input {
         width: 100%;
         background: #0a0d1c;
-        border: 1px solid rgba(108, 71, 255, 0.25);
+        border: 1px solid rgba(244, 162, 107, 0.25);
         border-radius: 10px;
         padding: 9px 12px;
         font-size: 0.85rem;
@@ -1503,8 +1504,8 @@
         transition: all 0.2s;
     }
     .studio-input:focus {
-        border-color: #6c47ff;
-        box-shadow: 0 0 12px rgba(108, 71, 255, 0.35);
+        border-color: #C25E28;
+        box-shadow: 0 0 12px rgba(244, 162, 107, 0.35);
     }
 
     /* ── 3D Viewport ── */
@@ -1547,17 +1548,42 @@
         transition: all 0.15s;
     }
     .btn-preset:hover {
-        background: rgba(108, 71, 255, 0.25);
-        border-color: #6c47ff;
+        background: rgba(244, 162, 107, 0.25);
+        border-color: #C25E28;
         color: #fff;
     }
     .btn-preset.active {
-        background: #6c47ff;
-        border-color: #8b5cf6;
+        background: #C25E28;
+        border-color: #DF763D;
         color: #fff;
-        box-shadow: 0 4px 12px rgba(108, 71, 255, 0.4);
+        box-shadow: 0 4px 12px rgba(244, 162, 107, 0.4);
+    }
+
+    /* Tactile Soft-3D Depth Enhancements for Architectural Studio */
+    .denah-studio-container .studio-header {
+        background: radial-gradient(circle at 88% 12%, rgba(244, 162, 107, 0.22) 0%, transparent 45%), linear-gradient(148deg, #0E221D 0%, #132A24 55%, #1D3F36 100%);
+        box-shadow: 0 5px 0 #091814, 0 20px 38px -16px rgba(9, 24, 20, 0.45), inset 0 1.5px 0 rgba(255, 255, 255, 0.14);
+    }
+    .denah-studio-container .card-studio,
+    .denah-studio-container .active-tool-hud {
+        box-shadow: 0 4px 0 #091814, 0 14px 28px -14px rgba(9, 24, 20, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    .denah-studio-container .btn-primary-gradient {
+        background: linear-gradient(155deg, #DF763D 0%, #C25E28 100%);
+        box-shadow: 0 3.5px 0 #8E3F16, 0 10px 20px -8px rgba(194, 94, 40, 0.45), inset 0 1.5px 0 rgba(255, 255, 255, 0.26);
+    }
+    .denah-studio-container .btn-primary-gradient:active {
+        transform: translateY(1.5px);
+        box-shadow: 0 1.5px 0 #8E3F16;
+    }
+    .denah-studio-container .tool-card {
+        box-shadow: 0 3px 0 rgba(7, 18, 15, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .denah-studio-container .tool-card.active {
+        box-shadow: 0 3.5px 0 #8E3F16, inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 </style>
+@endpush
 
 <!-- Three.js CDN for Admin 3D Live Preview -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>

@@ -39,7 +39,7 @@
         }
         .proposal-card .proposal-no {
             font-weight: bold;
-            color: #818cf8;
+            color: #C25E28;
             font-size: 1.1rem;
         }
         .proposal-card .proposal-date {

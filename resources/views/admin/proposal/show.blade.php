@@ -8,7 +8,7 @@
         <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">
             <a href="{{ route('admin.proposal.index') }}" style="color:var(--text-muted);text-decoration:none">Proposal</a>
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            <span style="color:#818cf8;font-weight:600">Detail Proposal</span>
+            <span style="color:#C25E28;font-weight:600">Detail Proposal</span>
         </div>
         <h1 class="text-2xl font-black uppercase text-white">{{ $proposal->judul_proposal }}</h1>
         <p class="text-xs text-muted">Diajukan oleh: <span class="text-accent font-bold">{{ $proposal->nama_pengaju }}</span> • {{ \Carbon\Carbon::parse($proposal->tanggal_pengajuan)->translatedFormat('d F Y H:i') }}</p>

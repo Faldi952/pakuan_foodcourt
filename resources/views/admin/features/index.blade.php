@@ -16,7 +16,7 @@
         <div class="stat-card" style="display: flex; flex-direction: column; justify-content: space-between">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px">
                 <div>
-                    <h3 style="font-family:'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 700; color: #fff">{{ $feature->name }}</h3>
+                    <h3 style="font-family:var(--font-display), sans-serif; font-size: 1.1rem; font-weight: 700; color:var(--text-main)">{{ $feature->name }}</h3>
                     <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px">{{ $feature->description }}</p>
                 </div>
                 <div class="feature-toggle" data-id="{{ $feature->id }}">
@@ -77,7 +77,7 @@
     }
 
     input:checked + .slider {
-        background-color: rgba(0, 255, 148, 0.15);
+        background-color: rgba(16,185,129, 0.15);
         border-color: var(--neon-green);
     }
 

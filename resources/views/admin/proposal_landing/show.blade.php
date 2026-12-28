@@ -24,7 +24,7 @@
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             <a href="{{ route('admin.proposal-landing.index') }}" style="color:var(--text-muted);text-decoration:none">Proposal Landing</a>
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            <span style="color:#818cf8;font-weight:600">Detail</span>
+            <span style="color:#C25E28;font-weight:600">Detail</span>
         </div>
         <h1>Detail Proposal Tenant</h1>
         <p>Tinjau rincian proposal, foto menu, dokumen penambah, dan lakukan moderasi status pengajuan.</p>
@@ -39,18 +39,18 @@
     {{-- COLUMN 1: INFORMATION (70% on wide screen) --}}
     <div style="flex: 2; min-width: 320px;">
         <div class="card-3d" style="padding: 24px; margin-bottom: 24px;">
-            <h3 style="font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:20px;border-bottom:1px solid var(--border-main);padding-bottom:10px">
+            <h3 style="font-size:1.1rem;font-weight:700;color:var(--text-main);margin-bottom:20px;border-bottom:1px solid var(--border-main);padding-bottom:10px">
                 <i class="bi bi-file-earmark-text" style="color:var(--accent);margin-right:8px"></i>Informasi Proposal
             </h3>
             
             <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:20px">
                 <div>
                     <label style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 4px;">Nama Brand / Judul Proposal</label>
-                    <span style="font-size: 0.95rem; font-weight: 700; color: #fff; text-transform: uppercase;">{{ $proposal->judul_proposal }}</span>
+                    <span style="font-size: 0.95rem; font-weight: 700; color:var(--text-main); text-transform: uppercase;">{{ $proposal->judul_proposal }}</span>
                 </div>
                 <div>
                     <label style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 4px;">Kategori Tenant</label>
-                    <span style="font-size: 0.95rem; font-weight: 600; color: #818cf8;">{{ $proposal->jenis_usaha }}</span>
+                    <span style="font-size: 0.95rem; font-weight: 600; color: #C25E28;">{{ $proposal->jenis_usaha }}</span>
                 </div>
                 <div>
                     <label style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 4px;">Daftar Menu</label>
@@ -58,27 +58,27 @@
                 </div>
                 <div>
                     <label style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 4px;">Tanggal Pengajuan</label>
-                    <span style="font-size: 0.95rem; color: #cccde8;">{{ \Carbon\Carbon::parse($proposal->tanggal_pengajuan)->translatedFormat('d F Y') }}</span>
+                    <span style="font-size: 0.95rem; color: var(--text-secondary);">{{ \Carbon\Carbon::parse($proposal->tanggal_pengajuan)->translatedFormat('d F Y') }}</span>
                 </div>
             </div>
 
             <div style="margin-top: 24px;">
                 <label style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 6px;">Deskripsi Usaha</label>
-                <div style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-main); border-radius: 12px; padding: 16px; color: #cccde8; line-height: 1.6; font-size: 0.88rem; white-space: pre-line;">
+                <div style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-main); border-radius: 12px; padding: 16px; color: var(--text-secondary); line-height: 1.6; font-size: 0.88rem; white-space: pre-line;">
                     {{ $proposal->deskripsi_usaha }}
                 </div>
             </div>
         </div>
 
         <div class="card-3d" style="padding: 24px; margin-bottom: 24px;">
-            <h3 style="font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:20px;border-bottom:1px solid var(--border-main);padding-bottom:10px">
+            <h3 style="font-size:1.1rem;font-weight:700;color:var(--text-main);margin-bottom:20px;border-bottom:1px solid var(--border-main);padding-bottom:10px">
                 <i class="bi bi-person-badge" style="color:var(--accent);margin-right:8px"></i>Profil & Kontak Pengaju
             </h3>
 
             <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:20px">
                 <div>
                     <label style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 4px;">Nama Pengaju</label>
-                    <span style="font-size: 0.95rem; font-weight: 600; color: #fff;">{{ $proposal->nama_pengaju }}</span>
+                    <span style="font-size: 0.95rem; font-weight: 600; color:var(--text-main);">{{ $proposal->nama_pengaju }}</span>
                 </div>
                 <div>
                     <label style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 4px;">Alamat Email</label>
@@ -87,7 +87,7 @@
                 <div>
                     <label style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 4px;">No. WhatsApp</label>
                     <div style="display:flex;align-items:center;gap:8px">
-                        <span style="font-size: 0.95rem; font-weight: 600; color: #fff;">{{ $proposal->no_telepon }}</span>
+                        <span style="font-size: 0.95rem; font-weight: 600; color:var(--text-main);">{{ $proposal->no_telepon }}</span>
                         @php
                             $cleanedPhone = preg_replace('/[^0-9]/', '', $proposal->no_telepon);
                             if (str_starts_with($cleanedPhone, '0')) {
@@ -104,7 +104,7 @@
         </div>
 
         <div class="card-3d" style="padding: 24px;">
-            <h3 style="font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:20px;border-bottom:1px solid var(--border-main);padding-bottom:10px">
+            <h3 style="font-size:1.1rem;font-weight:700;color:var(--text-main);margin-bottom:20px;border-bottom:1px solid var(--border-main);padding-bottom:10px">
                 <i class="bi bi-paperclip" style="color:var(--accent);margin-right:8px"></i>Lampiran Dokumen & Foto
             </h3>
 
@@ -121,7 +121,7 @@
                             <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);padding:12px;border-radius:10px;">
                                 <div style="flex:1;min-width:180px">
                                     <span style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;font-weight:700;display:block;margin-bottom:2px">Menu #{{ $index + 1 }}</span>
-                                    <span style="font-size:1rem;font-weight:700;color:#fff">{{ $name }}</span>
+                                    <span style="font-size:1rem;font-weight:700;color:var(--text-main)">{{ $name }}</span>
                                 </div>
                                 <div style="display:flex;align-items:center;gap:12px">
                                     @if($photo)
@@ -152,7 +152,7 @@
                                 <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                             </div>
                             <div style="flex:1">
-                                <span style="font-size:0.85rem;font-weight:600;color:#fff;display:block">Dokumen Lampiran Pengaju</span>
+                                <span style="font-size:0.85rem;font-weight:600;color:var(--text-main);display:block">Dokumen Lampiran Pengaju</span>
                                 <span style="font-size:0.75rem;color:var(--text-muted);display:block">Tipe: PDF / DOC / DOCX</span>
                             </div>
                             <a href="{{ asset('storage/' . $proposal->file_proposal_path) }}" target="_blank" class="btn-secondary" style="padding:6px 12px; font-size:0.75rem; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
@@ -171,7 +171,7 @@
     {{-- COLUMN 2: MODERATION PANEL (30% on wide screen) --}}
     <div style="flex: 1; min-width: 300px;">
         <div class="card-3d" style="padding: 24px; position: sticky; top: 88px;">
-            <h3 style="font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:20px;border-bottom:1px solid var(--border-main);padding-bottom:10px">
+            <h3 style="font-size:1.1rem;font-weight:700;color:var(--text-main);margin-bottom:20px;border-bottom:1px solid var(--border-main);padding-bottom:10px">
                 <i class="bi bi-shield-check" style="color:var(--accent);margin-right:8px"></i>Moderasi Pengajuan
             </h3>
 
@@ -203,7 +203,7 @@
             <div style="height:1px;background:var(--border-main);margin:24px 0"></div>
 
             <div style="font-size:0.8rem;color:var(--text-muted);line-height:1.5">
-                <strong style="color:#fff;display:block;margin-bottom:4px">Catatan Alur:</strong>
+                <strong style="color:var(--text-main);display:block;margin-bottom:4px">Catatan Alur:</strong>
                 Status ini akan tersinkronisasi langsung dengan status proposal yang dilihat di info proposal landing page.
             </div>
         </div>

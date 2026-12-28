@@ -54,7 +54,7 @@
         }
         #itemsTable td.row-number-cell {
             font-weight: bold;
-            color: #818cf8;
+            color: #C25E28;
             font-size: 1rem;
             border-bottom: 1px dashed rgba(255,255,255,0.08) !important;
             padding-bottom: 8px !important;
@@ -276,7 +276,7 @@
 <div id="signatureModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #121214; z-index: 9999; flex-direction: column; box-sizing: border-box;">
     <!-- Modal Header -->
     <div style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; background: #1a1a1e;">
-        <h3 id="modalTitle" style="margin: 0; font-size: 1.2rem; color: #fff; font-weight: 600; font-family: sans-serif;">Tanda Tangan</h3>
+        <h3 id="modalTitle" style="margin: 0; font-size: 1.2rem; color:var(--text-main); font-weight: 600; font-family: sans-serif;">Tanda Tangan</h3>
         <button type="button" onclick="closeSignatureModal()" style="background: none; border: none; font-size: 1.8rem; color: #a1a1aa; cursor: pointer; line-height: 1;">&times;</button>
     </div>
     <!-- Modal Body -->

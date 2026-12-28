@@ -33,11 +33,11 @@
                 @forelse($beritaAcaras as $item)
                 <tr>
                     <td>
-                        <div style="font-weight:700;color:#818cf8;font-family:monospace;font-size:0.85rem">{{ $item->no_berita_acara }}</div>
+                        <div style="font-weight:700;color:#C25E28;font-family:monospace;font-size:0.85rem">{{ $item->no_berita_acara }}</div>
                         <div style="font-size:10px;color:var(--text-muted);margin-top:2px">Dibuat: {{ \Carbon\Carbon::parse($item->created_at)->format('d/m/y') }}</div>
                     </td>
                     <td>
-                        <div style="font-weight:700;color:#fff;font-size:0.88rem">{{ $item->nama_tenant }}</div>
+                        <div style="font-weight:700;color:var(--text-main);font-size:0.88rem">{{ $item->nama_tenant }}</div>
                         <div style="font-size:10px;color:var(--text-muted);font-style:italic;margin-top:2px">{{ $item->jenis_berita_acara }}</div>
                     </td>
                     <td style="text-align:center">

@@ -14,11 +14,11 @@
 <div class="page-header">
     <div>
         <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">
-            <a href="{{ route('admin.laporan-kerusakan.index') }}" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#818cf8'" onmouseout="this.style.color='var(--text-muted)'">Laporan Kerusakan</a>
+            <a href="{{ route('admin.laporan-kerusakan.index') }}" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#C25E28'" onmouseout="this.style.color='var(--text-muted)'">Laporan Kerusakan</a>
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            <span style="color:#818cf8;font-weight:600">Edit Data</span>
+            <span style="color:#C25E28;font-weight:600">Edit Data</span>
         </div>
-        <h1>Koreksi Laporan <span style="color:#818cf8">{{ $laporanKerusakan->kode_laporan }}</span></h1>
+        <h1>Koreksi Laporan <span style="color:#C25E28">{{ $laporanKerusakan->kode_laporan }}</span></h1>
         <p>Pastikan data kerusakan dan dokumentasi sudah sesuai.</p>
     </div>
 </div>

@@ -18,7 +18,7 @@
         <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">
             <span style="color:var(--text-muted)">Dashboards</span>
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            <span style="color:#818cf8;font-weight:600">Proposal</span>
+            <span style="color:#C25E28;font-weight:600">Proposal</span>
         </div>
         <h1>Daftar Proposal</h1>
         <p>Manajemen pengajuan calon tenant baru</p>
@@ -45,7 +45,7 @@
 <div style="display:grid;grid-template-columns:1fr;gap:14px" class="md-hide">
     @forelse($proposals as $item)
     <div style="background:var(--dark-card);border:1px solid var(--dark-border);border-radius:20px;padding:20px;position:relative;overflow:hidden;transition:all 0.3s ease"
-         onmouseover="this.style.borderColor='rgba(108,71,255,0.35)'" onmouseout="this.style.borderColor='var(--dark-border)'">
+         onmouseover="this.style.borderColor='rgba(194,94,40,0.35)'" onmouseout="this.style.borderColor='var(--dark-border)'">
         <div style="position:absolute;top:0;right:0">
             @php
                 $badgeMap = ['diajukan'=>'badge-warning','diproses'=>'badge-info','disetujui'=>'badge-success','ditolak'=>'badge-danger'];
@@ -54,14 +54,14 @@
             <span class="badge {{ $bClass }}" style="border-radius:0 20px 0 14px">{{ $item->status === 'diajukan' ? 'belum diproses' : $item->status }}</span>
         </div>
         <div style="padding-right:80px;margin-bottom:14px">
-            <h3 style="font-size:1rem;font-weight:800;color:#fff;text-transform:uppercase;line-height:1.3;margin-bottom:4px">{{ $item->judul_proposal }}</h3>
+            <h3 style="font-size:1rem;font-weight:800;color:var(--text-main);text-transform:uppercase;line-height:1.3;margin-bottom:4px">{{ $item->judul_proposal }}</h3>
             <p style="font-size:0.78rem;color:var(--text-muted);font-style:italic">{{ $item->jenis_usaha }}</p>
         </div>
-        <div style="background:rgba(108,71,255,0.06);border:1px solid rgba(108,71,255,0.12);border-radius:12px;padding:14px;margin-bottom:14px">
+        <div style="background:rgba(194,94,40,0.06);border:1px solid rgba(194,94,40,0.12);border-radius:12px;padding:14px;margin-bottom:14px">
             <div style="display:flex;justify-content:space-between;margin-bottom:10px;align-items:center;">
                 <span style="font-size:9px;color:var(--text-muted);text-transform:uppercase;font-weight:700">Pengaju</span>
                 <div style="text-align:right">
-                    <span style="font-size:0.82rem;font-weight:700;color:#fff;text-transform:uppercase;display:block;">{{ $item->nama_pengaju }}</span>
+                    <span style="font-size:0.82rem;font-weight:700;color:var(--text-main);text-transform:uppercase;display:block;">{{ $item->nama_pengaju }}</span>
                     @php
                         $waPhone = preg_replace('/[^0-9]/', '', $item->no_telepon);
                         if (str_starts_with($waPhone, '0')) {
@@ -77,7 +77,7 @@
             <div style="height:1px;background:var(--dark-border);margin-bottom:10px"></div>
             <div style="display:flex;justify-content:space-between">
                 <span style="font-size:9px;color:var(--text-muted);text-transform:uppercase;font-weight:700">Tgl Pengajuan</span>
-                <span style="font-size:0.82rem;color:#cccde8">{{ \Carbon\Carbon::parse($item->tanggal_pengajuan)->translatedFormat('d M Y') }}</span>
+                <span style="font-size:0.82rem;color:var(--text-secondary)">{{ \Carbon\Carbon::parse($item->tanggal_pengajuan)->translatedFormat('d M Y') }}</span>
             </div>
         </div>
         <div style="display:flex;gap:6px">
@@ -125,7 +125,7 @@
                 @foreach($proposals as $item)
                 <tr>
                     <td style="color:var(--text-muted)">{{ $loop->iteration }}</td>
-                    <td style="font-weight:700;color:#fff;text-transform:uppercase;font-size:0.88rem">{{ $item->judul_proposal }}</td>
+                    <td style="font-weight:700;color:var(--text-main);text-transform:uppercase;font-size:0.88rem">{{ $item->judul_proposal }}</td>
                     <td style="font-weight:500">
                         <div>{{ $item->nama_pengaju }}</div>
                         <div style="font-size:0.75rem;margin-top:2px;">
@@ -149,7 +149,7 @@
                     <td style="font-size:0.82rem">{{ \Carbon\Carbon::parse($item->tanggal_pengajuan)->translatedFormat('d M Y') }}</td>
                     <td style="text-align:center">
                         <div style="display:flex;justify-content:center;gap:6px">
-                            <a href="{{ route('admin.proposal.show', $item) }}" class="icon-btn" style="background:rgba(99,102,241,0.15);color:#818cf8;border:1px solid rgba(99,102,241,0.3)" title="Lihat Detail">
+                            <a href="{{ route('admin.proposal.show', $item) }}" class="icon-btn" style="background:rgba(99,102,241,0.15);color:#C25E28;border:1px solid rgba(99,102,241,0.3)" title="Lihat Detail">
                                 <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                             </a>
                             <a href="{{ route('admin.proposal.print', $item) }}" target="_blank" class="icon-btn" style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3)" title="Cetak Proposal">

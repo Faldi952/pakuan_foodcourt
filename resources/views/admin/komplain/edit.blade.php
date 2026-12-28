@@ -6,18 +6,18 @@
 <div class="page-header">
     <div>
         <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">
-            <a href="{{ route('admin.komplain.index') }}" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#818cf8'" onmouseout="this.style.color='var(--text-muted)'">Daftar Komplain</a>
+            <a href="{{ route('admin.komplain.index') }}" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#C25E28'" onmouseout="this.style.color='var(--text-muted)'">Daftar Komplain</a>
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            <span style="color:#818cf8;font-weight:600">Update Komplain</span>
+            <span style="color:#C25E28;font-weight:600">Update Komplain</span>
         </div>
         <h1>Update Solusi & Status</h1>
     </div>
 </div>
 
 <div class="card-3d" style="max-width:700px;padding:32px">
-    <div style="background:rgba(108,71,255,0.08);border:1px solid rgba(108,71,255,0.2);padding:16px 20px;border-radius:16px;margin-bottom:24px">
-        <p style="font-size:9px;font-weight:700;color:#818cf8;text-transform:uppercase;letter-spacing:0.15em;margin-bottom:6px">Komplain dari {{ $komplain->nama_pelapor }}</p>
-        <p style="font-size:0.9rem;color:#cccde8;font-style:italic">"{{ $komplain->isi_komplain }}"</p>
+    <div style="background:rgba(194,94,40,0.08);border:1px solid rgba(194,94,40,0.2);padding:16px 20px;border-radius:16px;margin-bottom:24px">
+        <p style="font-size:9px;font-weight:700;color:#C25E28;text-transform:uppercase;letter-spacing:0.15em;margin-bottom:6px">Komplain dari {{ $komplain->nama_pelapor }}</p>
+        <p style="font-size:0.9rem;color:var(--text-secondary);font-style:italic">"{{ $komplain->isi_komplain }}"</p>
     </div>
 
     <form action="{{ route('admin.komplain.update', $komplain->id) }}" method="POST">

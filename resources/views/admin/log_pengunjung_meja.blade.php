@@ -12,9 +12,9 @@
         
         <div class="card-3d">
             <div class="p-8">
-                <div class="page-header mb-8 pb-4" style="border-bottom: 1px solid rgba(108,71,255,0.15);">
+                <div class="page-header mb-8 pb-4" style="border-bottom: 1px solid rgba(194,94,40,0.15);">
                     <div>
-                        <h3 class="text-2xl font-bold" style="font-family:'Space Grotesk',sans-serif; color:var(--text-primary);">Riwayat Akses & Pemesanan Pelanggan</h3>
+                        <h3 class="text-2xl font-bold" style="font-family:var(--font-display),sans-serif; color:var(--text-primary);">Riwayat Akses & Pemesanan Pelanggan</h3>
                         <p class="text-sm mt-1" style="color:var(--text-muted);">Melacak jejak scan barcode, alamat IP, tipe HP, dan aktivitas realtime.</p>
                     </div>
                 </div>
@@ -46,7 +46,7 @@
                                     @endphp
                                     @if($isOnline)
                                         <div class="badge badge-success" style="padding: 6px 12px;">
-                                            <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#00ff94; margin-right:6px; box-shadow:0 0 8px #00ff94; animation:pulse 2s infinite;"></span>
+                                            <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#059669; margin-right:6px; box-shadow:0 0 8px #059669; animation:pulse 2s infinite;"></span>
                                             Online & Aktif
                                         </div>
                                     @else
@@ -64,11 +64,11 @@
                                                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
                                                 </div>
                                             @elseif(str_contains(strtolower($log->aktivitas), 'pengiriman pesanan') || str_contains(strtolower($log->aktivitas), 'pemesanan'))
-                                                <div style="background:rgba(0,216,255,0.15); color:#00d8ff; padding:6px; border-radius:8px;">
+                                                <div style="background:rgba(0,216,255,0.15); color:#0D9488; padding:6px; border-radius:8px;">
                                                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                                                 </div>
                                             @else
-                                                <div style="background:rgba(108,71,255,0.15); color:var(--accent-light); padding:6px; border-radius:8px;">
+                                                <div style="background:rgba(194,94,40,0.15); color:var(--accent-light); padding:6px; border-radius:8px;">
                                                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                                 </div>
                                             @endif
@@ -119,9 +119,9 @@
 
 <style>
 @keyframes wa-pulse-anim {
-    0% { box-shadow: 0 0 0 0 rgba(0, 255, 148, 0.4); }
-    70% { box-shadow: 0 0 0 6px rgba(0, 255, 148, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(0, 255, 148, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(16,185,129, 0.4); }
+    70% { box-shadow: 0 0 0 6px rgba(16,185,129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16,185,129, 0); }
 }
 </style>
 @endsection

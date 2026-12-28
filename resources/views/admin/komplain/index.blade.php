@@ -12,11 +12,11 @@
         position: relative; overflow: hidden;
         transition: all 0.3s ease;
     }
-    .mobile-card:hover { border-color: rgba(108,71,255,0.35); transform: translateY(-2px); }
+    .mobile-card:hover { border-color: rgba(194,94,40,0.35); transform: translateY(-2px); }
     .mobile-card::after {
         content: '';
         position: absolute; top: 0; left: 0; right: 0; height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(108,71,255,0.5), transparent);
+        background: linear-gradient(90deg, transparent, rgba(194,94,40,0.5), transparent);
     }
 </style>
 
@@ -47,18 +47,18 @@
             @endif
         </div>
 
-        <p style="font-size:10px;color:#818cf8;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">
+        <p style="font-size:10px;color:#C25E28;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">
             {{ \Carbon\Carbon::parse($k->tanggal)->translatedFormat('d M Y') }}
         </p>
-        <h3 style="font-size:1.05rem;font-weight:700;color:#fff;text-transform:uppercase;margin-bottom:14px">{{ $k->nama_pelapor }}</h3>
+        <h3 style="font-size:1.05rem;font-weight:700;color:var(--text-main);text-transform:uppercase;margin-bottom:14px">{{ $k->nama_pelapor }}</h3>
 
         <div style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.15);border-radius:12px;padding:12px;margin-bottom:8px">
             <p style="font-size:9px;color:#f87171;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">🚨 Komplain</p>
-            <p style="font-size:0.82rem;color:#cccde8;line-height:1.6">{{ $k->isi_komplain }}</p>
+            <p style="font-size:0.82rem;color:var(--text-secondary);line-height:1.6">{{ $k->isi_komplain }}</p>
         </div>
-        <div style="background:rgba(0,255,148,0.06);border:1px solid rgba(0,255,148,0.15);border-radius:12px;padding:12px;margin-bottom:16px">
-            <p style="font-size:9px;color:#00ff94;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">✅ Solusi</p>
-            <p style="font-size:0.82rem;color:#cccde8;line-height:1.6;font-style:italic">{{ $k->solusi ?? 'Menunggu solusi admin...' }}</p>
+        <div style="background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.15);border-radius:12px;padding:12px;margin-bottom:16px">
+            <p style="font-size:9px;color:#059669;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">✅ Solusi</p>
+            <p style="font-size:0.82rem;color:var(--text-secondary);line-height:1.6;font-style:italic">{{ $k->solusi ?? 'Menunggu solusi admin...' }}</p>
         </div>
 
         <div style="display:flex;gap:8px">
@@ -95,10 +95,10 @@
                 @foreach($komplains as $k)
                 <tr>
                     <td style="color:var(--text-muted);font-weight:600">{{ $loop->iteration }}</td>
-                    <td style="color:#818cf8;font-size:0.82rem">{{ \Carbon\Carbon::parse($k->tanggal)->format('d M Y') }}</td>
-                    <td style="font-weight:700;color:#fff;text-transform:uppercase;font-size:0.85rem">{{ $k->nama_pelapor }}</td>
+                    <td style="color:#C25E28;font-size:0.82rem">{{ \Carbon\Carbon::parse($k->tanggal)->format('d M Y') }}</td>
+                    <td style="font-weight:700;color:var(--text-main);text-transform:uppercase;font-size:0.85rem">{{ $k->nama_pelapor }}</td>
                     <td style="max-width:220px;font-size:0.82rem">{{ Str::limit($k->isi_komplain, 60) }}</td>
-                    <td style="font-style:italic;font-size:0.82rem;color:#00ff94;max-width:200px">{{ $k->solusi ?? 'Belum ada solusi' }}</td>
+                    <td style="font-style:italic;font-size:0.82rem;color:#059669;max-width:200px">{{ $k->solusi ?? 'Belum ada solusi' }}</td>
                     <td style="text-align:center">
                         @if($k->status=='pending')
                             <span class="badge badge-danger">Pending</span>

@@ -6,9 +6,9 @@
 <div class="page-header">
     <div>
         <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">
-            <a href="{{ route('admin.komplain.index') }}" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#818cf8'" onmouseout="this.style.color='var(--text-muted)'">Daftar Komplain</a>
+            <a href="{{ route('admin.komplain.index') }}" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#C25E28'" onmouseout="this.style.color='var(--text-muted)'">Daftar Komplain</a>
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            <span style="color:#818cf8;font-weight:600">Tambah Baru</span>
+            <span style="color:#C25E28;font-weight:600">Tambah Baru</span>
         </div>
         <h1>Tambah Komplain</h1>
         <p>Catat keluhan pelanggan atau tenant untuk ditindaklanjuti.</p>

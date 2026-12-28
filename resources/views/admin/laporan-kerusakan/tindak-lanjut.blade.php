@@ -6,25 +6,25 @@
 <div class="page-header">
     <div>
         <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">
-            <a href="{{ route('admin.laporan-kerusakan.index') }}" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#818cf8'" onmouseout="this.style.color='var(--text-muted)'">Laporan Kerusakan</a>
+            <a href="{{ route('admin.laporan-kerusakan.index') }}" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#C25E28'" onmouseout="this.style.color='var(--text-muted)'">Laporan Kerusakan</a>
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            <span style="color:#818cf8;font-weight:600">Tindak Lanjut</span>
+            <span style="color:#C25E28;font-weight:600">Tindak Lanjut</span>
         </div>
         <h1>Selesaikan Perbaikan</h1>
-        <p>Laporan: <span style="color:#818cf8;font-family:monospace;font-weight:700">{{ $laporanKerusakan->kode_laporan }}</span></p>
+        <p>Laporan: <span style="color:#C25E28;font-family:monospace;font-weight:700">{{ $laporanKerusakan->kode_laporan }}</span></p>
     </div>
 </div>
 
 <div class="card-3d" style="max-width:700px;padding:32px">
     
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:16px;background:rgba(108,71,255,0.06);border:1px solid rgba(108,71,255,0.15);border-radius:16px;margin-bottom:28px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:16px;background:rgba(194,94,40,0.06);border:1px solid rgba(194,94,40,0.15);border-radius:16px;margin-bottom:28px">
         <div>
             <p style="font-size:9px;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">Nama Kerusakan</p>
-            <p style="font-size:0.9rem;font-weight:700;color:#fff">{{ $laporanKerusakan->nama_kerusakan }}</p>
+            <p style="font-size:0.9rem;font-weight:700;color:var(--text-main)">{{ $laporanKerusakan->nama_kerusakan }}</p>
         </div>
         <div>
             <p style="font-size:9px;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">Lokasi</p>
-            <p style="font-size:0.9rem;font-weight:700;color:#fff">{{ $laporanKerusakan->lokasi_kerusakan }}</p>
+            <p style="font-size:0.9rem;font-weight:700;color:var(--text-main)">{{ $laporanKerusakan->lokasi_kerusakan }}</p>
         </div>
     </div>
 
@@ -39,7 +39,7 @@
         <div style="margin-bottom:24px">
             <label style="display:block;font-size:0.85rem;font-weight:700;color:var(--text-primary);margin-bottom:8px">Ambil Foto Sesudah (Kamera)</label>
             <input type="file" name="foto_setelah" accept="image/*" capture="environment" required onchange="previewImage(this)" class="input-3d" style="padding:8px;margin-bottom:12px">
-            <div id="image-preview" style="display:none;width:100%;height:200px;border-radius:16px;overflow:hidden;border:2px solid #00ff94">
+            <div id="image-preview" style="display:none;width:100%;height:200px;border-radius:16px;overflow:hidden;border:2px solid #059669">
                 <img src="" style="width:100%;height:100%;object-fit:cover">
             </div>
         </div>

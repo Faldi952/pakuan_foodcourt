@@ -33,12 +33,12 @@
 <div class="page-header">
     <div>
         <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">
-            <a href="{{ route('admin.tenant-masuk.index') }}" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#818cf8'" onmouseout="this.style.color='var(--text-muted)'">Tenant Masuk</a>
+            <a href="{{ route('admin.tenant-masuk.index') }}" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#C25E28'" onmouseout="this.style.color='var(--text-muted)'">Tenant Masuk</a>
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            <span style="color:#818cf8;font-weight:600">Detail</span>
+            <span style="color:#C25E28;font-weight:600">Detail</span>
         </div>
         <h1>{{ $tenantMasuk->nama_tenant }}</h1>
-        <p>Kode: <span style="color:#00d8ff;font-family:monospace;font-weight:700;font-size:0.9rem;padding:2px 6px;background:rgba(0,216,255,0.1);border-radius:4px">{{ $tenantMasuk->kode_tenant }}</span></p>
+        <p>Kode: <span style="color:#0D9488;font-family:monospace;font-weight:700;font-size:0.9rem;padding:2px 6px;background:rgba(0,216,255,0.1);border-radius:4px">{{ $tenantMasuk->kode_tenant }}</span></p>
     </div>
     
     <div class="header-actions" style="display:flex;gap:12px">
@@ -57,9 +57,9 @@
             Data Pemilik
         </h2>
         <div style="display:flex;flex-direction:column;gap:12px">
-            <div><p style="font-size:0.8rem;color:var(--text-muted);font-weight:600">Nama</p><p style="font-size:0.9rem;color:#fff">{{ $tenantMasuk->nama_pemilik }}</p></div>
-            <div><p style="font-size:0.8rem;color:var(--text-muted);font-weight:600">WhatsApp</p><p style="font-size:0.9rem;color:#fff">{{ $tenantMasuk->no_whatsapp }}</p></div>
-            <div><p style="font-size:0.8rem;color:var(--text-muted);font-weight:600">Tanggal Sewa</p><p style="font-size:0.9rem;color:#fff">{{ \Carbon\Carbon::parse($tenantMasuk->tanggal_sewa)->format('d M Y') }}</p></div>
+            <div><p style="font-size:0.8rem;color:var(--text-muted);font-weight:600">Nama</p><p style="font-size:0.9rem;color:var(--text-main)">{{ $tenantMasuk->nama_pemilik }}</p></div>
+            <div><p style="font-size:0.8rem;color:var(--text-muted);font-weight:600">WhatsApp</p><p style="font-size:0.9rem;color:var(--text-main)">{{ $tenantMasuk->no_whatsapp }}</p></div>
+            <div><p style="font-size:0.8rem;color:var(--text-muted);font-weight:600">Tanggal Sewa</p><p style="font-size:0.9rem;color:var(--text-main)">{{ \Carbon\Carbon::parse($tenantMasuk->tanggal_sewa)->format('d M Y') }}</p></div>
             @if($tenantMasuk->ktp_path)
                 <div>
                     <p style="font-size:0.8rem;color:var(--text-muted);font-weight:600;margin-bottom:4px">KTP</p>
@@ -70,7 +70,7 @@
                             </a>
                         </div>
                     @endif
-                    <a href="{{ asset('storage/' . $tenantMasuk->ktp_path) }}" target="_blank" style="font-size:0.8rem;color:#00d8ff;text-decoration:none;display:inline-flex;align-items:center;gap:4px">
+                    <a href="{{ asset('storage/' . $tenantMasuk->ktp_path) }}" target="_blank" style="font-size:0.8rem;color:#0D9488;text-decoration:none;display:inline-flex;align-items:center;gap:4px">
                         <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                         Lihat Dokumen
                     </a>
@@ -79,17 +79,17 @@
         </div>
     </div>
 
-    <div class="card-3d" style="padding:24px;border-top:3px solid #00ff94">
+    <div class="card-3d" style="padding:24px;border-top:3px solid #059669">
         <h2 style="font-size:1rem;color:var(--text-primary);font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:8px">
-            <svg width="20" height="20" fill="none" stroke="#00ff94" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            <svg width="20" height="20" fill="none" stroke="#059669" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
             Data Tenant
         </h2>
         <div style="display:flex;flex-direction:column;gap:12px">
-            <div><p style="font-size:0.8rem;color:var(--text-muted);font-weight:600">Nama Tenant</p><p style="font-size:0.9rem;color:#fff">{{ $tenantMasuk->nama_tenant }}</p></div>
+            <div><p style="font-size:0.8rem;color:var(--text-muted);font-weight:600">Nama Tenant</p><p style="font-size:0.9rem;color:var(--text-main)">{{ $tenantMasuk->nama_tenant }}</p></div>
             <div>
                 <p style="font-size:0.8rem;color:var(--text-muted);font-weight:600;margin-bottom:6px">Foto Tenant</p>
                 @if($tenantMasuk->foto_tenant_path)
-                    <div style="width:120px;height:120px;border-radius:12px;overflow:hidden;border:1px solid rgba(0,255,148,0.3)">
+                    <div style="width:120px;height:120px;border-radius:12px;overflow:hidden;border:1px solid rgba(16,185,129,0.3)">
                         <img src="{{ asset('storage/' . $tenantMasuk->foto_tenant_path) }}" style="width:100%;height:100%;object-fit:cover">
                     </div>
                 @else
@@ -99,29 +99,29 @@
         </div>
     </div>
 
-    <div class="card-3d" style="padding:24px;border-top:3px solid #00d8ff">
+    <div class="card-3d" style="padding:24px;border-top:3px solid #0D9488">
         <h2 style="font-size:1rem;color:var(--text-primary);font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:8px">
-            <svg width="20" height="20" fill="none" stroke="#00d8ff" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            <svg width="20" height="20" fill="none" stroke="#0D9488" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
             Ringkasan
         </h2>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center">
-            <div style="background:rgba(108,71,255,0.08);padding:16px;border-radius:16px;border:1px solid rgba(108,71,255,0.2)">
+            <div style="background:rgba(194,94,40,0.08);padding:16px;border-radius:16px;border:1px solid rgba(194,94,40,0.2)">
                 <p style="font-size:1.8rem;font-weight:800;color:var(--accent-light);line-height:1">{{ $tenantMasuk->menus->count() }}</p>
                 <p style="font-size:0.75rem;font-weight:600;color:var(--text-muted);margin-top:4px">MENU</p>
             </div>
-            <div style="background:rgba(0,255,148,0.08);padding:16px;border-radius:16px;border:1px solid rgba(0,255,148,0.2)">
-                <p style="font-size:1.8rem;font-weight:800;color:#00ff94;line-height:1">{{ $tenantMasuk->barangs->count() }}</p>
+            <div style="background:rgba(16,185,129,0.08);padding:16px;border-radius:16px;border:1px solid rgba(16,185,129,0.2)">
+                <p style="font-size:1.8rem;font-weight:800;color:#059669;line-height:1">{{ $tenantMasuk->barangs->count() }}</p>
                 <p style="font-size:0.75rem;font-weight:600;color:var(--text-muted);margin-top:4px">BARANG</p>
             </div>
         </div>
         <div style="margin-top:24px;border-top:1px dashed var(--dark-border);padding-top:16px;font-size:0.8rem">
             <div style="display:flex;justify-content:space-between;margin-bottom:8px">
                 <span style="color:var(--text-muted)">ID Register</span>
-                <span style="color:#fff;font-family:monospace">#{{ $tenantMasuk->id }}</span>
+                <span style="color:var(--text-main);font-family:monospace">#{{ $tenantMasuk->id }}</span>
             </div>
             <div style="display:flex;justify-content:space-between">
                 <span style="color:var(--text-muted)">Dibuat</span>
-                <span style="color:#fff">{{ $tenantMasuk->created_at->format('d M Y H:i') }}</span>
+                <span style="color:var(--text-main)">{{ $tenantMasuk->created_at->format('d M Y H:i') }}</span>
             </div>
         </div>
     </div>
@@ -139,7 +139,7 @@
                         </div>
                     @endif
                     <div style="padding:16px">
-                        <p style="font-size:0.9rem;font-weight:700;color:#fff;margin-bottom:4px">{{ $menu->nama_menu }}</p>
+                        <p style="font-size:0.9rem;font-weight:700;color:var(--text-main);margin-bottom:4px">{{ $menu->nama_menu }}</p>
                         @if($menu->variants && $menu->variants->isNotEmpty())
                             @php
                                 $rasaItems = $menu->variants->where('tipe', '===', 'varian');
@@ -195,12 +195,12 @@
                                 @endif
                                 @if($toppingItems->isNotEmpty())
                                     <div>
-                                        <span style="font-size:0.68rem;font-weight:700;color:#00ff94;display:block;margin-bottom:3px">
+                                        <span style="font-size:0.68rem;font-weight:700;color:#059669;display:block;margin-bottom:3px">
                                             <i class="bi bi-plus-square-dotted me-1"></i> {{ $toppingItems->count() }} Topping Ekstra:
                                         </span>
                                         <div style="display:flex;flex-wrap:wrap;gap:4px">
                                             @foreach($toppingItems as $v)
-                                                <span style="font-size:0.68rem;background:rgba(0,255,148,0.1);color:#00ff94;padding:2px 8px;border-radius:6px;border:1px solid rgba(0,255,148,0.25)">
+                                                <span style="font-size:0.68rem;background:rgba(16,185,129,0.1);color:#059669;padding:2px 8px;border-radius:6px;border:1px solid rgba(16,185,129,0.25)">
                                                     {{ $v->nama_varian }}: <b>+Rp {{ number_format($v->harga, 0, ',', '.') }}</b>
                                                 </span>
                                             @endforeach
@@ -240,7 +240,7 @@
                 <tbody>
                     @foreach($tenantMasuk->barangs as $barang)
                     <tr>
-                        <td style="font-weight:600;color:#fff">{{ $barang->nama_barang }}</td>
+                        <td style="font-weight:600;color:var(--text-main)">{{ $barang->nama_barang }}</td>
                         <td>{{ $barang->jumlah_barang }}</td>
                         <td>{{ $barang->listrik ?: '-' }}</td>
                     </tr>

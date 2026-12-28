@@ -15,9 +15,9 @@
 <div class="page-header">
     <div>
         <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">
-            <a href="{{ route('admin.tenant-masuk.index') }}" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#818cf8'" onmouseout="this.style.color='var(--text-muted)'">Tenant Masuk</a>
+            <a href="{{ route('admin.tenant-masuk.index') }}" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#C25E28'" onmouseout="this.style.color='var(--text-muted)'">Tenant Masuk</a>
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            <span style="color:#818cf8;font-weight:600">Tambah Baru</span>
+            <span style="color:#C25E28;font-weight:600">Tambah Baru</span>
         </div>
         <h1>Tambah Tenant Masuk</h1>
     </div>
@@ -78,7 +78,7 @@
 
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--dark-border)">
             <h2 style="font-size:1.1rem;font-weight:700;color:var(--text-primary);margin:0">3. Data Barang / Inventaris</h2>
-            <button type="button" id="add-barang" class="btn-primary" style="background:rgba(0,255,148,0.1);color:#00ff94;border:1px solid rgba(0,255,148,0.3);padding:8px 16px;font-size:0.8rem">+ Tambah Barang</button>
+            <button type="button" id="add-barang" class="btn-primary" style="background:rgba(16,185,129,0.1);color:#059669;border:1px solid rgba(16,185,129,0.3);padding:8px 16px;font-size:0.8rem">+ Tambah Barang</button>
         </div>
         <div id="barang-fields" style="margin-bottom:32px">
             <!-- Dynamic Barang Items -->
@@ -97,16 +97,16 @@
 <style>
     /* ========== ACCORDION DROPDOWN MENU ADMIN ========== */
     .menu-card-block {
-        background: rgba(108,71,255,0.05);
+        background: rgba(194,94,40,0.05);
         border-radius: 16px;
-        border: 1px solid rgba(108,71,255,0.25);
+        border: 1px solid rgba(194,94,40,0.25);
         margin-bottom: 12px;
         position: relative;
         overflow: hidden;
         transition: all 0.25s ease;
     }
     .menu-card-block:hover {
-        border-color: rgba(108,71,255,0.45);
+        border-color: rgba(194,94,40,0.45);
     }
     .menu-accordion-head-admin {
         padding: 12px 18px;
@@ -119,11 +119,11 @@
         transition: background 0.2s ease;
     }
     .menu-accordion-head-admin:hover {
-        background: rgba(108,71,255,0.1);
+        background: rgba(194,94,40,0.1);
     }
     .menu-accordion-head-admin.active {
-        background: rgba(108,71,255,0.15);
-        border-bottom: 1px solid rgba(108,71,255,0.2);
+        background: rgba(194,94,40,0.15);
+        border-bottom: 1px solid rgba(194,94,40,0.2);
     }
     .menu-accordion-arrow-admin {
         width: 28px;
@@ -133,14 +133,14 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #818cf8;
+        color: #C25E28;
         font-size: 0.85rem;
         transition: transform 0.25s ease;
         flex-shrink: 0;
     }
     .menu-accordion-head-admin.active .menu-accordion-arrow-admin {
         transform: rotate(180deg);
-        background: rgba(108,71,255,0.3);
+        background: rgba(194,94,40,0.3);
         color: #fff;
     }
     .menu-accordion-body-admin {
@@ -165,7 +165,7 @@
     .variants-container {
         margin-top: 16px;
         padding-top: 16px;
-        border-top: 1px dashed rgba(108,71,255,0.25);
+        border-top: 1px dashed rgba(194,94,40,0.25);
     }
     .variant-row {
         display: grid;
@@ -182,10 +182,10 @@
         display: grid;
         grid-template-columns: 10fr 4fr 5fr 6fr auto;
         gap: 12px;
-        background: rgba(0,255,148,0.04);
+        background: rgba(16,185,129,0.04);
         padding: 16px;
         border-radius: 12px;
-        border: 1px solid rgba(0,255,148,0.15);
+        border: 1px solid rgba(16,185,129,0.15);
         align-items: end;
     }
 
@@ -283,7 +283,7 @@
             {{-- ACCORDION HEADER --}}
             <div class="menu-accordion-head-admin active" onclick="toggleAdminMenuAccordion(this)">
                 <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0">
-                    <span class="badge" style="background:linear-gradient(135deg,#6c47ff,#00d8ff);color:#fff;font-size:0.75rem;padding:4px 8px;border-radius:6px;font-family:monospace;font-weight:700">#${mIdx + 1}</span>
+                    <span class="badge" style="background:linear-gradient(135deg,#C25E28,#0D9488);color:#fff;font-size:0.75rem;padding:4px 8px;border-radius:6px;font-family:monospace;font-weight:700">#${mIdx + 1}</span>
                     <div style="min-width:0">
                         <strong class="admin-menu-name-preview" style="color:#fff;font-size:0.9rem;display:block">Menu Baru #${mIdx + 1}</strong>
                         <span class="admin-menu-price-preview" style="color:#facc15;font-size:0.75rem;font-weight:700">Rp 0</span>
@@ -351,13 +351,13 @@
                 </div>
 
                 <!-- Sub-section 2: Pilihan Topping / Tambahan Ekstra (Opsional) -->
-                <div class="variants-container" style="background: rgba(0,255,148,0.02); border-color: rgba(0,255,148,0.15);">
+                <div class="variants-container" style="background: rgba(16,185,129,0.02); border-color: rgba(16,185,129,0.15);">
                     <div class="variants-header-wrap" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-                        <div style="font-size:0.8rem;font-weight:700;color:#00ff94">
+                        <div style="font-size:0.8rem;font-weight:700;color:#059669">
                             <i class="bi bi-plus-square-dotted me-1"></i> Pilihan Topping / Tambahan Ekstra (Opsional)
                             <span style="font-size:0.7rem;font-weight:normal;color:var(--text-muted);margin-left:6px;display:block">(Contoh: Boba +Rp 2.000, Keju +Rp 3.000, Sambal +Rp 1.000)</span>
                         </div>
-                        <button type="button" onclick="addToppingRow(${mIdx})" class="btn-secondary d-flex align-items-center gap-1.5" style="padding:6px 12px;font-size:0.75rem;background:rgba(0,255,148,0.12);border-color:rgba(0,255,148,0.3);color:#00ff94;white-space:nowrap">
+                        <button type="button" onclick="addToppingRow(${mIdx})" class="btn-secondary d-flex align-items-center gap-1.5" style="padding:6px 12px;font-size:0.75rem;background:rgba(16,185,129,0.12);border-color:rgba(16,185,129,0.3);color:#059669;white-space:nowrap">
                             <i class="bi bi-plus-circle-fill"></i> + Topping Ekstra
                         </button>
                     </div>
@@ -431,8 +431,8 @@
             </div>
             <div style="background:rgba(0,216,255,0.03);border:1px dashed rgba(0,216,255,0.25);border-radius:8px;padding:8px">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-                    <span style="font-size:0.72rem;font-weight:700;color:#00d8ff"><i class="bi bi-aspect-ratio me-1"></i> Ukuran Khusus Rasa Ini (Opsional):</span>
-                    <button type="button" onclick="addAdminUkuranRow(${mIdx}, ${vIdx})" class="btn-secondary" style="padding:2px 8px;font-size:0.7rem;background:rgba(0,216,255,0.15);border-color:rgba(0,216,255,0.3);color:#00d8ff">+ Ukuran</button>
+                    <span style="font-size:0.72rem;font-weight:700;color:#0D9488"><i class="bi bi-aspect-ratio me-1"></i> Ukuran Khusus Rasa Ini (Opsional):</span>
+                    <button type="button" onclick="addAdminUkuranRow(${mIdx}, ${vIdx})" class="btn-secondary" style="padding:2px 8px;font-size:0.7rem;background:rgba(0,216,255,0.15);border-color:rgba(0,216,255,0.3);color:#0D9488">+ Ukuran</button>
                 </div>
                 <div id="admin-sub-ukuran-${mIdx}-${vIdx}" style="display:flex;flex-direction:column;gap:5px">
                     <!-- Sub ukuran -->
@@ -453,8 +453,8 @@
                 <input type="text" name="ukuran_nama[${mIdx}][${vIdx}][]" value="${defaultNama}" class="input-3d" style="padding:5px 8px;font-size:0.78rem" placeholder="Ukuran (Regular/Large)" required>
             </div>
             <div style="position:relative">
-                <span style="position:absolute;left:6px;top:5px;font-size:0.72rem;color:#00d8ff;font-weight:bold">Rp</span>
-                <input type="number" name="ukuran_harga[${mIdx}][${vIdx}][]" value="${defaultHarga !== '' ? defaultHarga : 0}" class="input-3d" style="padding:5px 5px 5px 26px;font-size:0.78rem;color:#00d8ff;font-weight:bold" placeholder="Harga">
+                <span style="position:absolute;left:6px;top:5px;font-size:0.72rem;color:#0D9488;font-weight:bold">Rp</span>
+                <input type="number" name="ukuran_harga[${mIdx}][${vIdx}][]" value="${defaultHarga !== '' ? defaultHarga : 0}" class="input-3d" style="padding:5px 5px 5px 26px;font-size:0.78rem;color:#0D9488;font-weight:bold" placeholder="Harga">
             </div>
             <button type="button" onclick="this.closest('.variant-row').remove()" class="icon-btn icon-btn-red" style="padding:2px 6px;height:28px;line-height:1">&times;</button>
         `;
@@ -471,8 +471,8 @@
                 <input type="text" name="topping_nama[${mIdx}][]" value="${defaultNama}" class="input-3d" style="padding:6px 10px;font-size:0.8rem" placeholder="Nama Topping (misal: Boba, Keju, Telur)" required>
             </div>
             <div style="position:relative">
-                <span style="position:absolute;left:8px;top:6px;font-size:0.75rem;color:#00ff94;font-weight:bold">+Rp</span>
-                <input type="number" name="topping_harga[${mIdx}][]" value="${defaultHarga !== '' ? defaultHarga : 0}" class="input-3d" style="padding:6px 6px 6px 34px;font-size:0.8rem;color:#00ff94;font-weight:bold" placeholder="Tambahan (+Rp)">
+                <span style="position:absolute;left:8px;top:6px;font-size:0.75rem;color:#059669;font-weight:bold">+Rp</span>
+                <input type="number" name="topping_harga[${mIdx}][]" value="${defaultHarga !== '' ? defaultHarga : 0}" class="input-3d" style="padding:6px 6px 6px 34px;font-size:0.8rem;color:#059669;font-weight:bold" placeholder="Tambahan (+Rp)">
             </div>
             <button type="button" onclick="this.closest('.variant-row').remove()" class="icon-btn icon-btn-red" style="padding:4px 8px;height:30px;line-height:1" title="Hapus Topping">&times;</button>
         `;
@@ -481,7 +481,7 @@
 
     document.getElementById('add-barang').addEventListener('click', () => {
         const div = document.createElement('div');
-        div.style.cssText = "display:grid;grid-template-columns:10fr 4fr 5fr 6fr auto;gap:12px;background:rgba(0,255,148,0.04);padding:16px;border-radius:12px;border:1px solid rgba(0,255,148,0.15);margin-bottom:12px;align-items:end";
+        div.style.cssText = "display:grid;grid-template-columns:10fr 4fr 5fr 6fr auto;gap:12px;background:rgba(16,185,129,0.04);padding:16px;border-radius:12px;border:1px solid rgba(16,185,129,0.15);margin-bottom:12px;align-items:end";
         div.innerHTML = `
             <div><label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Nama Barang</label><input type="text" name="nama_barang[]" class="input-3d" style="padding:8px"></div>
             <div><label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">Jumlah</label><input type="number" name="jumlah_barang[]" class="input-3d" style="padding:8px" value="1"></div>

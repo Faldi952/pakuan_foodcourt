@@ -18,7 +18,7 @@
         <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">
             <span style="color:var(--text-muted)">Dashboards</span>
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            <span style="color:#818cf8;font-weight:600">Proposal Landing</span>
+            <span style="color:#C25E28;font-weight:600">Proposal Landing</span>
         </div>
         <h1>Proposal Tenant Landing</h1>
         <p>Moderasi proposal kemitraan yang diajukan langsung dari website utama</p>
@@ -36,28 +36,28 @@
         $menuListStr = is_array($menuNames) ? implode(', ', $menuNames) : $item->nama_menu;
     @endphp
     <div style="background:var(--dark-card);border:1px solid var(--dark-border);border-radius:20px;padding:20px;position:relative;overflow:hidden;transition:all 0.3s ease"
-         onmouseover="this.style.borderColor='rgba(108,71,255,0.35)'" onmouseout="this.style.borderColor='var(--dark-border)'">
+         onmouseover="this.style.borderColor='rgba(194,94,40,0.35)'" onmouseout="this.style.borderColor='var(--dark-border)'">
         <div style="position:absolute;top:0;right:0">
             <span class="badge {{ $bClass }}" style="border-radius:0 20px 0 14px">{{ $item->status === 'diajukan' ? 'belum diproses' : $item->status }}</span>
         </div>
         <div style="padding-right:80px;margin-bottom:14px">
-            <h3 style="font-size:1rem;font-weight:800;color:#fff;text-transform:uppercase;line-height:1.3;margin-bottom:4px">{{ $item->judul_proposal }}</h3>
+            <h3 style="font-size:1rem;font-weight:800;color:var(--text-main);text-transform:uppercase;line-height:1.3;margin-bottom:4px">{{ $item->judul_proposal }}</h3>
             <p style="font-size:0.78rem;color:var(--text-muted);font-style:italic">Kategori: {{ $item->jenis_usaha }}</p>
         </div>
-        <div style="background:rgba(108,71,255,0.06);border:1px solid rgba(108,71,255,0.12);border-radius:12px;padding:14px;margin-bottom:14px">
+        <div style="background:rgba(194,94,40,0.06);border:1px solid rgba(194,94,40,0.12);border-radius:12px;padding:14px;margin-bottom:14px">
             <div style="display:flex;justify-content:space-between;margin-bottom:10px">
                 <span style="font-size:9px;color:var(--text-muted);text-transform:uppercase;font-weight:700">Pengaju</span>
-                <span style="font-size:0.82rem;font-weight:700;color:#fff;text-transform:uppercase">{{ $item->nama_pengaju }}</span>
+                <span style="font-size:0.82rem;font-weight:700;color:var(--text-main);text-transform:uppercase">{{ $item->nama_pengaju }}</span>
             </div>
             <div style="height:1px;background:var(--dark-border);margin-bottom:10px"></div>
             <div style="display:flex;justify-content:space-between;margin-bottom:10px">
                 <span style="font-size:9px;color:var(--text-muted);text-transform:uppercase;font-weight:700">Menu</span>
-                <span style="font-size:0.82rem;color:#cccde8;font-weight:600">{{ $menuListStr }}</span>
+                <span style="font-size:0.82rem;color:var(--text-secondary);font-weight:600">{{ $menuListStr }}</span>
             </div>
             <div style="height:1px;background:var(--dark-border);margin-bottom:10px"></div>
             <div style="display:flex;justify-content:space-between">
                 <span style="font-size:9px;color:var(--text-muted);text-transform:uppercase;font-weight:700">Tgl Masuk</span>
-                <span style="font-size:0.82rem;color:#cccde8">{{ \Carbon\Carbon::parse($item->tanggal_pengajuan)->translatedFormat('d M Y') }}</span>
+                <span style="font-size:0.82rem;color:var(--text-secondary)">{{ \Carbon\Carbon::parse($item->tanggal_pengajuan)->translatedFormat('d M Y') }}</span>
             </div>
         </div>
         <div style="display:flex;gap:8px">
@@ -95,15 +95,15 @@
                 @forelse($proposals as $item)
                 <tr>
                     <td style="color:var(--text-muted)">{{ $loop->iteration }}</td>
-                    <td style="font-weight:700;color:#fff;text-transform:uppercase;font-size:0.88rem">
+                    <td style="font-weight:700;color:var(--text-main);text-transform:uppercase;font-size:0.88rem">
                         {{ $item->judul_proposal }}
                     </td>
                     <td>
-                        <div style="font-weight:600;color:#fff">{{ $item->nama_pengaju }}</div>
+                        <div style="font-weight:600;color:var(--text-main)">{{ $item->nama_pengaju }}</div>
                         <div style="font-size:0.78rem;color:var(--text-muted)">{{ $item->no_telepon }}</div>
                     </td>
                     <td style="font-weight:500">{{ $item->jenis_usaha }}</td>
-                    <td style="font-style:italic;font-size:0.82rem;color:#818cf8">
+                    <td style="font-style:italic;font-size:0.82rem;color:#C25E28">
                         @php
                             $dMenuNames = json_decode($item->nama_menu, true);
                             echo is_array($dMenuNames) ? implode(', ', $dMenuNames) : $item->nama_menu;

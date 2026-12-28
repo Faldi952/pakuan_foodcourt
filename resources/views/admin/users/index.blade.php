@@ -179,7 +179,7 @@
     }
 
     input:checked + .slider {
-        background-color: rgba(0, 255, 148, 0.15);
+        background-color: rgba(16,185,129, 0.15);
         border-color: var(--neon-green);
     }
 
@@ -209,7 +209,7 @@
     <div class="card-3d" style="width: 100%; max-width: 600px; padding: 30px">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px">
             <div>
-                <h2 style="font-family:'Space Grotesk',sans-serif">Hak Akses <span id="modal-user-name" style="color:var(--accent)">User</span></h2>
+                <h2 style="font-family:var(--font-display),sans-serif">Hak Akses <span id="modal-user-name" style="color:var(--accent)">User</span></h2>
                 <p style="font-size: 0.8rem; color: var(--text-muted)">Aktifkan modul khusus untuk user ini (Override Role).</p>
             </div>
             <button onclick="closePermissionModal()" style="background:none; border:none; color:#fff; cursor:pointer">

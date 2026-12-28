@@ -14,9 +14,9 @@
 <div class="page-header">
     <div>
         <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">
-            <a href="{{ route('admin.proposal.index') }}" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#818cf8'" onmouseout="this.style.color='var(--text-muted)'">Proposal</a>
+            <a href="{{ route('admin.proposal.index') }}" style="color:var(--text-muted);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#C25E28'" onmouseout="this.style.color='var(--text-muted)'">Proposal</a>
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            <span style="color:#818cf8;font-weight:600">Edit Proposal</span>
+            <span style="color:#C25E28;font-weight:600">Edit Proposal</span>
         </div>
         <h1>{{ $proposal->judul_proposal }}</h1>
     </div>
@@ -79,11 +79,11 @@
                 <label style="display:block;font-size:0.85rem;font-weight:700;color:var(--text-primary);margin-bottom:8px">Catatan (Opsional)</label>
                 <textarea name="catatan" rows="3" class="input-3d" style="resize:vertical">{{ old('catatan', $proposal->catatan) }}</textarea>
             </div>
-            <div style="grid-column:1/-1;background:rgba(108,71,255,0.06);border:1px dashed rgba(108,71,255,0.3);padding:20px;border-radius:12px">
+            <div style="grid-column:1/-1;background:rgba(194,94,40,0.06);border:1px dashed rgba(194,94,40,0.3);padding:20px;border-radius:12px">
                 <label style="display:block;font-size:0.85rem;font-weight:700;color:var(--text-primary);margin-bottom:8px">Upload File Proposal Baru (kosongkan jika tidak diubah)</label>
                 <input type="file" name="file_proposal" accept=".pdf,.doc,.docx" class="input-3d" style="background:rgba(10,11,20,0.5);padding:10px;margin-bottom:8px">
                 @if($proposal->file_proposal_path)
-                    <p style="font-size:0.8rem;color:var(--text-muted)">File saat ini: <a href="{{ Storage::url($proposal->file_proposal_path) }}" target="_blank" style="color:#00d8ff;font-weight:600;text-decoration:none">Lihat Dokumen</a></p>
+                    <p style="font-size:0.8rem;color:var(--text-muted)">File saat ini: <a href="{{ Storage::url($proposal->file_proposal_path) }}" target="_blank" style="color:#0D9488;font-weight:600;text-decoration:none">Lihat Dokumen</a></p>
                 @endif
             </div>
         </div>
