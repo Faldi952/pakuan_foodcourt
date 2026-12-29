@@ -140,7 +140,25 @@
                 <tr>
                     <td>{{ $idx + 1 }}</td>
                     <td>{{ $prop->date }}</td>
-                    <td>{{ $prop->subject }}</td>
+                    <td style="white-space: normal; min-width: 220px;">
+                        <div style="font-weight: 600;">{{ $prop->subject }}</div>
+                        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">
+                            @if($prop->source_system === 'maintenance')
+                                <span style="display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(59,130,246,0.16); color:#60a5fa; border:1px solid rgba(59,130,246,0.35);">
+                                    🔧 Dari Maintenance
+                                </span>
+                            @endif
+                            @if($prop->proposalAcc)
+                                <span style="display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(16,185,129,0.16); color:#34d399; border:1px solid rgba(16,185,129,0.35);">
+                                    ✓ ACC ({{ $prop->proposalAcc->no_acc }})
+                                </span>
+                            @elseif($prop->source_system === 'maintenance')
+                                <span style="display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(245,158,11,0.16); color:#fbbf24; border:1px solid rgba(245,158,11,0.35);">
+                                    ⏳ Draf • Lengkapi Harga/ACC
+                                </span>
+                            @endif
+                        </div>
+                    </td>
                     <td>{{ $prop->drafter }}</td>
                     <td>{{ $prop->section }}</td>
                     <td>{{ $prop->effective_periode }}</td>
@@ -182,6 +200,24 @@
             <span class="proposal-date">{{ $prop->date }}</span>
         </div>
         <div class="proposal-subject">{{ $prop->subject }}</div>
+        @if($prop->source_system === 'maintenance' || $prop->proposalAcc)
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+                @if($prop->source_system === 'maintenance')
+                    <span style="display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(59,130,246,0.16); color:#60a5fa; border:1px solid rgba(59,130,246,0.35);">
+                        🔧 Dari Maintenance
+                    </span>
+                @endif
+                @if($prop->proposalAcc)
+                    <span style="display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(16,185,129,0.16); color:#34d399; border:1px solid rgba(16,185,129,0.35);">
+                        ✓ ACC ({{ $prop->proposalAcc->no_acc }})
+                    </span>
+                @elseif($prop->source_system === 'maintenance')
+                    <span style="display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(245,158,11,0.16); color:#fbbf24; border:1px solid rgba(245,158,11,0.35);">
+                        ⏳ Draf • Lengkapi Harga/ACC
+                    </span>
+                @endif
+            </div>
+        @endif
         <div class="proposal-meta">
             <div><strong>Drafter:</strong> {{ $prop->drafter }}</div>
             <div><strong>Section:</strong> {{ $prop->section }}</div>

@@ -10,7 +10,7 @@ class PengajuanProposalController extends Controller
 {
     public function index()
     {
-        $proposals = PengajuanProposal::latest()->get();
+        $proposals = PengajuanProposal::with('proposalAcc')->latest()->get();
         return view('admin.pengajuan_proposal.index', compact('proposals'));
     }
 
