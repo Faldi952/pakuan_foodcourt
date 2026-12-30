@@ -29,7 +29,9 @@ class ProposalAccController extends Controller
     public function getProposalItems($id)
     {
         $proposal = PengajuanProposal::with('items')->findOrFail($id);
-        return response()->json($proposal);
+        $data = $proposal->toArray();
+        $data['display_no_proposal'] = $proposal->display_no_proposal;
+        return response()->json($data);
     }
 
     public function store(Request $request)

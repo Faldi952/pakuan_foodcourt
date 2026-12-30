@@ -16,12 +16,15 @@ class PengajuanProposalController extends Controller
 
     public function create()
     {
-        return view('admin.pengajuan_proposal.create');
+        $suggestedNo = PengajuanProposal::generateNoProposal();
+        return view('admin.pengajuan_proposal.create', compact('suggestedNo'));
     }
 
     public function store(Request $request)
     {
-        $request->validate([
+        $hasNoProposalCol = \Illuminate\Support\Facades\Schema::hasColumn('pengajuan_proposals', 'no_proposal');
+
+        $rules = [
             'drafter' => 'required|string',
             'section' => 'required|string',
             'date' => 'required|date',
@@ -33,9 +36,24 @@ class PengajuanProposalController extends Controller
             'items.*.foto' => 'nullable|string',
             'items.*.foto_rusak' => 'nullable|string',
             'items.*.foto_beli' => 'nullable|string',
-        ]);
+        ];
 
-        $proposal = PengajuanProposal::create($request->except('items'));
+        if ($hasNoProposalCol) {
+            $rules['no_proposal'] = 'nullable|string|max:100|unique:pengajuan_proposals,no_proposal';
+        }
+
+        $request->validate($rules);
+
+        $data = $request->except('items');
+        if ($hasNoProposalCol) {
+            $data['no_proposal'] = trim((string) ($data['no_proposal'] ?? '')) !== ''
+                ? trim($data['no_proposal'])
+                : PengajuanProposal::generateNoProposal($request->date);
+        } else {
+            unset($data['no_proposal']);
+        }
+
+        $proposal = PengajuanProposal::create($data);
 
         if ($request->has('items')) {
             foreach ($request->items as $item) {
@@ -70,7 +88,9 @@ class PengajuanProposalController extends Controller
 
     public function update(Request $request, PengajuanProposal $pengajuanProposal)
     {
-        $request->validate([
+        $hasNoProposalCol = \Illuminate\Support\Facades\Schema::hasColumn('pengajuan_proposals', 'no_proposal');
+
+        $rules = [
             'drafter' => 'required|string',
             'section' => 'required|string',
             'date' => 'required|date',
@@ -82,9 +102,22 @@ class PengajuanProposalController extends Controller
             'items.*.foto' => 'nullable|string',
             'items.*.foto_rusak' => 'nullable|string',
             'items.*.foto_beli' => 'nullable|string',
-        ]);
+        ];
+
+        if ($hasNoProposalCol) {
+            $rules['no_proposal'] = 'nullable|string|max:100|unique:pengajuan_proposals,no_proposal,' . $pengajuanProposal->id;
+        }
+
+        $request->validate($rules);
 
         $data = $request->except('items');
+        if ($hasNoProposalCol) {
+            $data['no_proposal'] = trim((string) ($data['no_proposal'] ?? '')) !== ''
+                ? trim($data['no_proposal'])
+                : ($pengajuanProposal->no_proposal ?: PengajuanProposal::generateNoProposal($request->date));
+        } else {
+            unset($data['no_proposal']);
+        }
         if (!$request->has('reviewed_signatures')) {
             $data['reviewed_signatures'] = null;
         }

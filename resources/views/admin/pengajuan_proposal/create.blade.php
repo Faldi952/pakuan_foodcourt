@@ -158,25 +158,31 @@
             </div>
         </div>
 
-        <!-- Detail Drafter, Section, Date -->
+        <!-- No Proposal & Detail Drafter, Section, Date -->
+        <div style="margin-bottom: 18px;">
+            <label style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; display:block; margin-bottom: 6px;">No Proposal * <span style="font-weight:500; font-size:0.76rem;">(Otomatis dibuat, bisa disesuaikan jika perlu)</span></label>
+            <input type="text" name="no_proposal" class="input-3d" value="{{ old('no_proposal', $suggestedNo ?? '') }}" placeholder="Contoh: PROP-{{ date('Ymd') }}-0001" required style="font-weight: 700; color: var(--accent);">
+            @error('no_proposal') <p style="color:#ef4444; font-size:12px; margin-top:4px">{{ $message }}</p> @enderror
+        </div>
+
         <div class="grid-responsive">
             <div>
                 <label style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; display:block; margin-bottom: 6px;">Drafter *</label>
-                <input type="text" name="drafter" class="input-3d" value="Faldi S" required>
+                <input type="text" name="drafter" class="input-3d" value="{{ old('drafter', 'Faldi S') }}" required>
             </div>
             <div>
                 <label style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; display:block; margin-bottom: 6px;">Section *</label>
-                <input type="text" name="section" class="input-3d" value="Spv FC & PM" required>
+                <input type="text" name="section" class="input-3d" value="{{ old('section', 'Spv FC & PM') }}" required>
             </div>
             <div>
                 <label style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; display:block; margin-bottom: 6px;">Date *</label>
-                <input type="date" name="date" class="input-3d" value="{{ date('Y-m-d') }}" required>
+                <input type="date" name="date" class="input-3d" value="{{ old('date', date('Y-m-d')) }}" required>
             </div>
         </div>
 
         <div style="margin-bottom: 20px;">
             <label style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; display:block; margin-bottom: 6px;">SUBJECT *</label>
-            <input type="text" name="subject" class="input-3d" required>
+            <input type="text" name="subject" class="input-3d" value="{{ old('subject') }}" required>
         </div>
 
         <div style="margin-bottom: 20px;">

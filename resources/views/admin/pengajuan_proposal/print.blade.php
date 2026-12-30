@@ -82,7 +82,8 @@
 
 <body onload="window.print()">
 
-    <h1>PROPOSAL</h1>
+    <h1 style="margin-bottom: 4px;">PROPOSAL</h1>
+    <div class="text-center" style="font-weight: bold; margin-bottom: 18px; font-size: 13px;">No. Proposal: {{ $pengajuanProposal->display_no_proposal }}</div>
 
     <!-- Reviewed By Table -->
     <table>

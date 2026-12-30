@@ -175,19 +175,25 @@
             </div>
         </div>
 
-        <!-- Detail Drafter, Section, Date -->
+        <!-- No Proposal & Detail Drafter, Section, Date -->
+        <div style="margin-bottom: 18px;">
+            <label style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; display:block; margin-bottom: 6px;">No Proposal *</label>
+            <input type="text" name="no_proposal" class="input-3d" value="{{ old('no_proposal', $pengajuanProposal->display_no_proposal) }}" required style="font-weight: 700; color: var(--accent);">
+            @error('no_proposal') <p style="color:#ef4444; font-size:12px; margin-top:4px">{{ $message }}</p> @enderror
+        </div>
+
         <div class="grid-responsive">
             <div>
                 <label style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; display:block; margin-bottom: 6px;">Drafter *</label>
-                <input type="text" name="drafter" class="input-3d" value="{{ $pengajuanProposal->drafter }}" required>
+                <input type="text" name="drafter" class="input-3d" value="{{ old('drafter', $pengajuanProposal->drafter) }}" required>
             </div>
             <div>
                 <label style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; display:block; margin-bottom: 6px;">Section *</label>
-                <input type="text" name="section" class="input-3d" value="{{ $pengajuanProposal->section }}" required>
+                <input type="text" name="section" class="input-3d" value="{{ old('section', $pengajuanProposal->section) }}" required>
             </div>
             <div>
                 <label style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; display:block; margin-bottom: 6px;">Date *</label>
-                <input type="date" name="date" class="input-3d" value="{{ $pengajuanProposal->date }}" required>
+                <input type="date" name="date" class="input-3d" value="{{ old('date', $pengajuanProposal->date) }}" required>
             </div>
         </div>
 

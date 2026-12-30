@@ -25,9 +25,9 @@
         }
     }
     .meta-box {
-        background: rgba(255, 255, 255, 0.02);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 12px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-main);
+        border-radius: 14px;
         padding: 18px;
         margin-bottom: 24px;
     }
@@ -41,38 +41,196 @@
     }
     .badge-sesuai {
         background: rgba(16, 185, 129, 0.15);
-        color: #34d399;
+        color: #059669;
         border: 1px solid rgba(16, 185, 129, 0.3);
     }
     .badge-berbeda {
         background: rgba(245, 158, 11, 0.15);
-        color: #fbbf24;
+        color: #b45309;
         border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    /* Searchable Proposal Picker (Tactile Soft-3D) */
+    .proposal-picker {
+        position: relative;
+    }
+    .proposal-picker-input-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+    .proposal-picker-icon {
+        position: absolute;
+        left: 14px;
+        color: var(--text-muted);
+        pointer-events: none;
+    }
+    .proposal-picker-clear {
+        position: absolute;
+        right: 10px;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        border: 1px solid var(--border-main);
+        background: var(--bg-subtle);
+        color: var(--text-muted);
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        line-height: 1;
+        transition: all 0.15s ease;
+    }
+    .proposal-picker-clear:hover {
+        color: #dc2626;
+        border-color: #fca5a5;
+    }
+    .proposal-dropdown-panel {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        right: 0;
+        z-index: 60;
+        max-height: 310px;
+        overflow-y: auto;
+        background: var(--bg-surface);
+        border: 1.5px solid var(--border-main);
+        border-radius: 16px;
+        padding: 6px;
+        box-shadow: 0 4px 0 var(--card-lip), 0 18px 36px -12px rgba(19, 42, 36, 0.28);
+        display: none;
+    }
+    .proposal-dropdown-panel.open {
+        display: block;
+    }
+    .proposal-option-item {
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 11px;
+        padding: 10px 12px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        transition: background 0.14s ease, border-color 0.14s ease;
+        margin-bottom: 3px;
+    }
+    .proposal-option-item:hover,
+    .proposal-option-item.is-highlighted {
+        background: var(--table-row-hover);
+        border-color: rgba(194, 94, 40, 0.35);
+    }
+    .proposal-option-item.is-selected {
+        background: rgba(16, 185, 129, 0.1);
+        border-color: rgba(16, 185, 129, 0.45);
+    }
+    .proposal-option-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .proposal-option-no {
+        font-family: monospace;
+        font-weight: 800;
+        font-size: 0.8rem;
+        color: var(--accent);
+        background: rgba(194, 94, 40, 0.1);
+        border: 1px solid rgba(194, 94, 40, 0.22);
+        padding: 2px 8px;
+        border-radius: 999px;
+    }
+    .proposal-option-date {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        font-weight: 600;
+    }
+    .proposal-option-subject {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text-main);
+        line-height: 1.3;
+    }
+    .proposal-option-meta {
+        font-size: 0.76rem;
+        color: var(--text-muted);
+    }
+    .proposal-dropdown-empty {
+        padding: 18px 12px;
+        text-align: center;
+        font-size: 0.84rem;
+        color: var(--text-muted);
     }
 </style>
 
-<div class="card-3d" style="padding: 24px;">
+<div class="card-3d" style="padding: 24px; overflow: visible;">
     <form action="{{ route('admin.proposal-acc.store') }}" method="POST" id="proposalAccForm">
         @csrf
         
-        <!-- Dropdown select pengajuan proposal -->
+        <!-- Searchable Proposal Picker -->
         <div style="margin-bottom: 24px;">
-            <label style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; display:block; margin-bottom: 8px;">Pilih Pengajuan Proposal *</label>
-            <select name="pengajuan_proposal_id" id="pengajuan_proposal_id" class="input-3d @error('pengajuan_proposal_id') border-red-500 @enderror" required onchange="loadProposalData(this.value)">
-                <option value="">-- Pilih Proposal --</option>
-                @foreach($pengajuans as $pengajuan)
-                    <option value="{{ $pengajuan->id }}" {{ old('pengajuan_proposal_id') == $pengajuan->id ? 'selected' : '' }}>
-                        {{ $pengajuan->date }} - {{ $pengajuan->subject }} (oleh: {{ $pengajuan->drafter }})
-                    </option>
-                @endforeach
-            </select>
-            @error('pengajuan_proposal_id') <p style="color:#f87171; font-size:12px; margin-top:4px">{{ $message }}</p> @enderror
+            <label for="proposalSearchInput" style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; display:block; margin-bottom: 8px;">
+                Cari &amp; Pilih Pengajuan Proposal * <span style="font-weight: 500; font-size: 0.76rem;">(Ketik No Proposal, Subject, Tanggal, atau Drafter)</span>
+            </label>
+
+            <input type="hidden" name="pengajuan_proposal_id" id="pengajuan_proposal_id" value="{{ old('pengajuan_proposal_id') }}" required>
+
+            <div class="proposal-picker" id="proposalPicker">
+                <div class="proposal-picker-input-wrap">
+                    <svg class="proposal-picker-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <input
+                        type="text"
+                        id="proposalSearchInput"
+                        class="input-3d @error('pengajuan_proposal_id') border-red-500 @enderror"
+                        style="padding-left: 42px; padding-right: 42px;"
+                        placeholder="Ketik No Proposal (misal PROP-{{ date('Ymd') }}-0001) atau Subject..."
+                        autocomplete="off"
+                    >
+                    <button type="button" id="proposalClearBtn" class="proposal-picker-clear" title="Hapus pilihan" aria-label="Hapus pilihan">&times;</button>
+                </div>
+
+                <div class="proposal-dropdown-panel" id="proposalDropdownList" role="listbox">
+                    @forelse($pengajuans as $pengajuan)
+                        <button
+                            type="button"
+                            class="proposal-option-item"
+                            data-id="{{ $pengajuan->id }}"
+                            data-no="{{ $pengajuan->display_no_proposal }}"
+                            data-label="{{ $pengajuan->display_no_proposal }} — {{ $pengajuan->subject }}"
+                            data-search="{{ strtolower($pengajuan->display_no_proposal . ' ' . $pengajuan->subject . ' ' . $pengajuan->drafter . ' ' . $pengajuan->section . ' ' . $pengajuan->date) }}"
+                            onclick="selectProposalOption(this)"
+                        >
+                            <div class="proposal-option-top">
+                                <span class="proposal-option-no">{{ $pengajuan->display_no_proposal }}</span>
+                                <span class="proposal-option-date">{{ $pengajuan->date }}</span>
+                            </div>
+                            <span class="proposal-option-subject">{{ $pengajuan->subject }}</span>
+                            <span class="proposal-option-meta">Drafter: {{ $pengajuan->drafter }} • Section: {{ $pengajuan->section }}</span>
+                        </button>
+                    @empty
+                        <div class="proposal-dropdown-empty">Semua pengajuan proposal sudah di-ACC atau belum ada data pengajuan.</div>
+                    @endforelse
+                    <div class="proposal-dropdown-empty" id="proposalNoMatch" style="display: none;">
+                        Tidak ditemukan proposal yang cocok dengan kata kunci tersebut.
+                    </div>
+                </div>
+            </div>
+            @error('pengajuan_proposal_id') <p style="color:#ef4444; font-size:12px; margin-top:4px">{{ $message }}</p> @enderror
         </div>
 
         <!-- Detail Proposal (Akan muncul setelah proposal dipilih) -->
         <div id="proposal_details_container" style="display: none;">
             <div class="meta-box">
-                <h3 style="font-family:var(--font-display), sans-serif; font-size:1.1rem; font-weight:700; color:var(--text-main); border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:8px; margin-bottom:12px;">Detail Pengajuan Proposal</h3>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid var(--border-main); padding-bottom:10px; margin-bottom:12px;">
+                    <h3 style="font-family:var(--font-display), sans-serif; font-size:1.05rem; font-weight:800; color:var(--text-main); margin:0;">Detail Pengajuan Proposal</h3>
+                    <span id="meta_no_proposal" class="badge badge-purple" style="font-family:monospace; font-size:11px;">-</span>
+                </div>
                 <div class="grid-responsive" style="margin-bottom: 12px;">
                     <div>
                         <span style="font-size: 0.8rem; color: var(--text-muted); display: block;">Drafter</span>
@@ -93,19 +251,19 @@
                 </div>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
                     <div>
-                        <span style="font-size: 0.8rem; color: var(--text-muted); display: block;">Latar Belakang</span>
-                        <div id="meta_latar_belakang" style="font-size: 0.85rem; color: #cbd5e1; white-space: pre-wrap; background: rgba(0,0,0,0.15); padding: 8px; border-radius: 6px; min-height: 40px;">-</div>
+                        <span style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Latar Belakang</span>
+                        <div id="meta_latar_belakang" style="font-size: 0.85rem; color: var(--text-secondary); white-space: pre-wrap; background: var(--bg-surface); border: 1px solid var(--border-main); padding: 9px 11px; border-radius: 9px; min-height: 40px;">-</div>
                     </div>
                     <div>
-                        <span style="font-size: 0.8rem; color: var(--text-muted); display: block;">Tujuan</span>
-                        <div id="meta_tujuan" style="font-size: 0.85rem; color: #cbd5e1; white-space: pre-wrap; background: rgba(0,0,0,0.15); padding: 8px; border-radius: 6px; min-height: 40px;">-</div>
+                        <span style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Tujuan</span>
+                        <div id="meta_tujuan" style="font-size: 0.85rem; color: var(--text-secondary); white-space: pre-wrap; background: var(--bg-surface); border: 1px solid var(--border-main); padding: 9px 11px; border-radius: 9px; min-height: 40px;">-</div>
                     </div>
                 </div>
             </div>
 
             <!-- Kalkulator Selisih Dana Live -->
-            <div id="live_financial_summary" style="margin-bottom: 24px; padding: 18px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
-                <h3 style="font-family:var(--font-display), sans-serif; font-size:1.1rem; font-weight:700; color:var(--text-main); border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:8px; margin-bottom:12px;">Kalkulator Anggaran Realisasi (Live)</h3>
+            <div id="live_financial_summary" style="margin-bottom: 24px; padding: 18px; border-radius: 14px; background: var(--bg-subtle); border: 1px solid var(--border-main);">
+                <h3 style="font-family:var(--font-display), sans-serif; font-size:1.05rem; font-weight:800; color:var(--text-main); border-bottom:1px solid var(--border-main); padding-bottom:8px; margin-bottom:12px;">Kalkulator Anggaran Realisasi (Live)</h3>
                 <div class="grid-responsive" style="margin-bottom: 10px;">
                     <div>
                         <span style="font-size: 0.8rem; color: var(--text-muted); display: block;">Total Dana Dicairkan (Pengajuan)</span>
@@ -113,11 +271,11 @@
                     </div>
                     <div>
                         <span style="font-size: 0.8rem; color: var(--text-muted); display: block;">Total Realisasi Belanja (Beli Barang)</span>
-                        <strong id="live_total_realisasi" style="color: #10b981; font-size: 1.15rem;">Rp 0</strong>
+                        <strong id="live_total_realisasi" style="color: #059669; font-size: 1.15rem;">Rp 0</strong>
                     </div>
                     <div>
                         <span style="font-size: 0.8rem; color: var(--text-muted); display: block;">Sisa / Selisih Dana (Kembalian)</span>
-                        <strong id="live_total_selisih" style="color: #60a5fa; font-size: 1.15rem;">Rp 0</strong>
+                        <strong id="live_total_selisih" style="color: #2563eb; font-size: 1.15rem;">Rp 0</strong>
                     </div>
                 </div>
                 <div id="live_selisih_info" style="display: none;"></div>
@@ -174,8 +332,8 @@
             </div>
 
             <div style="text-align: right;">
-                <button type="submit" class="btn-primary" style="background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 4px 16px rgba(16,185,129,0.25);">
-                    Simpan & Setujui (ACC)
+                <button type="submit" class="btn-primary" style="background: linear-gradient(155deg, #10b981, #059669); box-shadow: 0 3.5px 0 #047857;">
+                    Simpan &amp; Setujui (ACC)
                 </button>
             </div>
         </div>
@@ -184,6 +342,140 @@
 
 <script>
     let originalTotal = 0;
+    let highlightedIdx = -1;
+
+    const pickerEl = document.getElementById('proposalPicker');
+    const searchInput = document.getElementById('proposalSearchInput');
+    const hiddenIdInput = document.getElementById('pengajuan_proposal_id');
+    const dropdownPanel = document.getElementById('proposalDropdownList');
+    const clearBtn = document.getElementById('proposalClearBtn');
+    const noMatchEl = document.getElementById('proposalNoMatch');
+
+    function getVisibleOptions() {
+        return Array.from(document.querySelectorAll('.proposal-option-item')).filter(el => el.style.display !== 'none');
+    }
+
+    function openProposalDropdown() {
+        if (dropdownPanel) dropdownPanel.classList.add('open');
+    }
+
+    function closeProposalDropdown() {
+        if (dropdownPanel) dropdownPanel.classList.remove('open');
+        highlightedIdx = -1;
+        document.querySelectorAll('.proposal-option-item.is-highlighted').forEach(el => el.classList.remove('is-highlighted'));
+    }
+
+    function filterProposalOptions(query) {
+        const q = (query || '').trim().toLowerCase();
+        const options = Array.from(document.querySelectorAll('.proposal-option-item'));
+        let visibleCount = 0;
+
+        options.forEach(opt => {
+            const hay = opt.getAttribute('data-search') || '';
+            const match = !q || hay.includes(q);
+            opt.style.display = match ? 'flex' : 'none';
+            opt.classList.remove('is-highlighted');
+            if (match) visibleCount++;
+        });
+
+        highlightedIdx = -1;
+        if (noMatchEl) {
+            noMatchEl.style.display = (options.length > 0 && visibleCount === 0) ? 'block' : 'none';
+        }
+    }
+
+    function selectProposalOption(btn) {
+        if (!btn) return;
+        const id = btn.getAttribute('data-id');
+        const label = btn.getAttribute('data-label');
+
+        hiddenIdInput.value = id;
+        searchInput.value = label;
+        clearBtn.style.display = 'inline-flex';
+
+        document.querySelectorAll('.proposal-option-item').forEach(el => el.classList.remove('is-selected'));
+        btn.classList.add('is-selected');
+
+        closeProposalDropdown();
+        loadProposalData(id);
+    }
+
+    function clearProposalSelection() {
+        hiddenIdInput.value = '';
+        searchInput.value = '';
+        clearBtn.style.display = 'none';
+        document.querySelectorAll('.proposal-option-item').forEach(el => el.classList.remove('is-selected'));
+        filterProposalOptions('');
+        loadProposalData('');
+        searchInput.focus();
+        openProposalDropdown();
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener('focus', function() {
+            filterProposalOptions(this.value === (document.querySelector('.proposal-option-item.is-selected')?.getAttribute('data-label') || '') ? '' : this.value);
+            openProposalDropdown();
+        });
+
+        searchInput.addEventListener('input', function() {
+            const val = this.value;
+            clearBtn.style.display = val ? 'inline-flex' : 'none';
+            // Jika user mulai mengetik ulang, reset ID sampai user memilih item baru
+            if (hiddenIdInput.value) {
+                const selectedBtn = document.querySelector(`.proposal-option-item[data-id="${hiddenIdInput.value}"]`);
+                if (!selectedBtn || selectedBtn.getAttribute('data-label') !== val) {
+                    hiddenIdInput.value = '';
+                    document.querySelectorAll('.proposal-option-item.is-selected').forEach(el => el.classList.remove('is-selected'));
+                }
+            }
+            filterProposalOptions(val);
+            openProposalDropdown();
+        });
+
+        searchInput.addEventListener('keydown', function(e) {
+            const visible = getVisibleOptions();
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                openProposalDropdown();
+                if (visible.length === 0) return;
+                highlightedIdx = (highlightedIdx + 1) % visible.length;
+                visible.forEach((el, i) => el.classList.toggle('is-highlighted', i === highlightedIdx));
+                visible[highlightedIdx].scrollIntoView({ block: 'nearest' });
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (visible.length === 0) return;
+                highlightedIdx = (highlightedIdx - 1 + visible.length) % visible.length;
+                visible.forEach((el, i) => el.classList.toggle('is-highlighted', i === highlightedIdx));
+                visible[highlightedIdx].scrollIntoView({ block: 'nearest' });
+            } else if (e.key === 'Enter' && dropdownPanel.classList.contains('open')) {
+                e.preventDefault();
+                const target = highlightedIdx >= 0 ? visible[highlightedIdx] : visible[0];
+                if (target) selectProposalOption(target);
+            } else if (e.key === 'Escape') {
+                closeProposalDropdown();
+            }
+        });
+    }
+
+    if (clearBtn) {
+        clearBtn.addEventListener('click', clearProposalSelection);
+    }
+
+    document.addEventListener('click', function(e) {
+        if (pickerEl && !pickerEl.contains(e.target)) {
+            closeProposalDropdown();
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const preselectedId = hiddenIdInput ? hiddenIdInput.value : '';
+        if (preselectedId) {
+            const matchBtn = document.querySelector(`.proposal-option-item[data-id="${preselectedId}"]`);
+            if (matchBtn) {
+                selectProposalOption(matchBtn);
+            }
+        }
+    });
 
     function loadProposalData(proposalId) {
         const container = document.getElementById('proposal_details_container');
@@ -197,6 +489,7 @@
             .then(response => response.json())
             .then(data => {
                 // Populate metadata
+                document.getElementById('meta_no_proposal').textContent = data.display_no_proposal || data.no_proposal || '-';
                 document.getElementById('meta_drafter').textContent = data.drafter;
                 document.getElementById('meta_section').textContent = data.section;
                 document.getElementById('meta_date').textContent = data.date;

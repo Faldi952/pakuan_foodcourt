@@ -85,7 +85,8 @@
             </div>
         @endif
 
-        <h1 style="text-align: center; font-size: 20px; font-weight: bold; margin-bottom: 30px; text-transform: uppercase; color: #000; letter-spacing: 1px;">PROPOSAL</h1>
+        <h1 style="text-align: center; font-size: 20px; font-weight: bold; margin-bottom: 4px; text-transform: uppercase; color: #000; letter-spacing: 1px;">PROPOSAL</h1>
+        <div style="text-align: center; font-weight: bold; color: #333; margin-bottom: 24px; font-size: 13px;">No. Proposal: {{ $pengajuanProposal->display_no_proposal }}</div>
 
         <div class="table-responsive" style="margin-bottom: 20px;">
             <table style="width: 100%; border-collapse: collapse; min-width: 400px;">
