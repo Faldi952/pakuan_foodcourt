@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\PengajuanProposal;
 use App\Models\ProposalAcc;
 use App\Models\ProposalAccItem;
+use App\Services\MaintenanceWebhookService;
 use Illuminate\Http\Request;
 
 class ProposalAccController extends Controller
@@ -34,7 +35,7 @@ class ProposalAccController extends Controller
         return response()->json($data);
     }
 
-    public function store(Request $request)
+    public function store(Request $request, MaintenanceWebhookService $maintenanceWebhook)
     {
         $request->validate([
             'pengajuan_proposal_id' => 'required|exists:pengajuan_proposals,id',
@@ -78,7 +79,15 @@ class ProposalAccController extends Controller
             ]);
         }
 
-        return redirect()->route('admin.proposal-acc.index')->with('success', 'Proposal berhasil di-ACC.');
+        $proposalAcc->load('pengajuanProposal');
+        $syncResult = $maintenanceWebhook->notifyProposalAcc($proposalAcc->pengajuanProposal, $proposalAcc, 'Sudah Cair');
+
+        $message = 'Proposal berhasil di-ACC.';
+        if ($syncResult['applicable'] && $syncResult['message']) {
+            $message .= ' ' . $syncResult['message'];
+        }
+
+        return redirect()->route('admin.proposal-acc.index')->with('success', $message);
     }
 
     public function show(ProposalAcc $proposalAcc)
@@ -93,7 +102,7 @@ class ProposalAccController extends Controller
         return view('admin.proposal_acc.edit', compact('proposalAcc'));
     }
 
-    public function update(Request $request, ProposalAcc $proposalAcc)
+    public function update(Request $request, ProposalAcc $proposalAcc, MaintenanceWebhookService $maintenanceWebhook)
     {
         $request->validate([
             'no_acc' => 'required|string|unique:proposal_accs,no_acc,' . $proposalAcc->id,
@@ -137,7 +146,15 @@ class ProposalAccController extends Controller
             ]);
         }
 
-        return redirect()->route('admin.proposal-acc.index')->with('success', 'Persetujuan Proposal berhasil diperbarui.');
+        $proposalAcc->load('pengajuanProposal');
+        $syncResult = $maintenanceWebhook->notifyProposalAcc($proposalAcc->pengajuanProposal, $proposalAcc, 'Sudah Cair');
+
+        $message = 'Persetujuan Proposal berhasil diperbarui.';
+        if ($syncResult['applicable'] && $syncResult['message']) {
+            $message .= ' ' . $syncResult['message'];
+        }
+
+        return redirect()->route('admin.proposal-acc.index')->with('success', $message);
     }
 
     public function print(ProposalAcc $proposalAcc)
@@ -146,9 +163,18 @@ class ProposalAccController extends Controller
         return view('admin.proposal_acc.print', compact('proposalAcc'));
     }
 
-    public function destroy(ProposalAcc $proposalAcc)
+    public function destroy(ProposalAcc $proposalAcc, MaintenanceWebhookService $maintenanceWebhook)
     {
+        $pengajuanProposal = $proposalAcc->pengajuanProposal;
         $proposalAcc->delete();
-        return redirect()->route('admin.proposal-acc.index')->with('success', 'Data ACC Proposal berhasil dihapus.');
+
+        $syncResult = $maintenanceWebhook->notifyProposalAcc($pengajuanProposal, null, 'Belum Cair');
+
+        $message = 'Data ACC Proposal berhasil dihapus.';
+        if ($syncResult['applicable'] && $syncResult['message']) {
+            $message .= ' ' . $syncResult['message'];
+        }
+
+        return redirect()->route('admin.proposal-acc.index')->with('success', $message);
     }
 }

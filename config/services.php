@@ -39,4 +39,9 @@ return [
         'api_key' => env('GEMINI_API_KEY'),
     ],
 
+    'maintenance' => [
+        'api_url' => env('MAINTENANCE_API_URL'),
+        'api_token' => env('MAINTENANCE_API_TOKEN'),
+    ],
+
 ];
