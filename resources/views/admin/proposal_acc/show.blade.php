@@ -105,7 +105,12 @@
         
         <!-- Header -->
         <h1 style="text-align: center; font-size: 20px; font-weight: bold; margin-bottom: 5px; text-transform: uppercase; color: #000; letter-spacing: 1px;">PERSETUJUAN PROPOSAL (ACC)</h1>
-        <div style="text-align: center; font-weight: bold; color: #555; margin-bottom: 30px; font-size: 14px;">Nomor ACC: {{ $proposalAcc->no_acc }}</div>
+        <div style="text-align: center; font-weight: bold; color: #555; margin-bottom: 24px; font-size: 14px;">
+            Nomor ACC: {{ $proposalAcc->no_acc }}
+            @if($proposalAcc->pengajuanProposal)
+                &nbsp;|&nbsp; No. Proposal: {{ $proposalAcc->pengajuanProposal->display_no_proposal }}
+            @endif
+        </div>
 
         <!-- Meta Persetujuan -->
         <div class="table-responsive">

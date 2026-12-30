@@ -54,7 +54,12 @@
 <body onload="window.print()">
 
     <h1>PERSETUJUAN PROPOSAL (ACC)</h1>
-    <div class="text-center" style="font-weight: bold; margin-bottom: 30px;">Nomor ACC: {{ $proposalAcc->no_acc }}</div>
+    <div class="text-center" style="font-weight: bold; margin-bottom: 24px;">
+        Nomor ACC: {{ $proposalAcc->no_acc }}
+        @if($proposalAcc->pengajuanProposal)
+            &nbsp;|&nbsp; No. Proposal: {{ $proposalAcc->pengajuanProposal->display_no_proposal }}
+        @endif
+    </div>
 
     <!-- Metadata Table -->
     <table>

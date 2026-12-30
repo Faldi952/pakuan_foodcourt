@@ -57,8 +57,13 @@
         @method('PUT')
         
         <!-- Info proposal asal (Read-only) -->
-        <div class="meta-box">
-            <h3 style="font-family:var(--font-display), sans-serif; font-size:1.1rem; font-weight:700; color:var(--text-main); border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:8px; margin-bottom:12px;">Proposal Pengajuan Asal</h3>
+        <div class="meta-box" style="background: var(--bg-subtle); border-color: var(--border-main);">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid var(--border-main); padding-bottom:10px; margin-bottom:12px;">
+                <h3 style="font-family:var(--font-display), sans-serif; font-size:1.05rem; font-weight:800; color:var(--text-main); margin:0;">Proposal Pengajuan Asal</h3>
+                @if($proposalAcc->pengajuanProposal)
+                    <span class="badge badge-purple" style="font-family:monospace; font-size:11px;">{{ $proposalAcc->pengajuanProposal->display_no_proposal }}</span>
+                @endif
+            </div>
             <div class="grid-responsive" style="margin-bottom: 12px;">
                 <div>
                     <span style="font-size: 0.8rem; color: var(--text-muted); display: block;">Drafter</span>
@@ -79,12 +84,12 @@
             </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
                 <div>
-                    <span style="font-size: 0.8rem; color: var(--text-muted); display: block;">Latar Belakang</span>
-                    <div style="font-size: 0.85rem; color: #cbd5e1; white-space: pre-wrap; background: rgba(0,0,0,0.15); padding: 8px; border-radius: 6px; min-height: 40px;">{{ $proposalAcc->pengajuanProposal->latar_belakang ?? '-' }}</div>
+                    <span style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Latar Belakang</span>
+                    <div style="font-size: 0.85rem; color: var(--text-secondary); white-space: pre-wrap; background: var(--bg-surface); border: 1px solid var(--border-main); padding: 9px 11px; border-radius: 9px; min-height: 40px;">{{ $proposalAcc->pengajuanProposal->latar_belakang ?? '-' }}</div>
                 </div>
                 <div>
-                    <span style="font-size: 0.8rem; color: var(--text-muted); display: block;">Tujuan</span>
-                    <div style="font-size: 0.85rem; color: #cbd5e1; white-space: pre-wrap; background: rgba(0,0,0,0.15); padding: 8px; border-radius: 6px; min-height: 40px;">{{ $proposalAcc->pengajuanProposal->tujuan ?? '-' }}</div>
+                    <span style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Tujuan</span>
+                    <div style="font-size: 0.85rem; color: var(--text-secondary); white-space: pre-wrap; background: var(--bg-surface); border: 1px solid var(--border-main); padding: 9px 11px; border-radius: 9px; min-height: 40px;">{{ $proposalAcc->pengajuanProposal->tujuan ?? '-' }}</div>
                 </div>
             </div>
         </div>
